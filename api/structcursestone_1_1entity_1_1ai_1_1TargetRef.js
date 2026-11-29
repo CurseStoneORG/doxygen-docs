@@ -6,6 +6,7 @@ var structcursestone_1_1entity_1_1ai_1_1TargetRef =
     [ "distanceToSqrBody", "structcursestone_1_1entity_1_1ai_1_1TargetRef.html#abb4896a3dfc8a0cc289b0933b122320e", null ],
     [ "operator bool", "structcursestone_1_1entity_1_1ai_1_1TargetRef.html#aad2ce696046c56b76201846ae3fc08c5", null ],
     [ "alive", "structcursestone_1_1entity_1_1ai_1_1TargetRef.html#aec2ac6ab7576364d244898726aa7d1d4", null ],
+    [ "attackable", "structcursestone_1_1entity_1_1ai_1_1TargetRef.html#a1b9ff7a3a10c9bf9015fffb3f683e41a", null ],
     [ "eid", "structcursestone_1_1entity_1_1ai_1_1TargetRef.html#a4336324f4a4332545522f7a0bd97f8b6", null ],
     [ "eyeHeight", "structcursestone_1_1entity_1_1ai_1_1TargetRef.html#ab4834d1cb76d42ebcc941eba8fce763b", null ],
     [ "height", "structcursestone_1_1entity_1_1ai_1_1TargetRef.html#a195ea5ce5314305afe7c0ee1d886ee7c", null ],

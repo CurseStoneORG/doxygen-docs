@@ -1,6 +1,8 @@
 var classcursestone_1_1entity_1_1ai_1_1MobBrain =
 [
     [ "BroadcastCache", "structcursestone_1_1entity_1_1ai_1_1MobBrain_1_1BroadcastCache.html", "structcursestone_1_1entity_1_1ai_1_1MobBrain_1_1BroadcastCache" ],
+    [ "MoveLatch", "structcursestone_1_1entity_1_1ai_1_1MobBrain_1_1MoveLatch.html", "structcursestone_1_1entity_1_1ai_1_1MobBrain_1_1MoveLatch" ],
+    [ "PoseSync", "structcursestone_1_1entity_1_1ai_1_1MobBrain_1_1PoseSync.html", "structcursestone_1_1entity_1_1ai_1_1MobBrain_1_1PoseSync" ],
     [ "MobBrain", "classcursestone_1_1entity_1_1ai_1_1MobBrain.html#a42dee9035b5ff39dfc21c18eb674242b", null ],
     [ "broadcast", "classcursestone_1_1entity_1_1ai_1_1MobBrain.html#a810755718fb1829671bcc5b35168e065", null ],
     [ "decayKnockback", "classcursestone_1_1entity_1_1ai_1_1MobBrain.html#a5d4074d8f9db5b006e892ba89b7f135c", null ],
@@ -15,11 +17,12 @@ var classcursestone_1_1entity_1_1ai_1_1MobBrain =
     [ "motionY", "classcursestone_1_1entity_1_1ai_1_1MobBrain.html#af544b0374c8fb2359daa83d46dbdc256", null ],
     [ "motionY", "classcursestone_1_1entity_1_1ai_1_1MobBrain.html#aedaadc8003e1bec7ac8c4d5a1cc4605e", null ],
     [ "motionZ", "classcursestone_1_1entity_1_1ai_1_1MobBrain.html#aee52877ef2caa0d41f2e324df67d0af9", null ],
+    [ "moveLatch", "classcursestone_1_1entity_1_1ai_1_1MobBrain.html#a146a8a2940b0a0d294c3bdced783251e", null ],
+    [ "moveLatch", "classcursestone_1_1entity_1_1ai_1_1MobBrain.html#a748c4814f11bbc61734cf0e227e507bc", null ],
     [ "newServerAiStep", "classcursestone_1_1entity_1_1ai_1_1MobBrain.html#a1d2a071b349ceb83c59529873c963f25", null ],
+    [ "poseSync", "classcursestone_1_1entity_1_1ai_1_1MobBrain.html#a5a90ce6cad52c2f209cc83d5f3c1c5d7", null ],
     [ "setupGoals", "classcursestone_1_1entity_1_1ai_1_1MobBrain.html#a75e944631667112599ba7f0f114f4a12", null ],
     [ "splashCooldown", "classcursestone_1_1entity_1_1ai_1_1MobBrain.html#afdae1e4faca5b4762b8d0840c4c4cdc5", null ],
-    [ "sprintFlag", "classcursestone_1_1entity_1_1ai_1_1MobBrain.html#a899a247458514ae959f0f1cf0a54e51f", null ],
-    [ "sprintFlag", "classcursestone_1_1entity_1_1ai_1_1MobBrain.html#a188315f3d0cd3bfe2efaecd657970468", null ],
     [ "wantsExplode", "classcursestone_1_1entity_1_1ai_1_1MobBrain.html#ad630777d15deac6a9ad9ac02e91702dd", null ],
     [ "wantsJump", "classcursestone_1_1entity_1_1ai_1_1MobBrain.html#a3c230a915a6173da4af39454437a1425", null ]
 ];

@@ -95,6 +95,10 @@ $(document).ready(function(){initNavTree('classcursestone_1_1entity_1_1ai_1_1Mob
 Classes</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structcursestone_1_1entity_1_1ai_1_1MobBrain_1_1BroadcastCache.html">BroadcastCache</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structcursestone_1_1entity_1_1ai_1_1MobBrain_1_1MoveLatch.html">MoveLatch</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structcursestone_1_1entity_1_1ai_1_1MobBrain_1_1PoseSync.html">PoseSync</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
@@ -102,7 +106,7 @@ Public Member Functions</h2></td></tr>
 <tr class="separator:a42dee9035b5ff39dfc21c18eb674242b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a1d2a071b349ceb83c59529873c963f25"><td class="memItemLeft" align="right" valign="top"><a id="a1d2a071b349ceb83c59529873c963f25"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcursestone_1_1entity_1_1ai_1_1MobBrain.html#a1d2a071b349ceb83c59529873c963f25">newServerAiStep</a> (<a class="el" href="classcursestone_1_1world_1_1World.html">World</a> *world, <a class="el" href="structcursestone_1_1world_1_1MobEntity.html">world::MobEntity</a> &amp;record, uint64_t tick)</td></tr>
-<tr class="memdesc:a1d2a071b349ceb83c59529873c963f25"><td class="mdescLeft">&#160;</td><td class="mdescRight">One era newServerAiStep pass: idle counter, target selector, movement selector, navigation, the mob-specific step (the creeper fuse), then move/look/jump controls. <br /></td></tr>
+<tr class="memdesc:a1d2a071b349ceb83c59529873c963f25"><td class="mdescLeft">&#160;</td><td class="mdescRight">One era newServerAiStep pass: idle counter, target selector, movement selector, navigation, the mob-specific step (the creeper fuse), then move/look/jump/body controls. <br /></td></tr>
 <tr class="separator:a1d2a071b349ceb83c59529873c963f25"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:afdcd91c6d41a004e27aa7410a55dc75d"><td class="memItemLeft" align="right" valign="top"><a id="afdcd91c6d41a004e27aa7410a55dc75d"></a>
 bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcursestone_1_1entity_1_1ai_1_1MobBrain.html#afdcd91c6d41a004e27aa7410a55dc75d">dynamic</a> () const</td></tr>
@@ -155,12 +159,15 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>inWater</b> () const<
 <tr class="memitem:afdae1e4faca5b4762b8d0840c4c4cdc5"><td class="memItemLeft" align="right" valign="top"><a id="afdae1e4faca5b4762b8d0840c4c4cdc5"></a>
 int &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>splashCooldown</b> ()</td></tr>
 <tr class="separator:afdae1e4faca5b4762b8d0840c4c4cdc5"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a899a247458514ae959f0f1cf0a54e51f"><td class="memItemLeft" align="right" valign="top"><a id="a899a247458514ae959f0f1cf0a54e51f"></a>
-bool &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>sprintFlag</b> ()</td></tr>
-<tr class="separator:a899a247458514ae959f0f1cf0a54e51f"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a188315f3d0cd3bfe2efaecd657970468"><td class="memItemLeft" align="right" valign="top"><a id="a188315f3d0cd3bfe2efaecd657970468"></a>
-bool&#160;</td><td class="memItemRight" valign="bottom"><b>sprintFlag</b> () const</td></tr>
-<tr class="separator:a188315f3d0cd3bfe2efaecd657970468"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5a90ce6cad52c2f209cc83d5f3c1c5d7"><td class="memItemLeft" align="right" valign="top"><a id="a5a90ce6cad52c2f209cc83d5f3c1c5d7"></a>
+<a class="el" href="structcursestone_1_1entity_1_1ai_1_1MobBrain_1_1PoseSync.html">PoseSync</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>poseSync</b> ()</td></tr>
+<tr class="separator:a5a90ce6cad52c2f209cc83d5f3c1c5d7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a146a8a2940b0a0d294c3bdced783251e"><td class="memItemLeft" align="right" valign="top"><a id="a146a8a2940b0a0d294c3bdced783251e"></a>
+<a class="el" href="structcursestone_1_1entity_1_1ai_1_1MobBrain_1_1MoveLatch.html">MoveLatch</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>moveLatch</b> ()</td></tr>
+<tr class="separator:a146a8a2940b0a0d294c3bdced783251e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a748c4814f11bbc61734cf0e227e507bc"><td class="memItemLeft" align="right" valign="top"><a id="a748c4814f11bbc61734cf0e227e507bc"></a>
+const <a class="el" href="structcursestone_1_1entity_1_1ai_1_1MobBrain_1_1MoveLatch.html">MoveLatch</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>moveLatch</b> () const</td></tr>
+<tr class="separator:a748c4814f11bbc61734cf0e227e507bc"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a810755718fb1829671bcc5b35168e065"><td class="memItemLeft" align="right" valign="top"><a id="a810755718fb1829671bcc5b35168e065"></a>
 <a class="el" href="structcursestone_1_1entity_1_1ai_1_1MobBrain_1_1BroadcastCache.html">BroadcastCache</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>broadcast</b> ()</td></tr>
 <tr class="separator:a810755718fb1829671bcc5b35168e065"><td class="memSeparator" colspan="2">&#160;</td></tr>

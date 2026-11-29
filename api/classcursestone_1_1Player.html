@@ -740,6 +740,9 @@ entity::DamageApply&#160;</td><td class="memItemRight" valign="bottom"><b>damage
 <tr class="memitem:a94f44b504fbc7310b837b6045d0af85a"><td class="memItemLeft" align="right" valign="top"><a id="a94f44b504fbc7310b837b6045d0af85a"></a>
 entity::DamageApply&#160;</td><td class="memItemRight" valign="bottom"><b>damageByEntity</b> (float amount, <a class="el" href="classcursestone_1_1entity_1_1Entity.html">entity::Entity</a> *damager, event::entity::DamageCause cause=event::entity::DamageCause::ENTITY_ATTACK) override</td></tr>
 <tr class="separator:a94f44b504fbc7310b837b6045d0af85a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a034debd4568834624db5503259da61bc"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcursestone_1_1Player.html#a034debd4568834624db5503259da61bc">applyKnockbackFrom</a> (double source_x, double source_z)</td></tr>
+<tr class="memdesc:a034debd4568834624db5503259da61bc"><td class="mdescLeft">&#160;</td><td class="mdescRight">The era Mob::knockback applied to this player as the victim: halves the current motion and shoves it away from the horizontal source point at the era 0.4 strength, then streams the SetEntityMotion to the victim's own client and the chunk viewers.  <a href="classcursestone_1_1Player.html#a034debd4568834624db5503259da61bc">More...</a><br /></td></tr>
+<tr class="separator:a034debd4568834624db5503259da61bc"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a65b7ff04ca34157645e4809f1fc2729a"><td class="memItemLeft" align="right" valign="top"><a id="a65b7ff04ca34157645e4809f1fc2729a"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>setOnFire</b> (int seconds) override</td></tr>
 <tr class="separator:a65b7ff04ca34157645e4809f1fc2729a"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -1007,6 +1010,38 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>closed_</b> = false</
 std::shared_ptr&lt; <a class="el" href="classcursestone_1_1world_1_1World.html">World</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>world_</b></td></tr>
 <tr class="separator:ac2622abbd99f6e6906a465521cffaeac inherit pro_attribs_classcursestone_1_1entity_1_1Entity"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a034debd4568834624db5503259da61bc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a034debd4568834624db5503259da61bc">&#9670;&nbsp;</a></span>applyKnockbackFrom()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void cursestone::Player::applyKnockbackFrom </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>source_x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>source_z</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The era Mob::knockback applied to this player as the victim: halves the current motion and shoves it away from the horizontal source point at the era 0.4 strength, then streams the SetEntityMotion to the victim's own client and the chunk viewers. </p>
+<p>The hit feedback a mob melee or a projectile owes its victim beyond the red flash. </p>
+
+</div>
+</div>
 <hr/>The documentation for this class was generated from the following files:<ul>
 <li>src/<a class="el" href="Player_8h_source.html">Player.h</a></li>
 <li>src/player/PlayerBlocks.cpp</li>

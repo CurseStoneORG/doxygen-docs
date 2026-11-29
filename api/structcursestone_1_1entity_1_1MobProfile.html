@@ -100,12 +100,8 @@ $(document).ready(function(){initNavTree('structcursestone_1_1entity_1_1MobProfi
 Public Attributes</h2></td></tr>
 <tr class="memitem:ab542cdc0baf929a2bf7c44bd759d37d6"><td class="memItemLeft" align="right" valign="top"><a id="ab542cdc0baf929a2bf7c44bd759d37d6"></a>
 float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structcursestone_1_1entity_1_1MobProfile.html#ab542cdc0baf929a2bf7c44bd759d37d6">walk_speed</a></td></tr>
-<tr class="memdesc:ab542cdc0baf929a2bf7c44bd759d37d6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Blocks per tick while strolling. <br /></td></tr>
+<tr class="memdesc:ab542cdc0baf929a2bf7c44bd759d37d6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Vanilla movement-speed attribute (blocks/tick). <br /></td></tr>
 <tr class="separator:ab542cdc0baf929a2bf7c44bd759d37d6"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a0212084a84d242daddd601b67ec18bb5"><td class="memItemLeft" align="right" valign="top"><a id="a0212084a84d242daddd601b67ec18bb5"></a>
-float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structcursestone_1_1entity_1_1MobProfile.html#a0212084a84d242daddd601b67ec18bb5">panic_speed</a></td></tr>
-<tr class="memdesc:a0212084a84d242daddd601b67ec18bb5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Blocks per tick while fleeing (passives). <br /></td></tr>
-<tr class="separator:a0212084a84d242daddd601b67ec18bb5"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a984e33896ffca0ceefd6552d21532ebe"><td class="memItemLeft" align="right" valign="top"><a id="a984e33896ffca0ceefd6552d21532ebe"></a>
 float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structcursestone_1_1entity_1_1MobProfile.html#a984e33896ffca0ceefd6552d21532ebe">width</a></td></tr>
 <tr class="memdesc:a984e33896ffca0ceefd6552d21532ebe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Collision box width (blocks). <br /></td></tr>
@@ -125,7 +121,7 @@ float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="str
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Per-species movement and body profile — the "each species
        moves and floats like itself" table of the mob AI pass. </p>
-<p>Speeds are blocks per tick and read as the era reference: a calm stroll (vanilla wandering uses the mob's own walk speed, cows cover roughly twice the old flat 0.055 pace, rabbits and ocelots dart) and a flee pace used by the panic goal. Body sizes are the era collision boxes, which the AI actuation sweeps against; the eye height is the look-pitch pivot the 0.15.10 client renders the head tilt around. </p>
+<p>walk_speed is the species' vanilla movement-speed attribute in blocks per tick, taken from the 0.15.10 binary's per-class registerAttributes disassembly; the goals multiply it by their own era speed modifier (the panic goal's 1.5x included). Body sizes are the era collision boxes, which the AI actuation sweeps against; the eye height is the look-pitch pivot the 0.15.10 client renders the head tilt around. </p>
 </div><h2 class="groupheader">Member Data Documentation</h2>
 <a id="a15dc42dd02b68948073ea76909b6e50a"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a15dc42dd02b68948073ea76909b6e50a">&#9670;&nbsp;</a></span>grounded</h2>

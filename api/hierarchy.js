@@ -738,6 +738,7 @@ var hierarchy =
     [ "cursestone::network::protocol::SetEntityMotionPacket::Motion", "structcursestone_1_1network_1_1protocol_1_1SetEntityMotionPacket_1_1Motion.html", null ],
     [ "cursestone::physics::MotionResult", "structcursestone_1_1physics_1_1MotionResult.html", null ],
     [ "cursestone::entity::ai::MoveControl", "classcursestone_1_1entity_1_1ai_1_1MoveControl.html", null ],
+    [ "cursestone::entity::ai::MobBrain::MoveLatch", "structcursestone_1_1entity_1_1ai_1_1MobBrain_1_1MoveLatch.html", null ],
     [ "cursestone::tile::Nameable", "classcursestone_1_1tile_1_1Nameable.html", [
       [ "cursestone::tile::TileChest", "classcursestone_1_1tile_1_1TileChest.html", null ],
       [ "cursestone::tile::TileFurnace", "classcursestone_1_1tile_1_1TileFurnace.html", null ]
@@ -837,6 +838,7 @@ var hierarchy =
         [ "vgen::FancyTreeFeature::FoliageCoords", "classvgen_1_1FancyTreeFeature_1_1FoliageCoords.html", null ]
       ] ]
     ] ],
+    [ "cursestone::entity::ai::MobBrain::PoseSync", "structcursestone_1_1entity_1_1ai_1_1MobBrain_1_1PoseSync.html", null ],
     [ "cursestone::world::Position", "classcursestone_1_1world_1_1Position.html", [
       [ "cursestone::world::Location", "classcursestone_1_1world_1_1Location.html", null ]
     ] ],

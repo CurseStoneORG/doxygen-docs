@@ -14,6 +14,7 @@ var structcursestone_1_1world_1_1ArrowEntity =
     [ "lyaw", "structcursestone_1_1world_1_1ArrowEntity.html#a1a054ffbf022fcf0dcdb75cdf822f5ae", null ],
     [ "lz", "structcursestone_1_1world_1_1ArrowEntity.html#a94cf9824de9d94f1c5a95a8f2a4e686f", null ],
     [ "pitch", "structcursestone_1_1world_1_1ArrowEntity.html#a864c8e05b68b6763df2dfed384af0077", null ],
+    [ "remove_delay", "structcursestone_1_1world_1_1ArrowEntity.html#a6ffff6ccdaa01f63fca639c6a3773e84", null ],
     [ "shooter_eid", "structcursestone_1_1world_1_1ArrowEntity.html#afc45a4784c1d42f42c5eba7a54c38360", null ],
     [ "spawn_tick", "structcursestone_1_1world_1_1ArrowEntity.html#ad3fc12e2c13914bb6beac38be35f0953", null ],
     [ "stuck", "structcursestone_1_1world_1_1ArrowEntity.html#af19692fda8fc324dcf2071386e9b54d2", null ],

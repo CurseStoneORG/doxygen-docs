@@ -158,11 +158,32 @@ float&#160;</td><td class="memItemRight" valign="bottom"><b>pitch</b> = 0.0f</td
 <tr class="memitem:aec2ac6ab7576364d244898726aa7d1d4"><td class="memItemLeft" align="right" valign="top"><a id="aec2ac6ab7576364d244898726aa7d1d4"></a>
 bool&#160;</td><td class="memItemRight" valign="bottom"><b>alive</b> = false</td></tr>
 <tr class="separator:aec2ac6ab7576364d244898726aa7d1d4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1b9ff7a3a10c9bf9015fffb3f683e41a"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structcursestone_1_1entity_1_1ai_1_1TargetRef.html#a1b9ff7a3a10c9bf9015fffb3f683e41a">attackable</a> = true</td></tr>
+<tr class="memdesc:a1b9ff7a3a10c9bf9015fffb3f683e41a"><td class="mdescLeft">&#160;</td><td class="mdescRight">False for game modes the era mobs refuse to hunt: the 0.15.10 Monster::findAttackTarget rejects a candidate player whose creative byte is set (0x0d2c != 0 in the binary), and the <a class="el" href="classcursestone_1_1entity_1_1ai_1_1HurtByTargetGoal.html" title="Era HurtByTargetGoal(mob, followRange).">HurtByTargetGoal</a> _canAttack chain agrees.  <a href="structcursestone_1_1entity_1_1ai_1_1TargetRef.html#a1b9ff7a3a10c9bf9015fffb3f683e41a">More...</a><br /></td></tr>
+<tr class="separator:a1b9ff7a3a10c9bf9015fffb3f683e41a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>A resolved snapshot of a player or mob a goal tracks. </p>
 <p>The era code held TempEPtr smart references across ticks; CurseStone identifies targets by eid and refreshes the snapshot through <a class="el" href="classcursestone_1_1entity_1_1ai_1_1Mob.html#a354f091a7e7645c63216d0538f0f9d71" title="Refreshes ref from the world; clears it when the entity is gone or dead.">Mob::resolve()</a> at every use, so a removed victim degrades to an empty reference instead of a dangling pointer. </p>
-</div><hr/>The documentation for this struct was generated from the following file:<ul>
+</div><h2 class="groupheader">Member Data Documentation</h2>
+<a id="a1b9ff7a3a10c9bf9015fffb3f683e41a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1b9ff7a3a10c9bf9015fffb3f683e41a">&#9670;&nbsp;</a></span>attackable</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool cursestone::entity::ai::TargetRef::attackable = true</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>False for game modes the era mobs refuse to hunt: the 0.15.10 Monster::findAttackTarget rejects a candidate player whose creative byte is set (0x0d2c != 0 in the binary), and the <a class="el" href="classcursestone_1_1entity_1_1ai_1_1HurtByTargetGoal.html" title="Era HurtByTargetGoal(mob, followRange).">HurtByTargetGoal</a> _canAttack chain agrees. </p>
+<p>Look goals still track them, only the attack targets skip. </p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
 <li>src/entity/ai/<a class="el" href="Mob_8h_source.html">Mob.h</a></li>
 </ul>
 </div><!-- contents -->
