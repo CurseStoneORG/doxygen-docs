@@ -26,8 +26,9 @@
  <tr style="height: 56px;">
   <td id="projectalign" style="padding-left: 0.5em;">
    <div id="projectname">CurseStone
+   &#160;<span id="projectnumber">1.0.4</span>
    </div>
-   <div id="projectbrief">Open source Minecraft: Pocket Edition 0.15.x server (protocol 84)</div>
+   <div id="projectbrief">Open source Minecraft: Pocket Edition server software</div>
   </td>
  </tr>
  </tbody>
@@ -122,9 +123,9 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>attack</b> (float amo
 <tr class="memitem:ad7b17f8ca2bf7e551beba3fa1124d0c2"><td class="memItemLeft" align="right" valign="top"><a id="ad7b17f8ca2bf7e551beba3fa1124d0c2"></a>
 virtual DamageApply&#160;</td><td class="memItemRight" valign="bottom"><b>damage</b> (float amount, event::entity::DamageCause cause)</td></tr>
 <tr class="separator:ad7b17f8ca2bf7e551beba3fa1124d0c2"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a2fd91be9f4d5e3ea1139956042ad4e27"><td class="memItemLeft" align="right" valign="top"><a id="a2fd91be9f4d5e3ea1139956042ad4e27"></a>
-virtual void&#160;</td><td class="memItemRight" valign="bottom"><b>heal</b> (float amount)</td></tr>
-<tr class="separator:a2fd91be9f4d5e3ea1139956042ad4e27"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a22ca8e836477883dbd1d8da98dce1821"><td class="memItemLeft" align="right" valign="top"><a id="a22ca8e836477883dbd1d8da98dce1821"></a>
+virtual void&#160;</td><td class="memItemRight" valign="bottom"><b>heal</b> (float amount, const char *regainCause=&quot;custom&quot;)</td></tr>
+<tr class="separator:a22ca8e836477883dbd1d8da98dce1821"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a5f3b0f7a781c7779334da5206e3cf6d6"><td class="memItemLeft" align="right" valign="top"><a id="a5f3b0f7a781c7779334da5206e3cf6d6"></a>
 bool&#160;</td><td class="memItemRight" valign="bottom"><b>isDead</b> () const</td></tr>
 <tr class="separator:a5f3b0f7a781c7779334da5206e3cf6d6"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -204,6 +205,42 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>setOnGround</b> (bool
 <tr class="memitem:a75a8e88947b38f49f5b345f2b310487b inherit pub_methods_classcursestone_1_1entity_1_1Entity"><td class="memItemLeft" align="right" valign="top"><a id="a75a8e88947b38f49f5b345f2b310487b"></a>
 virtual <a class="el" href="structmcp__aabb.html">cursestone::math::AxisAlignedBB</a>&#160;</td><td class="memItemRight" valign="bottom"><b>getBoundingBox</b> () const</td></tr>
 <tr class="separator:a75a8e88947b38f49f5b345f2b310487b inherit pub_methods_classcursestone_1_1entity_1_1Entity"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a147902ef0f96bb3fc2f93543c7b54d3f inherit pub_methods_classcursestone_1_1entity_1_1Entity"><td class="memItemLeft" align="right" valign="top"><a id="a147902ef0f96bb3fc2f93543c7b54d3f"></a>
+virtual const std::string &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>getNameTag</b> () const</td></tr>
+<tr class="separator:a147902ef0f96bb3fc2f93543c7b54d3f inherit pub_methods_classcursestone_1_1entity_1_1Entity"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4097801d5e9d4370bc51ff02bcd340a2 inherit pub_methods_classcursestone_1_1entity_1_1Entity"><td class="memItemLeft" align="right" valign="top"><a id="a4097801d5e9d4370bc51ff02bcd340a2"></a>
+virtual void&#160;</td><td class="memItemRight" valign="bottom"><b>setNameTag</b> (const std::string &amp;tag)</td></tr>
+<tr class="separator:a4097801d5e9d4370bc51ff02bcd340a2 inherit pub_methods_classcursestone_1_1entity_1_1Entity"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad1704b0f806f0e631eb0fb529433bf51 inherit pub_methods_classcursestone_1_1entity_1_1Entity"><td class="memItemLeft" align="right" valign="top"><a id="ad1704b0f806f0e631eb0fb529433bf51"></a>
+bool&#160;</td><td class="memItemRight" valign="bottom"><b>noAi</b> () const</td></tr>
+<tr class="separator:ad1704b0f806f0e631eb0fb529433bf51 inherit pub_methods_classcursestone_1_1entity_1_1Entity"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:addb3a5a2b9763ea0978ee8df4910076a inherit pub_methods_classcursestone_1_1entity_1_1Entity"><td class="memItemLeft" align="right" valign="top"><a id="addb3a5a2b9763ea0978ee8df4910076a"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>setNoAi</b> (bool b)</td></tr>
+<tr class="separator:addb3a5a2b9763ea0978ee8df4910076a inherit pub_methods_classcursestone_1_1entity_1_1Entity"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa303f81b41b48b928e00236ffdc0cb9c inherit pub_methods_classcursestone_1_1entity_1_1Entity"><td class="memItemLeft" align="right" valign="top"><a id="aa303f81b41b48b928e00236ffdc0cb9c"></a>
+bool&#160;</td><td class="memItemRight" valign="bottom"><b>invisible</b> () const</td></tr>
+<tr class="separator:aa303f81b41b48b928e00236ffdc0cb9c inherit pub_methods_classcursestone_1_1entity_1_1Entity"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af35160f8810c05634929be3efa10f993 inherit pub_methods_classcursestone_1_1entity_1_1Entity"><td class="memItemLeft" align="right" valign="top"><a id="af35160f8810c05634929be3efa10f993"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>setInvisible</b> (bool b)</td></tr>
+<tr class="separator:af35160f8810c05634929be3efa10f993 inherit pub_methods_classcursestone_1_1entity_1_1Entity"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0e3ecd1e1542dff73f40769abf1b573f inherit pub_methods_classcursestone_1_1entity_1_1Entity"><td class="memItemLeft" align="right" valign="top"><a id="a0e3ecd1e1542dff73f40769abf1b573f"></a>
+float&#160;</td><td class="memItemRight" valign="bottom"><b>scale</b> () const</td></tr>
+<tr class="separator:a0e3ecd1e1542dff73f40769abf1b573f inherit pub_methods_classcursestone_1_1entity_1_1Entity"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aae2e7419c772c5965ea8e462c20ed874 inherit pub_methods_classcursestone_1_1entity_1_1Entity"><td class="memItemLeft" align="right" valign="top"><a id="aae2e7419c772c5965ea8e462c20ed874"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>setScale</b> (float s)</td></tr>
+<tr class="separator:aae2e7419c772c5965ea8e462c20ed874 inherit pub_methods_classcursestone_1_1entity_1_1Entity"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6f133e0f756558cdc0f166da5591e0c9 inherit pub_methods_classcursestone_1_1entity_1_1Entity"><td class="memItemLeft" align="right" valign="top"><a id="a6f133e0f756558cdc0f166da5591e0c9"></a>
+bool&#160;</td><td class="memItemRight" valign="bottom"><b>teleport</b> (double x, double y, double z)</td></tr>
+<tr class="separator:a6f133e0f756558cdc0f166da5591e0c9 inherit pub_methods_classcursestone_1_1entity_1_1Entity"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a20abc3ba300ba76e2ce60f8817d7d3fb inherit pub_methods_classcursestone_1_1entity_1_1Entity"><td class="memItemLeft" align="right" valign="top"><a id="a20abc3ba300ba76e2ce60f8817d7d3fb"></a>
+bool&#160;</td><td class="memItemRight" valign="bottom"><b>lookAt</b> (const <a class="el" href="structmcp__vector3.html">cursestone::math::Vector3</a> &amp;target)</td></tr>
+<tr class="separator:a20abc3ba300ba76e2ce60f8817d7d3fb inherit pub_methods_classcursestone_1_1entity_1_1Entity"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ade1231208da503d8cbbab2eed24fff32 inherit pub_methods_classcursestone_1_1entity_1_1Entity"><td class="memItemLeft" align="right" valign="top"><a id="ade1231208da503d8cbbab2eed24fff32"></a>
+bool&#160;</td><td class="memItemRight" valign="bottom"><b>lookAt</b> (const <a class="el" href="classcursestone_1_1entity_1_1Entity.html">Entity</a> &amp;other)</td></tr>
+<tr class="separator:ade1231208da503d8cbbab2eed24fff32 inherit pub_methods_classcursestone_1_1entity_1_1Entity"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac628e6a7c466ccfccc9358cb66cd42c3 inherit pub_methods_classcursestone_1_1entity_1_1Entity"><td class="memItemLeft" align="right" valign="top"><a id="ac628e6a7c466ccfccc9358cb66cd42c3"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>setRuntimeId</b> (int64_t id)</td></tr>
+<tr class="separator:ac628e6a7c466ccfccc9358cb66cd42c3 inherit pub_methods_classcursestone_1_1entity_1_1Entity"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a411aa32b9d1d1ab509d1b801877d0a38 inherit pub_methods_classcursestone_1_1entity_1_1Entity"><td class="memItemLeft" align="right" valign="top"><a id="a411aa32b9d1d1ab509d1b801877d0a38"></a>
 bool&#160;</td><td class="memItemRight" valign="bottom"><b>isClosed</b> () const</td></tr>
 <tr class="separator:a411aa32b9d1d1ab509d1b801877d0a38 inherit pub_methods_classcursestone_1_1entity_1_1Entity"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -222,9 +259,9 @@ virtual void&#160;</td><td class="memItemRight" valign="bottom"><b>onAbsorptionC
 <tr class="memitem:ab0feddb01d0b6785f2580a0f6e35c071"><td class="memItemLeft" align="right" valign="top"><a id="ab0feddb01d0b6785f2580a0f6e35c071"></a>
 virtual void&#160;</td><td class="memItemRight" valign="bottom"><b>onHealthChanged</b> ()</td></tr>
 <tr class="separator:ab0feddb01d0b6785f2580a0f6e35c071"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a1333a124fa170703603fc7d1e39c85e2"><td class="memItemLeft" align="right" valign="top"><a id="a1333a124fa170703603fc7d1e39c85e2"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>broadcastHurtFlash</b> ()</td></tr>
-<tr class="separator:a1333a124fa170703603fc7d1e39c85e2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3bec970010a8f23c955d9586e77fc2de"><td class="memItemLeft" align="right" valign="top"><a id="a3bec970010a8f23c955d9586e77fc2de"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>broadcastHurtFlash</b> (<a class="el" href="classcursestone_1_1world_1_1World.html">World</a> *world_override=nullptr)</td></tr>
+<tr class="separator:a3bec970010a8f23c955d9586e77fc2de"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a05e798591f7f8347b2c0bb4aac78db10"><td class="memItemLeft" align="right" valign="top"><a id="a05e798591f7f8347b2c0bb4aac78db10"></a>
 virtual void&#160;</td><td class="memItemRight" valign="bottom"><b>onDeath</b> ()</td></tr>
 <tr class="separator:a05e798591f7f8347b2c0bb4aac78db10"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -272,10 +309,10 @@ int64_t&#160;</td><td class="memItemRight" valign="bottom"><b>runtime_id_</b></t
 int32_t&#160;</td><td class="memItemRight" valign="bottom"><b>network_id_</b> = 0</td></tr>
 <tr class="separator:a1f2e91a2464068193b5aa1e2351a7c68 inherit pro_attribs_classcursestone_1_1entity_1_1Entity"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:affae7324a8b77ae55cd83621748629aa inherit pro_attribs_classcursestone_1_1entity_1_1Entity"><td class="memItemLeft" align="right" valign="top"><a id="affae7324a8b77ae55cd83621748629aa"></a>
-<a class="el" href="structmcp__vector3.html">cursestone::math::Vector3</a>&#160;</td><td class="memItemRight" valign="bottom"><b>pos_</b></td></tr>
+<a class="el" href="structmcp__vector3.html">cursestone::math::Vector3</a>&#160;</td><td class="memItemRight" valign="bottom"><b>pos_</b> {}</td></tr>
 <tr class="separator:affae7324a8b77ae55cd83621748629aa inherit pro_attribs_classcursestone_1_1entity_1_1Entity"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a926a1367c82fdb66d7294b1993b263fc inherit pro_attribs_classcursestone_1_1entity_1_1Entity"><td class="memItemLeft" align="right" valign="top"><a id="a926a1367c82fdb66d7294b1993b263fc"></a>
-<a class="el" href="structmcp__vector3.html">cursestone::math::Vector3</a>&#160;</td><td class="memItemRight" valign="bottom"><b>motion_</b></td></tr>
+<a class="el" href="structmcp__vector3.html">cursestone::math::Vector3</a>&#160;</td><td class="memItemRight" valign="bottom"><b>motion_</b> {}</td></tr>
 <tr class="separator:a926a1367c82fdb66d7294b1993b263fc inherit pro_attribs_classcursestone_1_1entity_1_1Entity"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7c7c922f700ccc0e09ef16ace164769f inherit pro_attribs_classcursestone_1_1entity_1_1Entity"><td class="memItemLeft" align="right" valign="top"><a id="a7c7c922f700ccc0e09ef16ace164769f"></a>
 float&#160;</td><td class="memItemRight" valign="bottom"><b>yaw_</b> = 0.0f</td></tr>
@@ -289,6 +326,18 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>on_ground_</b> = fals
 <tr class="memitem:af8ca83c3b95173efe9679e3cf028946d inherit pro_attribs_classcursestone_1_1entity_1_1Entity"><td class="memItemLeft" align="right" valign="top"><a id="af8ca83c3b95173efe9679e3cf028946d"></a>
 bool&#160;</td><td class="memItemRight" valign="bottom"><b>closed_</b> = false</td></tr>
 <tr class="separator:af8ca83c3b95173efe9679e3cf028946d inherit pro_attribs_classcursestone_1_1entity_1_1Entity"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af12d4790289dc5f05c16441072224fbc inherit pro_attribs_classcursestone_1_1entity_1_1Entity"><td class="memItemLeft" align="right" valign="top"><a id="af12d4790289dc5f05c16441072224fbc"></a>
+std::string&#160;</td><td class="memItemRight" valign="bottom"><b>name_tag_</b></td></tr>
+<tr class="separator:af12d4790289dc5f05c16441072224fbc inherit pro_attribs_classcursestone_1_1entity_1_1Entity"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa6d3d0c7f7d948360517f5ae764a4fe6 inherit pro_attribs_classcursestone_1_1entity_1_1Entity"><td class="memItemLeft" align="right" valign="top"><a id="aa6d3d0c7f7d948360517f5ae764a4fe6"></a>
+bool&#160;</td><td class="memItemRight" valign="bottom"><b>no_ai_</b> = true</td></tr>
+<tr class="separator:aa6d3d0c7f7d948360517f5ae764a4fe6 inherit pro_attribs_classcursestone_1_1entity_1_1Entity"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3cca2c1fd01470e5b227c6e9466422ea inherit pro_attribs_classcursestone_1_1entity_1_1Entity"><td class="memItemLeft" align="right" valign="top"><a id="a3cca2c1fd01470e5b227c6e9466422ea"></a>
+bool&#160;</td><td class="memItemRight" valign="bottom"><b>invisible_</b> = false</td></tr>
+<tr class="separator:a3cca2c1fd01470e5b227c6e9466422ea inherit pro_attribs_classcursestone_1_1entity_1_1Entity"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a185733c9c229ca7cd426038893330d1a inherit pro_attribs_classcursestone_1_1entity_1_1Entity"><td class="memItemLeft" align="right" valign="top"><a id="a185733c9c229ca7cd426038893330d1a"></a>
+float&#160;</td><td class="memItemRight" valign="bottom"><b>scale_</b> = 1.0f</td></tr>
+<tr class="separator:a185733c9c229ca7cd426038893330d1a inherit pro_attribs_classcursestone_1_1entity_1_1Entity"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac2622abbd99f6e6906a465521cffaeac inherit pro_attribs_classcursestone_1_1entity_1_1Entity"><td class="memItemLeft" align="right" valign="top"><a id="ac2622abbd99f6e6906a465521cffaeac"></a>
 std::shared_ptr&lt; <a class="el" href="classcursestone_1_1world_1_1World.html">World</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>world_</b></td></tr>
 <tr class="separator:ac2622abbd99f6e6906a465521cffaeac inherit pro_attribs_classcursestone_1_1entity_1_1Entity"><td class="memSeparator" colspan="2">&#160;</td></tr>

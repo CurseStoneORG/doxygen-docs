@@ -13,6 +13,7 @@ var dir_23c847fc118655650d80ee30437441f9 =
     [ "PlayerExhaustEvent.h", "PlayerExhaustEvent_8h_source.html", null ],
     [ "PlayerGamemodeChangeEvent.h", "PlayerGamemodeChangeEvent_8h_source.html", null ],
     [ "PlayerHungerChangeEvent.h", "PlayerHungerChangeEvent_8h_source.html", null ],
+    [ "PlayerInteractEntityEvent.h", "PlayerInteractEntityEvent_8h_source.html", null ],
     [ "PlayerInteractEvent.h", "PlayerInteractEvent_8h_source.html", null ],
     [ "PlayerItemConsumeEvent.h", "PlayerItemConsumeEvent_8h_source.html", null ],
     [ "PlayerItemHeldEvent.h", "PlayerItemHeldEvent_8h_source.html", null ],

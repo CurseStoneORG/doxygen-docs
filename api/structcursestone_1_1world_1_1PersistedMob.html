@@ -26,8 +26,9 @@
  <tr style="height: 56px;">
   <td id="projectalign" style="padding-left: 0.5em;">
    <div id="projectname">CurseStone
+   &#160;<span id="projectnumber">1.0.4</span>
    </div>
-   <div id="projectbrief">Open source Minecraft: Pocket Edition 0.15.x server (protocol 84)</div>
+   <div id="projectbrief">Open source Minecraft: Pocket Edition server software</div>
   </td>
  </tr>
  </tbody>
@@ -89,14 +90,21 @@ $(document).ready(function(){initNavTree('structcursestone_1_1world_1_1Persisted
 <div class="title">cursestone::world::PersistedMob Struct Reference</div>  </div>
 </div><!--header-->
 <div class="contents">
+
+<p>One persisted entity: the subset of a world record (and, for plugin entity objects, of the live object body) that survives a chunk unload or a restart.  
+ <a href="structcursestone_1_1world_1_1PersistedMob.html#details">More...</a></p>
+
+<p><code>#include &lt;<a class="el" href="MobChunkCodec_8h_source.html">MobChunkCodec.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
 <tr class="memitem:a5143b711d27b25d63620ce8d2cb07168"><td class="memItemLeft" align="right" valign="top"><a id="a5143b711d27b25d63620ce8d2cb07168"></a>
-int32_t&#160;</td><td class="memItemRight" valign="bottom"><b>type</b> = 0</td></tr>
+int32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structcursestone_1_1world_1_1PersistedMob.html#a5143b711d27b25d63620ce8d2cb07168">type</a> = 0</td></tr>
+<tr class="memdesc:a5143b711d27b25d63620ce8d2cb07168"><td class="mdescLeft">&#160;</td><td class="mdescRight">Protocol-84 network id (entity::EntityTypes). <br /></td></tr>
 <tr class="separator:a5143b711d27b25d63620ce8d2cb07168"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7c6dd334fa7058a26ad3b1dc59314ce2"><td class="memItemLeft" align="right" valign="top"><a id="a7c6dd334fa7058a26ad3b1dc59314ce2"></a>
-double&#160;</td><td class="memItemRight" valign="bottom"><b>x</b> = 0.0</td></tr>
+double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structcursestone_1_1world_1_1PersistedMob.html#a7c6dd334fa7058a26ad3b1dc59314ce2">x</a> = 0.0</td></tr>
+<tr class="memdesc:a7c6dd334fa7058a26ad3b1dc59314ce2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Feet position (the record is the wire-position authority). <br /></td></tr>
 <tr class="separator:a7c6dd334fa7058a26ad3b1dc59314ce2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a0dfd125f33bac09458f4b195cdff21b2"><td class="memItemLeft" align="right" valign="top"><a id="a0dfd125f33bac09458f4b195cdff21b2"></a>
 double&#160;</td><td class="memItemRight" valign="bottom"><b>y</b> = 0.0</td></tr>
@@ -105,21 +113,65 @@ double&#160;</td><td class="memItemRight" valign="bottom"><b>y</b> = 0.0</td></t
 double&#160;</td><td class="memItemRight" valign="bottom"><b>z</b> = 0.0</td></tr>
 <tr class="separator:ae0372988cbf98f96bcc507d01abf1cbf"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a056cbd0b6a756480ac2846fe86c766ea"><td class="memItemLeft" align="right" valign="top"><a id="a056cbd0b6a756480ac2846fe86c766ea"></a>
-float&#160;</td><td class="memItemRight" valign="bottom"><b>yaw</b> = 0.0f</td></tr>
+float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structcursestone_1_1world_1_1PersistedMob.html#a056cbd0b6a756480ac2846fe86c766ea">yaw</a> = 0.0f</td></tr>
+<tr class="memdesc:a056cbd0b6a756480ac2846fe86c766ea"><td class="mdescLeft">&#160;</td><td class="mdescRight">Body facing. <br /></td></tr>
 <tr class="separator:a056cbd0b6a756480ac2846fe86c766ea"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6a4de47385c9d14e5135e72408e263b5"><td class="memItemLeft" align="right" valign="top"><a id="a6a4de47385c9d14e5135e72408e263b5"></a>
 float&#160;</td><td class="memItemRight" valign="bottom"><b>pitch</b> = 0.0f</td></tr>
 <tr class="separator:a6a4de47385c9d14e5135e72408e263b5"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aeb0e053f1c4d314471d10e4ba0352476"><td class="memItemLeft" align="right" valign="top"><a id="aeb0e053f1c4d314471d10e4ba0352476"></a>
-float&#160;</td><td class="memItemRight" valign="bottom"><b>head_yaw</b> = 0.0f</td></tr>
+<tr class="memitem:aeb0e053f1c4d314471d10e4ba0352476"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structcursestone_1_1world_1_1PersistedMob.html#aeb0e053f1c4d314471d10e4ba0352476">head_yaw</a> = 0.0f</td></tr>
+<tr class="memdesc:aeb0e053f1c4d314471d10e4ba0352476"><td class="mdescLeft">&#160;</td><td class="mdescRight">Head facing, persisted as the optional "HeadYaw" float tag.  <a href="structcursestone_1_1world_1_1PersistedMob.html#aeb0e053f1c4d314471d10e4ba0352476">More...</a><br /></td></tr>
 <tr class="separator:aeb0e053f1c4d314471d10e4ba0352476"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a86b3cf5e8b5f31c8eb025d029bbe55c4"><td class="memItemLeft" align="right" valign="top"><a id="a86b3cf5e8b5f31c8eb025d029bbe55c4"></a>
-float&#160;</td><td class="memItemRight" valign="bottom"><b>health</b> = 0.0f</td></tr>
+float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structcursestone_1_1world_1_1PersistedMob.html#a86b3cf5e8b5f31c8eb025d029bbe55c4">health</a> = 0.0f</td></tr>
+<tr class="memdesc:a86b3cf5e8b5f31c8eb025d029bbe55c4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Current health (sanity-capped on decode). <br /></td></tr>
 <tr class="separator:a86b3cf5e8b5f31c8eb025d029bbe55c4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a059cae092f07207a885ef98f84bdbd5c"><td class="memItemLeft" align="right" valign="top"><a id="a059cae092f07207a885ef98f84bdbd5c"></a>
-float&#160;</td><td class="memItemRight" valign="bottom"><b>max_health</b> = 0.0f</td></tr>
+float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structcursestone_1_1world_1_1PersistedMob.html#a059cae092f07207a885ef98f84bdbd5c">max_health</a> = 0.0f</td></tr>
+<tr class="memdesc:a059cae092f07207a885ef98f84bdbd5c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Health ceiling (sanity-capped on decode). <br /></td></tr>
 <tr class="separator:a059cae092f07207a885ef98f84bdbd5c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a64469d65ddf79896dcfb514c7844710f"><td class="memItemLeft" align="right" valign="top"><a id="a64469d65ddf79896dcfb514c7844710f"></a>
+uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structcursestone_1_1world_1_1PersistedMob.html#a64469d65ddf79896dcfb514c7844710f">row_kind</a> = 0</td></tr>
+<tr class="memdesc:a64469d65ddf79896dcfb514c7844710f"><td class="mdescLeft">&#160;</td><td class="mdescRight">The wire kind of the object's record plus one; 0 = a vanilla mob record (no object body). <br /></td></tr>
+<tr class="separator:a64469d65ddf79896dcfb514c7844710f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abc36a44969b922f68188f461768e405b"><td class="memItemLeft" align="right" valign="top"><a id="abc36a44969b922f68188f461768e405b"></a>
+std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structcursestone_1_1world_1_1PersistedMob.html#abc36a44969b922f68188f461768e405b">name_tag</a></td></tr>
+<tr class="memdesc:abc36a44969b922f68188f461768e405b"><td class="mdescLeft">&#160;</td><td class="mdescRight">The object's wire nametag ("" = none). <br /></td></tr>
+<tr class="separator:abc36a44969b922f68188f461768e405b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aca603b075d917cf78eaba6586f2e8ca2"><td class="memItemLeft" align="right" valign="top"><a id="aca603b075d917cf78eaba6586f2e8ca2"></a>
+std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structcursestone_1_1world_1_1PersistedMob.html#aca603b075d917cf78eaba6586f2e8ca2">skin_id</a></td></tr>
+<tr class="memdesc:aca603b075d917cf78eaba6586f2e8ca2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Custom skin id ("" = none; human bodies only). <br /></td></tr>
+<tr class="separator:aca603b075d917cf78eaba6586f2e8ca2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af206f6e8db0c9881d7ffa8c7e850a68f"><td class="memItemLeft" align="right" valign="top"><a id="af206f6e8db0c9881d7ffa8c7e850a68f"></a>
+std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structcursestone_1_1world_1_1PersistedMob.html#af206f6e8db0c9881d7ffa8c7e850a68f">skin_data</a></td></tr>
+<tr class="memdesc:af206f6e8db0c9881d7ffa8c7e850a68f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Exact RGBA bytes ("" = the default pair re-resolves at restore; human bodies only). <br /></td></tr>
+<tr class="separator:af206f6e8db0c9881d7ffa8c7e850a68f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5b76066c953a9f07572aed0da9cb6f9d"><td class="memItemLeft" align="right" valign="top"><a id="a5b76066c953a9f07572aed0da9cb6f9d"></a>
+bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structcursestone_1_1world_1_1PersistedMob.html#a5b76066c953a9f07572aed0da9cb6f9d">no_ai</a> = false</td></tr>
+<tr class="memdesc:a5b76066c953a9f07572aed0da9cb6f9d"><td class="mdescLeft">&#160;</td><td class="mdescRight">The object's NoAI flag. <br /></td></tr>
+<tr class="separator:a5b76066c953a9f07572aed0da9cb6f9d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>One persisted entity: the subset of a world record (and, for plugin entity objects, of the live object body) that survives a chunk unload or a restart. </p>
+<p>Plain struct on purpose — it is copied out of the world's mob map under the mob lock and dropped right after the write. The plugin-object fields keep their default values for vanilla rows, so every vanilla aggregate keeps its exact historical bytes. </p>
+</div><h2 class="groupheader">Member Data Documentation</h2>
+<a id="aeb0e053f1c4d314471d10e4ba0352476"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeb0e053f1c4d314471d10e4ba0352476">&#9670;&nbsp;</a></span>head_yaw</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float cursestone::world::PersistedMob::head_yaw = 0.0f</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Head facing, persisted as the optional "HeadYaw" float tag. </p>
+<p>Rows saved before the head-sync work (and the legacy mobs.dat lines) decode with head yaw equal to body yaw — the rotation those rows carried. </p>
+
+</div>
+</div>
 <hr/>The documentation for this struct was generated from the following file:<ul>
 <li>src/world/<a class="el" href="MobChunkCodec_8h_source.html">MobChunkCodec.h</a></li>
 </ul>

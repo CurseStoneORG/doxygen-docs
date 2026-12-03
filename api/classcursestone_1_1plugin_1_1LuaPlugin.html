@@ -26,8 +26,9 @@
  <tr style="height: 56px;">
   <td id="projectalign" style="padding-left: 0.5em;">
    <div id="projectname">CurseStone
+   &#160;<span id="projectnumber">1.0.4</span>
    </div>
-   <div id="projectbrief">Open source Minecraft: Pocket Edition 0.15.x server (protocol 84)</div>
+   <div id="projectbrief">Open source Minecraft: Pocket Edition server software</div>
   </td>
  </tr>
  </tbody>
@@ -85,6 +86,7 @@ $(document).ready(function(){initNavTree('classcursestone_1_1plugin_1_1LuaPlugin
   <div class="summary">
 <a href="#pub-methods">Public Member Functions</a> &#124;
 <a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="#pub-attribs">Public Attributes</a> &#124;
 <a href="classcursestone_1_1plugin_1_1LuaPlugin-members.html">List of all members</a>  </div>
   <div class="headertitle">
 <div class="title">cursestone::plugin::LuaPlugin Class Reference</div>  </div>
@@ -95,6 +97,10 @@ $(document).ready(function(){initNavTree('classcursestone_1_1plugin_1_1LuaPlugin
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
+<tr class="memitem:a4cddf41bbfc0cb384236d61aa2e1ace8"><td class="memItemLeft" align="right" valign="top"><a id="a4cddf41bbfc0cb384236d61aa2e1ace8"></a>
+bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcursestone_1_1plugin_1_1LuaPlugin.html#a4cddf41bbfc0cb384236d61aa2e1ace8">isTrusted</a> () const</td></tr>
+<tr class="memdesc:a4cddf41bbfc0cb384236d61aa2e1ace8"><td class="mdescLeft">&#160;</td><td class="mdescRight">plugin.yml trusted: true (no sandbox, no limits). <br /></td></tr>
+<tr class="separator:a4cddf41bbfc0cb384236d61aa2e1ace8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:acddda8215f483c954c71d9c9a6e96f3b"><td class="memItemLeft" align="right" valign="top"><a id="acddda8215f483c954c71d9c9a6e96f3b"></a>
 &#160;</td><td class="memItemRight" valign="bottom"><b>LuaPlugin</b> (std::string dir, std::string dataRoot)</td></tr>
 <tr class="separator:acddda8215f483c954c71d9c9a6e96f3b"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -181,6 +187,15 @@ static const <a class="el" href="structcursestone_1_1plugin_1_1PluginLimits.html
 <tr class="memitem:ae1a7a6e49bdec842551979cdd5628f45"><td class="memItemLeft" align="right" valign="top"><a id="ae1a7a6e49bdec842551979cdd5628f45"></a>
 static <a class="el" href="classcursestone_1_1plugin_1_1LuaPlugin.html">LuaPlugin</a> *&#160;</td><td class="memItemRight" valign="bottom"><b>from</b> (lua_State *L)</td></tr>
 <tr class="separator:ae1a7a6e49bdec842551979cdd5628f45"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:a887834995ebc53f01d511c25b53667b2"><td class="memItemLeft" align="right" valign="top"><a id="a887834995ebc53f01d511c25b53667b2"></a>
+cursestone::event::EventPriority&#160;</td><td class="memItemRight" valign="bottom"><b>pendingPriority_</b> = cursestone::event::EventPriority::NORMAL</td></tr>
+<tr class="separator:a887834995ebc53f01d511c25b53667b2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac8a3f11a30dce1d3800cd767a0d3d4c9"><td class="memItemLeft" align="right" valign="top"><a id="ac8a3f11a30dce1d3800cd767a0d3d4c9"></a>
+bool&#160;</td><td class="memItemRight" valign="bottom"><b>pendingIgnoreCancelled_</b> = false</td></tr>
+<tr class="separator:ac8a3f11a30dce1d3800cd767a0d3d4c9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <h2 class="groupheader">Member Function Documentation</h2>
 <a id="acd7e790eab04ce59300ecbb62505150d"></a>
@@ -213,8 +228,8 @@ static <a class="el" href="classcursestone_1_1plugin_1_1LuaPlugin.html">LuaPlugi
 </div>
 </div>
 <hr/>The documentation for this class was generated from the following files:<ul>
-<li>src/plugin/<a class="el" href="LuaPlugin_8h_source.html">LuaPlugin.h</a></li>
-<li>src/plugin/LuaPlugin.cpp</li>
+<li>src/plugin/backends/lua/<a class="el" href="LuaPlugin_8h_source.html">LuaPlugin.h</a></li>
+<li>src/plugin/backends/lua/LuaPlugin.cpp</li>
 </ul>
 </div><!-- contents -->
 </div><!-- doc-content -->

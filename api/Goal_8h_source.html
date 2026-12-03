@@ -26,8 +26,9 @@
  <tr style="height: 56px;">
   <td id="projectalign" style="padding-left: 0.5em;">
    <div id="projectname">CurseStone
+   &#160;<span id="projectnumber">1.0.4</span>
    </div>
-   <div id="projectbrief">Open source Minecraft: Pocket Edition 0.15.x server (protocol 84)</div>
+   <div id="projectbrief">Open source Minecraft: Pocket Edition server software</div>
   </td>
  </tr>
  </tbody>
@@ -122,54 +123,55 @@ $(document).ready(function(){initNavTree('Goal_8h_source.html',''); initResizabl
 <div class="line"><a name="l00034"></a><span class="lineno">   34</span>&#160;<span class="comment">// owns is passed through the selector instead, so goal objects never</span></div>
 <div class="line"><a name="l00035"></a><span class="lineno">   35</span>&#160;<span class="comment">// store a pointer that can outlive the bound record.</span></div>
 <div class="line"><a name="l00036"></a><span class="lineno">   36</span>&#160;<span class="preprocessor">#pragma once</span></div>
-<div class="line"><a name="l00037"></a><span class="lineno">   37</span>&#160;<span class="preprocessor">#include &lt;cstdint&gt;</span></div>
-<div class="line"><a name="l00038"></a><span class="lineno">   38</span>&#160; </div>
-<div class="line"><a name="l00039"></a><span class="lineno">   39</span>&#160;<span class="keyword">namespace </span>cursestone::entity::ai {</div>
-<div class="line"><a name="l00040"></a><span class="lineno">   40</span>&#160; </div>
-<div class="line"><a name="l00041"></a><span class="lineno">   41</span>&#160;<span class="keyword">class </span>Mob;</div>
-<div class="line"><a name="l00042"></a><span class="lineno">   42</span>&#160; </div>
-<div class="line"><a name="l00048"></a><span class="lineno">   48</span>&#160;<span class="keyword">enum</span> GoalControlFlags : int32_t {</div>
-<div class="line"><a name="l00049"></a><span class="lineno">   49</span>&#160;    kControlNone = 0,</div>
-<div class="line"><a name="l00050"></a><span class="lineno">   50</span>&#160;    kControlMove = 1,</div>
-<div class="line"><a name="l00051"></a><span class="lineno">   51</span>&#160;    kControlLook = 2,</div>
-<div class="line"><a name="l00052"></a><span class="lineno">   52</span>&#160;    kControlJump = 4,</div>
-<div class="line"><a name="l00053"></a><span class="lineno">   53</span>&#160;};</div>
-<div class="line"><a name="l00054"></a><span class="lineno">   54</span>&#160; </div>
-<div class="line"><a name="l00055"></a><span class="lineno"><a class="line" href="classcursestone_1_1entity_1_1ai_1_1Goal.html">   55</a></span>&#160;<span class="keyword">class </span><a class="code" href="classcursestone_1_1entity_1_1ai_1_1Goal.html">Goal</a> {</div>
-<div class="line"><a name="l00056"></a><span class="lineno">   56</span>&#160;  <span class="keyword">public</span>:</div>
-<div class="line"><a name="l00057"></a><span class="lineno">   57</span>&#160;    <a class="code" href="classcursestone_1_1entity_1_1ai_1_1Goal.html">Goal</a>() = <span class="keywordflow">default</span>;</div>
-<div class="line"><a name="l00058"></a><span class="lineno">   58</span>&#160;    <span class="keyword">virtual</span> ~<a class="code" href="classcursestone_1_1entity_1_1ai_1_1Goal.html">Goal</a>() = <span class="keywordflow">default</span>;</div>
-<div class="line"><a name="l00059"></a><span class="lineno">   59</span>&#160; </div>
-<div class="line"><a name="l00060"></a><span class="lineno">   60</span>&#160;    <a class="code" href="classcursestone_1_1entity_1_1ai_1_1Goal.html">Goal</a>(<span class="keyword">const</span> <a class="code" href="classcursestone_1_1entity_1_1ai_1_1Goal.html">Goal</a>&amp;) = <span class="keyword">delete</span>;</div>
-<div class="line"><a name="l00061"></a><span class="lineno">   61</span>&#160;    <a class="code" href="classcursestone_1_1entity_1_1ai_1_1Goal.html">Goal</a>&amp; operator=(<span class="keyword">const</span> <a class="code" href="classcursestone_1_1entity_1_1ai_1_1Goal.html">Goal</a>&amp;) = <span class="keyword">delete</span>;</div>
-<div class="line"><a name="l00062"></a><span class="lineno">   62</span>&#160; </div>
-<div class="line"><a name="l00064"></a><span class="lineno"><a class="line" href="classcursestone_1_1entity_1_1ai_1_1Goal.html#a325b5fdfddc98528e6b41d782db1000e">   64</a></span>&#160;    <span class="keyword">virtual</span> <span class="keywordtype">bool</span> <a class="code" href="classcursestone_1_1entity_1_1ai_1_1Goal.html#a325b5fdfddc98528e6b41d782db1000e">canUse</a>(<a class="code" href="classcursestone_1_1entity_1_1ai_1_1Mob.html">Mob</a>&amp; mob) = 0;</div>
-<div class="line"><a name="l00065"></a><span class="lineno">   65</span>&#160; </div>
-<div class="line"><a name="l00068"></a><span class="lineno"><a class="line" href="classcursestone_1_1entity_1_1ai_1_1Goal.html#a990407e609a08523a091d286c96e38e5">   68</a></span>&#160;    <span class="keyword">virtual</span> <span class="keywordtype">bool</span> <a class="code" href="classcursestone_1_1entity_1_1ai_1_1Goal.html#a990407e609a08523a091d286c96e38e5">canContinueToUse</a>(<a class="code" href="classcursestone_1_1entity_1_1ai_1_1Mob.html">Mob</a>&amp; mob) { <span class="keywordflow">return</span> <a class="code" href="classcursestone_1_1entity_1_1ai_1_1Goal.html#a325b5fdfddc98528e6b41d782db1000e">canUse</a>(mob); }</div>
-<div class="line"><a name="l00069"></a><span class="lineno">   69</span>&#160; </div>
-<div class="line"><a name="l00073"></a><span class="lineno"><a class="line" href="classcursestone_1_1entity_1_1ai_1_1Goal.html#a77d472b744692f53048d8fdf37e00739">   73</a></span>&#160;    <span class="keyword">virtual</span> <span class="keywordtype">bool</span> <a class="code" href="classcursestone_1_1entity_1_1ai_1_1Goal.html#a77d472b744692f53048d8fdf37e00739">canInterrupt</a>() { <span class="keywordflow">return</span> <span class="keyword">true</span>; }</div>
-<div class="line"><a name="l00074"></a><span class="lineno">   74</span>&#160; </div>
-<div class="line"><a name="l00075"></a><span class="lineno">   75</span>&#160;    <span class="keyword">virtual</span> <span class="keywordtype">void</span> start(<a class="code" href="classcursestone_1_1entity_1_1ai_1_1Mob.html">Mob</a>&amp; mob) { (void)mob; }</div>
-<div class="line"><a name="l00076"></a><span class="lineno">   76</span>&#160;    <span class="keyword">virtual</span> <span class="keywordtype">void</span> stop(Mob&amp; mob) { (void)mob; }</div>
-<div class="line"><a name="l00077"></a><span class="lineno">   77</span>&#160; </div>
-<div class="line"><a name="l00081"></a><span class="lineno"><a class="line" href="classcursestone_1_1entity_1_1ai_1_1Goal.html#a7b2c2004be00bcdde7c501923bbeeeff">   81</a></span>&#160;    <span class="keyword">virtual</span> <span class="keywordtype">void</span> <a class="code" href="classcursestone_1_1entity_1_1ai_1_1Goal.html#a7b2c2004be00bcdde7c501923bbeeeff">tick</a>(<a class="code" href="classcursestone_1_1entity_1_1ai_1_1Mob.html">Mob</a>&amp; mob) { (void)mob; }</div>
-<div class="line"><a name="l00082"></a><span class="lineno">   82</span>&#160; </div>
-<div class="line"><a name="l00084"></a><span class="lineno"><a class="line" href="classcursestone_1_1entity_1_1ai_1_1Goal.html#ae8d48962af2c8b57a3184694b0f90112">   84</a></span>&#160;    <span class="keywordtype">void</span> <a class="code" href="classcursestone_1_1entity_1_1ai_1_1Goal.html#ae8d48962af2c8b57a3184694b0f90112">setRequiredControlFlags</a>(int32_t flags) { control_flags_ = flags; }</div>
-<div class="line"><a name="l00085"></a><span class="lineno">   85</span>&#160; </div>
-<div class="line"><a name="l00086"></a><span class="lineno">   86</span>&#160;    int32_t getRequiredControlFlags()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> control_flags_; }</div>
-<div class="line"><a name="l00087"></a><span class="lineno">   87</span>&#160; </div>
-<div class="line"><a name="l00088"></a><span class="lineno">   88</span>&#160;  <span class="keyword">protected</span>:</div>
-<div class="line"><a name="l00089"></a><span class="lineno">   89</span>&#160;    int32_t control_flags_ = kControlNone;</div>
-<div class="line"><a name="l00090"></a><span class="lineno">   90</span>&#160;};</div>
-<div class="line"><a name="l00091"></a><span class="lineno">   91</span>&#160; </div>
-<div class="line"><a name="l00092"></a><span class="lineno">   92</span>&#160;} <span class="comment">// namespace cursestone::entity::ai</span></div>
-<div class="ttc" id="aclasscursestone_1_1entity_1_1ai_1_1Goal_html"><div class="ttname"><a href="classcursestone_1_1entity_1_1ai_1_1Goal.html">cursestone::entity::ai::Goal</a></div><div class="ttdef"><b>Definition:</b> Goal.h:55</div></div>
+<div class="line"><a name="l00037"></a><span class="lineno">   37</span>&#160;<span class="preprocessor">#include &quot;cursestone/CsExport.h&quot;</span></div>
+<div class="line"><a name="l00038"></a><span class="lineno">   38</span>&#160;<span class="preprocessor">#include &lt;cstdint&gt;</span></div>
+<div class="line"><a name="l00039"></a><span class="lineno">   39</span>&#160; </div>
+<div class="line"><a name="l00040"></a><span class="lineno">   40</span>&#160;<span class="keyword">namespace </span>cursestone::entity::ai {</div>
+<div class="line"><a name="l00041"></a><span class="lineno">   41</span>&#160; </div>
+<div class="line"><a name="l00042"></a><span class="lineno">   42</span>&#160;<span class="keyword">class </span>CS_API Mob;</div>
+<div class="line"><a name="l00043"></a><span class="lineno">   43</span>&#160; </div>
+<div class="line"><a name="l00049"></a><span class="lineno">   49</span>&#160;<span class="keyword">enum</span> GoalControlFlags : int32_t {</div>
+<div class="line"><a name="l00050"></a><span class="lineno">   50</span>&#160;    kControlNone = 0,</div>
+<div class="line"><a name="l00051"></a><span class="lineno">   51</span>&#160;    kControlMove = 1,</div>
+<div class="line"><a name="l00052"></a><span class="lineno">   52</span>&#160;    kControlLook = 2,</div>
+<div class="line"><a name="l00053"></a><span class="lineno">   53</span>&#160;    kControlJump = 4,</div>
+<div class="line"><a name="l00054"></a><span class="lineno">   54</span>&#160;};</div>
+<div class="line"><a name="l00055"></a><span class="lineno">   55</span>&#160; </div>
+<div class="line"><a name="l00056"></a><span class="lineno"><a class="line" href="classcursestone_1_1entity_1_1ai_1_1Goal.html">   56</a></span>&#160;<span class="keyword">class </span>CS_API <a class="code" href="classcursestone_1_1entity_1_1ai_1_1Goal.html">Goal</a> {</div>
+<div class="line"><a name="l00057"></a><span class="lineno">   57</span>&#160;  <span class="keyword">public</span>:</div>
+<div class="line"><a name="l00058"></a><span class="lineno">   58</span>&#160;    <a class="code" href="classcursestone_1_1entity_1_1ai_1_1Goal.html">Goal</a>() = <span class="keywordflow">default</span>;</div>
+<div class="line"><a name="l00059"></a><span class="lineno">   59</span>&#160;    <span class="keyword">virtual</span> ~<a class="code" href="classcursestone_1_1entity_1_1ai_1_1Goal.html">Goal</a>() = <span class="keywordflow">default</span>;</div>
+<div class="line"><a name="l00060"></a><span class="lineno">   60</span>&#160; </div>
+<div class="line"><a name="l00061"></a><span class="lineno">   61</span>&#160;    <a class="code" href="classcursestone_1_1entity_1_1ai_1_1Goal.html">Goal</a>(<span class="keyword">const</span> <a class="code" href="classcursestone_1_1entity_1_1ai_1_1Goal.html">Goal</a>&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a name="l00062"></a><span class="lineno">   62</span>&#160;    <a class="code" href="classcursestone_1_1entity_1_1ai_1_1Goal.html">Goal</a>&amp; operator=(<span class="keyword">const</span> <a class="code" href="classcursestone_1_1entity_1_1ai_1_1Goal.html">Goal</a>&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a name="l00063"></a><span class="lineno">   63</span>&#160; </div>
+<div class="line"><a name="l00065"></a><span class="lineno"><a class="line" href="classcursestone_1_1entity_1_1ai_1_1Goal.html#a325b5fdfddc98528e6b41d782db1000e">   65</a></span>&#160;    <span class="keyword">virtual</span> <span class="keywordtype">bool</span> <a class="code" href="classcursestone_1_1entity_1_1ai_1_1Goal.html#a325b5fdfddc98528e6b41d782db1000e">canUse</a>(<a class="code" href="classcursestone_1_1entity_1_1ai_1_1Mob.html">Mob</a>&amp; mob) = 0;</div>
+<div class="line"><a name="l00066"></a><span class="lineno">   66</span>&#160; </div>
+<div class="line"><a name="l00069"></a><span class="lineno"><a class="line" href="classcursestone_1_1entity_1_1ai_1_1Goal.html#a990407e609a08523a091d286c96e38e5">   69</a></span>&#160;    <span class="keyword">virtual</span> <span class="keywordtype">bool</span> <a class="code" href="classcursestone_1_1entity_1_1ai_1_1Goal.html#a990407e609a08523a091d286c96e38e5">canContinueToUse</a>(<a class="code" href="classcursestone_1_1entity_1_1ai_1_1Mob.html">Mob</a>&amp; mob) { <span class="keywordflow">return</span> canUse(mob); }</div>
+<div class="line"><a name="l00070"></a><span class="lineno">   70</span>&#160; </div>
+<div class="line"><a name="l00074"></a><span class="lineno"><a class="line" href="classcursestone_1_1entity_1_1ai_1_1Goal.html#a77d472b744692f53048d8fdf37e00739">   74</a></span>&#160;    <span class="keyword">virtual</span> <span class="keywordtype">bool</span> <a class="code" href="classcursestone_1_1entity_1_1ai_1_1Goal.html#a77d472b744692f53048d8fdf37e00739">canInterrupt</a>() { <span class="keywordflow">return</span> <span class="keyword">true</span>; }</div>
+<div class="line"><a name="l00075"></a><span class="lineno">   75</span>&#160; </div>
+<div class="line"><a name="l00076"></a><span class="lineno">   76</span>&#160;    <span class="keyword">virtual</span> <span class="keywordtype">void</span> start(<a class="code" href="classcursestone_1_1entity_1_1ai_1_1Mob.html">Mob</a>&amp; mob) { (void)mob; }</div>
+<div class="line"><a name="l00077"></a><span class="lineno">   77</span>&#160;    <span class="keyword">virtual</span> <span class="keywordtype">void</span> stop(Mob&amp; mob) { (void)mob; }</div>
+<div class="line"><a name="l00078"></a><span class="lineno">   78</span>&#160; </div>
+<div class="line"><a name="l00082"></a><span class="lineno"><a class="line" href="classcursestone_1_1entity_1_1ai_1_1Goal.html#a7b2c2004be00bcdde7c501923bbeeeff">   82</a></span>&#160;    <span class="keyword">virtual</span> <span class="keywordtype">void</span> <a class="code" href="classcursestone_1_1entity_1_1ai_1_1Goal.html#a7b2c2004be00bcdde7c501923bbeeeff">tick</a>(<a class="code" href="classcursestone_1_1entity_1_1ai_1_1Mob.html">Mob</a>&amp; mob) { (void)mob; }</div>
+<div class="line"><a name="l00083"></a><span class="lineno">   83</span>&#160; </div>
+<div class="line"><a name="l00085"></a><span class="lineno"><a class="line" href="classcursestone_1_1entity_1_1ai_1_1Goal.html#ae8d48962af2c8b57a3184694b0f90112">   85</a></span>&#160;    <span class="keywordtype">void</span> <a class="code" href="classcursestone_1_1entity_1_1ai_1_1Goal.html#ae8d48962af2c8b57a3184694b0f90112">setRequiredControlFlags</a>(int32_t flags) { control_flags_ = flags; }</div>
+<div class="line"><a name="l00086"></a><span class="lineno">   86</span>&#160; </div>
+<div class="line"><a name="l00087"></a><span class="lineno">   87</span>&#160;    int32_t getRequiredControlFlags()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> control_flags_; }</div>
+<div class="line"><a name="l00088"></a><span class="lineno">   88</span>&#160; </div>
+<div class="line"><a name="l00089"></a><span class="lineno">   89</span>&#160;  <span class="keyword">protected</span>:</div>
+<div class="line"><a name="l00090"></a><span class="lineno">   90</span>&#160;    int32_t control_flags_ = kControlNone;</div>
+<div class="line"><a name="l00091"></a><span class="lineno">   91</span>&#160;};</div>
+<div class="line"><a name="l00092"></a><span class="lineno">   92</span>&#160; </div>
+<div class="line"><a name="l00093"></a><span class="lineno">   93</span>&#160;} <span class="comment">// namespace cursestone::entity::ai</span></div>
+<div class="ttc" id="aclasscursestone_1_1entity_1_1ai_1_1Goal_html"><div class="ttname"><a href="classcursestone_1_1entity_1_1ai_1_1Goal.html">cursestone::entity::ai::Goal</a></div><div class="ttdef"><b>Definition:</b> Goal.h:56</div></div>
 <div class="ttc" id="aclasscursestone_1_1entity_1_1ai_1_1Goal_html_a325b5fdfddc98528e6b41d782db1000e"><div class="ttname"><a href="classcursestone_1_1entity_1_1ai_1_1Goal.html#a325b5fdfddc98528e6b41d782db1000e">cursestone::entity::ai::Goal::canUse</a></div><div class="ttdeci">virtual bool canUse(Mob &amp;mob)=0</div><div class="ttdoc">Whether the goal wants to start this evaluation.</div></div>
-<div class="ttc" id="aclasscursestone_1_1entity_1_1ai_1_1Goal_html_a77d472b744692f53048d8fdf37e00739"><div class="ttname"><a href="classcursestone_1_1entity_1_1ai_1_1Goal.html#a77d472b744692f53048d8fdf37e00739">cursestone::entity::ai::Goal::canInterrupt</a></div><div class="ttdeci">virtual bool canInterrupt()</div><div class="ttdoc">Whether an already-running goal can be interrupted by a higher-priority goal that wants the same flag...</div><div class="ttdef"><b>Definition:</b> Goal.h:73</div></div>
-<div class="ttc" id="aclasscursestone_1_1entity_1_1ai_1_1Goal_html_a7b2c2004be00bcdde7c501923bbeeeff"><div class="ttname"><a href="classcursestone_1_1entity_1_1ai_1_1Goal.html#a7b2c2004be00bcdde7c501923bbeeeff">cursestone::entity::ai::Goal::tick</a></div><div class="ttdeci">virtual void tick(Mob &amp;mob)</div><div class="ttdoc">Runs on every selector pass while the goal is running.</div><div class="ttdef"><b>Definition:</b> Goal.h:81</div></div>
-<div class="ttc" id="aclasscursestone_1_1entity_1_1ai_1_1Goal_html_a990407e609a08523a091d286c96e38e5"><div class="ttname"><a href="classcursestone_1_1entity_1_1ai_1_1Goal.html#a990407e609a08523a091d286c96e38e5">cursestone::entity::ai::Goal::canContinueToUse</a></div><div class="ttdeci">virtual bool canContinueToUse(Mob &amp;mob)</div><div class="ttdoc">Whether a running goal keeps running.</div><div class="ttdef"><b>Definition:</b> Goal.h:68</div></div>
-<div class="ttc" id="aclasscursestone_1_1entity_1_1ai_1_1Goal_html_ae8d48962af2c8b57a3184694b0f90112"><div class="ttname"><a href="classcursestone_1_1entity_1_1ai_1_1Goal.html#ae8d48962af2c8b57a3184694b0f90112">cursestone::entity::ai::Goal::setRequiredControlFlags</a></div><div class="ttdeci">void setRequiredControlFlags(int32_t flags)</div><div class="ttdoc">Replaces the era constructor-time setRequiredControlFlags.</div><div class="ttdef"><b>Definition:</b> Goal.h:84</div></div>
-<div class="ttc" id="aclasscursestone_1_1entity_1_1ai_1_1Mob_html"><div class="ttname"><a href="classcursestone_1_1entity_1_1ai_1_1Mob.html">cursestone::entity::ai::Mob</a></div><div class="ttdoc">The era Mob surface the goals and controls call.</div><div class="ttdef"><b>Definition:</b> Mob.h:107</div></div>
+<div class="ttc" id="aclasscursestone_1_1entity_1_1ai_1_1Goal_html_a77d472b744692f53048d8fdf37e00739"><div class="ttname"><a href="classcursestone_1_1entity_1_1ai_1_1Goal.html#a77d472b744692f53048d8fdf37e00739">cursestone::entity::ai::Goal::canInterrupt</a></div><div class="ttdeci">virtual bool canInterrupt()</div><div class="ttdoc">Whether an already-running goal can be interrupted by a higher-priority goal that wants the same flag...</div><div class="ttdef"><b>Definition:</b> Goal.h:74</div></div>
+<div class="ttc" id="aclasscursestone_1_1entity_1_1ai_1_1Goal_html_a7b2c2004be00bcdde7c501923bbeeeff"><div class="ttname"><a href="classcursestone_1_1entity_1_1ai_1_1Goal.html#a7b2c2004be00bcdde7c501923bbeeeff">cursestone::entity::ai::Goal::tick</a></div><div class="ttdeci">virtual void tick(Mob &amp;mob)</div><div class="ttdoc">Runs on every selector pass while the goal is running.</div><div class="ttdef"><b>Definition:</b> Goal.h:82</div></div>
+<div class="ttc" id="aclasscursestone_1_1entity_1_1ai_1_1Goal_html_a990407e609a08523a091d286c96e38e5"><div class="ttname"><a href="classcursestone_1_1entity_1_1ai_1_1Goal.html#a990407e609a08523a091d286c96e38e5">cursestone::entity::ai::Goal::canContinueToUse</a></div><div class="ttdeci">virtual bool canContinueToUse(Mob &amp;mob)</div><div class="ttdoc">Whether a running goal keeps running.</div><div class="ttdef"><b>Definition:</b> Goal.h:69</div></div>
+<div class="ttc" id="aclasscursestone_1_1entity_1_1ai_1_1Goal_html_ae8d48962af2c8b57a3184694b0f90112"><div class="ttname"><a href="classcursestone_1_1entity_1_1ai_1_1Goal.html#ae8d48962af2c8b57a3184694b0f90112">cursestone::entity::ai::Goal::setRequiredControlFlags</a></div><div class="ttdeci">void setRequiredControlFlags(int32_t flags)</div><div class="ttdoc">Replaces the era constructor-time setRequiredControlFlags.</div><div class="ttdef"><b>Definition:</b> Goal.h:85</div></div>
+<div class="ttc" id="aclasscursestone_1_1entity_1_1ai_1_1Mob_html"><div class="ttname"><a href="classcursestone_1_1entity_1_1ai_1_1Mob.html">cursestone::entity::ai::Mob</a></div><div class="ttdoc">The era Mob surface the goals and controls call.</div><div class="ttdef"><b>Definition:</b> Mob.h:108</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->

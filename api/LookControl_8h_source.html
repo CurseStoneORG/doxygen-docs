@@ -26,8 +26,9 @@
  <tr style="height: 56px;">
   <td id="projectalign" style="padding-left: 0.5em;">
    <div id="projectname">CurseStone
+   &#160;<span id="projectnumber">1.0.4</span>
    </div>
-   <div id="projectbrief">Open source Minecraft: Pocket Edition 0.15.x server (protocol 84)</div>
+   <div id="projectbrief">Open source Minecraft: Pocket Edition server software</div>
   </td>
  </tr>
  </tbody>
@@ -124,45 +125,42 @@ $(document).ready(function(){initNavTree('LookControl_8h_source.html',''); initR
 <div class="line"><a name="l00036"></a><span class="lineno">   36</span>&#160;<span class="comment">// and expires when the goal stops refreshing it. Without the hold, the</span></div>
 <div class="line"><a name="l00037"></a><span class="lineno">   37</span>&#160;<span class="comment">// head would snap back onto the body between two goal ticks.</span></div>
 <div class="line"><a name="l00038"></a><span class="lineno">   38</span>&#160;<span class="preprocessor">#pragma once</span></div>
-<div class="line"><a name="l00039"></a><span class="lineno">   39</span>&#160;<span class="preprocessor">#include &lt;cstdint&gt;</span></div>
-<div class="line"><a name="l00040"></a><span class="lineno">   40</span>&#160; </div>
-<div class="line"><a name="l00041"></a><span class="lineno">   41</span>&#160;<span class="keyword">namespace </span>cursestone::entity::ai {</div>
-<div class="line"><a name="l00042"></a><span class="lineno">   42</span>&#160; </div>
-<div class="line"><a name="l00043"></a><span class="lineno">   43</span>&#160;<span class="keyword">class </span>Mob;</div>
-<div class="line"><a name="l00044"></a><span class="lineno">   44</span>&#160; </div>
-<div class="line"><a name="l00045"></a><span class="lineno"><a class="line" href="classcursestone_1_1entity_1_1ai_1_1LookControl.html">   45</a></span>&#160;<span class="keyword">class </span><a class="code" href="classcursestone_1_1entity_1_1ai_1_1LookControl.html">LookControl</a> {</div>
-<div class="line"><a name="l00046"></a><span class="lineno">   46</span>&#160;  <span class="keyword">public</span>:</div>
-<div class="line"><a name="l00048"></a><span class="lineno"><a class="line" href="classcursestone_1_1entity_1_1ai_1_1LookControl.html#a4b0f32200c7b0110f7e1cc3148e9dd34">   48</a></span>&#160;    <span class="keyword">static</span> constexpr int32_t <a class="code" href="classcursestone_1_1entity_1_1ai_1_1LookControl.html#a4b0f32200c7b0110f7e1cc3148e9dd34">kRequestHoldTicks</a> = 4;</div>
-<div class="line"><a name="l00049"></a><span class="lineno">   49</span>&#160; </div>
-<div class="line"><a name="l00050"></a><span class="lineno">   50</span>&#160;    <span class="keyword">explicit</span> <a class="code" href="classcursestone_1_1entity_1_1ai_1_1LookControl.html">LookControl</a>(<a class="code" href="classcursestone_1_1entity_1_1ai_1_1Mob.html">Mob</a>* mob) : mob_(mob) {}</div>
-<div class="line"><a name="l00051"></a><span class="lineno">   51</span>&#160; </div>
-<div class="line"><a name="l00053"></a><span class="lineno">   53</span>&#160;    <span class="keywordtype">void</span> <a class="code" href="classcursestone_1_1entity_1_1ai_1_1LookControl.html#aa54b8218c6f3075869554d04e03e4067">setLookAt</a>(<span class="keywordtype">double</span> x, <span class="keywordtype">double</span> y, <span class="keywordtype">double</span> z, <span class="keywordtype">float</span> yawSpeed,</div>
-<div class="line"><a name="l00054"></a><span class="lineno">   54</span>&#160;                   <span class="keywordtype">float</span> pitchSpeed);</div>
-<div class="line"><a name="l00055"></a><span class="lineno">   55</span>&#160; </div>
-<div class="line"><a name="l00058"></a><span class="lineno">   58</span>&#160;    <span class="keywordtype">void</span> <a class="code" href="classcursestone_1_1entity_1_1ai_1_1LookControl.html#a9885415b179225ddac5fc1e8531031d6">setLookAtEntity</a>(<span class="keywordtype">double</span> x, <span class="keywordtype">double</span> y, <span class="keywordtype">double</span> z, <span class="keywordtype">bool</span> isMob,</div>
-<div class="line"><a name="l00059"></a><span class="lineno">   59</span>&#160;                         <span class="keywordtype">float</span> eyeHeight, <span class="keywordtype">float</span> bodyHeight, <span class="keywordtype">float</span> yawSpeed,</div>
-<div class="line"><a name="l00060"></a><span class="lineno">   60</span>&#160;                         <span class="keywordtype">float</span> pitchSpeed);</div>
-<div class="line"><a name="l00061"></a><span class="lineno">   61</span>&#160; </div>
-<div class="line"><a name="l00065"></a><span class="lineno">   65</span>&#160;    <span class="keywordtype">void</span> <a class="code" href="classcursestone_1_1entity_1_1ai_1_1LookControl.html#a863aa4562c7e2e20126bfd4c7b1c0cf6">tick</a>();</div>
-<div class="line"><a name="l00066"></a><span class="lineno">   66</span>&#160; </div>
-<div class="line"><a name="l00067"></a><span class="lineno">   67</span>&#160;    <span class="keywordtype">bool</span> isLooking()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> is_looking_; }</div>
-<div class="line"><a name="l00068"></a><span class="lineno">   68</span>&#160; </div>
-<div class="line"><a name="l00069"></a><span class="lineno">   69</span>&#160;  <span class="keyword">private</span>:</div>
-<div class="line"><a name="l00070"></a><span class="lineno">   70</span>&#160;    Mob* mob_;</div>
-<div class="line"><a name="l00071"></a><span class="lineno">   71</span>&#160;    <span class="keywordtype">bool</span> is_looking_ = <span class="keyword">false</span>;</div>
-<div class="line"><a name="l00072"></a><span class="lineno">   72</span>&#160;    int32_t hold_ticks_ = 0;</div>
-<div class="line"><a name="l00073"></a><span class="lineno">   73</span>&#160;    <span class="keywordtype">float</span> pitch_speed_ = 0.0f;</div>
-<div class="line"><a name="l00074"></a><span class="lineno">   74</span>&#160;    <span class="keywordtype">float</span> yaw_speed_ = 0.0f;</div>
-<div class="line"><a name="l00075"></a><span class="lineno">   75</span>&#160;    <span class="keywordtype">double</span> look_x_ = 0.0, look_y_ = 0.0, look_z_ = 0.0;</div>
-<div class="line"><a name="l00076"></a><span class="lineno">   76</span>&#160;};</div>
-<div class="line"><a name="l00077"></a><span class="lineno">   77</span>&#160; </div>
-<div class="line"><a name="l00078"></a><span class="lineno">   78</span>&#160;} <span class="comment">// namespace cursestone::entity::ai</span></div>
-<div class="ttc" id="aclasscursestone_1_1entity_1_1ai_1_1LookControl_html"><div class="ttname"><a href="classcursestone_1_1entity_1_1ai_1_1LookControl.html">cursestone::entity::ai::LookControl</a></div><div class="ttdef"><b>Definition:</b> LookControl.h:45</div></div>
-<div class="ttc" id="aclasscursestone_1_1entity_1_1ai_1_1LookControl_html_a4b0f32200c7b0110f7e1cc3148e9dd34"><div class="ttname"><a href="classcursestone_1_1entity_1_1ai_1_1LookControl.html#a4b0f32200c7b0110f7e1cc3148e9dd34">cursestone::entity::ai::LookControl::kRequestHoldTicks</a></div><div class="ttdeci">static constexpr int32_t kRequestHoldTicks</div><div class="ttdoc">The tick the request stays hot after the last setLookAt.</div><div class="ttdef"><b>Definition:</b> LookControl.h:48</div></div>
-<div class="ttc" id="aclasscursestone_1_1entity_1_1ai_1_1LookControl_html_a863aa4562c7e2e20126bfd4c7b1c0cf6"><div class="ttname"><a href="classcursestone_1_1entity_1_1ai_1_1LookControl.html#a863aa4562c7e2e20126bfd4c7b1c0cf6">cursestone::entity::ai::LookControl::tick</a></div><div class="ttdeci">void tick()</div><div class="ttdoc">Era LookControl::tick(): pitch toward the target, head yaw toward the target (or drift back onto the ...</div><div class="ttdef"><b>Definition:</b> LookControl.cpp:53</div></div>
-<div class="ttc" id="aclasscursestone_1_1entity_1_1ai_1_1LookControl_html_a9885415b179225ddac5fc1e8531031d6"><div class="ttname"><a href="classcursestone_1_1entity_1_1ai_1_1LookControl.html#a9885415b179225ddac5fc1e8531031d6">cursestone::entity::ai::LookControl::setLookAtEntity</a></div><div class="ttdeci">void setLookAtEntity(double x, double y, double z, bool isMob, float eyeHeight, float bodyHeight, float yawSpeed, float pitchSpeed)</div><div class="ttdoc">Era setLookAt(Entity*, yawSpeed, pitchSpeed): look at a mob's eye line (isMob) or at a non-mob body's...</div><div class="ttdef"><b>Definition:</b> LookControl.cpp:43</div></div>
-<div class="ttc" id="aclasscursestone_1_1entity_1_1ai_1_1LookControl_html_aa54b8218c6f3075869554d04e03e4067"><div class="ttname"><a href="classcursestone_1_1entity_1_1ai_1_1LookControl.html#aa54b8218c6f3075869554d04e03e4067">cursestone::entity::ai::LookControl::setLookAt</a></div><div class="ttdeci">void setLookAt(double x, double y, double z, float yawSpeed, float pitchSpeed)</div><div class="ttdoc">Era setLookAt(x, y, z, yawSpeed, pitchSpeed).</div><div class="ttdef"><b>Definition:</b> LookControl.cpp:32</div></div>
-<div class="ttc" id="aclasscursestone_1_1entity_1_1ai_1_1Mob_html"><div class="ttname"><a href="classcursestone_1_1entity_1_1ai_1_1Mob.html">cursestone::entity::ai::Mob</a></div><div class="ttdoc">The era Mob surface the goals and controls call.</div><div class="ttdef"><b>Definition:</b> Mob.h:107</div></div>
+<div class="line"><a name="l00039"></a><span class="lineno">   39</span>&#160;<span class="preprocessor">#include &quot;cursestone/CsExport.h&quot;</span></div>
+<div class="line"><a name="l00040"></a><span class="lineno">   40</span>&#160;<span class="preprocessor">#include &lt;cstdint&gt;</span></div>
+<div class="line"><a name="l00041"></a><span class="lineno">   41</span>&#160; </div>
+<div class="line"><a name="l00042"></a><span class="lineno">   42</span>&#160;<span class="keyword">namespace </span>cursestone::entity::ai {</div>
+<div class="line"><a name="l00043"></a><span class="lineno">   43</span>&#160; </div>
+<div class="line"><a name="l00044"></a><span class="lineno">   44</span>&#160;<span class="keyword">class </span>CS_API Mob;</div>
+<div class="line"><a name="l00045"></a><span class="lineno">   45</span>&#160; </div>
+<div class="line"><a name="l00046"></a><span class="lineno"><a class="line" href="classcursestone_1_1entity_1_1ai_1_1LookControl.html">   46</a></span>&#160;<span class="keyword">class </span>CS_API <a class="code" href="classcursestone_1_1entity_1_1ai_1_1LookControl.html">LookControl</a> {</div>
+<div class="line"><a name="l00047"></a><span class="lineno">   47</span>&#160;  <span class="keyword">public</span>:</div>
+<div class="line"><a name="l00049"></a><span class="lineno"><a class="line" href="classcursestone_1_1entity_1_1ai_1_1LookControl.html#a4b0f32200c7b0110f7e1cc3148e9dd34">   49</a></span>&#160;    <span class="keyword">static</span> constexpr int32_t kRequestHoldTicks = 4;</div>
+<div class="line"><a name="l00050"></a><span class="lineno">   50</span>&#160; </div>
+<div class="line"><a name="l00051"></a><span class="lineno">   51</span>&#160;    <span class="keyword">explicit</span> <a class="code" href="classcursestone_1_1entity_1_1ai_1_1LookControl.html">LookControl</a>(<a class="code" href="classcursestone_1_1entity_1_1ai_1_1Mob.html">Mob</a>* mob) : mob_(mob) {}</div>
+<div class="line"><a name="l00052"></a><span class="lineno">   52</span>&#160; </div>
+<div class="line"><a name="l00054"></a><span class="lineno">   54</span>&#160;    <span class="keywordtype">void</span> setLookAt(<span class="keywordtype">double</span> x, <span class="keywordtype">double</span> y, <span class="keywordtype">double</span> z, <span class="keywordtype">float</span> yawSpeed,</div>
+<div class="line"><a name="l00055"></a><span class="lineno">   55</span>&#160;                   <span class="keywordtype">float</span> pitchSpeed);</div>
+<div class="line"><a name="l00056"></a><span class="lineno">   56</span>&#160; </div>
+<div class="line"><a name="l00059"></a><span class="lineno">   59</span>&#160;    <span class="keywordtype">void</span> setLookAtEntity(<span class="keywordtype">double</span> x, <span class="keywordtype">double</span> y, <span class="keywordtype">double</span> z, <span class="keywordtype">bool</span> isMob,</div>
+<div class="line"><a name="l00060"></a><span class="lineno">   60</span>&#160;                         <span class="keywordtype">float</span> eyeHeight, <span class="keywordtype">float</span> bodyHeight, <span class="keywordtype">float</span> yawSpeed,</div>
+<div class="line"><a name="l00061"></a><span class="lineno">   61</span>&#160;                         <span class="keywordtype">float</span> pitchSpeed);</div>
+<div class="line"><a name="l00062"></a><span class="lineno">   62</span>&#160; </div>
+<div class="line"><a name="l00066"></a><span class="lineno">   66</span>&#160;    <span class="keywordtype">void</span> tick();</div>
+<div class="line"><a name="l00067"></a><span class="lineno">   67</span>&#160; </div>
+<div class="line"><a name="l00068"></a><span class="lineno">   68</span>&#160;    <span class="keywordtype">bool</span> isLooking()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> is_looking_; }</div>
+<div class="line"><a name="l00069"></a><span class="lineno">   69</span>&#160; </div>
+<div class="line"><a name="l00070"></a><span class="lineno">   70</span>&#160;  <span class="keyword">private</span>:</div>
+<div class="line"><a name="l00071"></a><span class="lineno">   71</span>&#160;    Mob* mob_;</div>
+<div class="line"><a name="l00072"></a><span class="lineno">   72</span>&#160;    <span class="keywordtype">bool</span> is_looking_ = <span class="keyword">false</span>;</div>
+<div class="line"><a name="l00073"></a><span class="lineno">   73</span>&#160;    int32_t hold_ticks_ = 0;</div>
+<div class="line"><a name="l00074"></a><span class="lineno">   74</span>&#160;    <span class="keywordtype">float</span> pitch_speed_ = 0.0f;</div>
+<div class="line"><a name="l00075"></a><span class="lineno">   75</span>&#160;    <span class="keywordtype">float</span> yaw_speed_ = 0.0f;</div>
+<div class="line"><a name="l00076"></a><span class="lineno">   76</span>&#160;    <span class="keywordtype">double</span> look_x_ = 0.0, look_y_ = 0.0, look_z_ = 0.0;</div>
+<div class="line"><a name="l00077"></a><span class="lineno">   77</span>&#160;};</div>
+<div class="line"><a name="l00078"></a><span class="lineno">   78</span>&#160; </div>
+<div class="line"><a name="l00079"></a><span class="lineno">   79</span>&#160;} <span class="comment">// namespace cursestone::entity::ai</span></div>
+<div class="ttc" id="aclasscursestone_1_1entity_1_1ai_1_1LookControl_html"><div class="ttname"><a href="classcursestone_1_1entity_1_1ai_1_1LookControl.html">cursestone::entity::ai::LookControl</a></div><div class="ttdef"><b>Definition:</b> LookControl.h:46</div></div>
+<div class="ttc" id="aclasscursestone_1_1entity_1_1ai_1_1Mob_html"><div class="ttname"><a href="classcursestone_1_1entity_1_1ai_1_1Mob.html">cursestone::entity::ai::Mob</a></div><div class="ttdoc">The era Mob surface the goals and controls call.</div><div class="ttdef"><b>Definition:</b> Mob.h:108</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->

@@ -26,8 +26,9 @@
  <tr style="height: 56px;">
   <td id="projectalign" style="padding-left: 0.5em;">
    <div id="projectname">CurseStone
+   &#160;<span id="projectnumber">1.0.4</span>
    </div>
-   <div id="projectbrief">Open source Minecraft: Pocket Edition 0.15.x server (protocol 84)</div>
+   <div id="projectbrief">Open source Minecraft: Pocket Edition server software</div>
   </td>
  </tr>
  </tbody>
@@ -164,6 +165,9 @@ Classes</h2></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structcursestone_1_1PortalArrival.html">PortalArrival</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structcursestone_1_1PlayerSkinView.html">PlayerSkinView</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A non-owning view of one player's skin pair (the id string plus the raw RGBA blob the login packet decoded).  <a href="structcursestone_1_1PlayerSkinView.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structcursestone_1_1PlayerConfig.html">PlayerConfig</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcursestone_1_1Player.html">Player</a></td></tr>
@@ -209,12 +213,51 @@ Variables</h2></td></tr>
 <tr class="memitem:a08616ce2930cc3b86aad970233b13d7f"><td class="memItemLeft" align="right" valign="top"><a id="a08616ce2930cc3b86aad970233b13d7f"></a>
 constexpr int&#160;</td><td class="memItemRight" valign="bottom"><b>kAliasMaxHops</b> = 8</td></tr>
 <tr class="separator:a08616ce2930cc3b86aad970233b13d7f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa4779cfb4e2f59e1ca3f19934457de6c"><td class="memItemLeft" align="right" valign="top"><a id="aa4779cfb4e2f59e1ca3f19934457de6c"></a>
+class CS_API&#160;</td><td class="memItemRight" valign="bottom"><b>Server</b></td></tr>
+<tr class="separator:aa4779cfb4e2f59e1ca3f19934457de6c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9dc6db6987d628219ec099f5db5267df"><td class="memItemLeft" align="right" valign="top"><a id="a9dc6db6987d628219ec099f5db5267df"></a>
+class CS_API&#160;</td><td class="memItemRight" valign="bottom"><b>Player</b></td></tr>
+<tr class="separator:a9dc6db6987d628219ec099f5db5267df"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4b8e8de047adec42030b5cc9710bedad"><td class="memItemLeft" align="right" valign="top"><a id="a4b8e8de047adec42030b5cc9710bedad"></a>
+class CS_API&#160;</td><td class="memItemRight" valign="bottom"><b>IPlayer</b></td></tr>
+<tr class="separator:a4b8e8de047adec42030b5cc9710bedad"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a28f0df4cd33a396341780f69e76423ce"><td class="memItemLeft" align="right" valign="top"><a id="a28f0df4cd33a396341780f69e76423ce"></a>
+class CS_API&#160;</td><td class="memItemRight" valign="bottom"><b>Block</b></td></tr>
+<tr class="separator:a28f0df4cd33a396341780f69e76423ce"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a87411bb660bed869270ef7ea4c6147f7"><td class="memItemLeft" align="right" valign="top"><a id="a87411bb660bed869270ef7ea4c6147f7"></a>
+class CS_API&#160;</td><td class="memItemRight" valign="bottom"><b>Item</b></td></tr>
+<tr class="separator:a87411bb660bed869270ef7ea4c6147f7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a258b499f8274a5c596a5673702f60c37"><td class="memItemLeft" align="right" valign="top"><a id="a258b499f8274a5c596a5673702f60c37"></a>
+class CS_API&#160;</td><td class="memItemRight" valign="bottom"><b>Entity</b></td></tr>
+<tr class="separator:a258b499f8274a5c596a5673702f60c37"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af467959655b8d994d182cb78242ce0b6"><td class="memItemLeft" align="right" valign="top"><a id="af467959655b8d994d182cb78242ce0b6"></a>
+class CS_API&#160;</td><td class="memItemRight" valign="bottom"><b>Network</b></td></tr>
+<tr class="separator:af467959655b8d994d182cb78242ce0b6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a40dc5e3e01491dcf58d19b6077a91d97"><td class="memItemLeft" align="right" valign="top"><a id="a40dc5e3e01491dcf58d19b6077a91d97"></a>
+class CS_API&#160;</td><td class="memItemRight" valign="bottom"><b>CommandMap</b></td></tr>
+<tr class="separator:a40dc5e3e01491dcf58d19b6077a91d97"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2350fc862fc24f488a62136e3ec3d3eb"><td class="memItemLeft" align="right" valign="top"><a id="a2350fc862fc24f488a62136e3ec3d3eb"></a>
+class CS_API&#160;</td><td class="memItemRight" valign="bottom"><b>ServerScheduler</b></td></tr>
+<tr class="separator:a2350fc862fc24f488a62136e3ec3d3eb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad5baa2db4ee20192839575aab298422c"><td class="memItemLeft" align="right" valign="top"><a id="ad5baa2db4ee20192839575aab298422c"></a>
+class CS_API&#160;</td><td class="memItemRight" valign="bottom"><b>MainLogger</b></td></tr>
+<tr class="separator:ad5baa2db4ee20192839575aab298422c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1aad9daf219e55e6bf1e59c354d58d1c"><td class="memItemLeft" align="right" valign="top"><a id="a1aad9daf219e55e6bf1e59c354d58d1c"></a>
+struct CS_API&#160;</td><td class="memItemRight" valign="bottom"><b>PlayerConfig</b></td></tr>
+<tr class="separator:a1aad9daf219e55e6bf1e59c354d58d1c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:acf0f9dd15f903db5bb07e72a03e57bc6"><td class="memItemLeft" align="right" valign="top"><a id="acf0f9dd15f903db5bb07e72a03e57bc6"></a>
 constexpr size_t&#160;</td><td class="memItemRight" valign="bottom"><b>kChunkEvictPerPass</b> = 96</td></tr>
 <tr class="separator:acf0f9dd15f903db5bb07e72a03e57bc6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a579636b8cbd07e50ea33d835c38b20d5"><td class="memItemLeft" align="right" valign="top"><a id="a579636b8cbd07e50ea33d835c38b20d5"></a>
 constexpr double&#160;</td><td class="memItemRight" valign="bottom"><b>kEyeHeight</b> = 1.62</td></tr>
 <tr class="separator:a579636b8cbd07e50ea33d835c38b20d5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1226ce8bacc77791d83b80216063d56e"><td class="memItemLeft" align="right" valign="top"><a id="a1226ce8bacc77791d83b80216063d56e"></a>
+class CS_API&#160;</td><td class="memItemRight" valign="bottom"><b>SourceInterface</b></td></tr>
+<tr class="separator:a1226ce8bacc77791d83b80216063d56e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4e8b2b2930b6d8ccdf74d307617e4002"><td class="memItemLeft" align="right" valign="top"><a id="a4e8b2b2930b6d8ccdf74d307617e4002"></a>
+class CS_API&#160;</td><td class="memItemRight" valign="bottom"><b>CommandReader</b></td></tr>
+<tr class="separator:a4e8b2b2930b6d8ccdf74d307617e4002"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Writes a crash dump when the server hits a fatal error. </p>

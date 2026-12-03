@@ -52,6 +52,7 @@ var classcursestone_1_1Server =
     [ "notifySaveRequester", "classcursestone_1_1Server.html#a1fb7afb36d1ce70fee767fb6a97c6b11", null ],
     [ "onlineMode", "classcursestone_1_1Server.html#ae078d33c067de10777850e01328493d7", null ],
     [ "onPlayerLogin", "classcursestone_1_1Server.html#aadd0703aa9ce7cbb7c4519d9a62caacb", null ],
+    [ "packetHooksEnabled", "classcursestone_1_1Server.html#a33cc7e9bb7a1a8d17888f2537bc665a7", null ],
     [ "players", "classcursestone_1_1Server.html#a113cdb1bde59dccd494f1e3a62ce01c0", null ],
     [ "players", "classcursestone_1_1Server.html#ac5d33db09d6749c79718dae20c91f24c", null ],
     [ "playersSnapshot", "classcursestone_1_1Server.html#ae2c7def5cd17b59ef4a26b4906c5aa3b", null ],

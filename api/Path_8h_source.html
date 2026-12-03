@@ -26,8 +26,9 @@
  <tr style="height: 56px;">
   <td id="projectalign" style="padding-left: 0.5em;">
    <div id="projectname">CurseStone
+   &#160;<span id="projectnumber">1.0.4</span>
    </div>
-   <div id="projectbrief">Open source Minecraft: Pocket Edition 0.15.x server (protocol 84)</div>
+   <div id="projectbrief">Open source Minecraft: Pocket Edition server software</div>
   </td>
  </tr>
  </tbody>
@@ -115,71 +116,71 @@ $(document).ready(function(){initNavTree('Path_8h_source.html',''); initResizabl
 <div class="line"><a name="l00027"></a><span class="lineno">   27</span>&#160;<span class="comment">// decompile). The era Path deep-copied the A* result nodes; the port</span></div>
 <div class="line"><a name="l00028"></a><span class="lineno">   28</span>&#160;<span class="comment">// stores them by value (same cells, no per-node allocation).</span></div>
 <div class="line"><a name="l00029"></a><span class="lineno">   29</span>&#160;<span class="preprocessor">#pragma once</span></div>
-<div class="line"><a name="l00030"></a><span class="lineno">   30</span>&#160;<span class="preprocessor">#include &quot;entity/ai/path/PathNode.h&quot;</span></div>
-<div class="line"><a name="l00031"></a><span class="lineno">   31</span>&#160;<span class="preprocessor">#include &lt;cstdint&gt;</span></div>
-<div class="line"><a name="l00032"></a><span class="lineno">   32</span>&#160;<span class="preprocessor">#include &lt;vector&gt;</span></div>
-<div class="line"><a name="l00033"></a><span class="lineno">   33</span>&#160; </div>
-<div class="line"><a name="l00034"></a><span class="lineno">   34</span>&#160;<span class="keyword">namespace </span>cursestone::entity::ai {</div>
-<div class="line"><a name="l00035"></a><span class="lineno">   35</span>&#160; </div>
-<div class="line"><a name="l00036"></a><span class="lineno">   36</span>&#160;<span class="keyword">class </span>Mob;</div>
-<div class="line"><a name="l00037"></a><span class="lineno">   37</span>&#160; </div>
-<div class="line"><a name="l00038"></a><span class="lineno"><a class="line" href="classcursestone_1_1entity_1_1ai_1_1Path.html">   38</a></span>&#160;<span class="keyword">class </span><a class="code" href="classcursestone_1_1entity_1_1ai_1_1Path.html">Path</a> {</div>
-<div class="line"><a name="l00039"></a><span class="lineno">   39</span>&#160;  <span class="keyword">public</span>:</div>
-<div class="line"><a name="l00041"></a><span class="lineno"><a class="line" href="classcursestone_1_1entity_1_1ai_1_1Path.html#a8ca4c000a9c1a95d96737d136037af97">   41</a></span>&#160;    <span class="keyword">explicit</span> <a class="code" href="classcursestone_1_1entity_1_1ai_1_1Path.html#a8ca4c000a9c1a95d96737d136037af97">Path</a>(std::vector&lt;PathNode&gt; cells) : cells_(std::move(cells)) {}</div>
-<div class="line"><a name="l00042"></a><span class="lineno">   42</span>&#160; </div>
-<div class="line"><a name="l00044"></a><span class="lineno"><a class="line" href="classcursestone_1_1entity_1_1ai_1_1Path.html#a67654dd530e29dbdd62f422a68dd5efd">   44</a></span>&#160;    <span class="keywordtype">bool</span> <a class="code" href="classcursestone_1_1entity_1_1ai_1_1Path.html#a67654dd530e29dbdd62f422a68dd5efd">isDone</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> index_ &gt;= (int32_t)cells_.size(); }</div>
-<div class="line"><a name="l00045"></a><span class="lineno">   45</span>&#160; </div>
-<div class="line"><a name="l00046"></a><span class="lineno">   46</span>&#160;    int32_t getSize()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> (int32_t)cells_.size(); }</div>
-<div class="line"><a name="l00047"></a><span class="lineno">   47</span>&#160;    <span class="keywordtype">void</span> setSize(int32_t size) {</div>
-<div class="line"><a name="l00048"></a><span class="lineno">   48</span>&#160;        <span class="keywordflow">if</span> (size &lt; 0)</div>
-<div class="line"><a name="l00049"></a><span class="lineno">   49</span>&#160;            size = 0;</div>
-<div class="line"><a name="l00050"></a><span class="lineno">   50</span>&#160;        <span class="keywordflow">if</span> (size &gt; (int32_t)cells_.size())</div>
-<div class="line"><a name="l00051"></a><span class="lineno">   51</span>&#160;            size = (int32_t)cells_.size();</div>
-<div class="line"><a name="l00052"></a><span class="lineno">   52</span>&#160;        cells_.resize((<span class="keywordtype">size_t</span>)size);</div>
-<div class="line"><a name="l00053"></a><span class="lineno">   53</span>&#160;    }</div>
-<div class="line"><a name="l00054"></a><span class="lineno">   54</span>&#160;    int32_t getIndex()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> index_; }</div>
-<div class="line"><a name="l00055"></a><span class="lineno">   55</span>&#160;    <span class="keywordtype">void</span> setIndex(int32_t i) { index_ = i; }</div>
-<div class="line"><a name="l00056"></a><span class="lineno">   56</span>&#160;    <span class="keywordtype">void</span> next() { ++index_; }</div>
-<div class="line"><a name="l00057"></a><span class="lineno">   57</span>&#160; </div>
-<div class="line"><a name="l00059"></a><span class="lineno"><a class="line" href="classcursestone_1_1entity_1_1ai_1_1Path.html#a6068ae76a5c1f9dd14c0570fc84c9ff1">   59</a></span>&#160;    <span class="keyword">const</span> <a class="code" href="structcursestone_1_1entity_1_1ai_1_1PathNode.html">PathNode</a>* <a class="code" href="classcursestone_1_1entity_1_1ai_1_1Path.html#a6068ae76a5c1f9dd14c0570fc84c9ff1">get</a>(int32_t i)<span class="keyword"> const </span>{</div>
-<div class="line"><a name="l00060"></a><span class="lineno">   60</span>&#160;        <span class="keywordflow">if</span> (i &lt; 0 || i &gt;= (int32_t)cells_.size())</div>
-<div class="line"><a name="l00061"></a><span class="lineno">   61</span>&#160;            <span class="keywordflow">return</span> <span class="keyword">nullptr</span>;</div>
-<div class="line"><a name="l00062"></a><span class="lineno">   62</span>&#160;        <span class="keywordflow">return</span> &amp;cells_[(size_t)i];</div>
-<div class="line"><a name="l00063"></a><span class="lineno">   63</span>&#160;    }</div>
-<div class="line"><a name="l00064"></a><span class="lineno">   64</span>&#160; </div>
-<div class="line"><a name="l00066"></a><span class="lineno"><a class="line" href="classcursestone_1_1entity_1_1ai_1_1Path.html#a940279b5f60238d6daaccf1ce88f6469">   66</a></span>&#160;    <span class="keyword">const</span> <a class="code" href="structcursestone_1_1entity_1_1ai_1_1PathNode.html">PathNode</a>* <a class="code" href="classcursestone_1_1entity_1_1ai_1_1Path.html#a940279b5f60238d6daaccf1ce88f6469">last</a>()<span class="keyword"> const </span>{</div>
-<div class="line"><a name="l00067"></a><span class="lineno">   67</span>&#160;        <span class="keywordflow">return</span> cells_.empty() ? nullptr : &amp;cells_.back();</div>
-<div class="line"><a name="l00068"></a><span class="lineno">   68</span>&#160;    }</div>
-<div class="line"><a name="l00069"></a><span class="lineno">   69</span>&#160; </div>
-<div class="line"><a name="l00072"></a><span class="lineno"><a class="line" href="structcursestone_1_1entity_1_1ai_1_1Path_1_1WalkPos.html">   72</a></span>&#160;    <span class="keyword">struct </span><a class="code" href="structcursestone_1_1entity_1_1ai_1_1Path_1_1WalkPos.html">WalkPos</a> {</div>
-<div class="line"><a name="l00073"></a><span class="lineno">   73</span>&#160;        <span class="keywordtype">double</span> x, y, z;</div>
-<div class="line"><a name="l00074"></a><span class="lineno">   74</span>&#160;    };</div>
-<div class="line"><a name="l00075"></a><span class="lineno">   75</span>&#160;    <a class="code" href="structcursestone_1_1entity_1_1ai_1_1Path_1_1WalkPos.html">WalkPos</a> getPos(<span class="keywordtype">float</span> entityWidth, int32_t i)<span class="keyword"> const </span>{</div>
-<div class="line"><a name="l00076"></a><span class="lineno">   76</span>&#160;        <span class="keyword">const</span> <a class="code" href="structcursestone_1_1entity_1_1ai_1_1PathNode.html">PathNode</a>&amp; n = cells_[(size_t)i];</div>
-<div class="line"><a name="l00077"></a><span class="lineno">   77</span>&#160;        <span class="keyword">const</span> <span class="keywordtype">float</span> off = (float)((int32_t)(entityWidth + 1.0f)) * 0.5f;</div>
-<div class="line"><a name="l00078"></a><span class="lineno">   78</span>&#160;        <span class="keywordflow">return</span> <a class="code" href="structcursestone_1_1entity_1_1ai_1_1Path_1_1WalkPos.html">WalkPos</a>{n.xCoord + off, (double)n.yCoord, n.zCoord + off};</div>
-<div class="line"><a name="l00079"></a><span class="lineno">   79</span>&#160;    }</div>
-<div class="line"><a name="l00080"></a><span class="lineno">   80</span>&#160; </div>
-<div class="line"><a name="l00081"></a><span class="lineno">   81</span>&#160;    WalkPos currentPos(<span class="keywordtype">float</span> entityWidth)<span class="keyword"> const </span>{</div>
-<div class="line"><a name="l00082"></a><span class="lineno">   82</span>&#160;        <span class="keywordflow">return</span> getPos(entityWidth, index_);</div>
-<div class="line"><a name="l00083"></a><span class="lineno">   83</span>&#160;    }</div>
-<div class="line"><a name="l00084"></a><span class="lineno">   84</span>&#160; </div>
-<div class="line"><a name="l00087"></a><span class="lineno">   87</span>&#160;    <span class="keywordtype">bool</span> <a class="code" href="classcursestone_1_1entity_1_1ai_1_1Path.html#ab8d82c0842a2db03769a68c70b823dea">sameAs</a>(<span class="keyword">const</span> <a class="code" href="classcursestone_1_1entity_1_1ai_1_1Path.html#a8ca4c000a9c1a95d96737d136037af97">Path</a>* other) <span class="keyword">const</span>;</div>
-<div class="line"><a name="l00088"></a><span class="lineno">   88</span>&#160; </div>
-<div class="line"><a name="l00089"></a><span class="lineno">   89</span>&#160;  <span class="keyword">private</span>:</div>
-<div class="line"><a name="l00090"></a><span class="lineno">   90</span>&#160;    std::vector&lt;PathNode&gt; cells_;</div>
-<div class="line"><a name="l00091"></a><span class="lineno">   91</span>&#160;    int32_t index_ = 0;</div>
-<div class="line"><a name="l00092"></a><span class="lineno">   92</span>&#160;};</div>
-<div class="line"><a name="l00093"></a><span class="lineno">   93</span>&#160; </div>
-<div class="line"><a name="l00094"></a><span class="lineno">   94</span>&#160;} <span class="comment">// namespace cursestone::entity::ai</span></div>
-<div class="ttc" id="aclasscursestone_1_1entity_1_1ai_1_1Path_html"><div class="ttname"><a href="classcursestone_1_1entity_1_1ai_1_1Path.html">cursestone::entity::ai::Path</a></div><div class="ttdef"><b>Definition:</b> Path.h:38</div></div>
-<div class="ttc" id="aclasscursestone_1_1entity_1_1ai_1_1Path_html_a6068ae76a5c1f9dd14c0570fc84c9ff1"><div class="ttname"><a href="classcursestone_1_1entity_1_1ai_1_1Path.html#a6068ae76a5c1f9dd14c0570fc84c9ff1">cursestone::entity::ai::Path::get</a></div><div class="ttdeci">const PathNode * get(int32_t i) const</div><div class="ttdoc">Cell at i, or nullptr out of range (era Path::get).</div><div class="ttdef"><b>Definition:</b> Path.h:59</div></div>
-<div class="ttc" id="aclasscursestone_1_1entity_1_1ai_1_1Path_html_a67654dd530e29dbdd62f422a68dd5efd"><div class="ttname"><a href="classcursestone_1_1entity_1_1ai_1_1Path.html#a67654dd530e29dbdd62f422a68dd5efd">cursestone::entity::ai::Path::isDone</a></div><div class="ttdeci">bool isDone() const</div><div class="ttdoc">True when the walk index passed the last cell.</div><div class="ttdef"><b>Definition:</b> Path.h:44</div></div>
-<div class="ttc" id="aclasscursestone_1_1entity_1_1ai_1_1Path_html_a8ca4c000a9c1a95d96737d136037af97"><div class="ttname"><a href="classcursestone_1_1entity_1_1ai_1_1Path.html#a8ca4c000a9c1a95d96737d136037af97">cursestone::entity::ai::Path::Path</a></div><div class="ttdeci">Path(std::vector&lt; PathNode &gt; cells)</div><div class="ttdoc">Builds from the A* reconstruct result (start -&gt; goal).</div><div class="ttdef"><b>Definition:</b> Path.h:41</div></div>
-<div class="ttc" id="aclasscursestone_1_1entity_1_1ai_1_1Path_html_a940279b5f60238d6daaccf1ce88f6469"><div class="ttname"><a href="classcursestone_1_1entity_1_1ai_1_1Path.html#a940279b5f60238d6daaccf1ce88f6469">cursestone::entity::ai::Path::last</a></div><div class="ttdeci">const PathNode * last() const</div><div class="ttdoc">The final cell, or nullptr on an empty path.</div><div class="ttdef"><b>Definition:</b> Path.h:66</div></div>
-<div class="ttc" id="aclasscursestone_1_1entity_1_1ai_1_1Path_html_ab8d82c0842a2db03769a68c70b823dea"><div class="ttname"><a href="classcursestone_1_1entity_1_1ai_1_1Path.html#ab8d82c0842a2db03769a68c70b823dea">cursestone::entity::ai::Path::sameAs</a></div><div class="ttdeci">bool sameAs(const Path *other) const</div><div class="ttdoc">Era sameAs: identical cell lists (the navigation keeps a recomputed path only when it differs from th...</div><div class="ttdef"><b>Definition:</b> Path.cpp:28</div></div>
-<div class="ttc" id="astructcursestone_1_1entity_1_1ai_1_1PathNode_html"><div class="ttname"><a href="structcursestone_1_1entity_1_1ai_1_1PathNode.html">cursestone::entity::ai::PathNode</a></div><div class="ttdef"><b>Definition:</b> PathNode.h:40</div></div>
-<div class="ttc" id="astructcursestone_1_1entity_1_1ai_1_1Path_1_1WalkPos_html"><div class="ttname"><a href="structcursestone_1_1entity_1_1ai_1_1Path_1_1WalkPos.html">cursestone::entity::ai::Path::WalkPos</a></div><div class="ttdoc">Era Path::getPos: the walk target of cell i — the cell center plus the wide-body offset ((int)(width ...</div><div class="ttdef"><b>Definition:</b> Path.h:72</div></div>
+<div class="line"><a name="l00030"></a><span class="lineno">   30</span>&#160;<span class="preprocessor">#include &quot;cursestone/CsExport.h&quot;</span></div>
+<div class="line"><a name="l00031"></a><span class="lineno">   31</span>&#160;<span class="preprocessor">#include &quot;entity/ai/path/PathNode.h&quot;</span></div>
+<div class="line"><a name="l00032"></a><span class="lineno">   32</span>&#160;<span class="preprocessor">#include &lt;cstdint&gt;</span></div>
+<div class="line"><a name="l00033"></a><span class="lineno">   33</span>&#160;<span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"><a name="l00034"></a><span class="lineno">   34</span>&#160; </div>
+<div class="line"><a name="l00035"></a><span class="lineno">   35</span>&#160;<span class="keyword">namespace </span>cursestone::entity::ai {</div>
+<div class="line"><a name="l00036"></a><span class="lineno">   36</span>&#160; </div>
+<div class="line"><a name="l00037"></a><span class="lineno">   37</span>&#160;<span class="keyword">class </span>CS_API Mob;</div>
+<div class="line"><a name="l00038"></a><span class="lineno">   38</span>&#160; </div>
+<div class="line"><a name="l00039"></a><span class="lineno"><a class="line" href="classcursestone_1_1entity_1_1ai_1_1Path.html">   39</a></span>&#160;<span class="keyword">class </span>CS_API <a class="code" href="classcursestone_1_1entity_1_1ai_1_1Path.html">Path</a> {</div>
+<div class="line"><a name="l00040"></a><span class="lineno">   40</span>&#160;  <span class="keyword">public</span>:</div>
+<div class="line"><a name="l00042"></a><span class="lineno"><a class="line" href="classcursestone_1_1entity_1_1ai_1_1Path.html#a8ca4c000a9c1a95d96737d136037af97">   42</a></span>&#160;    <span class="keyword">explicit</span> <a class="code" href="classcursestone_1_1entity_1_1ai_1_1Path.html#a8ca4c000a9c1a95d96737d136037af97">Path</a>(std::vector&lt;PathNode&gt; cells) : cells_(std::move(cells)) {}</div>
+<div class="line"><a name="l00043"></a><span class="lineno">   43</span>&#160; </div>
+<div class="line"><a name="l00045"></a><span class="lineno"><a class="line" href="classcursestone_1_1entity_1_1ai_1_1Path.html#a67654dd530e29dbdd62f422a68dd5efd">   45</a></span>&#160;    <span class="keywordtype">bool</span> <a class="code" href="classcursestone_1_1entity_1_1ai_1_1Path.html#a67654dd530e29dbdd62f422a68dd5efd">isDone</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> index_ &gt;= (int32_t)cells_.size(); }</div>
+<div class="line"><a name="l00046"></a><span class="lineno">   46</span>&#160; </div>
+<div class="line"><a name="l00047"></a><span class="lineno">   47</span>&#160;    int32_t getSize()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> (int32_t)cells_.size(); }</div>
+<div class="line"><a name="l00048"></a><span class="lineno">   48</span>&#160;    <span class="keywordtype">void</span> setSize(int32_t size) {</div>
+<div class="line"><a name="l00049"></a><span class="lineno">   49</span>&#160;        <span class="keywordflow">if</span> (size &lt; 0)</div>
+<div class="line"><a name="l00050"></a><span class="lineno">   50</span>&#160;            size = 0;</div>
+<div class="line"><a name="l00051"></a><span class="lineno">   51</span>&#160;        <span class="keywordflow">if</span> (size &gt; (int32_t)cells_.size())</div>
+<div class="line"><a name="l00052"></a><span class="lineno">   52</span>&#160;            size = (int32_t)cells_.size();</div>
+<div class="line"><a name="l00053"></a><span class="lineno">   53</span>&#160;        cells_.resize((<span class="keywordtype">size_t</span>)size);</div>
+<div class="line"><a name="l00054"></a><span class="lineno">   54</span>&#160;    }</div>
+<div class="line"><a name="l00055"></a><span class="lineno">   55</span>&#160;    int32_t getIndex()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> index_; }</div>
+<div class="line"><a name="l00056"></a><span class="lineno">   56</span>&#160;    <span class="keywordtype">void</span> setIndex(int32_t i) { index_ = i; }</div>
+<div class="line"><a name="l00057"></a><span class="lineno">   57</span>&#160;    <span class="keywordtype">void</span> next() { ++index_; }</div>
+<div class="line"><a name="l00058"></a><span class="lineno">   58</span>&#160; </div>
+<div class="line"><a name="l00060"></a><span class="lineno"><a class="line" href="classcursestone_1_1entity_1_1ai_1_1Path.html#a6068ae76a5c1f9dd14c0570fc84c9ff1">   60</a></span>&#160;    <span class="keyword">const</span> <a class="code" href="structcursestone_1_1entity_1_1ai_1_1PathNode.html">PathNode</a>* <a class="code" href="classcursestone_1_1entity_1_1ai_1_1Path.html#a6068ae76a5c1f9dd14c0570fc84c9ff1">get</a>(int32_t i)<span class="keyword"> const </span>{</div>
+<div class="line"><a name="l00061"></a><span class="lineno">   61</span>&#160;        <span class="keywordflow">if</span> (i &lt; 0 || i &gt;= (int32_t)cells_.size())</div>
+<div class="line"><a name="l00062"></a><span class="lineno">   62</span>&#160;            <span class="keywordflow">return</span> <span class="keyword">nullptr</span>;</div>
+<div class="line"><a name="l00063"></a><span class="lineno">   63</span>&#160;        <span class="keywordflow">return</span> &amp;cells_[(size_t)i];</div>
+<div class="line"><a name="l00064"></a><span class="lineno">   64</span>&#160;    }</div>
+<div class="line"><a name="l00065"></a><span class="lineno">   65</span>&#160; </div>
+<div class="line"><a name="l00067"></a><span class="lineno"><a class="line" href="classcursestone_1_1entity_1_1ai_1_1Path.html#a940279b5f60238d6daaccf1ce88f6469">   67</a></span>&#160;    <span class="keyword">const</span> <a class="code" href="structcursestone_1_1entity_1_1ai_1_1PathNode.html">PathNode</a>* <a class="code" href="classcursestone_1_1entity_1_1ai_1_1Path.html#a940279b5f60238d6daaccf1ce88f6469">last</a>()<span class="keyword"> const </span>{</div>
+<div class="line"><a name="l00068"></a><span class="lineno">   68</span>&#160;        <span class="keywordflow">return</span> cells_.empty() ? nullptr : &amp;cells_.back();</div>
+<div class="line"><a name="l00069"></a><span class="lineno">   69</span>&#160;    }</div>
+<div class="line"><a name="l00070"></a><span class="lineno">   70</span>&#160; </div>
+<div class="line"><a name="l00073"></a><span class="lineno"><a class="line" href="structcursestone_1_1entity_1_1ai_1_1Path_1_1WalkPos.html">   73</a></span>&#160;    <span class="keyword">struct </span><a class="code" href="structcursestone_1_1entity_1_1ai_1_1Path_1_1WalkPos.html">WalkPos</a> {</div>
+<div class="line"><a name="l00074"></a><span class="lineno">   74</span>&#160;        <span class="keywordtype">double</span> x, y, z;</div>
+<div class="line"><a name="l00075"></a><span class="lineno">   75</span>&#160;    };</div>
+<div class="line"><a name="l00076"></a><span class="lineno">   76</span>&#160;    <a class="code" href="structcursestone_1_1entity_1_1ai_1_1Path_1_1WalkPos.html">WalkPos</a> getPos(<span class="keywordtype">float</span> entityWidth, int32_t i)<span class="keyword"> const </span>{</div>
+<div class="line"><a name="l00077"></a><span class="lineno">   77</span>&#160;        <span class="keyword">const</span> <a class="code" href="structcursestone_1_1entity_1_1ai_1_1PathNode.html">PathNode</a>&amp; n = cells_[(size_t)i];</div>
+<div class="line"><a name="l00078"></a><span class="lineno">   78</span>&#160;        <span class="keyword">const</span> <span class="keywordtype">float</span> off = (float)((int32_t)(entityWidth + 1.0f)) * 0.5f;</div>
+<div class="line"><a name="l00079"></a><span class="lineno">   79</span>&#160;        <span class="keywordflow">return</span> <a class="code" href="structcursestone_1_1entity_1_1ai_1_1Path_1_1WalkPos.html">WalkPos</a>{n.xCoord + off, (double)n.yCoord, n.zCoord + off};</div>
+<div class="line"><a name="l00080"></a><span class="lineno">   80</span>&#160;    }</div>
+<div class="line"><a name="l00081"></a><span class="lineno">   81</span>&#160; </div>
+<div class="line"><a name="l00082"></a><span class="lineno">   82</span>&#160;    WalkPos currentPos(<span class="keywordtype">float</span> entityWidth)<span class="keyword"> const </span>{</div>
+<div class="line"><a name="l00083"></a><span class="lineno">   83</span>&#160;        <span class="keywordflow">return</span> getPos(entityWidth, index_);</div>
+<div class="line"><a name="l00084"></a><span class="lineno">   84</span>&#160;    }</div>
+<div class="line"><a name="l00085"></a><span class="lineno">   85</span>&#160; </div>
+<div class="line"><a name="l00088"></a><span class="lineno">   88</span>&#160;    <span class="keywordtype">bool</span> sameAs(<span class="keyword">const</span> Path* other) <span class="keyword">const</span>;</div>
+<div class="line"><a name="l00089"></a><span class="lineno">   89</span>&#160; </div>
+<div class="line"><a name="l00090"></a><span class="lineno">   90</span>&#160;  <span class="keyword">private</span>:</div>
+<div class="line"><a name="l00091"></a><span class="lineno">   91</span>&#160;    std::vector&lt;PathNode&gt; cells_;</div>
+<div class="line"><a name="l00092"></a><span class="lineno">   92</span>&#160;    int32_t index_ = 0;</div>
+<div class="line"><a name="l00093"></a><span class="lineno">   93</span>&#160;};</div>
+<div class="line"><a name="l00094"></a><span class="lineno">   94</span>&#160; </div>
+<div class="line"><a name="l00095"></a><span class="lineno">   95</span>&#160;} <span class="comment">// namespace cursestone::entity::ai</span></div>
+<div class="ttc" id="aclasscursestone_1_1entity_1_1ai_1_1Path_html"><div class="ttname"><a href="classcursestone_1_1entity_1_1ai_1_1Path.html">cursestone::entity::ai::Path</a></div><div class="ttdef"><b>Definition:</b> Path.h:39</div></div>
+<div class="ttc" id="aclasscursestone_1_1entity_1_1ai_1_1Path_html_a6068ae76a5c1f9dd14c0570fc84c9ff1"><div class="ttname"><a href="classcursestone_1_1entity_1_1ai_1_1Path.html#a6068ae76a5c1f9dd14c0570fc84c9ff1">cursestone::entity::ai::Path::get</a></div><div class="ttdeci">const PathNode * get(int32_t i) const</div><div class="ttdoc">Cell at i, or nullptr out of range (era Path::get).</div><div class="ttdef"><b>Definition:</b> Path.h:60</div></div>
+<div class="ttc" id="aclasscursestone_1_1entity_1_1ai_1_1Path_html_a67654dd530e29dbdd62f422a68dd5efd"><div class="ttname"><a href="classcursestone_1_1entity_1_1ai_1_1Path.html#a67654dd530e29dbdd62f422a68dd5efd">cursestone::entity::ai::Path::isDone</a></div><div class="ttdeci">bool isDone() const</div><div class="ttdoc">True when the walk index passed the last cell.</div><div class="ttdef"><b>Definition:</b> Path.h:45</div></div>
+<div class="ttc" id="aclasscursestone_1_1entity_1_1ai_1_1Path_html_a8ca4c000a9c1a95d96737d136037af97"><div class="ttname"><a href="classcursestone_1_1entity_1_1ai_1_1Path.html#a8ca4c000a9c1a95d96737d136037af97">cursestone::entity::ai::Path::Path</a></div><div class="ttdeci">Path(std::vector&lt; PathNode &gt; cells)</div><div class="ttdoc">Builds from the A* reconstruct result (start -&gt; goal).</div><div class="ttdef"><b>Definition:</b> Path.h:42</div></div>
+<div class="ttc" id="aclasscursestone_1_1entity_1_1ai_1_1Path_html_a940279b5f60238d6daaccf1ce88f6469"><div class="ttname"><a href="classcursestone_1_1entity_1_1ai_1_1Path.html#a940279b5f60238d6daaccf1ce88f6469">cursestone::entity::ai::Path::last</a></div><div class="ttdeci">const PathNode * last() const</div><div class="ttdoc">The final cell, or nullptr on an empty path.</div><div class="ttdef"><b>Definition:</b> Path.h:67</div></div>
+<div class="ttc" id="astructcursestone_1_1entity_1_1ai_1_1PathNode_html"><div class="ttname"><a href="structcursestone_1_1entity_1_1ai_1_1PathNode.html">cursestone::entity::ai::PathNode</a></div><div class="ttdef"><b>Definition:</b> PathNode.h:41</div></div>
+<div class="ttc" id="astructcursestone_1_1entity_1_1ai_1_1Path_1_1WalkPos_html"><div class="ttname"><a href="structcursestone_1_1entity_1_1ai_1_1Path_1_1WalkPos.html">cursestone::entity::ai::Path::WalkPos</a></div><div class="ttdoc">Era Path::getPos: the walk target of cell i — the cell center plus the wide-body offset ((int)(width ...</div><div class="ttdef"><b>Definition:</b> Path.h:73</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->

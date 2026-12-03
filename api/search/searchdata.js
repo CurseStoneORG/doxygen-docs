@@ -4,11 +4,11 @@ var indexSectionsWithContent =
   1: "abcdefghijklmnopqrstuvwz",
   2: "c",
   3: "dpt",
-  4: "abcdefgiklmnprstuvwy~",
-  5: "abcdefghiklmnoprstuvwxyz",
-  6: "m",
+  4: "abcdefghiklmnoprstuvwy~",
+  5: "acdefghiklmnprstuvwxyz",
+  6: "gm",
   7: "m",
-  8: "cempt"
+  8: "c"
 };
 
 var indexSectionNames =

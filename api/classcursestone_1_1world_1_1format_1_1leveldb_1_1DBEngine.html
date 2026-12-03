@@ -26,8 +26,9 @@
  <tr style="height: 56px;">
   <td id="projectalign" style="padding-left: 0.5em;">
    <div id="projectname">CurseStone
+   &#160;<span id="projectnumber">1.0.4</span>
    </div>
-   <div id="projectbrief">Open source Minecraft: Pocket Edition 0.15.x server (protocol 84)</div>
+   <div id="projectbrief">Open source Minecraft: Pocket Edition server software</div>
   </td>
  </tr>
  </tbody>
@@ -89,6 +90,11 @@ $(document).ready(function(){initNavTree('classcursestone_1_1world_1_1format_1_1
 <div class="title">cursestone::world::format::leveldb::DBEngine Class Reference</div>  </div>
 </div><!--header-->
 <div class="contents">
+
+<p>A self-contained, real-format <a class="el" href="classcursestone_1_1world_1_1format_1_1leveldb_1_1LevelDB.html" title="The LevelDB WorldProvider — MCPE&#39;s native on-disk world format on CurseStone&#39;s own engine.">LevelDB</a> storage engine.  
+ <a href="classcursestone_1_1world_1_1format_1_1leveldb_1_1DBEngine.html#details">More...</a></p>
+
+<p><code>#include &lt;<a class="el" href="DBEngine_8h_source.html">DBEngine.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
@@ -126,7 +132,11 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>flush</b> (std::strin
 const std::string &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>dir</b> () const</td></tr>
 <tr class="separator:a154074021a5258a878137e09113b8029"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<hr/>The documentation for this class was generated from the following files:<ul>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>A self-contained, real-format <a class="el" href="classcursestone_1_1world_1_1format_1_1leveldb_1_1LevelDB.html" title="The LevelDB WorldProvider — MCPE&#39;s native on-disk world format on CurseStone&#39;s own engine.">LevelDB</a> storage engine. </p>
+<p>Creates and maintains the same file set the real MCPE client produces inside &lt;world&gt;/db (CURRENT, LOCK, MANIFEST-&lt;n&gt;, WAL, SSTables) with no external library involved. Durability: every accepted batch is in the WAL before put_batch() returns; flush() swaps the manifest atomically; compaction keeps the file set bounded. One internal mutex; the provider funnels writes through its background worker, reads may come from the main thread concurrently.</p>
+<dl class="section note"><dt>Note</dt><dd>EXPERIMENTAL CODE: in full development — see the marker above. </dd></dl>
+</div><hr/>The documentation for this class was generated from the following files:<ul>
 <li>src/world/format/leveldb/<a class="el" href="DBEngine_8h_source.html">DBEngine.h</a></li>
 <li>src/world/format/leveldb/DBEngine.cpp</li>
 </ul>

@@ -26,8 +26,9 @@
  <tr style="height: 56px;">
   <td id="projectalign" style="padding-left: 0.5em;">
    <div id="projectname">CurseStone
+   &#160;<span id="projectnumber">1.0.4</span>
    </div>
-   <div id="projectbrief">Open source Minecraft: Pocket Edition 0.15.x server (protocol 84)</div>
+   <div id="projectbrief">Open source Minecraft: Pocket Edition server software</div>
   </td>
  </tr>
  </tbody>
@@ -84,36 +85,35 @@ $(document).ready(function(){initNavTree('classcursestone_1_1event_1_1plugin_1_1
 <div class="header">
   <div class="summary">
 <a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-attribs">Public Attributes</a> &#124;
 <a href="classcursestone_1_1event_1_1plugin_1_1PluginEnableEvent-members.html">List of all members</a>  </div>
   <div class="headertitle">
 <div class="title">cursestone::event::plugin::PluginEnableEvent Class Reference</div>  </div>
 </div><!--header-->
 <div class="contents">
 
-<p>Inherits <a class="el" href="classcursestone_1_1event_1_1plugin_1_1PluginEvent.html">cursestone::event::plugin::PluginEvent</a>.</p>
+<p>Inherits <a class="el" href="classcursestone_1_1event_1_1Event.html">cursestone::event::Event</a>.</p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a15489d6c888ccf56e85498ea51e6d711"><td class="memItemLeft" align="right" valign="top"><a id="a15489d6c888ccf56e85498ea51e6d711"></a>
-&#160;</td><td class="memItemRight" valign="bottom"><b>PluginEnableEvent</b> (void *p)</td></tr>
-<tr class="separator:a15489d6c888ccf56e85498ea51e6d711"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa3c18a43a11abd60b5de4617966ae087"><td class="memItemLeft" align="right" valign="top"><a id="aa3c18a43a11abd60b5de4617966ae087"></a>
+&#160;</td><td class="memItemRight" valign="bottom"><b>PluginEnableEvent</b> (std::string n, std::string v, const char *k)</td></tr>
+<tr class="separator:aa3c18a43a11abd60b5de4617966ae087"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a23cfb6a3c0966022b162caa18f07e9d5"><td class="memItemLeft" align="right" valign="top"><a id="a23cfb6a3c0966022b162caa18f07e9d5"></a>
 const std::string &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>eventName</b> () const override</td></tr>
 <tr class="separator:a23cfb6a3c0966022b162caa18f07e9d5"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="inherit_header pub_methods_classcursestone_1_1event_1_1plugin_1_1PluginEvent"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classcursestone_1_1event_1_1plugin_1_1PluginEvent')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="classcursestone_1_1event_1_1plugin_1_1PluginEvent.html">cursestone::event::plugin::PluginEvent</a></td></tr>
-<tr class="memitem:aefc8a28612d2385ab3ddcd5df0255f75 inherit pub_methods_classcursestone_1_1event_1_1plugin_1_1PluginEvent"><td class="memItemLeft" align="right" valign="top"><a id="aefc8a28612d2385ab3ddcd5df0255f75"></a>
-&#160;</td><td class="memItemRight" valign="bottom"><b>PluginEvent</b> (void *p)</td></tr>
-<tr class="separator:aefc8a28612d2385ab3ddcd5df0255f75 inherit pub_methods_classcursestone_1_1event_1_1plugin_1_1PluginEvent"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a65c3c7896007f05b0ccf3e8b2c4019ac inherit pub_methods_classcursestone_1_1event_1_1plugin_1_1PluginEvent"><td class="memItemLeft" align="right" valign="top"><a id="a65c3c7896007f05b0ccf3e8b2c4019ac"></a>
-const std::string &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>eventName</b> () const override</td></tr>
-<tr class="separator:a65c3c7896007f05b0ccf3e8b2c4019ac inherit pub_methods_classcursestone_1_1event_1_1plugin_1_1PluginEvent"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="inherited"></a>
-Additional Inherited Members</h2></td></tr>
-<tr class="inherit_header pub_attribs_classcursestone_1_1event_1_1plugin_1_1PluginEvent"><td colspan="2" onclick="javascript:toggleInherit('pub_attribs_classcursestone_1_1event_1_1plugin_1_1PluginEvent')"><img src="closed.png" alt="-"/>&#160;Public Attributes inherited from <a class="el" href="classcursestone_1_1event_1_1plugin_1_1PluginEvent.html">cursestone::event::plugin::PluginEvent</a></td></tr>
-<tr class="memitem:ab6e4e377a720e307f66e607c49256bd0 inherit pub_attribs_classcursestone_1_1event_1_1plugin_1_1PluginEvent"><td class="memItemLeft" align="right" valign="top"><a id="ab6e4e377a720e307f66e607c49256bd0"></a>
-void *&#160;</td><td class="memItemRight" valign="bottom"><b>plugin</b></td></tr>
-<tr class="separator:ab6e4e377a720e307f66e607c49256bd0 inherit pub_attribs_classcursestone_1_1event_1_1plugin_1_1PluginEvent"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:a942d779737c8931c47fe11bfd986ea7a"><td class="memItemLeft" align="right" valign="top"><a id="a942d779737c8931c47fe11bfd986ea7a"></a>
+std::string&#160;</td><td class="memItemRight" valign="bottom"><b>name</b></td></tr>
+<tr class="separator:a942d779737c8931c47fe11bfd986ea7a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac654826a9aeb29c26611839adb64aa50"><td class="memItemLeft" align="right" valign="top"><a id="ac654826a9aeb29c26611839adb64aa50"></a>
+std::string&#160;</td><td class="memItemRight" valign="bottom"><b>version</b></td></tr>
+<tr class="separator:ac654826a9aeb29c26611839adb64aa50"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a89e54b0c05e53e187d64e981a707ca48"><td class="memItemLeft" align="right" valign="top"><a id="a89e54b0c05e53e187d64e981a707ca48"></a>
+const char *&#160;</td><td class="memItemRight" valign="bottom"><b>kind</b> = &quot;native&quot;</td></tr>
+<tr class="separator:a89e54b0c05e53e187d64e981a707ca48"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <hr/>The documentation for this class was generated from the following file:<ul>
 <li>src/event/plugin/<a class="el" href="PluginEnableEvent_8h_source.html">PluginEnableEvent.h</a></li>

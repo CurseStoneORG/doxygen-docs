@@ -26,8 +26,9 @@
  <tr style="height: 56px;">
   <td id="projectalign" style="padding-left: 0.5em;">
    <div id="projectname">CurseStone
+   &#160;<span id="projectnumber">1.0.4</span>
    </div>
-   <div id="projectbrief">Open source Minecraft: Pocket Edition 0.15.x server (protocol 84)</div>
+   <div id="projectbrief">Open source Minecraft: Pocket Edition server software</div>
   </td>
  </tr>
  </tbody>
@@ -115,7 +116,7 @@ $(document).ready(function(){initNavTree('PacketForensics_8h_source.html',''); i
 <div class="line"><a name="l00027"></a><span class="lineno">   27</span>&#160;<span class="comment">// lately&quot; — shared by every player, so a busy server overwrites one client&#39;s</span></div>
 <div class="line"><a name="l00028"></a><span class="lineno">   28</span>&#160;<span class="comment">// tail within a tick. This recorder answers the question that actually</span></div>
 <div class="line"><a name="l00029"></a><span class="lineno">   29</span>&#160;<span class="comment">// matters after a client crash: WHAT DID THIS ONE CLIENT RECEIVE LAST, byte</span></div>
-<div class="line"><a name="l00030"></a><span class="lineno">   30</span>&#160;<span class="comment">// for byte. See docs/CRASH_DIAGNOSTICS.md.</span></div>
+<div class="line"><a name="l00030"></a><span class="lineno">   30</span>&#160;<span class="comment">// for byte.</span></div>
 <div class="line"><a name="l00031"></a><span class="lineno">   31</span>&#160;<span class="comment">//</span></div>
 <div class="line"><a name="l00032"></a><span class="lineno">   32</span>&#160;<span class="comment">// Recording is allocation-free: two fixed rings, raw 16-byte payload</span></div>
 <div class="line"><a name="l00033"></a><span class="lineno">   33</span>&#160;<span class="comment">// previews (hex formatting happens only when a dump is rendered), no</span></div>
@@ -239,7 +240,7 @@ $(document).ready(function(){initNavTree('PacketForensics_8h_source.html',''); i
 <div class="line"><a name="l00151"></a><span class="lineno">  151</span>&#160;} <span class="comment">// namespace diagnostics</span></div>
 <div class="line"><a name="l00152"></a><span class="lineno">  152</span>&#160;} <span class="comment">// namespace cursestone</span></div>
 <div class="ttc" id="aclasscursestone_1_1diagnostics_1_1PacketForensics_html"><div class="ttname"><a href="classcursestone_1_1diagnostics_1_1PacketForensics.html">cursestone::diagnostics::PacketForensics</a></div><div class="ttdef"><b>Definition:</b> PacketForensics.h:48</div></div>
-<div class="ttc" id="anamespacecursestone_html"><div class="ttname"><a href="namespacecursestone.html">cursestone</a></div><div class="ttdoc">Writes a crash dump when the server hits a fatal error.</div><div class="ttdef"><b>Definition:</b> Block.cpp:28</div></div>
+<div class="ttc" id="anamespacecursestone_html"><div class="ttname"><a href="namespacecursestone.html">cursestone</a></div><div class="ttdoc">Writes a crash dump when the server hits a fatal error.</div><div class="ttdef"><b>Definition:</b> Forward.h:31</div></div>
 <div class="ttc" id="astructcursestone_1_1diagnostics_1_1PacketForensics_1_1InboundRecord_html"><div class="ttname"><a href="structcursestone_1_1diagnostics_1_1PacketForensics_1_1InboundRecord.html">cursestone::diagnostics::PacketForensics::InboundRecord</a></div><div class="ttdef"><b>Definition:</b> PacketForensics.h:68</div></div>
 <div class="ttc" id="astructcursestone_1_1diagnostics_1_1PacketForensics_1_1OutboundRecord_html"><div class="ttname"><a href="structcursestone_1_1diagnostics_1_1PacketForensics_1_1OutboundRecord.html">cursestone::diagnostics::PacketForensics::OutboundRecord</a></div><div class="ttdef"><b>Definition:</b> PacketForensics.h:59</div></div>
 </div><!-- fragment --></div><!-- contents -->

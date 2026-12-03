@@ -27,5 +27,5 @@ var dir_68267d1309a1af8e8297ef4c3efbcdba =
     [ "IPlayer.h", "IPlayer_8h_source.html", null ],
     [ "MemoryManager.h", "MemoryManager_8h_source.html", null ],
     [ "Player.h", "Player_8h_source.html", null ],
-    [ "Server.h", "Server_8h_source.html", null ]
+    [ "Server.h", "src_2Server_8h_source.html", null ]
 ];

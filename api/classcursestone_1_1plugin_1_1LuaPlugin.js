@@ -15,6 +15,7 @@ var classcursestone_1_1plugin_1_1LuaPlugin =
     [ "import", "classcursestone_1_1plugin_1_1LuaPlugin.html#a56f00854bb9bb28c55855583cbf7a44e", null ],
     [ "include", "classcursestone_1_1plugin_1_1LuaPlugin.html#ad96ca4d5df76f34cfbaa5cd71ababba1", null ],
     [ "isEnabled", "classcursestone_1_1plugin_1_1LuaPlugin.html#a44dfa4fab570249150b1e59bd62a125c", null ],
+    [ "isTrusted", "classcursestone_1_1plugin_1_1LuaPlugin.html#a4cddf41bbfc0cb384236d61aa2e1ace8", null ],
     [ "kind", "classcursestone_1_1plugin_1_1LuaPlugin.html#acaabb27e6d3e1b9b665d465eb2918642", null ],
     [ "L", "classcursestone_1_1plugin_1_1LuaPlugin.html#a911864feed97b5d990f6de4bfab99aa7", null ],
     [ "load", "classcursestone_1_1plugin_1_1LuaPlugin.html#aa1673af6b71c6de79203ee26c6ebde66", null ],
@@ -22,5 +23,7 @@ var classcursestone_1_1plugin_1_1LuaPlugin =
     [ "pcall", "classcursestone_1_1plugin_1_1LuaPlugin.html#acacd60f64efe29d5af4faeaa6c214170", null ],
     [ "releaseTask", "classcursestone_1_1plugin_1_1LuaPlugin.html#af2a9d3a77bb6235bbd9cf23c92b5bd89", null ],
     [ "resourcesDir", "classcursestone_1_1plugin_1_1LuaPlugin.html#acac27af06111c7b0dfc8af12c0b26786", null ],
-    [ "version", "classcursestone_1_1plugin_1_1LuaPlugin.html#a6e4d0fa1e6a94c97d53797d41388f338", null ]
+    [ "version", "classcursestone_1_1plugin_1_1LuaPlugin.html#a6e4d0fa1e6a94c97d53797d41388f338", null ],
+    [ "pendingIgnoreCancelled_", "classcursestone_1_1plugin_1_1LuaPlugin.html#ac8a3f11a30dce1d3800cd767a0d3d4c9", null ],
+    [ "pendingPriority_", "classcursestone_1_1plugin_1_1LuaPlugin.html#a887834995ebc53f01d511c25b53667b2", null ]
 ];

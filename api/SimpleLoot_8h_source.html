@@ -26,8 +26,9 @@
  <tr style="height: 56px;">
   <td id="projectalign" style="padding-left: 0.5em;">
    <div id="projectname">CurseStone
+   &#160;<span id="projectnumber">1.0.4</span>
    </div>
-   <div id="projectbrief">Open source Minecraft: Pocket Edition 0.15.x server (protocol 84)</div>
+   <div id="projectbrief">Open source Minecraft: Pocket Edition server software</div>
   </td>
  </tr>
  </tbody>
@@ -121,46 +122,47 @@ $(document).ready(function(){initNavTree('SimpleLoot_8h_source.html',''); initRe
 <div class="line"><a name="l00033"></a><span class="lineno">   33</span>&#160;<span class="comment">// TODO: add more loot — richer per-table pools, enchanted gear, rare</span></div>
 <div class="line"><a name="l00034"></a><span class="lineno">   34</span>&#160;<span class="comment">// drops and per-biome variants land on top of these tables.</span></div>
 <div class="line"><a name="l00035"></a><span class="lineno">   35</span>&#160;<span class="preprocessor">#pragma once</span></div>
-<div class="line"><a name="l00036"></a><span class="lineno">   36</span>&#160; </div>
-<div class="line"><a name="l00037"></a><span class="lineno">   37</span>&#160;<span class="preprocessor">#include &lt;cstdint&gt;</span></div>
-<div class="line"><a name="l00038"></a><span class="lineno">   38</span>&#160;<span class="preprocessor">#include &lt;string&gt;</span></div>
-<div class="line"><a name="l00039"></a><span class="lineno">   39</span>&#160;<span class="preprocessor">#include &lt;vector&gt;</span></div>
-<div class="line"><a name="l00040"></a><span class="lineno">   40</span>&#160; </div>
-<div class="line"><a name="l00041"></a><span class="lineno">   41</span>&#160;<span class="preprocessor">#include &quot;item/ItemStack.h&quot;</span></div>
-<div class="line"><a name="l00042"></a><span class="lineno">   42</span>&#160; </div>
-<div class="line"><a name="l00043"></a><span class="lineno">   43</span>&#160;<span class="keyword">namespace </span>cursestone::loot {</div>
-<div class="line"><a name="l00044"></a><span class="lineno">   44</span>&#160; </div>
-<div class="line"><a name="l00045"></a><span class="lineno">   45</span>&#160;<span class="comment">// One weighted entry of a pool: item id, aux value and the count range a</span></div>
-<div class="line"><a name="l00046"></a><span class="lineno">   46</span>&#160;<span class="comment">// roll may draw from the entry. `weight` is relative inside its pool.</span></div>
-<div class="line"><a name="l00047"></a><span class="lineno"><a class="line" href="structcursestone_1_1loot_1_1LootEntry.html">   47</a></span>&#160;<span class="keyword">struct </span><a class="code" href="structcursestone_1_1loot_1_1LootEntry.html">LootEntry</a> {</div>
-<div class="line"><a name="l00048"></a><span class="lineno">   48</span>&#160;    uint16_t id;</div>
-<div class="line"><a name="l00049"></a><span class="lineno">   49</span>&#160;    uint8_t meta;</div>
-<div class="line"><a name="l00050"></a><span class="lineno">   50</span>&#160;    uint8_t minCount;</div>
-<div class="line"><a name="l00051"></a><span class="lineno">   51</span>&#160;    uint8_t maxCount;</div>
-<div class="line"><a name="l00052"></a><span class="lineno">   52</span>&#160;    uint32_t weight;</div>
-<div class="line"><a name="l00053"></a><span class="lineno">   53</span>&#160;};</div>
-<div class="line"><a name="l00054"></a><span class="lineno">   54</span>&#160; </div>
-<div class="line"><a name="l00055"></a><span class="lineno">   55</span>&#160;<span class="comment">// A pool: how many entries one chest roll draws and what it draws from.</span></div>
-<div class="line"><a name="l00056"></a><span class="lineno"><a class="line" href="structcursestone_1_1loot_1_1LootTable.html">   56</a></span>&#160;<span class="keyword">struct </span><a class="code" href="structcursestone_1_1loot_1_1LootTable.html">LootTable</a> {</div>
-<div class="line"><a name="l00057"></a><span class="lineno">   57</span>&#160;    uint8_t minRolls;</div>
-<div class="line"><a name="l00058"></a><span class="lineno">   58</span>&#160;    uint8_t maxRolls;</div>
-<div class="line"><a name="l00059"></a><span class="lineno">   59</span>&#160;    std::vector&lt;LootEntry&gt; entries;</div>
-<div class="line"><a name="l00060"></a><span class="lineno">   60</span>&#160;};</div>
-<div class="line"><a name="l00061"></a><span class="lineno">   61</span>&#160; </div>
-<div class="line"><a name="l00062"></a><span class="lineno">   62</span>&#160;<span class="comment">// Maps a vanilla-style table name onto its pool. Returns null for names</span></div>
-<div class="line"><a name="l00063"></a><span class="lineno">   63</span>&#160;<span class="comment">// CurseStone does not ship (callers keep the chest empty then).</span></div>
-<div class="line"><a name="l00064"></a><span class="lineno">   64</span>&#160;<span class="keyword">const</span> <a class="code" href="structcursestone_1_1loot_1_1LootTable.html">LootTable</a>* findTable(<span class="keyword">const</span> std::string&amp; table);</div>
-<div class="line"><a name="l00065"></a><span class="lineno">   65</span>&#160; </div>
-<div class="line"><a name="l00066"></a><span class="lineno">   66</span>&#160;<span class="comment">// Draws `minRolls..maxRolls` entries from `table` (independent weighted</span></div>
-<div class="line"><a name="l00067"></a><span class="lineno">   67</span>&#160;<span class="comment">// picks, counts inclusive-random). `seed` picks the whole roll, so the</span></div>
-<div class="line"><a name="l00068"></a><span class="lineno">   68</span>&#160;<span class="comment">// same seed reproduces the same chest — generation hands a per-chest seed</span></div>
-<div class="line"><a name="l00069"></a><span class="lineno">   69</span>&#160;<span class="comment">// so population stays reproducible. Empty vector when the table is</span></div>
-<div class="line"><a name="l00070"></a><span class="lineno">   70</span>&#160;<span class="comment">// unknown or has no entries.</span></div>
-<div class="line"><a name="l00071"></a><span class="lineno">   71</span>&#160;std::vector&lt;cursestone::item::ItemStack&gt; rollTable(<span class="keyword">const</span> std::string&amp; table, uint64_t seed);</div>
-<div class="line"><a name="l00072"></a><span class="lineno">   72</span>&#160; </div>
-<div class="line"><a name="l00073"></a><span class="lineno">   73</span>&#160;} <span class="comment">// namespace cursestone::loot</span></div>
-<div class="ttc" id="astructcursestone_1_1loot_1_1LootEntry_html"><div class="ttname"><a href="structcursestone_1_1loot_1_1LootEntry.html">cursestone::loot::LootEntry</a></div><div class="ttdef"><b>Definition:</b> SimpleLoot.h:47</div></div>
-<div class="ttc" id="astructcursestone_1_1loot_1_1LootTable_html"><div class="ttname"><a href="structcursestone_1_1loot_1_1LootTable.html">cursestone::loot::LootTable</a></div><div class="ttdef"><b>Definition:</b> SimpleLoot.h:56</div></div>
+<div class="line"><a name="l00036"></a><span class="lineno">   36</span>&#160;<span class="preprocessor">#include &quot;cursestone/CsExport.h&quot;</span></div>
+<div class="line"><a name="l00037"></a><span class="lineno">   37</span>&#160; </div>
+<div class="line"><a name="l00038"></a><span class="lineno">   38</span>&#160;<span class="preprocessor">#include &lt;cstdint&gt;</span></div>
+<div class="line"><a name="l00039"></a><span class="lineno">   39</span>&#160;<span class="preprocessor">#include &lt;string&gt;</span></div>
+<div class="line"><a name="l00040"></a><span class="lineno">   40</span>&#160;<span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"><a name="l00041"></a><span class="lineno">   41</span>&#160; </div>
+<div class="line"><a name="l00042"></a><span class="lineno">   42</span>&#160;<span class="preprocessor">#include &quot;item/ItemStack.h&quot;</span></div>
+<div class="line"><a name="l00043"></a><span class="lineno">   43</span>&#160; </div>
+<div class="line"><a name="l00044"></a><span class="lineno">   44</span>&#160;<span class="keyword">namespace </span>cursestone::loot {</div>
+<div class="line"><a name="l00045"></a><span class="lineno">   45</span>&#160; </div>
+<div class="line"><a name="l00046"></a><span class="lineno">   46</span>&#160;<span class="comment">// One weighted entry of a pool: item id, aux value and the count range a</span></div>
+<div class="line"><a name="l00047"></a><span class="lineno">   47</span>&#160;<span class="comment">// roll may draw from the entry. `weight` is relative inside its pool.</span></div>
+<div class="line"><a name="l00048"></a><span class="lineno"><a class="line" href="structcursestone_1_1loot_1_1LootEntry.html">   48</a></span>&#160;<span class="keyword">struct </span>CS_API <a class="code" href="structcursestone_1_1loot_1_1LootEntry.html">LootEntry</a> {</div>
+<div class="line"><a name="l00049"></a><span class="lineno">   49</span>&#160;    uint16_t id;</div>
+<div class="line"><a name="l00050"></a><span class="lineno">   50</span>&#160;    uint8_t meta;</div>
+<div class="line"><a name="l00051"></a><span class="lineno">   51</span>&#160;    uint8_t minCount;</div>
+<div class="line"><a name="l00052"></a><span class="lineno">   52</span>&#160;    uint8_t maxCount;</div>
+<div class="line"><a name="l00053"></a><span class="lineno">   53</span>&#160;    uint32_t weight;</div>
+<div class="line"><a name="l00054"></a><span class="lineno">   54</span>&#160;};</div>
+<div class="line"><a name="l00055"></a><span class="lineno">   55</span>&#160; </div>
+<div class="line"><a name="l00056"></a><span class="lineno">   56</span>&#160;<span class="comment">// A pool: how many entries one chest roll draws and what it draws from.</span></div>
+<div class="line"><a name="l00057"></a><span class="lineno"><a class="line" href="structcursestone_1_1loot_1_1LootTable.html">   57</a></span>&#160;<span class="keyword">struct </span>CS_API <a class="code" href="structcursestone_1_1loot_1_1LootTable.html">LootTable</a> {</div>
+<div class="line"><a name="l00058"></a><span class="lineno">   58</span>&#160;    uint8_t minRolls;</div>
+<div class="line"><a name="l00059"></a><span class="lineno">   59</span>&#160;    uint8_t maxRolls;</div>
+<div class="line"><a name="l00060"></a><span class="lineno">   60</span>&#160;    std::vector&lt;LootEntry&gt; entries;</div>
+<div class="line"><a name="l00061"></a><span class="lineno">   61</span>&#160;};</div>
+<div class="line"><a name="l00062"></a><span class="lineno">   62</span>&#160; </div>
+<div class="line"><a name="l00063"></a><span class="lineno">   63</span>&#160;<span class="comment">// Maps a vanilla-style table name onto its pool. Returns null for names</span></div>
+<div class="line"><a name="l00064"></a><span class="lineno">   64</span>&#160;<span class="comment">// CurseStone does not ship (callers keep the chest empty then).</span></div>
+<div class="line"><a name="l00065"></a><span class="lineno">   65</span>&#160;<span class="keyword">const</span> <a class="code" href="structcursestone_1_1loot_1_1LootTable.html">LootTable</a>* findTable(<span class="keyword">const</span> std::string&amp; table);</div>
+<div class="line"><a name="l00066"></a><span class="lineno">   66</span>&#160; </div>
+<div class="line"><a name="l00067"></a><span class="lineno">   67</span>&#160;<span class="comment">// Draws `minRolls..maxRolls` entries from `table` (independent weighted</span></div>
+<div class="line"><a name="l00068"></a><span class="lineno">   68</span>&#160;<span class="comment">// picks, counts inclusive-random). `seed` picks the whole roll, so the</span></div>
+<div class="line"><a name="l00069"></a><span class="lineno">   69</span>&#160;<span class="comment">// same seed reproduces the same chest — generation hands a per-chest seed</span></div>
+<div class="line"><a name="l00070"></a><span class="lineno">   70</span>&#160;<span class="comment">// so population stays reproducible. Empty vector when the table is</span></div>
+<div class="line"><a name="l00071"></a><span class="lineno">   71</span>&#160;<span class="comment">// unknown or has no entries.</span></div>
+<div class="line"><a name="l00072"></a><span class="lineno">   72</span>&#160;std::vector&lt;cursestone::item::ItemStack&gt; rollTable(<span class="keyword">const</span> std::string&amp; table, uint64_t seed);</div>
+<div class="line"><a name="l00073"></a><span class="lineno">   73</span>&#160; </div>
+<div class="line"><a name="l00074"></a><span class="lineno">   74</span>&#160;} <span class="comment">// namespace cursestone::loot</span></div>
+<div class="ttc" id="astructcursestone_1_1loot_1_1LootEntry_html"><div class="ttname"><a href="structcursestone_1_1loot_1_1LootEntry.html">cursestone::loot::LootEntry</a></div><div class="ttdef"><b>Definition:</b> SimpleLoot.h:48</div></div>
+<div class="ttc" id="astructcursestone_1_1loot_1_1LootTable_html"><div class="ttname"><a href="structcursestone_1_1loot_1_1LootTable.html">cursestone::loot::LootTable</a></div><div class="ttdef"><b>Definition:</b> SimpleLoot.h:57</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->

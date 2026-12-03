@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['yaw_2201',['yaw',['../classcursestone_1_1entity_1_1ai_1_1Mob.html#a68b31280a70ee1f63e51801adc71328a',1,'cursestone::entity::ai::Mob']]]
+  ['viewercount_2328',['viewerCount',['../classcursestone_1_1world_1_1particle_1_1FloatingTextParticle.html#a481c8a567c9699918df4783cec8689ea',1,'cursestone::world::particle::FloatingTextParticle']]],
+  ['visible_2329',['visible',['../classcursestone_1_1world_1_1particle_1_1FloatingTextParticle.html#aafe4cd6a713a4ef0c5e98a4c9b0e664d',1,'cursestone::world::particle::FloatingTextParticle']]]
 ];

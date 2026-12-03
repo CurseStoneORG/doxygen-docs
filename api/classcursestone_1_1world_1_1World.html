@@ -26,8 +26,9 @@
  <tr style="height: 56px;">
   <td id="projectalign" style="padding-left: 0.5em;">
    <div id="projectname">CurseStone
+   &#160;<span id="projectnumber">1.0.4</span>
    </div>
-   <div id="projectbrief">Open source Minecraft: Pocket Edition 0.15.x server (protocol 84)</div>
+   <div id="projectbrief">Open source Minecraft: Pocket Edition server software</div>
   </td>
  </tr>
  </tbody>
@@ -93,6 +94,8 @@ $(document).ready(function(){initNavTree('classcursestone_1_1world_1_1World.html
 <div class="title">cursestone::world::World Class Reference</div>  </div>
 </div><!--header-->
 <div class="contents">
+
+<p>Inherits std::enable_shared_from_this&lt; World &gt;.</p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="nested-classes"></a>
 Classes</h2></td></tr>
@@ -334,6 +337,15 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>spawnSplashParticles<
 <tr class="memitem:a776ad00339e2e75f87f0e1003aa0c1f1"><td class="memItemLeft" align="right" valign="top"><a id="a776ad00339e2e75f87f0e1003aa0c1f1"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>broadcastBlockParticles</b> (int32_t bx, int32_t by, int32_t bz, uint8_t blockId, uint8_t blockData)</td></tr>
 <tr class="separator:a776ad00339e2e75f87f0e1003aa0c1f1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aae6b25cf1ce8fd9ec0bf5391f605847c"><td class="memItemLeft" align="right" valign="top"><a id="aae6b25cf1ce8fd9ec0bf5391f605847c"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>addSound</b> (const <a class="el" href="classcursestone_1_1world_1_1sound_1_1Sound.html">sound::Sound</a> &amp;sound)</td></tr>
+<tr class="separator:aae6b25cf1ce8fd9ec0bf5391f605847c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a387967057b0836911d545f7c24a9cccd"><td class="memItemLeft" align="right" valign="top"><a id="a387967057b0836911d545f7c24a9cccd"></a>
+bool&#160;</td><td class="memItemRight" valign="bottom"><b>playSound</b> (const std::string &amp;sound, float x, float y, float z, float pitch=0.0f)</td></tr>
+<tr class="separator:a387967057b0836911d545f7c24a9cccd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2171db443bd203e7597e158fccf46eb8"><td class="memItemLeft" align="right" valign="top"><a id="a2171db443bd203e7597e158fccf46eb8"></a>
+bool&#160;</td><td class="memItemRight" valign="bottom"><b>levelEvent</b> (int16_t evid, float x, float y, float z, int32_t data)</td></tr>
+<tr class="separator:a2171db443bd203e7597e158fccf46eb8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aab1d49c586bf8cbf8d65325c0fce6fe4"><td class="memItemLeft" align="right" valign="top"><a id="aab1d49c586bf8cbf8d65325c0fce6fe4"></a>
 int64_t&#160;</td><td class="memItemRight" valign="bottom"><b>spawnFloatingText</b> (double x, double y, double z, std::string text, int32_t ttlTicks)</td></tr>
 <tr class="separator:aab1d49c586bf8cbf8d65325c0fce6fe4"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -382,9 +394,37 @@ int64_t&#160;</td><td class="memItemRight" valign="bottom"><b>spawnMob</b> (int3
 <tr class="memitem:a0db318ebc47affb774c51c5b5b3fd541"><td class="memItemLeft" align="right" valign="top"><a id="a0db318ebc47affb774c51c5b5b3fd541"></a>
 bool&#160;</td><td class="memItemRight" valign="bottom"><b>moveMob</b> (int64_t id, double x, double y, double z, float yaw=0.0f, float pitch=0.0f, float head_yaw=kHeadYawFollowBody)</td></tr>
 <tr class="separator:a0db318ebc47affb774c51c5b5b3fd541"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae2956e7881fcc13cb66037c0692b37e1"><td class="memItemLeft" align="right" valign="top"><a id="ae2956e7881fcc13cb66037c0692b37e1"></a>
-bool&#160;</td><td class="memItemRight" valign="bottom"><b>removeMob</b> (int64_t id)</td></tr>
-<tr class="separator:ae2956e7881fcc13cb66037c0692b37e1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae818094f9efe805a3d6788925e382a21"><td class="memItemLeft" align="right" valign="top"><a id="ae818094f9efe805a3d6788925e382a21"></a>
+bool&#160;</td><td class="memItemRight" valign="bottom"><b>removeMob</b> (int64_t id, const char *despawnCause=&quot;removed&quot;)</td></tr>
+<tr class="separator:ae818094f9efe805a3d6788925e382a21"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aaf18ede39b0833e2e4f4c9dc50dc3629"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; <a class="el" href="classcursestone_1_1entity_1_1Entity.html">entity::Entity</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcursestone_1_1world_1_1World.html#aaf18ede39b0833e2e4f4c9dc50dc3629">entityObject</a> (int64_t eid)</td></tr>
+<tr class="memdesc:aaf18ede39b0833e2e4f4c9dc50dc3629"><td class="mdescLeft">&#160;</td><td class="mdescRight">The live plugin entity object behind a record id.  <a href="classcursestone_1_1world_1_1World.html#aaf18ede39b0833e2e4f4c9dc50dc3629">More...</a><br /></td></tr>
+<tr class="separator:aaf18ede39b0833e2e4f4c9dc50dc3629"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2581c87a825be7d008340b2c2f1c3644"><td class="memItemLeft" align="right" valign="top"><a id="a2581c87a825be7d008340b2c2f1c3644"></a>
+std::vector&lt; std::shared_ptr&lt; <a class="el" href="classcursestone_1_1entity_1_1Entity.html">entity::Entity</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcursestone_1_1world_1_1World.html#a2581c87a825be7d008340b2c2f1c3644">entityObjects</a> ()</td></tr>
+<tr class="memdesc:a2581c87a825be7d008340b2c2f1c3644"><td class="mdescLeft">&#160;</td><td class="mdescRight">Snapshot of every live plugin entity object in this world. <br /></td></tr>
+<tr class="separator:a2581c87a825be7d008340b2c2f1c3644"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a38d6b7fb25d0938c2892f3d7cdd34593"><td class="memItemLeft" align="right" valign="top">int64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcursestone_1_1world_1_1World.html#a38d6b7fb25d0938c2892f3d7cdd34593">spawnEntityObject</a> (std::shared_ptr&lt; <a class="el" href="classcursestone_1_1entity_1_1Entity.html">entity::Entity</a> &gt; obj, int32_t wireType, registry::EntityWireKind kind, double x, double y, double z, float yaw=0.0f, float pitch=0.0f)</td></tr>
+<tr class="memdesc:a38d6b7fb25d0938c2892f3d7cdd34593"><td class="mdescLeft">&#160;</td><td class="mdescRight">Spawns an already-built plugin entity object — the ONE generic creation path.  <a href="classcursestone_1_1world_1_1World.html#a38d6b7fb25d0938c2892f3d7cdd34593">More...</a><br /></td></tr>
+<tr class="separator:a38d6b7fb25d0938c2892f3d7cdd34593"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab5c9d9bd7d5439431482efeb970d1363"><td class="memItemLeft" align="right" valign="top"><a id="ab5c9d9bd7d5439431482efeb970d1363"></a>
+bool&#160;</td><td class="memItemRight" valign="bottom"><b>spawnEntityTo</b> (int64_t eid, <a class="el" href="classcursestone_1_1Player.html">Player</a> *viewer)</td></tr>
+<tr class="separator:ab5c9d9bd7d5439431482efeb970d1363"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adeec199671a12b2b8531cd70492036f1"><td class="memItemLeft" align="right" valign="top"><a id="adeec199671a12b2b8531cd70492036f1"></a>
+bool&#160;</td><td class="memItemRight" valign="bottom"><b>despawnEntityFrom</b> (int64_t eid, <a class="el" href="classcursestone_1_1Player.html">Player</a> *viewer)</td></tr>
+<tr class="separator:adeec199671a12b2b8531cd70492036f1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aafb623f5d7e11345c605fa0d87ecc7cf"><td class="memItemLeft" align="right" valign="top"><a id="aafb623f5d7e11345c605fa0d87ecc7cf"></a>
+bool&#160;</td><td class="memItemRight" valign="bottom"><b>setEntityNameTag</b> (int64_t eid, const std::string &amp;tag)</td></tr>
+<tr class="separator:aafb623f5d7e11345c605fa0d87ecc7cf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a07d95622a9e961c37a64d3f44321783f"><td class="memItemLeft" align="right" valign="top"><a id="a07d95622a9e961c37a64d3f44321783f"></a>
+bool&#160;</td><td class="memItemRight" valign="bottom"><b>setEntityNoAi</b> (int64_t eid, bool noAi)</td></tr>
+<tr class="separator:a07d95622a9e961c37a64d3f44321783f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a49c63fa4a89964797a428b83719f2dfd"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcursestone_1_1world_1_1World.html#a49c63fa4a89964797a428b83719f2dfd">refreshEntityEquipment</a> (int64_t eid)</td></tr>
+<tr class="memdesc:a49c63fa4a89964797a428b83719f2dfd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Re-sends the held item + armor of a plugin human body to its current viewers (MobEquipmentPacket / MobArmorEquipmentPacket).  <a href="classcursestone_1_1world_1_1World.html#a49c63fa4a89964797a428b83719f2dfd">More...</a><br /></td></tr>
+<tr class="separator:a49c63fa4a89964797a428b83719f2dfd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7a79577deae40e99bb1cbe0198ae882b"><td class="memItemLeft" align="right" valign="top"><a id="a7a79577deae40e99bb1cbe0198ae882b"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>despawnEntitiesOfTypes</b> (const std::vector&lt; int32_t &gt; &amp;types)</td></tr>
+<tr class="separator:a7a79577deae40e99bb1cbe0198ae882b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae71a1bf61ab21f547de9432c0bab829c"><td class="memItemLeft" align="right" valign="top"><a id="ae71a1bf61ab21f547de9432c0bab829c"></a>
 entity::DamageApply&#160;</td><td class="memItemRight" valign="bottom"><b>damageMob</b> (int64_t eid, float amount, <a class="el" href="classcursestone_1_1entity_1_1Entity.html">entity::Entity</a> *damager=nullptr, event::entity::DamageCause cause=event::entity::DamageCause::ENTITY_ATTACK)</td></tr>
 <tr class="separator:ae71a1bf61ab21f547de9432c0bab829c"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -397,6 +437,9 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>setMobMaxHealth</b> (
 <tr class="memitem:a4deaee102b94c8382b763673d6e97312"><td class="memItemLeft" align="right" valign="top"><a id="a4deaee102b94c8382b763673d6e97312"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>tickMobDeaths</b> (uint64_t current_tick)</td></tr>
 <tr class="separator:a4deaee102b94c8382b763673d6e97312"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab1154b350cbe965a0cd51b23782e2f4d"><td class="memItemLeft" align="right" valign="top"><a id="ab1154b350cbe965a0cd51b23782e2f4d"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>tickPluginEntities</b> (uint64_t current_tick)</td></tr>
+<tr class="separator:ab1154b350cbe965a0cd51b23782e2f4d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:addad7d0c37a076496cfdbd700e40ae9b"><td class="memItemLeft" align="right" valign="top"><a id="addad7d0c37a076496cfdbd700e40ae9b"></a>
 std::mutex &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>mobMutex</b> ()</td></tr>
 <tr class="separator:addad7d0c37a076496cfdbd700e40ae9b"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -602,6 +645,129 @@ static constexpr uint64_t&#160;</td><td class="memItemRight" valign="bottom"><b>
 
 <p>Starts a new tick sample and updates the moving average. </p>
 <dl class="section note"><dt>Note</dt><dd>Main thread only. </dd></dl>
+
+</div>
+</div>
+<a id="aaf18ede39b0833e2e4f4c9dc50dc3629"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaf18ede39b0833e2e4f4c9dc50dc3629">&#9670;&nbsp;</a></span>entityObject()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::shared_ptr&lt; <a class="el" href="classcursestone_1_1entity_1_1Entity.html">entity::Entity</a> &gt; cursestone::world::World::entityObject </td>
+          <td>(</td>
+          <td class="paramtype">int64_t&#160;</td>
+          <td class="paramname"><em>eid</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The live plugin entity object behind a record id. </p>
+<dl class="section return"><dt>Returns</dt><dd>The live object for <code>eid</code>, or null when the id is a vanilla mob record (or unknown). The shared_ptr keeps the body alive across the plugin's own tick callbacks. </dd></dl>
+
+</div>
+</div>
+<a id="a49c63fa4a89964797a428b83719f2dfd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a49c63fa4a89964797a428b83719f2dfd">&#9670;&nbsp;</a></span>refreshEntityEquipment()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool cursestone::world::World::refreshEntityEquipment </td>
+          <td>(</td>
+          <td class="paramtype">int64_t&#160;</td>
+          <td class="paramname"><em>eid</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Re-sends the held item + armor of a plugin human body to its current viewers (MobEquipmentPacket / MobArmorEquipmentPacket). </p>
+<p>The hot half of the equipment API: Human::setHeldItem and Human::setArmorAt call it on every change so a spawned NPC picks up the new stack without a respawn; plugins that mutate stacks through their own path can call it directly. A persisted HumanNpc row is marked dirty, so the change also reaches the disk roster at the next save sweep.</p>
+<dl class="section return"><dt>Returns</dt><dd>false when the eid is not a live plugin entity carrying an <a class="el" href="classcursestone_1_1entity_1_1Human.html">entity::Human</a> body (vanilla records, players, unknown ids). </dd></dl>
+
+</div>
+</div>
+<a id="a38d6b7fb25d0938c2892f3d7cdd34593"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a38d6b7fb25d0938c2892f3d7cdd34593">&#9670;&nbsp;</a></span>spawnEntityObject()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int64_t cursestone::world::World::spawnEntityObject </td>
+          <td>(</td>
+          <td class="paramtype">std::shared_ptr&lt; <a class="el" href="classcursestone_1_1entity_1_1Entity.html">entity::Entity</a> &gt;&#160;</td>
+          <td class="paramname"><em>obj</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int32_t&#160;</td>
+          <td class="paramname"><em>wireType</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">registry::EntityWireKind&#160;</td>
+          <td class="paramname"><em>kind</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>z</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>yaw</em> = <code>0.0f</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>pitch</em> = <code>0.0f</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Spawns an already-built plugin entity object — the ONE generic creation path. </p>
+<p>Registry factories hand the world REAL <a class="el" href="classcursestone_1_1entity_1_1Entity.html">entity::Entity</a> subclasses (plugin-built, via the cs::registries::registerEntityType overload); the record carries identity + wire index and the object carries the plugin's game logic, addressed by the same eid. A plugin builds its entity (a plain <a class="el" href="classcursestone_1_1entity_1_1Human.html">entity::Human</a> body, its own Human subclass, an item drop — anything), configures it through the public Entity/Human surface (setNameTag, setSkin, setNoAi, setHeldItem, setArmorAt, ...), and hands it here with the registry wire kind that should present it. HumanNpc-kind bodies ride the player-list face (the only protocol-84 channel that renders a remote human with a custom skin); Mob-kind bodies ride one AddEntityPacket whose model is <code>wireType</code> (e.g. the villager id for the era NPC silhouette); Item-kind bodies ride the item-entity packet. A human body with blank or odd-sized skin fields resolves them to the canonical default at the spawn — an empty blob in the player-list ADD entry crashes the 0.15.10 client.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">obj</td><td>The built entity object; the world takes ownership of the slot (the plugin keeps its shared_ptr for game-logic access). </td></tr>
+    <tr><td class="paramname">wireType</td><td>The protocol-84 network id the Mob-kind face draws with; ignored by the other faces. </td></tr>
+    <tr><td class="paramname">kind</td><td>The registry wire kind presenting the body. </td></tr>
+    <tr><td class="paramname">x,y,z</td><td>Feet position of the spawn. </td></tr>
+    <tr><td class="paramname">yaw</td><td>Starting head/body yaw; stamps both the record and the object and persists with the row. </td></tr>
+    <tr><td class="paramname">pitch</td><td>Starting pitch; same persistence as <code>yaw</code>.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The entity id, or -1 when EntitySpawnEvent was cancelled or the entity cap is hit.</dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Fires EntitySpawnEvent before the body is shown; a cancelled event leaves no record and no object slot. </dd></dl>
 
 </div>
 </div>

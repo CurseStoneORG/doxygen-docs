@@ -26,8 +26,9 @@
  <tr style="height: 56px;">
   <td id="projectalign" style="padding-left: 0.5em;">
    <div id="projectname">CurseStone
+   &#160;<span id="projectnumber">1.0.4</span>
    </div>
-   <div id="projectbrief">Open source Minecraft: Pocket Edition 0.15.x server (protocol 84)</div>
+   <div id="projectbrief">Open source Minecraft: Pocket Edition server software</div>
   </td>
  </tr>
  </tbody>
@@ -136,18 +137,93 @@ int32_t&#160;</td><td class="memItemRight" valign="bottom"><b>data</b> = 0</td><
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="pub-static-attribs"></a>
 Static Public Attributes</h2></td></tr>
-<tr class="memitem:ae51856d44248947c909bb2584f75030e"><td class="memItemLeft" align="right" valign="top"><a id="ae51856d44248947c909bb2584f75030e"></a>
-static constexpr int16_t&#160;</td><td class="memItemRight" valign="bottom"><b>EVENT_SOUND_BLOCK_PLACE</b> = 1052</td></tr>
-<tr class="separator:ae51856d44248947c909bb2584f75030e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4f26afbb348c2b47c7d477f7d6cb0e71"><td class="memItemLeft" align="right" valign="top"><a id="a4f26afbb348c2b47c7d477f7d6cb0e71"></a>
+static constexpr int16_t&#160;</td><td class="memItemRight" valign="bottom"><b>EVENT_SOUND_CLICK</b> = 1000</td></tr>
+<tr class="separator:a4f26afbb348c2b47c7d477f7d6cb0e71"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8d8cdcfeeb6c1f686e94aae40c145feb"><td class="memItemLeft" align="right" valign="top"><a id="a8d8cdcfeeb6c1f686e94aae40c145feb"></a>
+static constexpr int16_t&#160;</td><td class="memItemRight" valign="bottom"><b>EVENT_SOUND_CLICK_FAIL</b> = 1001</td></tr>
+<tr class="separator:a8d8cdcfeeb6c1f686e94aae40c145feb"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8b43bb550149d653e84499b25d98f8e3"><td class="memItemLeft" align="right" valign="top"><a id="a8b43bb550149d653e84499b25d98f8e3"></a>
 static constexpr int16_t&#160;</td><td class="memItemRight" valign="bottom"><b>EVENT_SOUND_SHOOT</b> = 1002</td></tr>
 <tr class="separator:a8b43bb550149d653e84499b25d98f8e3"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a03658b32fc7689fdf77716c65a8acded"><td class="memItemLeft" align="right" valign="top"><a id="a03658b32fc7689fdf77716c65a8acded"></a>
-static constexpr int16_t&#160;</td><td class="memItemRight" valign="bottom"><b>EVENT_SOUND_ORB</b> = 1051</td></tr>
-<tr class="separator:a03658b32fc7689fdf77716c65a8acded"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a0228c43109031073d681efbf10cfce0a"><td class="memItemLeft" align="right" valign="top"><a id="a0228c43109031073d681efbf10cfce0a"></a>
 static constexpr int16_t&#160;</td><td class="memItemRight" valign="bottom"><b>EVENT_SOUND_DOOR</b> = 1003</td></tr>
 <tr class="separator:a0228c43109031073d681efbf10cfce0a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a93ab3f6effb97c9081d12e9af9372c64"><td class="memItemLeft" align="right" valign="top"><a id="a93ab3f6effb97c9081d12e9af9372c64"></a>
+static constexpr int16_t&#160;</td><td class="memItemRight" valign="bottom"><b>EVENT_SOUND_FIZZ</b> = 1004</td></tr>
+<tr class="separator:a93ab3f6effb97c9081d12e9af9372c64"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4e99c39b55f155c6e42e6af4f38a741b"><td class="memItemLeft" align="right" valign="top"><a id="a4e99c39b55f155c6e42e6af4f38a741b"></a>
+static constexpr int16_t&#160;</td><td class="memItemRight" valign="bottom"><b>EVENT_SOUND_IGNITE</b> = 1005</td></tr>
+<tr class="separator:a4e99c39b55f155c6e42e6af4f38a741b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a54442e11fb2c5f7599ad614bda19a6d4"><td class="memItemLeft" align="right" valign="top"><a id="a54442e11fb2c5f7599ad614bda19a6d4"></a>
+static constexpr int16_t&#160;</td><td class="memItemRight" valign="bottom"><b>EVENT_SOUND_GHAST</b> = 1007</td></tr>
+<tr class="separator:a54442e11fb2c5f7599ad614bda19a6d4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aea1bed60781078ab56b62b23cb2814d9"><td class="memItemLeft" align="right" valign="top"><a id="aea1bed60781078ab56b62b23cb2814d9"></a>
+static constexpr int16_t&#160;</td><td class="memItemRight" valign="bottom"><b>EVENT_SOUND_GHAST_SHOOT</b> = 1008</td></tr>
+<tr class="separator:aea1bed60781078ab56b62b23cb2814d9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af597272c7d32b708e09af2a32233ada3"><td class="memItemLeft" align="right" valign="top"><a id="af597272c7d32b708e09af2a32233ada3"></a>
+static constexpr int16_t&#160;</td><td class="memItemRight" valign="bottom"><b>EVENT_SOUND_BLAZE_SHOOT</b> = 1009</td></tr>
+<tr class="separator:af597272c7d32b708e09af2a32233ada3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a37bb1c2e8e3712c0f207175730af212d"><td class="memItemLeft" align="right" valign="top"><a id="a37bb1c2e8e3712c0f207175730af212d"></a>
+static constexpr int16_t&#160;</td><td class="memItemRight" valign="bottom"><b>EVENT_SOUND_DOOR_BUMP</b> = 1010</td></tr>
+<tr class="separator:a37bb1c2e8e3712c0f207175730af212d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae4030ce41477cf79bf824cebd10d3cb9"><td class="memItemLeft" align="right" valign="top"><a id="ae4030ce41477cf79bf824cebd10d3cb9"></a>
+static constexpr int16_t&#160;</td><td class="memItemRight" valign="bottom"><b>EVENT_SOUND_DOOR_CRASH</b> = 1012</td></tr>
+<tr class="separator:ae4030ce41477cf79bf824cebd10d3cb9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af8a22a9de328c1d12ec6d06adafd7174"><td class="memItemLeft" align="right" valign="top"><a id="af8a22a9de328c1d12ec6d06adafd7174"></a>
+static constexpr int16_t&#160;</td><td class="memItemRight" valign="bottom"><b>EVENT_SOUND_ENDERMAN_TELEPORT</b> = 1018</td></tr>
+<tr class="separator:af8a22a9de328c1d12ec6d06adafd7174"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad30cea36c5aac9e34afb974725bf0fec"><td class="memItemLeft" align="right" valign="top"><a id="ad30cea36c5aac9e34afb974725bf0fec"></a>
+static constexpr int16_t&#160;</td><td class="memItemRight" valign="bottom"><b>EVENT_SOUND_ANVIL_BREAK</b> = 1020</td></tr>
+<tr class="separator:ad30cea36c5aac9e34afb974725bf0fec"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adf784b4f72c5935dda3c579abc7180be"><td class="memItemLeft" align="right" valign="top"><a id="adf784b4f72c5935dda3c579abc7180be"></a>
+static constexpr int16_t&#160;</td><td class="memItemRight" valign="bottom"><b>EVENT_SOUND_ANVIL_USE</b> = 1021</td></tr>
+<tr class="separator:adf784b4f72c5935dda3c579abc7180be"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2a72cd8b9a8a13142b80ff1dadddd0b1"><td class="memItemLeft" align="right" valign="top"><a id="a2a72cd8b9a8a13142b80ff1dadddd0b1"></a>
+static constexpr int16_t&#160;</td><td class="memItemRight" valign="bottom"><b>EVENT_SOUND_ANVIL_FALL</b> = 1022</td></tr>
+<tr class="separator:a2a72cd8b9a8a13142b80ff1dadddd0b1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a57c8f34e39d2013712ec2b35462756dc"><td class="memItemLeft" align="right" valign="top"><a id="a57c8f34e39d2013712ec2b35462756dc"></a>
+static constexpr int16_t&#160;</td><td class="memItemRight" valign="bottom"><b>EVENT_SOUND_POP</b> = 1030</td></tr>
+<tr class="separator:a57c8f34e39d2013712ec2b35462756dc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a80df841a09349e40219e7dfd46d2bf97"><td class="memItemLeft" align="right" valign="top"><a id="a80df841a09349e40219e7dfd46d2bf97"></a>
+static constexpr int16_t&#160;</td><td class="memItemRight" valign="bottom"><b>EVENT_SOUND_PORTAL</b> = 1032</td></tr>
+<tr class="separator:a80df841a09349e40219e7dfd46d2bf97"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae941da5e0875d7db6a5f0c3fa450e727"><td class="memItemLeft" align="right" valign="top"><a id="ae941da5e0875d7db6a5f0c3fa450e727"></a>
+static constexpr int16_t&#160;</td><td class="memItemRight" valign="bottom"><b>EVENT_SOUND_ITEMFRAME_ADD_ITEM</b> = 1040</td></tr>
+<tr class="separator:ae941da5e0875d7db6a5f0c3fa450e727"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acb8d579136f514ad0cfe5bd8045affe6"><td class="memItemLeft" align="right" valign="top"><a id="acb8d579136f514ad0cfe5bd8045affe6"></a>
+static constexpr int16_t&#160;</td><td class="memItemRight" valign="bottom"><b>EVENT_SOUND_ITEMFRAME_REMOVE</b> = 1041</td></tr>
+<tr class="separator:acb8d579136f514ad0cfe5bd8045affe6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5e027b0be38998c557440c8c70f49f00"><td class="memItemLeft" align="right" valign="top"><a id="a5e027b0be38998c557440c8c70f49f00"></a>
+static constexpr int16_t&#160;</td><td class="memItemRight" valign="bottom"><b>EVENT_SOUND_ITEMFRAME_PLACE</b> = 1042</td></tr>
+<tr class="separator:a5e027b0be38998c557440c8c70f49f00"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4fc3b38e94a8c1ffc71896ac380dc6fa"><td class="memItemLeft" align="right" valign="top"><a id="a4fc3b38e94a8c1ffc71896ac380dc6fa"></a>
+static constexpr int16_t&#160;</td><td class="memItemRight" valign="bottom"><b>EVENT_SOUND_ITEMFRAME_REMOVE_ITEM</b> = 1043</td></tr>
+<tr class="separator:a4fc3b38e94a8c1ffc71896ac380dc6fa"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad0644bbc6963e3dfcb0b0c2519e03f0d"><td class="memItemLeft" align="right" valign="top"><a id="ad0644bbc6963e3dfcb0b0c2519e03f0d"></a>
+static constexpr int16_t&#160;</td><td class="memItemRight" valign="bottom"><b>EVENT_SOUND_ITEMFRAME_ROTATE_ITEM</b> = 1044</td></tr>
+<tr class="separator:ad0644bbc6963e3dfcb0b0c2519e03f0d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6f0582d17c7741b147542d95332b8b9a"><td class="memItemLeft" align="right" valign="top"><a id="a6f0582d17c7741b147542d95332b8b9a"></a>
+static constexpr int16_t&#160;</td><td class="memItemRight" valign="bottom"><b>EVENT_SOUND_CAMERA</b> = 1050</td></tr>
+<tr class="separator:a6f0582d17c7741b147542d95332b8b9a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a03658b32fc7689fdf77716c65a8acded"><td class="memItemLeft" align="right" valign="top"><a id="a03658b32fc7689fdf77716c65a8acded"></a>
+static constexpr int16_t&#160;</td><td class="memItemRight" valign="bottom"><b>EVENT_SOUND_ORB</b> = 1051</td></tr>
+<tr class="separator:a03658b32fc7689fdf77716c65a8acded"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae51856d44248947c909bb2584f75030e"><td class="memItemLeft" align="right" valign="top"><a id="ae51856d44248947c909bb2584f75030e"></a>
+static constexpr int16_t&#160;</td><td class="memItemRight" valign="bottom"><b>EVENT_SOUND_BLOCK_PLACE</b> = 1052</td></tr>
+<tr class="separator:ae51856d44248947c909bb2584f75030e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9e62b828e7e1922bf700097fb22c723c"><td class="memItemLeft" align="right" valign="top"><a id="a9e62b828e7e1922bf700097fb22c723c"></a>
+static constexpr int16_t&#160;</td><td class="memItemRight" valign="bottom"><b>EVENT_REDSTONE_TRIGGER</b> = 3500</td></tr>
+<tr class="separator:a9e62b828e7e1922bf700097fb22c723c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8ecc67ae1b7247b23d11d067d2d37535"><td class="memItemLeft" align="right" valign="top"><a id="a8ecc67ae1b7247b23d11d067d2d37535"></a>
+static constexpr int16_t&#160;</td><td class="memItemRight" valign="bottom"><b>EVENT_EXPLODE</b> = 3501</td></tr>
+<tr class="separator:a8ecc67ae1b7247b23d11d067d2d37535"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1159955219cdd034a5889e311ededce8"><td class="memItemLeft" align="right" valign="top"><a id="a1159955219cdd034a5889e311ededce8"></a>
+static constexpr int16_t&#160;</td><td class="memItemRight" valign="bottom"><b>EVENT_CAULDRON_FILL_WATER</b> = 3506</td></tr>
+<tr class="separator:a1159955219cdd034a5889e311ededce8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0c3f02b2254fc4d04b0d228864fa4c67"><td class="memItemLeft" align="right" valign="top"><a id="a0c3f02b2254fc4d04b0d228864fa4c67"></a>
+static constexpr int16_t&#160;</td><td class="memItemRight" valign="bottom"><b>EVENT_CAULDRON_TAKE_WATER</b> = 3507</td></tr>
+<tr class="separator:a0c3f02b2254fc4d04b0d228864fa4c67"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:acd87836f387c585d38f40277a446d09c"><td class="memItemLeft" align="right" valign="top"><a id="acd87836f387c585d38f40277a446d09c"></a>
 static constexpr int16_t&#160;</td><td class="memItemRight" valign="bottom"><b>EVENT_PARTICLE_DESTROY</b> = 2001</td></tr>
 <tr class="separator:acd87836f387c585d38f40277a446d09c"><td class="memSeparator" colspan="2">&#160;</td></tr>

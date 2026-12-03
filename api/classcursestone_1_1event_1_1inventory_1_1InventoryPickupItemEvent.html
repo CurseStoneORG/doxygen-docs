@@ -26,8 +26,9 @@
  <tr style="height: 56px;">
   <td id="projectalign" style="padding-left: 0.5em;">
    <div id="projectname">CurseStone
+   &#160;<span id="projectnumber">1.0.4</span>
    </div>
-   <div id="projectbrief">Open source Minecraft: Pocket Edition 0.15.x server (protocol 84)</div>
+   <div id="projectbrief">Open source Minecraft: Pocket Edition server software</div>
   </td>
  </tr>
  </tbody>
@@ -95,12 +96,9 @@ $(document).ready(function(){initNavTree('classcursestone_1_1event_1_1inventory_
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a109421692d23359c220219e2cafa47e1"><td class="memItemLeft" align="right" valign="top"><a id="a109421692d23359c220219e2cafa47e1"></a>
-&#160;</td><td class="memItemRight" valign="bottom"><b>InventoryPickupItemEvent</b> (std::shared_ptr&lt; <a class="el" href="classcursestone_1_1inventory_1_1Inventory.html">cursestone::inventory::Inventory</a> &gt; inv, <a class="el" href="structcursestone_1_1world_1_1DroppedItem.html">cursestone::world::DroppedItem</a> *di)</td></tr>
-<tr class="separator:a109421692d23359c220219e2cafa47e1"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a6e6f95df43e293201b17b00e44738d4b"><td class="memItemLeft" align="right" valign="top"><a id="a6e6f95df43e293201b17b00e44738d4b"></a>
-<a class="el" href="structcursestone_1_1world_1_1DroppedItem.html">cursestone::world::DroppedItem</a> *&#160;</td><td class="memItemRight" valign="bottom"><b>getItem</b> ()</td></tr>
-<tr class="separator:a6e6f95df43e293201b17b00e44738d4b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4377cb3da7aa8cb503e0db9b893c79ee"><td class="memItemLeft" align="right" valign="top"><a id="a4377cb3da7aa8cb503e0db9b893c79ee"></a>
+&#160;</td><td class="memItemRight" valign="bottom"><b>InventoryPickupItemEvent</b> (<a class="el" href="classcursestone_1_1Player.html">cursestone::Player</a> *p, std::shared_ptr&lt; <a class="el" href="classcursestone_1_1inventory_1_1Inventory.html">cursestone::inventory::Inventory</a> &gt; inventory, int64_t eid, int32_t id, int32_t meta, int32_t count)</td></tr>
+<tr class="separator:a4377cb3da7aa8cb503e0db9b893c79ee"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a225f80cd88c89cbffba7bddf3675799b"><td class="memItemLeft" align="right" valign="top"><a id="a225f80cd88c89cbffba7bddf3675799b"></a>
 const std::string &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>eventName</b> () const override</td></tr>
 <tr class="separator:a225f80cd88c89cbffba7bddf3675799b"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -121,9 +119,21 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>setCancelled</b> (boo
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
-<tr class="memitem:a2812aebc4fb19b2cd989bddab1f8a51d"><td class="memItemLeft" align="right" valign="top"><a id="a2812aebc4fb19b2cd989bddab1f8a51d"></a>
-<a class="el" href="structcursestone_1_1world_1_1DroppedItem.html">cursestone::world::DroppedItem</a> *&#160;</td><td class="memItemRight" valign="bottom"><b>item</b></td></tr>
-<tr class="separator:a2812aebc4fb19b2cd989bddab1f8a51d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a70783576358f9166ca1553df8b6cbc43"><td class="memItemLeft" align="right" valign="top"><a id="a70783576358f9166ca1553df8b6cbc43"></a>
+<a class="el" href="classcursestone_1_1Player.html">cursestone::Player</a> *&#160;</td><td class="memItemRight" valign="bottom"><b>player</b> = nullptr</td></tr>
+<tr class="separator:a70783576358f9166ca1553df8b6cbc43"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae181730a7e3c17107103ebc511c20fe0"><td class="memItemLeft" align="right" valign="top"><a id="ae181730a7e3c17107103ebc511c20fe0"></a>
+int64_t&#160;</td><td class="memItemRight" valign="bottom"><b>itemEid</b> = 0</td></tr>
+<tr class="separator:ae181730a7e3c17107103ebc511c20fe0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a22548349628e342f09f5e9e20bcd1af1"><td class="memItemLeft" align="right" valign="top"><a id="a22548349628e342f09f5e9e20bcd1af1"></a>
+int32_t&#160;</td><td class="memItemRight" valign="bottom"><b>itemId</b> = 0</td></tr>
+<tr class="separator:a22548349628e342f09f5e9e20bcd1af1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af5f4681f2fdc10226e8d607ae104a6a9"><td class="memItemLeft" align="right" valign="top"><a id="af5f4681f2fdc10226e8d607ae104a6a9"></a>
+int32_t&#160;</td><td class="memItemRight" valign="bottom"><b>itemMeta</b> = 0</td></tr>
+<tr class="separator:af5f4681f2fdc10226e8d607ae104a6a9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aac593c244465ae2f305025c81cee8107"><td class="memItemLeft" align="right" valign="top"><a id="aac593c244465ae2f305025c81cee8107"></a>
+int32_t&#160;</td><td class="memItemRight" valign="bottom"><b>itemCount</b> = 0</td></tr>
+<tr class="separator:aac593c244465ae2f305025c81cee8107"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="inherit_header pub_attribs_classcursestone_1_1event_1_1inventory_1_1InventoryEvent"><td colspan="2" onclick="javascript:toggleInherit('pub_attribs_classcursestone_1_1event_1_1inventory_1_1InventoryEvent')"><img src="closed.png" alt="-"/>&#160;Public Attributes inherited from <a class="el" href="classcursestone_1_1event_1_1inventory_1_1InventoryEvent.html">cursestone::event::inventory::InventoryEvent</a></td></tr>
 <tr class="memitem:a7274cbb93f99e599aa58f78f76ddf458 inherit pub_attribs_classcursestone_1_1event_1_1inventory_1_1InventoryEvent"><td class="memItemLeft" align="right" valign="top"><a id="a7274cbb93f99e599aa58f78f76ddf458"></a>
 std::shared_ptr&lt; <a class="el" href="classcursestone_1_1inventory_1_1Inventory.html">cursestone::inventory::Inventory</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>inv</b></td></tr>

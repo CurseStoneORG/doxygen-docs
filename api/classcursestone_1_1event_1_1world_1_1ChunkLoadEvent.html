@@ -26,8 +26,9 @@
  <tr style="height: 56px;">
   <td id="projectalign" style="padding-left: 0.5em;">
    <div id="projectname">CurseStone
+   &#160;<span id="projectnumber">1.0.4</span>
    </div>
-   <div id="projectbrief">Open source Minecraft: Pocket Edition 0.15.x server (protocol 84)</div>
+   <div id="projectbrief">Open source Minecraft: Pocket Edition server software</div>
   </td>
  </tr>
  </tbody>
@@ -91,28 +92,39 @@ $(document).ready(function(){initNavTree('classcursestone_1_1event_1_1world_1_1C
 </div><!--header-->
 <div class="contents">
 
-<p>Inherits <a class="el" href="classcursestone_1_1event_1_1Event.html">cursestone::event::Event</a>.</p>
+<p>Inherits <a class="el" href="classcursestone_1_1event_1_1world_1_1WorldEvent.html">cursestone::event::world::WorldEvent</a>.</p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:aff26eed818ccba40a243753ae648c2c9"><td class="memItemLeft" align="right" valign="top"><a id="aff26eed818ccba40a243753ae648c2c9"></a>
-&#160;</td><td class="memItemRight" valign="bottom"><b>ChunkLoadEvent</b> (<a class="el" href="classcursestone_1_1world_1_1World.html">cursestone::world::World</a> *l=nullptr, int x=0, int z=0)</td></tr>
-<tr class="separator:aff26eed818ccba40a243753ae648c2c9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a31e53617b6f3c02c92a726093f1b5b4e"><td class="memItemLeft" align="right" valign="top"><a id="a31e53617b6f3c02c92a726093f1b5b4e"></a>
+&#160;</td><td class="memItemRight" valign="bottom"><b>ChunkLoadEvent</b> (<a class="el" href="classcursestone_1_1world_1_1World.html">cursestone::world::World</a> *w, int32_t x, int32_t z, bool gen)</td></tr>
+<tr class="separator:a31e53617b6f3c02c92a726093f1b5b4e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af3df91ee3a452d00e3d87adf63db573b"><td class="memItemLeft" align="right" valign="top"><a id="af3df91ee3a452d00e3d87adf63db573b"></a>
 const std::string &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>eventName</b> () const override</td></tr>
 <tr class="separator:af3df91ee3a452d00e3d87adf63db573b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="inherit_header pub_methods_classcursestone_1_1event_1_1world_1_1WorldEvent"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classcursestone_1_1event_1_1world_1_1WorldEvent')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="classcursestone_1_1event_1_1world_1_1WorldEvent.html">cursestone::event::world::WorldEvent</a></td></tr>
+<tr class="memitem:af13905e2cee6218940cec7d8fb858f97 inherit pub_methods_classcursestone_1_1event_1_1world_1_1WorldEvent"><td class="memItemLeft" align="right" valign="top"><a id="af13905e2cee6218940cec7d8fb858f97"></a>
+&#160;</td><td class="memItemRight" valign="bottom"><b>WorldEvent</b> (<a class="el" href="classcursestone_1_1world_1_1World.html">cursestone::world::World</a> *l)</td></tr>
+<tr class="separator:af13905e2cee6218940cec7d8fb858f97 inherit pub_methods_classcursestone_1_1event_1_1world_1_1WorldEvent"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8683285482a14b065bd2f37d66613613 inherit pub_methods_classcursestone_1_1event_1_1world_1_1WorldEvent"><td class="memItemLeft" align="right" valign="top"><a id="a8683285482a14b065bd2f37d66613613"></a>
+const std::string &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>eventName</b> () const override</td></tr>
+<tr class="separator:a8683285482a14b065bd2f37d66613613 inherit pub_methods_classcursestone_1_1event_1_1world_1_1WorldEvent"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
-<tr class="memitem:ac8bd210b192e0a69e9d634c15f384af4"><td class="memItemLeft" align="right" valign="top"><a id="ac8bd210b192e0a69e9d634c15f384af4"></a>
+<tr class="memitem:a70419b51eae2931aea9f134d21b39832"><td class="memItemLeft" align="right" valign="top"><a id="a70419b51eae2931aea9f134d21b39832"></a>
+int32_t&#160;</td><td class="memItemRight" valign="bottom"><b>cx</b> = 0</td></tr>
+<tr class="separator:a70419b51eae2931aea9f134d21b39832"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abc0d103c59f50efa7192f10098446e33"><td class="memItemLeft" align="right" valign="top"><a id="abc0d103c59f50efa7192f10098446e33"></a>
+int32_t&#160;</td><td class="memItemRight" valign="bottom"><b>cz</b> = 0</td></tr>
+<tr class="separator:abc0d103c59f50efa7192f10098446e33"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4d37f1ab8088bfe058153ffdbbe299e3"><td class="memItemLeft" align="right" valign="top"><a id="a4d37f1ab8088bfe058153ffdbbe299e3"></a>
+bool&#160;</td><td class="memItemRight" valign="bottom"><b>generated</b> = false</td></tr>
+<tr class="separator:a4d37f1ab8088bfe058153ffdbbe299e3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="inherit_header pub_attribs_classcursestone_1_1event_1_1world_1_1WorldEvent"><td colspan="2" onclick="javascript:toggleInherit('pub_attribs_classcursestone_1_1event_1_1world_1_1WorldEvent')"><img src="closed.png" alt="-"/>&#160;Public Attributes inherited from <a class="el" href="classcursestone_1_1event_1_1world_1_1WorldEvent.html">cursestone::event::world::WorldEvent</a></td></tr>
+<tr class="memitem:aa1a31ef492147dc0216b6b8faf5c8117 inherit pub_attribs_classcursestone_1_1event_1_1world_1_1WorldEvent"><td class="memItemLeft" align="right" valign="top"><a id="aa1a31ef492147dc0216b6b8faf5c8117"></a>
 <a class="el" href="classcursestone_1_1world_1_1World.html">cursestone::world::World</a> *&#160;</td><td class="memItemRight" valign="bottom"><b>world</b></td></tr>
-<tr class="separator:ac8bd210b192e0a69e9d634c15f384af4"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a45f464cfdfbb7629556d82e3cb36a3e8"><td class="memItemLeft" align="right" valign="top"><a id="a45f464cfdfbb7629556d82e3cb36a3e8"></a>
-int&#160;</td><td class="memItemRight" valign="bottom"><b>chunk_x</b> = 0</td></tr>
-<tr class="separator:a45f464cfdfbb7629556d82e3cb36a3e8"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a63aa849d8fe7707134623073a99416f4"><td class="memItemLeft" align="right" valign="top"><a id="a63aa849d8fe7707134623073a99416f4"></a>
-int&#160;</td><td class="memItemRight" valign="bottom"><b>chunk_z</b> = 0</td></tr>
-<tr class="separator:a63aa849d8fe7707134623073a99416f4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="separator:aa1a31ef492147dc0216b6b8faf5c8117 inherit pub_attribs_classcursestone_1_1event_1_1world_1_1WorldEvent"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <hr/>The documentation for this class was generated from the following file:<ul>
 <li>src/event/world/<a class="el" href="ChunkLoadEvent_8h_source.html">ChunkLoadEvent.h</a></li>

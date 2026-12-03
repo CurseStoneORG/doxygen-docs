@@ -1,6 +1,7 @@
 var classvgen_1_1StructureStart =
 [
     [ "StructureStart", "classvgen_1_1StructureStart.html#ae56efaa132f2aa1ce9e5bbcee180ad1c", null ],
+    [ "StructureStart", "classvgen_1_1StructureStart.html#a57dfb7e2cffa801a2e826728dcbae9dd", null ],
     [ "~StructureStart", "classvgen_1_1StructureStart.html#a398046de601bef2ce47226368d881c6c", null ],
     [ "calculateBoundingBox", "classvgen_1_1StructureStart.html#a29a50e57e8f75b1ce31284f34536dcb2", null ],
     [ "getBoundingBox", "classvgen_1_1StructureStart.html#a7f9a1f67c25e02bfb210b60009879047", null ],
@@ -11,6 +12,7 @@ var classvgen_1_1StructureStart =
     [ "isValid", "classvgen_1_1StructureStart.html#a34831f19982593b1c8c1f1d12074423f", null ],
     [ "moveInsideHeights", "classvgen_1_1StructureStart.html#afb50aaeca4b2e06d82e9c8d741bf6379", null ],
     [ "moveToLevel", "classvgen_1_1StructureStart.html#afe90a23b52bbcfcf4ffb1138fe2c877d", null ],
+    [ "operator=", "classvgen_1_1StructureStart.html#a03559f41eed0d264a303bf20ee45fbfe", null ],
     [ "postProcess", "classvgen_1_1StructureStart.html#a24218108f89d40f5761b0fe850259357", null ],
     [ "postProcessMobsAt", "classvgen_1_1StructureStart.html#a544df24072882976632ef7ad592e6341", null ],
     [ "boundingBox", "classvgen_1_1StructureStart.html#aa1ab20e29a369b1e9f922bc0e81cf567", null ],

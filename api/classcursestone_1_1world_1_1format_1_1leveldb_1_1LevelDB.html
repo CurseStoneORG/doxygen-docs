@@ -26,8 +26,9 @@
  <tr style="height: 56px;">
   <td id="projectalign" style="padding-left: 0.5em;">
    <div id="projectname">CurseStone
+   &#160;<span id="projectnumber">1.0.4</span>
    </div>
-   <div id="projectbrief">Open source Minecraft: Pocket Edition 0.15.x server (protocol 84)</div>
+   <div id="projectbrief">Open source Minecraft: Pocket Edition server software</div>
   </td>
  </tr>
  </tbody>
@@ -91,6 +92,11 @@ $(document).ready(function(){initNavTree('classcursestone_1_1world_1_1format_1_1
 </div><!--header-->
 <div class="contents">
 
+<p>The <a class="el" href="classcursestone_1_1world_1_1format_1_1leveldb_1_1LevelDB.html" title="The LevelDB WorldProvider — MCPE&#39;s native on-disk world format on CurseStone&#39;s own engine.">LevelDB</a> <a class="el" href="classcursestone_1_1world_1_1format_1_1WorldProvider.html">WorldProvider</a> — MCPE's native on-disk world format on CurseStone's own engine.  
+ <a href="classcursestone_1_1world_1_1format_1_1leveldb_1_1LevelDB.html#details">More...</a></p>
+
+<p><code>#include &lt;<a class="el" href="LevelDB_8h_source.html">LevelDB.h</a>&gt;</code></p>
+
 <p>Inherits <a class="el" href="classcursestone_1_1world_1_1format_1_1WorldProvider.html">cursestone::world::format::WorldProvider</a>.</p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="pub-methods"></a>
@@ -153,7 +159,11 @@ size_t&#160;</td><td class="memItemRight" valign="bottom"><b>saveQueueRoom</b> (
 const std::string &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>dbPath</b> () const</td></tr>
 <tr class="separator:a9bebc242f3c6a7e24c584662c417832f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<hr/>The documentation for this class was generated from the following files:<ul>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>The <a class="el" href="classcursestone_1_1world_1_1format_1_1leveldb_1_1LevelDB.html" title="The LevelDB WorldProvider — MCPE&#39;s native on-disk world format on CurseStone&#39;s own engine.">LevelDB</a> <a class="el" href="classcursestone_1_1world_1_1format_1_1WorldProvider.html">WorldProvider</a> — MCPE's native on-disk world format on CurseStone's own engine. </p>
+<p>Opens and maintains the real device's file set (db/CURRENT, LOCK, MANIFEST, WAL, SSTables) through <a class="el" href="classcursestone_1_1world_1_1format_1_1leveldb_1_1DBEngine.html" title="A self-contained, real-format LevelDB storage engine.">DBEngine</a>, decodes the legacy record family through <a class="el" href="classcursestone_1_1world_1_1format_1_1leveldb_1_1LevelDBChunkCodec.html">LevelDBChunkCodec</a>, and mirrors the Anvil threading model (main-thread snapshot + one background worker).</p>
+<dl class="section note"><dt>Note</dt><dd>EXPERIMENTAL CODE: in full development — see the marker above. </dd></dl>
+</div><hr/>The documentation for this class was generated from the following files:<ul>
 <li>src/world/format/leveldb/<a class="el" href="LevelDB_8h_source.html">LevelDB.h</a></li>
 <li>src/world/format/leveldb/LevelDB.cpp</li>
 </ul>

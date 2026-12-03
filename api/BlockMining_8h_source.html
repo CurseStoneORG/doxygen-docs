@@ -26,8 +26,9 @@
  <tr style="height: 56px;">
   <td id="projectalign" style="padding-left: 0.5em;">
    <div id="projectname">CurseStone
+   &#160;<span id="projectnumber">1.0.4</span>
    </div>
-   <div id="projectbrief">Open source Minecraft: Pocket Edition 0.15.x server (protocol 84)</div>
+   <div id="projectbrief">Open source Minecraft: Pocket Edition server software</div>
   </td>
  </tr>
  </tbody>
@@ -119,37 +120,38 @@ $(document).ready(function(){initNavTree('BlockMining_8h_source.html',''); initR
 <div class="line"><a name="l00031"></a><span class="lineno">   31</span>&#160;<span class="comment">// dirt does). `miningRule` is a jump-table switch — O(1) with no data</span></div>
 <div class="line"><a name="l00032"></a><span class="lineno">   32</span>&#160;<span class="comment">// segment; unlisted ids fall back to generic hand-harvestable stone.</span></div>
 <div class="line"><a name="l00033"></a><span class="lineno">   33</span>&#160;<span class="preprocessor">#pragma once</span></div>
-<div class="line"><a name="l00034"></a><span class="lineno">   34</span>&#160;<span class="preprocessor">#include &lt;cstdint&gt;</span></div>
-<div class="line"><a name="l00035"></a><span class="lineno">   35</span>&#160; </div>
-<div class="line"><a name="l00036"></a><span class="lineno">   36</span>&#160;<span class="keyword">namespace </span>cursestone::item {</div>
-<div class="line"><a name="l00037"></a><span class="lineno">   37</span>&#160;<span class="keyword">struct </span>ItemStack;</div>
-<div class="line"><a name="l00038"></a><span class="lineno">   38</span>&#160;}</div>
-<div class="line"><a name="l00039"></a><span class="lineno">   39</span>&#160; </div>
-<div class="line"><a name="l00040"></a><span class="lineno">   40</span>&#160;<span class="keyword">namespace </span>cursestone::block {</div>
-<div class="line"><a name="l00041"></a><span class="lineno">   41</span>&#160; </div>
-<div class="line"><a name="l00042"></a><span class="lineno">   42</span>&#160;<span class="comment">// tool: item::ToolType the block mines faster with (PICKAXE=0, AXE=1,</span></div>
-<div class="line"><a name="l00043"></a><span class="lineno">   43</span>&#160;<span class="comment">// SHOVEL=2); T_NONE when no tool class applies. tier: -1 when the block</span></div>
-<div class="line"><a name="l00044"></a><span class="lineno">   44</span>&#160;<span class="comment">// is NOT tool-gated (drops by hand, the tool only speeds it up); &gt;= 0 is</span></div>
-<div class="line"><a name="l00045"></a><span class="lineno">   45</span>&#160;<span class="comment">// the minimum harvest level the held tool must reach for a drop</span></div>
-<div class="line"><a name="l00046"></a><span class="lineno">   46</span>&#160;<span class="comment">// (wood/gold 0, stone 1, iron 2, diamond 3).</span></div>
-<div class="line"><a name="l00047"></a><span class="lineno">   47</span>&#160;constexpr int8_t T_NONE = -1;</div>
-<div class="line"><a name="l00048"></a><span class="lineno">   48</span>&#160; </div>
-<div class="line"><a name="l00049"></a><span class="lineno"><a class="line" href="structcursestone_1_1block_1_1BlockMiningRule.html">   49</a></span>&#160;<span class="keyword">struct </span><a class="code" href="structcursestone_1_1block_1_1BlockMiningRule.html">BlockMiningRule</a> {</div>
-<div class="line"><a name="l00050"></a><span class="lineno">   50</span>&#160;    <span class="keywordtype">float</span> hardness; <span class="comment">// 0 = instant break, &lt; 0 = unbreakable (liquids).</span></div>
-<div class="line"><a name="l00051"></a><span class="lineno">   51</span>&#160;    int8_t tool;</div>
-<div class="line"><a name="l00052"></a><span class="lineno">   52</span>&#160;    int8_t tier;</div>
-<div class="line"><a name="l00053"></a><span class="lineno">   53</span>&#160;};</div>
-<div class="line"><a name="l00054"></a><span class="lineno">   54</span>&#160; </div>
-<div class="line"><a name="l00055"></a><span class="lineno">   55</span>&#160;<span class="comment">// Whether the held stack may yield the block&#39;s drop (vanilla harvest).</span></div>
-<div class="line"><a name="l00056"></a><span class="lineno">   56</span>&#160;<span class="keywordtype">bool</span> canHarvest(uint8_t blockId, <span class="keyword">const</span> <a class="code" href="structcursestone_1_1item_1_1ItemStack.html">item::ItemStack</a>&amp; held);</div>
-<div class="line"><a name="l00057"></a><span class="lineno">   57</span>&#160; </div>
-<div class="line"><a name="l00058"></a><span class="lineno">   58</span>&#160;<span class="comment">// Vanilla break time in seconds for the held stack: 0 = instant,</span></div>
-<div class="line"><a name="l00059"></a><span class="lineno">   59</span>&#160;<span class="comment">// -1 = unbreakable (the caller keeps its existing behavior for those).</span></div>
-<div class="line"><a name="l00060"></a><span class="lineno">   60</span>&#160;<span class="keywordtype">float</span> breakSeconds(uint8_t blockId, <span class="keyword">const</span> <a class="code" href="structcursestone_1_1item_1_1ItemStack.html">item::ItemStack</a>&amp; held);</div>
-<div class="line"><a name="l00061"></a><span class="lineno">   61</span>&#160; </div>
-<div class="line"><a name="l00062"></a><span class="lineno">   62</span>&#160;} <span class="comment">// namespace cursestone::block</span></div>
-<div class="ttc" id="astructcursestone_1_1block_1_1BlockMiningRule_html"><div class="ttname"><a href="structcursestone_1_1block_1_1BlockMiningRule.html">cursestone::block::BlockMiningRule</a></div><div class="ttdef"><b>Definition:</b> BlockMining.h:49</div></div>
-<div class="ttc" id="astructcursestone_1_1item_1_1ItemStack_html"><div class="ttname"><a href="structcursestone_1_1item_1_1ItemStack.html">cursestone::item::ItemStack</a></div><div class="ttdef"><b>Definition:</b> ItemStack.h:32</div></div>
+<div class="line"><a name="l00034"></a><span class="lineno">   34</span>&#160;<span class="preprocessor">#include &quot;cursestone/CsExport.h&quot;</span></div>
+<div class="line"><a name="l00035"></a><span class="lineno">   35</span>&#160;<span class="preprocessor">#include &lt;cstdint&gt;</span></div>
+<div class="line"><a name="l00036"></a><span class="lineno">   36</span>&#160; </div>
+<div class="line"><a name="l00037"></a><span class="lineno">   37</span>&#160;<span class="keyword">namespace </span>cursestone::item {</div>
+<div class="line"><a name="l00038"></a><span class="lineno">   38</span>&#160;<span class="keyword">struct </span>CS_API ItemStack;</div>
+<div class="line"><a name="l00039"></a><span class="lineno">   39</span>&#160;}</div>
+<div class="line"><a name="l00040"></a><span class="lineno">   40</span>&#160; </div>
+<div class="line"><a name="l00041"></a><span class="lineno">   41</span>&#160;<span class="keyword">namespace </span>cursestone::block {</div>
+<div class="line"><a name="l00042"></a><span class="lineno">   42</span>&#160; </div>
+<div class="line"><a name="l00043"></a><span class="lineno">   43</span>&#160;<span class="comment">// tool: item::ToolType the block mines faster with (PICKAXE=0, AXE=1,</span></div>
+<div class="line"><a name="l00044"></a><span class="lineno">   44</span>&#160;<span class="comment">// SHOVEL=2); T_NONE when no tool class applies. tier: -1 when the block</span></div>
+<div class="line"><a name="l00045"></a><span class="lineno">   45</span>&#160;<span class="comment">// is NOT tool-gated (drops by hand, the tool only speeds it up); &gt;= 0 is</span></div>
+<div class="line"><a name="l00046"></a><span class="lineno">   46</span>&#160;<span class="comment">// the minimum harvest level the held tool must reach for a drop</span></div>
+<div class="line"><a name="l00047"></a><span class="lineno">   47</span>&#160;<span class="comment">// (wood/gold 0, stone 1, iron 2, diamond 3).</span></div>
+<div class="line"><a name="l00048"></a><span class="lineno">   48</span>&#160;constexpr int8_t T_NONE = -1;</div>
+<div class="line"><a name="l00049"></a><span class="lineno">   49</span>&#160; </div>
+<div class="line"><a name="l00050"></a><span class="lineno"><a class="line" href="structcursestone_1_1block_1_1BlockMiningRule.html">   50</a></span>&#160;<span class="keyword">struct </span>CS_API <a class="code" href="structcursestone_1_1block_1_1BlockMiningRule.html">BlockMiningRule</a> {</div>
+<div class="line"><a name="l00051"></a><span class="lineno">   51</span>&#160;    <span class="keywordtype">float</span> hardness; <span class="comment">// 0 = instant break, &lt; 0 = unbreakable (liquids).</span></div>
+<div class="line"><a name="l00052"></a><span class="lineno">   52</span>&#160;    int8_t tool;</div>
+<div class="line"><a name="l00053"></a><span class="lineno">   53</span>&#160;    int8_t tier;</div>
+<div class="line"><a name="l00054"></a><span class="lineno">   54</span>&#160;};</div>
+<div class="line"><a name="l00055"></a><span class="lineno">   55</span>&#160; </div>
+<div class="line"><a name="l00056"></a><span class="lineno">   56</span>&#160;<span class="comment">// Whether the held stack may yield the block&#39;s drop (vanilla harvest).</span></div>
+<div class="line"><a name="l00057"></a><span class="lineno">   57</span>&#160;<span class="keywordtype">bool</span> canHarvest(uint8_t blockId, <span class="keyword">const</span> <a class="code" href="structcursestone_1_1item_1_1ItemStack.html">item::ItemStack</a>&amp; held);</div>
+<div class="line"><a name="l00058"></a><span class="lineno">   58</span>&#160; </div>
+<div class="line"><a name="l00059"></a><span class="lineno">   59</span>&#160;<span class="comment">// Vanilla break time in seconds for the held stack: 0 = instant,</span></div>
+<div class="line"><a name="l00060"></a><span class="lineno">   60</span>&#160;<span class="comment">// -1 = unbreakable (the caller keeps its existing behavior for those).</span></div>
+<div class="line"><a name="l00061"></a><span class="lineno">   61</span>&#160;<span class="keywordtype">float</span> breakSeconds(uint8_t blockId, <span class="keyword">const</span> <a class="code" href="structcursestone_1_1item_1_1ItemStack.html">item::ItemStack</a>&amp; held);</div>
+<div class="line"><a name="l00062"></a><span class="lineno">   62</span>&#160; </div>
+<div class="line"><a name="l00063"></a><span class="lineno">   63</span>&#160;} <span class="comment">// namespace cursestone::block</span></div>
+<div class="ttc" id="astructcursestone_1_1block_1_1BlockMiningRule_html"><div class="ttname"><a href="structcursestone_1_1block_1_1BlockMiningRule.html">cursestone::block::BlockMiningRule</a></div><div class="ttdef"><b>Definition:</b> BlockMining.h:50</div></div>
+<div class="ttc" id="astructcursestone_1_1item_1_1ItemStack_html"><div class="ttname"><a href="structcursestone_1_1item_1_1ItemStack.html">cursestone::item::ItemStack</a></div><div class="ttdef"><b>Definition:</b> ItemStack.h:33</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->

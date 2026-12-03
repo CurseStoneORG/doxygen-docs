@@ -26,8 +26,9 @@
  <tr style="height: 56px;">
   <td id="projectalign" style="padding-left: 0.5em;">
    <div id="projectname">CurseStone
+   &#160;<span id="projectnumber">1.0.4</span>
    </div>
-   <div id="projectbrief">Open source Minecraft: Pocket Edition 0.15.x server (protocol 84)</div>
+   <div id="projectbrief">Open source Minecraft: Pocket Edition server software</div>
   </td>
  </tr>
  </tbody>
@@ -94,13 +95,13 @@ $(document).ready(function(){initNavTree('classcursestone_1_1world_1_1sound_1_1G
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a544175b23f4612f116fc1b2f8c7cd30e"><td class="memItemLeft" align="right" valign="top"><a id="a544175b23f4612f116fc1b2f8c7cd30e"></a>
-&#160;</td><td class="memItemRight" valign="bottom"><b>GenericSound</b> (SoundId id, <a class="el" href="classcursestone_1_1world_1_1Position.html">Position</a> pos, float pitch=1.0f, float volume=1.0f)</td></tr>
-<tr class="separator:a544175b23f4612f116fc1b2f8c7cd30e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a31f6694eaf582526f89989b3c2ef2520"><td class="memItemLeft" align="right" valign="top"><a id="a31f6694eaf582526f89989b3c2ef2520"></a>
+&#160;</td><td class="memItemRight" valign="bottom"><b>GenericSound</b> (SoundId id, <a class="el" href="classcursestone_1_1world_1_1Position.html">Position</a> pos, float pitch=0.0f)</td></tr>
+<tr class="separator:a31f6694eaf582526f89989b3c2ef2520"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="inherit_header pub_methods_classcursestone_1_1world_1_1sound_1_1Sound"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classcursestone_1_1world_1_1sound_1_1Sound')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="classcursestone_1_1world_1_1sound_1_1Sound.html">cursestone::world::sound::Sound</a></td></tr>
-<tr class="memitem:afeeb3c03f6292cea69b12c821d0b064e inherit pub_methods_classcursestone_1_1world_1_1sound_1_1Sound"><td class="memItemLeft" align="right" valign="top"><a id="afeeb3c03f6292cea69b12c821d0b064e"></a>
-&#160;</td><td class="memItemRight" valign="bottom"><b>Sound</b> (SoundId id, <a class="el" href="classcursestone_1_1world_1_1Position.html">Position</a> pos, float pitch=1.0f, float volume=1.0f)</td></tr>
-<tr class="separator:afeeb3c03f6292cea69b12c821d0b064e inherit pub_methods_classcursestone_1_1world_1_1sound_1_1Sound"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abadc8f7d0436fe17a928f4ff100cf223 inherit pub_methods_classcursestone_1_1world_1_1sound_1_1Sound"><td class="memItemLeft" align="right" valign="top"><a id="abadc8f7d0436fe17a928f4ff100cf223"></a>
+&#160;</td><td class="memItemRight" valign="bottom"><b>Sound</b> (SoundId id, <a class="el" href="classcursestone_1_1world_1_1Position.html">Position</a> pos, float pitch=0.0f)</td></tr>
+<tr class="separator:abadc8f7d0436fe17a928f4ff100cf223 inherit pub_methods_classcursestone_1_1world_1_1sound_1_1Sound"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6db0740ab1a7b8cbd659ba60f0748dd9 inherit pub_methods_classcursestone_1_1world_1_1sound_1_1Sound"><td class="memItemLeft" align="right" valign="top"><a id="a6db0740ab1a7b8cbd659ba60f0748dd9"></a>
 uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>id</b> () const</td></tr>
 <tr class="separator:a6db0740ab1a7b8cbd659ba60f0748dd9 inherit pub_methods_classcursestone_1_1world_1_1sound_1_1Sound"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -110,9 +111,12 @@ const <a class="el" href="classcursestone_1_1world_1_1Position.html">Position</a
 <tr class="memitem:a2e0e535376138b95e7dd99e97c9881af inherit pub_methods_classcursestone_1_1world_1_1sound_1_1Sound"><td class="memItemLeft" align="right" valign="top"><a id="a2e0e535376138b95e7dd99e97c9881af"></a>
 float&#160;</td><td class="memItemRight" valign="bottom"><b>pitch</b> () const</td></tr>
 <tr class="separator:a2e0e535376138b95e7dd99e97c9881af inherit pub_methods_classcursestone_1_1world_1_1sound_1_1Sound"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a7f9dcdb1e73a06364060e5c084447e70 inherit pub_methods_classcursestone_1_1world_1_1sound_1_1Sound"><td class="memItemLeft" align="right" valign="top"><a id="a7f9dcdb1e73a06364060e5c084447e70"></a>
-float&#160;</td><td class="memItemRight" valign="bottom"><b>volume</b> () const</td></tr>
-<tr class="separator:a7f9dcdb1e73a06364060e5c084447e70 inherit pub_methods_classcursestone_1_1world_1_1sound_1_1Sound"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2ce1bdfa8b47aea88ec31fa7c7c52c17 inherit pub_methods_classcursestone_1_1world_1_1sound_1_1Sound"><td class="memItemLeft" align="right" valign="top"><a id="a2ce1bdfa8b47aea88ec31fa7c7c52c17"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>setPitch</b> (float pitch)</td></tr>
+<tr class="separator:a2ce1bdfa8b47aea88ec31fa7c7c52c17 inherit pub_methods_classcursestone_1_1world_1_1sound_1_1Sound"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab091b4993112939a1900a9c51443e345 inherit pub_methods_classcursestone_1_1world_1_1sound_1_1Sound"><td class="memItemLeft" align="right" valign="top"><a id="ab091b4993112939a1900a9c51443e345"></a>
+virtual int32_t&#160;</td><td class="memItemRight" valign="bottom"><b>wireData</b> () const</td></tr>
+<tr class="separator:ab091b4993112939a1900a9c51443e345 inherit pub_methods_classcursestone_1_1world_1_1sound_1_1Sound"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <hr/>The documentation for this class was generated from the following file:<ul>
 <li>src/world/sound/<a class="el" href="GenericSound_8h_source.html">GenericSound.h</a></li>

@@ -26,8 +26,9 @@
  <tr style="height: 56px;">
   <td id="projectalign" style="padding-left: 0.5em;">
    <div id="projectname">CurseStone
+   &#160;<span id="projectnumber">1.0.4</span>
    </div>
-   <div id="projectbrief">Open source Minecraft: Pocket Edition 0.15.x server (protocol 84)</div>
+   <div id="projectbrief">Open source Minecraft: Pocket Edition server software</div>
   </td>
  </tr>
  </tbody>
@@ -91,24 +92,16 @@ $(document).ready(function(){initNavTree('classcursestone_1_1event_1_1block_1_1B
 </div><!--header-->
 <div class="contents">
 
-<p>Inherits <a class="el" href="classcursestone_1_1event_1_1block_1_1BlockFormEvent.html">cursestone::event::block::BlockFormEvent</a>.</p>
+<p>Inherits <a class="el" href="classcursestone_1_1event_1_1block_1_1BlockEvent.html">cursestone::event::block::BlockEvent</a>, and <a class="el" href="classcursestone_1_1event_1_1Cancellable.html">cursestone::event::Cancellable</a>.</p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:ad749ceb29a3847c220966dcf835d62dd"><td class="memItemLeft" align="right" valign="top"><a id="ad749ceb29a3847c220966dcf835d62dd"></a>
-&#160;</td><td class="memItemRight" valign="bottom"><b>BlockSpreadEvent</b> (int32_t bx, int32_t by, int32_t bz, int32_t sx, int32_t sy, int32_t sz, int32_t nsx, int32_t nsy, int32_t nsz)</td></tr>
-<tr class="separator:ad749ceb29a3847c220966dcf835d62dd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4b24d0676c2412534d13b33013188c65"><td class="memItemLeft" align="right" valign="top"><a id="a4b24d0676c2412534d13b33013188c65"></a>
+&#160;</td><td class="memItemRight" valign="bottom"><b>BlockSpreadEvent</b> (int32_t sx, int32_t sy, int32_t sz, int32_t tx, int32_t ty, int32_t tz, int32_t id, int32_t meta)</td></tr>
+<tr class="separator:a4b24d0676c2412534d13b33013188c65"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a37d7485b48feced50a30e911c5d4573d"><td class="memItemLeft" align="right" valign="top"><a id="a37d7485b48feced50a30e911c5d4573d"></a>
 const std::string &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>eventName</b> () const override</td></tr>
 <tr class="separator:a37d7485b48feced50a30e911c5d4573d"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="inherit_header pub_methods_classcursestone_1_1event_1_1block_1_1BlockFormEvent"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classcursestone_1_1event_1_1block_1_1BlockFormEvent')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="classcursestone_1_1event_1_1block_1_1BlockFormEvent.html">cursestone::event::block::BlockFormEvent</a></td></tr>
-<tr class="memitem:ab0932e2a347a9143adc5d6cf28a3abda inherit pub_methods_classcursestone_1_1event_1_1block_1_1BlockFormEvent"><td class="memItemLeft" align="right" valign="top"><a id="ab0932e2a347a9143adc5d6cf28a3abda"></a>
-&#160;</td><td class="memItemRight" valign="bottom"><b>BlockFormEvent</b> (int32_t bx, int32_t by, int32_t bz, int32_t nsx, int32_t nsy, int32_t nsz)</td></tr>
-<tr class="separator:ab0932e2a347a9143adc5d6cf28a3abda inherit pub_methods_classcursestone_1_1event_1_1block_1_1BlockFormEvent"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="inherit_header pub_methods_classcursestone_1_1event_1_1block_1_1BlockGrowEvent"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classcursestone_1_1event_1_1block_1_1BlockGrowEvent')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="classcursestone_1_1event_1_1block_1_1BlockGrowEvent.html">cursestone::event::block::BlockGrowEvent</a></td></tr>
-<tr class="memitem:ae167681631f642d36169e9005419908d inherit pub_methods_classcursestone_1_1event_1_1block_1_1BlockGrowEvent"><td class="memItemLeft" align="right" valign="top"><a id="ae167681631f642d36169e9005419908d"></a>
-&#160;</td><td class="memItemRight" valign="bottom"><b>BlockGrowEvent</b> (int32_t bx, int32_t by, int32_t bz, int32_t nsx, int32_t nsy, int32_t nsz)</td></tr>
-<tr class="separator:ae167681631f642d36169e9005419908d inherit pub_methods_classcursestone_1_1event_1_1block_1_1BlockGrowEvent"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="inherit_header pub_methods_classcursestone_1_1event_1_1block_1_1BlockEvent"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classcursestone_1_1event_1_1block_1_1BlockEvent')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="classcursestone_1_1event_1_1block_1_1BlockEvent.html">cursestone::event::block::BlockEvent</a></td></tr>
 <tr class="memitem:a75f520481a46ae998ffa3dc3f7b8aeb4 inherit pub_methods_classcursestone_1_1event_1_1block_1_1BlockEvent"><td class="memItemLeft" align="right" valign="top"><a id="a75f520481a46ae998ffa3dc3f7b8aeb4"></a>
 &#160;</td><td class="memItemRight" valign="bottom"><b>BlockEvent</b> (int32_t bx, int32_t by, int32_t bz)</td></tr>
@@ -124,24 +117,20 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>setCancelled</b> (boo
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
 <tr class="memitem:adab0daa8eb8a62a6b050c3d5b9d08f7f"><td class="memItemLeft" align="right" valign="top"><a id="adab0daa8eb8a62a6b050c3d5b9d08f7f"></a>
-int32_t&#160;</td><td class="memItemRight" valign="bottom"><b>sourceX</b></td></tr>
+int32_t&#160;</td><td class="memItemRight" valign="bottom"><b>sourceX</b> = 0</td></tr>
 <tr class="separator:adab0daa8eb8a62a6b050c3d5b9d08f7f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab720b7c8d00ca0a5c89e8dcc8e3ae0a8"><td class="memItemLeft" align="right" valign="top"><a id="ab720b7c8d00ca0a5c89e8dcc8e3ae0a8"></a>
-int32_t&#160;</td><td class="memItemRight" valign="bottom"><b>sourceY</b></td></tr>
+int32_t&#160;</td><td class="memItemRight" valign="bottom"><b>sourceY</b> = 0</td></tr>
 <tr class="separator:ab720b7c8d00ca0a5c89e8dcc8e3ae0a8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a36b90479c00f9a59318c9c58ed9da4fc"><td class="memItemLeft" align="right" valign="top"><a id="a36b90479c00f9a59318c9c58ed9da4fc"></a>
-int32_t&#160;</td><td class="memItemRight" valign="bottom"><b>sourceZ</b></td></tr>
+int32_t&#160;</td><td class="memItemRight" valign="bottom"><b>sourceZ</b> = 0</td></tr>
 <tr class="separator:a36b90479c00f9a59318c9c58ed9da4fc"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="inherit_header pub_attribs_classcursestone_1_1event_1_1block_1_1BlockGrowEvent"><td colspan="2" onclick="javascript:toggleInherit('pub_attribs_classcursestone_1_1event_1_1block_1_1BlockGrowEvent')"><img src="closed.png" alt="-"/>&#160;Public Attributes inherited from <a class="el" href="classcursestone_1_1event_1_1block_1_1BlockGrowEvent.html">cursestone::event::block::BlockGrowEvent</a></td></tr>
-<tr class="memitem:a2d78ec559d502e4bdf5b83261a9b1288 inherit pub_attribs_classcursestone_1_1event_1_1block_1_1BlockGrowEvent"><td class="memItemLeft" align="right" valign="top"><a id="a2d78ec559d502e4bdf5b83261a9b1288"></a>
-int32_t&#160;</td><td class="memItemRight" valign="bottom"><b>newStateX</b></td></tr>
-<tr class="separator:a2d78ec559d502e4bdf5b83261a9b1288 inherit pub_attribs_classcursestone_1_1event_1_1block_1_1BlockGrowEvent"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ad8f1a7ac358b203940d61f8502de2ddf inherit pub_attribs_classcursestone_1_1event_1_1block_1_1BlockGrowEvent"><td class="memItemLeft" align="right" valign="top"><a id="ad8f1a7ac358b203940d61f8502de2ddf"></a>
-int32_t&#160;</td><td class="memItemRight" valign="bottom"><b>newStateY</b></td></tr>
-<tr class="separator:ad8f1a7ac358b203940d61f8502de2ddf inherit pub_attribs_classcursestone_1_1event_1_1block_1_1BlockGrowEvent"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a2c3eb971bcd5fe141b91e53fe03d9b44 inherit pub_attribs_classcursestone_1_1event_1_1block_1_1BlockGrowEvent"><td class="memItemLeft" align="right" valign="top"><a id="a2c3eb971bcd5fe141b91e53fe03d9b44"></a>
-int32_t&#160;</td><td class="memItemRight" valign="bottom"><b>newStateZ</b></td></tr>
-<tr class="separator:a2c3eb971bcd5fe141b91e53fe03d9b44 inherit pub_attribs_classcursestone_1_1event_1_1block_1_1BlockGrowEvent"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae360aaf83ed6e2986aaa6f5a8ff11d3d"><td class="memItemLeft" align="right" valign="top"><a id="ae360aaf83ed6e2986aaa6f5a8ff11d3d"></a>
+int32_t&#160;</td><td class="memItemRight" valign="bottom"><b>blockId</b> = 0</td></tr>
+<tr class="separator:ae360aaf83ed6e2986aaa6f5a8ff11d3d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aef09f3bc701991ce12ddd7c71d47676b"><td class="memItemLeft" align="right" valign="top"><a id="aef09f3bc701991ce12ddd7c71d47676b"></a>
+int32_t&#160;</td><td class="memItemRight" valign="bottom"><b>newMeta</b> = 0</td></tr>
+<tr class="separator:aef09f3bc701991ce12ddd7c71d47676b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="inherit_header pub_attribs_classcursestone_1_1event_1_1block_1_1BlockEvent"><td colspan="2" onclick="javascript:toggleInherit('pub_attribs_classcursestone_1_1event_1_1block_1_1BlockEvent')"><img src="closed.png" alt="-"/>&#160;Public Attributes inherited from <a class="el" href="classcursestone_1_1event_1_1block_1_1BlockEvent.html">cursestone::event::block::BlockEvent</a></td></tr>
 <tr class="memitem:a9240aa0897403c6f29c959c71ddeb826 inherit pub_attribs_classcursestone_1_1event_1_1block_1_1BlockEvent"><td class="memItemLeft" align="right" valign="top"><a id="a9240aa0897403c6f29c959c71ddeb826"></a>
 int32_t&#160;</td><td class="memItemRight" valign="bottom"><b>x</b></td></tr>

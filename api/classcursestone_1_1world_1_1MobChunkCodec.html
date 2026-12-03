@@ -26,8 +26,9 @@
  <tr style="height: 56px;">
   <td id="projectalign" style="padding-left: 0.5em;">
    <div id="projectname">CurseStone
+   &#160;<span id="projectnumber">1.0.4</span>
    </div>
-   <div id="projectbrief">Open source Minecraft: Pocket Edition 0.15.x server (protocol 84)</div>
+   <div id="projectbrief">Open source Minecraft: Pocket Edition server software</div>
   </td>
  </tr>
  </tbody>
@@ -89,25 +90,242 @@ $(document).ready(function(){initNavTree('classcursestone_1_1world_1_1MobChunkCo
 <div class="title">cursestone::world::MobChunkCodec Class Reference</div>  </div>
 </div><!--header-->
 <div class="contents">
+
+<p>The serialization seam between the world's entities and the chunk entity lists inside the region files (.mca).  
+ <a href="classcursestone_1_1world_1_1MobChunkCodec.html#details">More...</a></p>
+
+<p><code>#include &lt;<a class="el" href="MobChunkCodec_8h_source.html">MobChunkCodec.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
-<tr class="memitem:a0c9149940b96b034a68563794972cbfc"><td class="memItemLeft" align="right" valign="top"><a id="a0c9149940b96b034a68563794972cbfc"></a>
-static std::vector&lt; uint8_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>encodeBlob</b> (const <a class="el" href="structcursestone_1_1world_1_1PersistedMob.html">PersistedMob</a> &amp;mob)</td></tr>
+<tr class="memitem:a0c9149940b96b034a68563794972cbfc"><td class="memItemLeft" align="right" valign="top">static std::vector&lt; uint8_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcursestone_1_1world_1_1MobChunkCodec.html#a0c9149940b96b034a68563794972cbfc">encodeBlob</a> (const <a class="el" href="structcursestone_1_1world_1_1PersistedMob.html">PersistedMob</a> &amp;mob)</td></tr>
+<tr class="memdesc:a0c9149940b96b034a68563794972cbfc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Serializes one entity as a little-endian NBT compound blob.  <a href="classcursestone_1_1world_1_1MobChunkCodec.html#a0c9149940b96b034a68563794972cbfc">More...</a><br /></td></tr>
 <tr class="separator:a0c9149940b96b034a68563794972cbfc"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a85b710bd0c393899dda779aaf8d24a1f"><td class="memItemLeft" align="right" valign="top"><a id="a85b710bd0c393899dda779aaf8d24a1f"></a>
-static bool&#160;</td><td class="memItemRight" valign="bottom"><b>decodeBlob</b> (const uint8_t *data, size_t len, <a class="el" href="structcursestone_1_1world_1_1PersistedMob.html">PersistedMob</a> *out)</td></tr>
+<tr class="memitem:a85b710bd0c393899dda779aaf8d24a1f"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcursestone_1_1world_1_1MobChunkCodec.html#a85b710bd0c393899dda779aaf8d24a1f">decodeBlob</a> (const uint8_t *data, size_t len, <a class="el" href="structcursestone_1_1world_1_1PersistedMob.html">PersistedMob</a> *out)</td></tr>
+<tr class="memdesc:a85b710bd0c393899dda779aaf8d24a1f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parses one blob.  <a href="classcursestone_1_1world_1_1MobChunkCodec.html#a85b710bd0c393899dda779aaf8d24a1f">More...</a><br /></td></tr>
 <tr class="separator:a85b710bd0c393899dda779aaf8d24a1f"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a9677960fd7a8e5033c117e85bb6a483d"><td class="memItemLeft" align="right" valign="top"><a id="a9677960fd7a8e5033c117e85bb6a483d"></a>
-static bool&#160;</td><td class="memItemRight" valign="bottom"><b>writeChunkEntities</b> (<a class="el" href="structmcp__chunk.html">mcp_chunk_t</a> *chunk, const std::vector&lt; <a class="el" href="structcursestone_1_1world_1_1PersistedMob.html">PersistedMob</a> &gt; &amp;mobs)</td></tr>
+<tr class="memitem:a9677960fd7a8e5033c117e85bb6a483d"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcursestone_1_1world_1_1MobChunkCodec.html#a9677960fd7a8e5033c117e85bb6a483d">writeChunkEntities</a> (<a class="el" href="structmcp__chunk.html">mcp_chunk_t</a> *chunk, const std::vector&lt; <a class="el" href="structcursestone_1_1world_1_1PersistedMob.html">PersistedMob</a> &gt; &amp;mobs)</td></tr>
+<tr class="memdesc:a9677960fd7a8e5033c117e85bb6a483d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replaces the chunk's whole entity list with fresh blobs for <code>mobs</code>.  <a href="classcursestone_1_1world_1_1MobChunkCodec.html#a9677960fd7a8e5033c117e85bb6a483d">More...</a><br /></td></tr>
 <tr class="separator:a9677960fd7a8e5033c117e85bb6a483d"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:abf65c3081d7c5a651f4bd6afc247be3a"><td class="memItemLeft" align="right" valign="top"><a id="abf65c3081d7c5a651f4bd6afc247be3a"></a>
-static std::vector&lt; <a class="el" href="structcursestone_1_1world_1_1PersistedMob.html">PersistedMob</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>readChunkEntities</b> (const <a class="el" href="structmcp__chunk.html">mcp_chunk_t</a> *chunk)</td></tr>
+<tr class="memitem:abf65c3081d7c5a651f4bd6afc247be3a"><td class="memItemLeft" align="right" valign="top">static std::vector&lt; <a class="el" href="structcursestone_1_1world_1_1PersistedMob.html">PersistedMob</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcursestone_1_1world_1_1MobChunkCodec.html#abf65c3081d7c5a651f4bd6afc247be3a">readChunkEntities</a> (const <a class="el" href="structmcp__chunk.html">mcp_chunk_t</a> *chunk)</td></tr>
+<tr class="memdesc:abf65c3081d7c5a651f4bd6afc247be3a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads every parsable entity row back out of a chunk's entity list.  <a href="classcursestone_1_1world_1_1MobChunkCodec.html#abf65c3081d7c5a651f4bd6afc247be3a">More...</a><br /></td></tr>
 <tr class="separator:abf65c3081d7c5a651f4bd6afc247be3a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab75d0e5f0638db090e99648a9211760e"><td class="memItemLeft" align="right" valign="top"><a id="ab75d0e5f0638db090e99648a9211760e"></a>
-static std::vector&lt; <a class="el" href="structcursestone_1_1world_1_1PersistedMob.html">PersistedMob</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>loadLegacyMobsDat</b> (const std::string &amp;path)</td></tr>
+<tr class="memitem:ab75d0e5f0638db090e99648a9211760e"><td class="memItemLeft" align="right" valign="top">static std::vector&lt; <a class="el" href="structcursestone_1_1world_1_1PersistedMob.html">PersistedMob</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcursestone_1_1world_1_1MobChunkCodec.html#ab75d0e5f0638db090e99648a9211760e">loadLegacyMobsDat</a> (const std::string &amp;path)</td></tr>
+<tr class="memdesc:ab75d0e5f0638db090e99648a9211760e"><td class="mdescLeft">&#160;</td><td class="mdescRight">One-time importer for the legacy side file ("&lt;world dir&gt;/mobs.dat" of builds that persisted mobs outside the region files).  <a href="classcursestone_1_1world_1_1MobChunkCodec.html#ab75d0e5f0638db090e99648a9211760e">More...</a><br /></td></tr>
 <tr class="separator:ab75d0e5f0638db090e99648a9211760e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>The serialization seam between the world's entities and the chunk entity lists inside the region files (.mca). </p>
+<p>Entities are chunk state, exactly like blocks and tile entities: every chunk's Anvil NBT carries an "Entities" list and each entity rides it as one little-endian NBT compound blob (the same blob channel mcp_chunk_t round-trips through anvil_chunk_encode/decode). ONE row shape serves every persisted entity — vanilla mob records and plugin-built entity objects share the same struct, the same tags and the same codec paths; there is no entity-kind-specific storage route. See the blob layout comment at the top of this header.</p>
+<p>The runtime eid is deliberately NOT stored (ids are allocated fresh whenever the chunk loads), and knockback / death-window state is transient by design. Structural sanity (finite numbers, world bounds, sane health ceilings) is checked here; registry membership is re-validated by the <a class="el" href="classcursestone_1_1world_1_1World.html">World</a> on restore, so the format layer never drifts from the entity registry. </p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="a85b710bd0c393899dda779aaf8d24a1f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a85b710bd0c393899dda779aaf8d24a1f">&#9670;&nbsp;</a></span>decodeBlob()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool cursestone::world::MobChunkCodec::decodeBlob </td>
+          <td>(</td>
+          <td class="paramtype">const uint8_t *&#160;</td>
+          <td class="paramname"><em>data</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t&#160;</td>
+          <td class="paramname"><em>len</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structcursestone_1_1world_1_1PersistedMob.html">PersistedMob</a> *&#160;</td>
+          <td class="paramname"><em>out</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Parses one blob. </p>
+<p>Tolerant by contract: a corrupted row must never cost the chunk its other entities.</p>
+<p>Returns false for malformed, out-of-range or unresolvable rows (missing id/Pos, non-finite numbers, world bounds, dead health values, a name the registry does not answer on a row without a Kind tag); rotations are wrapped into the wire ranges so hand-edited data cannot push a weird yaw through the spawn packet. Object rows (rows carrying a Kind tag) may name themselves with a marker instead of a registry name and restore through the <a class="el" href="classcursestone_1_1world_1_1World.html">World</a>'s generic fallback.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">data</td><td>The blob bytes (never null when <code>len</code> &gt; 0). </td></tr>
+    <tr><td class="paramname">len</td><td>The blob byte count. </td></tr>
+    <tr><td class="paramname">out</td><td>Receives the decoded row on success; untouched on failure. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>True when <code>out</code> holds a valid row. </dd></dl>
+
+</div>
+</div>
+<a id="a0c9149940b96b034a68563794972cbfc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0c9149940b96b034a68563794972cbfc">&#9670;&nbsp;</a></span>encodeBlob()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; uint8_t &gt; cursestone::world::MobChunkCodec::encodeBlob </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structcursestone_1_1world_1_1PersistedMob.html">PersistedMob</a> &amp;&#160;</td>
+          <td class="paramname"><em>mob</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Serializes one entity as a little-endian NBT compound blob. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">mob</td><td>The row to serialize (vanilla or object fields per its row_kind). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The little-endian blob bytes; never empty. </dd></dl>
+
+</div>
+</div>
+<a id="ab75d0e5f0638db090e99648a9211760e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab75d0e5f0638db090e99648a9211760e">&#9670;&nbsp;</a></span>loadLegacyMobsDat()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; <a class="el" href="structcursestone_1_1world_1_1PersistedMob.html">PersistedMob</a> &gt; cursestone::world::MobChunkCodec::loadLegacyMobsDat </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>path</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>One-time importer for the legacy side file ("&lt;world dir&gt;/mobs.dat" of builds that persisted mobs outside the region files). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">path</td><td>The mobs.dat path (plain text rows; see parseLegacyMobLine in the .cpp for the field format). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Every well-formed row; a hand-corrupted line costs one mob instead of the migration. Empty when the file is absent.</dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Called once by the <a class="el" href="classcursestone_1_1world_1_1World.html">World</a> constructor; the file is retired after a successful import (the <a class="el" href="classcursestone_1_1world_1_1World.html">World</a> owns that flow). </dd></dl>
+
+</div>
+</div>
+<a id="abf65c3081d7c5a651f4bd6afc247be3a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abf65c3081d7c5a651f4bd6afc247be3a">&#9670;&nbsp;</a></span>readChunkEntities()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; <a class="el" href="structcursestone_1_1world_1_1PersistedMob.html">PersistedMob</a> &gt; cursestone::world::MobChunkCodec::readChunkEntities </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structmcp__chunk.html">mcp_chunk_t</a> *&#160;</td>
+          <td class="paramname"><em>chunk</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Reads every parsable entity row back out of a chunk's entity list. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">chunk</td><td>The chunk to read from. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The decoded rows, in slot order; malformed rows are skipped. </dd></dl>
+
+</div>
+</div>
+<a id="a9677960fd7a8e5033c117e85bb6a483d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9677960fd7a8e5033c117e85bb6a483d">&#9670;&nbsp;</a></span>writeChunkEntities()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool cursestone::world::MobChunkCodec::writeChunkEntities </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structmcp__chunk.html">mcp_chunk_t</a> *&#160;</td>
+          <td class="paramname"><em>chunk</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; <a class="el" href="structcursestone_1_1world_1_1PersistedMob.html">PersistedMob</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>mobs</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Replaces the chunk's whole entity list with fresh blobs for <code>mobs</code>. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">chunk</td><td>The owning chunk (its entity blob slots are replaced). </td></tr>
+    <tr><td class="paramname">mobs</td><td>The full roster for this chunk. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>True when the on-chunk bytes actually changed — the caller marks the chunk dirty only then, so an unchanged entity roster never triggers a pointless chunk rewrite. </dd></dl>
+
+</div>
+</div>
 <hr/>The documentation for this class was generated from the following files:<ul>
 <li>src/world/<a class="el" href="MobChunkCodec_8h_source.html">MobChunkCodec.h</a></li>
 <li>src/world/MobChunkCodec.cpp</li>

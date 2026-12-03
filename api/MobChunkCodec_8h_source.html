@@ -26,8 +26,9 @@
  <tr style="height: 56px;">
   <td id="projectalign" style="padding-left: 0.5em;">
    <div id="projectname">CurseStone
+   &#160;<span id="projectnumber">1.0.4</span>
    </div>
-   <div id="projectbrief">Open source Minecraft: Pocket Edition 0.15.x server (protocol 84)</div>
+   <div id="projectbrief">Open source Minecraft: Pocket Edition server software</div>
   </td>
  </tr>
  </tbody>
@@ -107,94 +108,117 @@ $(document).ready(function(){initNavTree('MobChunkCodec_8h_source.html',''); ini
 <div class="line"><a name="l00019"></a><span class="lineno">   19</span>&#160;<span class="comment"> * Repository: https://github.com/CurseStoneORG/CurseStone</span></div>
 <div class="line"><a name="l00020"></a><span class="lineno">   20</span>&#160;<span class="comment"> *</span></div>
 <div class="line"><a name="l00021"></a><span class="lineno">   21</span>&#160;<span class="comment"> */</span></div>
-<div class="line"><a name="l00022"></a><span class="lineno">   22</span>&#160;<span class="comment">// MobChunkCodec — the serialization seam between the world&#39;s mob records</span></div>
-<div class="line"><a name="l00023"></a><span class="lineno">   23</span>&#160;<span class="comment">// and the chunk entity lists inside the region files (.mca).</span></div>
+<div class="line"><a name="l00022"></a><span class="lineno">   22</span>&#160;<span class="comment">// MobChunkCodec — the serialization seam between the world&#39;s entities and</span></div>
+<div class="line"><a name="l00023"></a><span class="lineno">   23</span>&#160;<span class="comment">// the chunk entity lists inside the region files (.mca).</span></div>
 <div class="line"><a name="l00024"></a><span class="lineno">   24</span>&#160;<span class="comment">//</span></div>
-<div class="line"><a name="l00025"></a><span class="lineno">   25</span>&#160;<span class="comment">// Mobs are chunk state, exactly like blocks and tile entities: every</span></div>
-<div class="line"><a name="l00026"></a><span class="lineno">   26</span>&#160;<span class="comment">// chunk&#39;s Anvil NBT carries an &quot;Entities&quot; list and each mob rides it as</span></div>
+<div class="line"><a name="l00025"></a><span class="lineno">   25</span>&#160;<span class="comment">// Entities are chunk state, exactly like blocks and tile entities: every</span></div>
+<div class="line"><a name="l00026"></a><span class="lineno">   26</span>&#160;<span class="comment">// chunk&#39;s Anvil NBT carries an &quot;Entities&quot; list and each entity rides it as</span></div>
 <div class="line"><a name="l00027"></a><span class="lineno">   27</span>&#160;<span class="comment">// one little-endian NBT compound blob (the same blob channel</span></div>
 <div class="line"><a name="l00028"></a><span class="lineno">   28</span>&#160;<span class="comment">// mcp_chunk_t already round-trips through anvil_chunk_encode/decode).</span></div>
 <div class="line"><a name="l00029"></a><span class="lineno">   29</span>&#160;<span class="comment">// The World rebuilds a chunk&#39;s list from its live records whenever the</span></div>
-<div class="line"><a name="l00030"></a><span class="lineno">   30</span>&#160;<span class="comment">// mobs of that chunk changed, and re-creates records from the list when</span></div>
-<div class="line"><a name="l00031"></a><span class="lineno">   31</span>&#160;<span class="comment">// the chunk (re)enters the level — so a mob lives and dies with its</span></div>
-<div class="line"><a name="l00032"></a><span class="lineno">   32</span>&#160;<span class="comment">// chunk and there is no side file left to drift out of sync.</span></div>
+<div class="line"><a name="l00030"></a><span class="lineno">   30</span>&#160;<span class="comment">// entities of that chunk changed, and re-creates records from the list</span></div>
+<div class="line"><a name="l00031"></a><span class="lineno">   31</span>&#160;<span class="comment">// when the chunk (re)enters the level — so an entity lives and dies with</span></div>
+<div class="line"><a name="l00032"></a><span class="lineno">   32</span>&#160;<span class="comment">// its chunk and there is no side file left to drift out of sync.</span></div>
 <div class="line"><a name="l00033"></a><span class="lineno">   33</span>&#160;<span class="comment">//</span></div>
-<div class="line"><a name="l00034"></a><span class="lineno">   34</span>&#160;<span class="comment">// Blob layout (one per mob, little-endian like every chunk-embedded</span></div>
-<div class="line"><a name="l00035"></a><span class="lineno">   35</span>&#160;<span class="comment">// blob; the region writer re-serializes big-endian):</span></div>
-<div class="line"><a name="l00036"></a><span class="lineno">   36</span>&#160;<span class="comment">//</span></div>
-<div class="line"><a name="l00037"></a><span class="lineno">   37</span>&#160;<span class="comment">//   CompoundTag {</span></div>
-<div class="line"><a name="l00038"></a><span class="lineno">   38</span>&#160;<span class="comment">//     &quot;id&quot;       : String  — registry name (&quot;sheep&quot;, &quot;zombie_pigman&quot;)</span></div>
-<div class="line"><a name="l00039"></a><span class="lineno">   39</span>&#160;<span class="comment">//     &quot;Pos&quot;      : List&lt;FLOAT&gt;[3] — feet position</span></div>
-<div class="line"><a name="l00040"></a><span class="lineno">   40</span>&#160;<span class="comment">//     &quot;Rotation&quot; : List&lt;FLOAT&gt;[2] — yaw, pitch</span></div>
-<div class="line"><a name="l00041"></a><span class="lineno">   41</span>&#160;<span class="comment">//     &quot;Health&quot;   : FLOAT</span></div>
-<div class="line"><a name="l00042"></a><span class="lineno">   42</span>&#160;<span class="comment">//     &quot;MaxHealth&quot;: FLOAT</span></div>
-<div class="line"><a name="l00043"></a><span class="lineno">   43</span>&#160;<span class="comment">//   }</span></div>
-<div class="line"><a name="l00044"></a><span class="lineno">   44</span>&#160;<span class="comment">//</span></div>
-<div class="line"><a name="l00045"></a><span class="lineno">   45</span>&#160;<span class="comment">// The runtime eid is deliberately NOT stored (ids are allocated fresh</span></div>
-<div class="line"><a name="l00046"></a><span class="lineno">   46</span>&#160;<span class="comment">// whenever the chunk loads), and knockback / death-window state is</span></div>
-<div class="line"><a name="l00047"></a><span class="lineno">   47</span>&#160;<span class="comment">// transient by design. Structural sanity (finite numbers, world bounds,</span></div>
-<div class="line"><a name="l00048"></a><span class="lineno">   48</span>&#160;<span class="comment">// sane health ceilings) is checked here; registry membership is</span></div>
-<div class="line"><a name="l00049"></a><span class="lineno">   49</span>&#160;<span class="comment">// re-validated by the World on restore, so the format layer never</span></div>
-<div class="line"><a name="l00050"></a><span class="lineno">   50</span>&#160;<span class="comment">// drifts from the entity registry.</span></div>
-<div class="line"><a name="l00051"></a><span class="lineno">   51</span>&#160;<span class="preprocessor">#pragma once</span></div>
-<div class="line"><a name="l00052"></a><span class="lineno">   52</span>&#160;<span class="preprocessor">#include &lt;cstdint&gt;</span></div>
-<div class="line"><a name="l00053"></a><span class="lineno">   53</span>&#160;<span class="preprocessor">#include &lt;string&gt;</span></div>
-<div class="line"><a name="l00054"></a><span class="lineno">   54</span>&#160;<span class="preprocessor">#include &lt;vector&gt;</span></div>
-<div class="line"><a name="l00055"></a><span class="lineno">   55</span>&#160; </div>
-<div class="line"><a name="l00056"></a><span class="lineno">   56</span>&#160;<span class="preprocessor">#include &quot;world/format/Chunk.h&quot;</span> <span class="comment">// mcp_chunk_t (chunk entity blob channel)</span></div>
-<div class="line"><a name="l00057"></a><span class="lineno">   57</span>&#160; </div>
-<div class="line"><a name="l00058"></a><span class="lineno">   58</span>&#160;<span class="keyword">namespace </span>cursestone::world {</div>
-<div class="line"><a name="l00059"></a><span class="lineno">   59</span>&#160; </div>
-<div class="line"><a name="l00060"></a><span class="lineno">   60</span>&#160;<span class="comment">// One persisted mob: the subset of world::MobEntity that survives a</span></div>
-<div class="line"><a name="l00061"></a><span class="lineno">   61</span>&#160;<span class="comment">// chunk unload or a restart. Plain struct on purpose — it is copied out</span></div>
-<div class="line"><a name="l00062"></a><span class="lineno">   62</span>&#160;<span class="comment">// of the world&#39;s mob map under the mob lock and dropped right after the</span></div>
-<div class="line"><a name="l00063"></a><span class="lineno">   63</span>&#160;<span class="comment">// write.</span></div>
-<div class="line"><a name="l00064"></a><span class="lineno"><a class="line" href="structcursestone_1_1world_1_1PersistedMob.html">   64</a></span>&#160;<span class="keyword">struct </span><a class="code" href="structcursestone_1_1world_1_1PersistedMob.html">PersistedMob</a> {</div>
-<div class="line"><a name="l00065"></a><span class="lineno">   65</span>&#160;    int32_t type = 0; <span class="comment">// Protocol-84 network id (entity::EntityTypes).</span></div>
-<div class="line"><a name="l00066"></a><span class="lineno">   66</span>&#160;    <span class="keywordtype">double</span> x = 0.0, y = 0.0, z = 0.0; <span class="comment">// Feet position.</span></div>
-<div class="line"><a name="l00067"></a><span class="lineno">   67</span>&#160;    <span class="keywordtype">float</span> yaw = 0.0f, pitch = 0.0f;</div>
-<div class="line"><a name="l00068"></a><span class="lineno">   68</span>&#160;    <span class="comment">// Head facing, persisted as the optional &quot;HeadYaw&quot; float tag. Rows</span></div>
-<div class="line"><a name="l00069"></a><span class="lineno">   69</span>&#160;    <span class="comment">// saved before the head-sync work (and the legacy mobs.dat lines)</span></div>
-<div class="line"><a name="l00070"></a><span class="lineno">   70</span>&#160;    <span class="comment">// decode with head yaw equal to body yaw — the rotation those rows</span></div>
-<div class="line"><a name="l00071"></a><span class="lineno">   71</span>&#160;    <span class="comment">// carried.</span></div>
-<div class="line"><a name="l00072"></a><span class="lineno">   72</span>&#160;    <span class="keywordtype">float</span> head_yaw = 0.0f;</div>
-<div class="line"><a name="l00073"></a><span class="lineno">   73</span>&#160;    <span class="keywordtype">float</span> health = 0.0f;</div>
-<div class="line"><a name="l00074"></a><span class="lineno">   74</span>&#160;    <span class="keywordtype">float</span> max_health = 0.0f;</div>
-<div class="line"><a name="l00075"></a><span class="lineno">   75</span>&#160;};</div>
-<div class="line"><a name="l00076"></a><span class="lineno">   76</span>&#160; </div>
-<div class="line"><a name="l00077"></a><span class="lineno"><a class="line" href="classcursestone_1_1world_1_1MobChunkCodec.html">   77</a></span>&#160;<span class="keyword">class </span><a class="code" href="classcursestone_1_1world_1_1MobChunkCodec.html">MobChunkCodec</a> {</div>
-<div class="line"><a name="l00078"></a><span class="lineno">   78</span>&#160;  <span class="keyword">public</span>:</div>
-<div class="line"><a name="l00079"></a><span class="lineno">   79</span>&#160;    <span class="comment">// Serializes one mob as a little-endian NBT compound blob.</span></div>
-<div class="line"><a name="l00080"></a><span class="lineno">   80</span>&#160;    <span class="keyword">static</span> std::vector&lt;uint8_t&gt; encodeBlob(<span class="keyword">const</span> <a class="code" href="structcursestone_1_1world_1_1PersistedMob.html">PersistedMob</a>&amp; mob);</div>
-<div class="line"><a name="l00081"></a><span class="lineno">   81</span>&#160; </div>
-<div class="line"><a name="l00082"></a><span class="lineno">   82</span>&#160;    <span class="comment">// Parses one blob. Tolerant by contract: a corrupted row must never</span></div>
-<div class="line"><a name="l00083"></a><span class="lineno">   83</span>&#160;    <span class="comment">// cost the chunk its other mobs. Returns false for malformed or</span></div>
-<div class="line"><a name="l00084"></a><span class="lineno">   84</span>&#160;    <span class="comment">// out-of-range rows (missing id/Pos, non-finite numbers, world</span></div>
-<div class="line"><a name="l00085"></a><span class="lineno">   85</span>&#160;    <span class="comment">// bounds, dead health values); rotations are wrapped into the wire</span></div>
-<div class="line"><a name="l00086"></a><span class="lineno">   86</span>&#160;    <span class="comment">// ranges so hand-edited data cannot push a weird yaw through the</span></div>
-<div class="line"><a name="l00087"></a><span class="lineno">   87</span>&#160;    <span class="comment">// spawn packet.</span></div>
-<div class="line"><a name="l00088"></a><span class="lineno">   88</span>&#160;    <span class="keyword">static</span> <span class="keywordtype">bool</span> decodeBlob(<span class="keyword">const</span> uint8_t* data, <span class="keywordtype">size_t</span> len, <a class="code" href="structcursestone_1_1world_1_1PersistedMob.html">PersistedMob</a>* out);</div>
-<div class="line"><a name="l00089"></a><span class="lineno">   89</span>&#160; </div>
-<div class="line"><a name="l00090"></a><span class="lineno">   90</span>&#160;    <span class="comment">// Replaces the chunk&#39;s whole entity list with fresh blobs for</span></div>
-<div class="line"><a name="l00091"></a><span class="lineno">   91</span>&#160;    <span class="comment">// `mobs`. Returns true when the on-chunk bytes actually changed —</span></div>
-<div class="line"><a name="l00092"></a><span class="lineno">   92</span>&#160;    <span class="comment">// the caller marks the chunk dirty only then, so an unchanged mob</span></div>
-<div class="line"><a name="l00093"></a><span class="lineno">   93</span>&#160;    <span class="comment">// roster never triggers a pointless chunk rewrite.</span></div>
-<div class="line"><a name="l00094"></a><span class="lineno">   94</span>&#160;    <span class="keyword">static</span> <span class="keywordtype">bool</span> writeChunkEntities(<a class="code" href="structmcp__chunk.html">mcp_chunk_t</a>* chunk,</div>
-<div class="line"><a name="l00095"></a><span class="lineno">   95</span>&#160;                                   <span class="keyword">const</span> std::vector&lt;PersistedMob&gt;&amp; mobs);</div>
-<div class="line"><a name="l00096"></a><span class="lineno">   96</span>&#160; </div>
-<div class="line"><a name="l00097"></a><span class="lineno">   97</span>&#160;    <span class="comment">// Reads every parsable mob row back out of a chunk&#39;s entity list.</span></div>
-<div class="line"><a name="l00098"></a><span class="lineno">   98</span>&#160;    <span class="keyword">static</span> std::vector&lt;PersistedMob&gt; readChunkEntities(<span class="keyword">const</span> <a class="code" href="structmcp__chunk.html">mcp_chunk_t</a>* chunk);</div>
-<div class="line"><a name="l00099"></a><span class="lineno">   99</span>&#160; </div>
-<div class="line"><a name="l00100"></a><span class="lineno">  100</span>&#160;    <span class="comment">// One-time importer for the legacy side file (&quot;&lt;world</span></div>
-<div class="line"><a name="l00101"></a><span class="lineno">  101</span>&#160;    <span class="comment">// dir&gt;/mobs.dat&quot; of builds that persisted mobs outside the region</span></div>
-<div class="line"><a name="l00102"></a><span class="lineno">  102</span>&#160;    <span class="comment">// files): same tolerant row-by-row contract the old reader had, so</span></div>
-<div class="line"><a name="l00103"></a><span class="lineno">  103</span>&#160;    <span class="comment">// a hand-corrupted line costs one mob instead of the migration.</span></div>
-<div class="line"><a name="l00104"></a><span class="lineno">  104</span>&#160;    <span class="keyword">static</span> std::vector&lt;PersistedMob&gt; loadLegacyMobsDat(<span class="keyword">const</span> std::string&amp; path);</div>
-<div class="line"><a name="l00105"></a><span class="lineno">  105</span>&#160;};</div>
-<div class="line"><a name="l00106"></a><span class="lineno">  106</span>&#160; </div>
-<div class="line"><a name="l00107"></a><span class="lineno">  107</span>&#160;} <span class="comment">// namespace cursestone::world</span></div>
-<div class="ttc" id="aclasscursestone_1_1world_1_1MobChunkCodec_html"><div class="ttname"><a href="classcursestone_1_1world_1_1MobChunkCodec.html">cursestone::world::MobChunkCodec</a></div><div class="ttdef"><b>Definition:</b> MobChunkCodec.h:77</div></div>
-<div class="ttc" id="astructcursestone_1_1world_1_1PersistedMob_html"><div class="ttname"><a href="structcursestone_1_1world_1_1PersistedMob.html">cursestone::world::PersistedMob</a></div><div class="ttdef"><b>Definition:</b> MobChunkCodec.h:64</div></div>
+<div class="line"><a name="l00034"></a><span class="lineno">   34</span>&#160;<span class="comment">// ONE row shape serves every persisted entity: vanilla mob records and</span></div>
+<div class="line"><a name="l00035"></a><span class="lineno">   35</span>&#160;<span class="comment">// plugin-built entity objects share the same struct, the same tags and</span></div>
+<div class="line"><a name="l00036"></a><span class="lineno">   36</span>&#160;<span class="comment">// the same codec paths. There is no entity-kind-specific storage route.</span></div>
+<div class="line"><a name="l00037"></a><span class="lineno">   37</span>&#160;<span class="comment">//</span></div>
+<div class="line"><a name="l00038"></a><span class="lineno">   38</span>&#160;<span class="comment">// Blob layout (one per entity, little-endian like every chunk-embedded</span></div>
+<div class="line"><a name="l00039"></a><span class="lineno">   39</span>&#160;<span class="comment">// blob; the region writer re-serializes big-endian):</span></div>
+<div class="line"><a name="l00040"></a><span class="lineno">   40</span>&#160;<span class="comment">//</span></div>
+<div class="line"><a name="l00041"></a><span class="lineno">   41</span>&#160;<span class="comment">//   CompoundTag {</span></div>
+<div class="line"><a name="l00042"></a><span class="lineno">   42</span>&#160;<span class="comment">//     &quot;id&quot;       : String  — registry name (&quot;sheep&quot;, &quot;zombie_pigman&quot;)</span></div>
+<div class="line"><a name="l00043"></a><span class="lineno">   43</span>&#160;<span class="comment">//                            or an object-row marker (see &quot;Kind&quot; below)</span></div>
+<div class="line"><a name="l00044"></a><span class="lineno">   44</span>&#160;<span class="comment">//     &quot;Pos&quot;      : List&lt;FLOAT&gt;[3] — feet position</span></div>
+<div class="line"><a name="l00045"></a><span class="lineno">   45</span>&#160;<span class="comment">//     &quot;Rotation&quot; : List&lt;FLOAT&gt;[2] — yaw, pitch</span></div>
+<div class="line"><a name="l00046"></a><span class="lineno">   46</span>&#160;<span class="comment">//     &quot;Health&quot;   : FLOAT</span></div>
+<div class="line"><a name="l00047"></a><span class="lineno">   47</span>&#160;<span class="comment">//     &quot;MaxHealth&quot;: FLOAT</span></div>
+<div class="line"><a name="l00048"></a><span class="lineno">   48</span>&#160;<span class="comment">//     -- HeadYaw, optional: rows saved before the head-sync work carry no</span></div>
+<div class="line"><a name="l00049"></a><span class="lineno">   49</span>&#160;<span class="comment">//     &quot;HeadYaw&quot;  : FLOAT      tag and decode with head yaw = body yaw.</span></div>
+<div class="line"><a name="l00050"></a><span class="lineno">   50</span>&#160;<span class="comment">//     -- The tags below ride ONLY plugin entity-object rows (rows whose</span></div>
+<div class="line"><a name="l00051"></a><span class="lineno">   51</span>&#160;<span class="comment">//        body is a live entity::Entity object; a vanilla row never</span></div>
+<div class="line"><a name="l00052"></a><span class="lineno">   52</span>&#160;<span class="comment">//        carries them, so vanilla output stays byte-identical):</span></div>
+<div class="line"><a name="l00053"></a><span class="lineno">   53</span>&#160;<span class="comment">//     &quot;Kind&quot;     : Byte    — the wire kind of the object&#39;s record plus</span></div>
+<div class="line"><a name="l00054"></a><span class="lineno">   54</span>&#160;<span class="comment">//                            one (0 is the vanilla sentinel): 1 = a</span></div>
+<div class="line"><a name="l00055"></a><span class="lineno">   55</span>&#160;<span class="comment">//                            Mob-kind object, 2 = a HumanNpc-kind body,</span></div>
+<div class="line"><a name="l00056"></a><span class="lineno">   56</span>&#160;<span class="comment">//                            3 = an Item-kind object.</span></div>
+<div class="line"><a name="l00057"></a><span class="lineno">   57</span>&#160;<span class="comment">//     &quot;Nametag&quot;  : String  — the object&#39;s wire nametag (absent when empty)</span></div>
+<div class="line"><a name="l00058"></a><span class="lineno">   58</span>&#160;<span class="comment">//     &quot;SkinId&quot;   : String  — custom skin id (absent when empty)</span></div>
+<div class="line"><a name="l00059"></a><span class="lineno">   59</span>&#160;<span class="comment">//     &quot;SkinData&quot; : BYTE_ARRAY — the exact RGBA bytes of the custom skin</span></div>
+<div class="line"><a name="l00060"></a><span class="lineno">   60</span>&#160;<span class="comment">//                            (absent when empty). A byte array on purpose:</span></div>
+<div class="line"><a name="l00061"></a><span class="lineno">   61</span>&#160;<span class="comment">//                            skin data is binary and regularly contains</span></div>
+<div class="line"><a name="l00062"></a><span class="lineno">   62</span>&#160;<span class="comment">//                            0x00 bytes, which a TAG_String read through</span></div>
+<div class="line"><a name="l00063"></a><span class="lineno">   63</span>&#160;<span class="comment">//                            the C-string helpers truncates. Worlds saved</span></div>
+<div class="line"><a name="l00064"></a><span class="lineno">   64</span>&#160;<span class="comment">//                            by builds that stored TAG_String skin data</span></div>
+<div class="line"><a name="l00065"></a><span class="lineno">   65</span>&#160;<span class="comment">//                            still decode through the string fallback,</span></div>
+<div class="line"><a name="l00066"></a><span class="lineno">   66</span>&#160;<span class="comment">//                            and a blob whose byte count is no longer a</span></div>
+<div class="line"><a name="l00067"></a><span class="lineno">   67</span>&#160;<span class="comment">//                            wire-safe size re-resolves to the default</span></div>
+<div class="line"><a name="l00068"></a><span class="lineno">   68</span>&#160;<span class="comment">//                            skin at restore.</span></div>
+<div class="line"><a name="l00069"></a><span class="lineno">   69</span>&#160;<span class="comment">//     &quot;NoAI&quot;     : Byte</span></div>
+<div class="line"><a name="l00070"></a><span class="lineno">   70</span>&#160;<span class="comment">//   }</span></div>
+<div class="line"><a name="l00071"></a><span class="lineno">   71</span>&#160;<span class="comment">//</span></div>
+<div class="line"><a name="l00072"></a><span class="lineno">   72</span>&#160;<span class="comment">// The runtime eid is deliberately NOT stored (ids are allocated fresh</span></div>
+<div class="line"><a name="l00073"></a><span class="lineno">   73</span>&#160;<span class="comment">// whenever the chunk loads), and knockback / death-window state is</span></div>
+<div class="line"><a name="l00074"></a><span class="lineno">   74</span>&#160;<span class="comment">// transient by design. Structural sanity (finite numbers, world bounds,</span></div>
+<div class="line"><a name="l00075"></a><span class="lineno">   75</span>&#160;<span class="comment">// sane health ceilings) is checked here; registry membership is</span></div>
+<div class="line"><a name="l00076"></a><span class="lineno">   76</span>&#160;<span class="comment">// re-validated by the World on restore, so the format layer never</span></div>
+<div class="line"><a name="l00077"></a><span class="lineno">   77</span>&#160;<span class="comment">// drifts from the entity registry.</span></div>
+<div class="line"><a name="l00078"></a><span class="lineno">   78</span>&#160;<span class="preprocessor">#pragma once</span></div>
+<div class="line"><a name="l00079"></a><span class="lineno">   79</span>&#160;<span class="preprocessor">#include &quot;cursestone/CsExport.h&quot;</span></div>
+<div class="line"><a name="l00080"></a><span class="lineno">   80</span>&#160;<span class="preprocessor">#include &lt;cstdint&gt;</span></div>
+<div class="line"><a name="l00081"></a><span class="lineno">   81</span>&#160;<span class="preprocessor">#include &lt;string&gt;</span></div>
+<div class="line"><a name="l00082"></a><span class="lineno">   82</span>&#160;<span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"><a name="l00083"></a><span class="lineno">   83</span>&#160; </div>
+<div class="line"><a name="l00084"></a><span class="lineno">   84</span>&#160;<span class="preprocessor">#include &quot;world/format/Chunk.h&quot;</span> <span class="comment">// mcp_chunk_t (chunk entity blob channel)</span></div>
+<div class="line"><a name="l00085"></a><span class="lineno">   85</span>&#160; </div>
+<div class="line"><a name="l00086"></a><span class="lineno">   86</span>&#160;<span class="keyword">namespace </span>cursestone::world {</div>
+<div class="line"><a name="l00087"></a><span class="lineno">   87</span>&#160; </div>
+<div class="line"><a name="l00097"></a><span class="lineno">   97</span>&#160;<span class="keyword">inline</span> constexpr uint8_t kPersistedRowVanilla = 0;    </div>
+<div class="line"><a name="l00098"></a><span class="lineno">   98</span>&#160;<span class="keyword">inline</span> constexpr uint8_t kPersistedRowMobObject = 1;  </div>
+<div class="line"><a name="l00099"></a><span class="lineno">   99</span>&#160;<span class="keyword">inline</span> constexpr uint8_t kPersistedRowHumanBody = 2;  </div>
+<div class="line"><a name="l00100"></a><span class="lineno">  100</span>&#160;<span class="keyword">inline</span> constexpr uint8_t kPersistedRowItemObject = 3; </div>
+<div class="line"><a name="l00101"></a><span class="lineno">  101</span>&#160; </div>
+<div class="line"><a name="l00112"></a><span class="lineno"><a class="line" href="structcursestone_1_1world_1_1PersistedMob.html">  112</a></span>&#160;<span class="keyword">struct </span>CS_API <a class="code" href="structcursestone_1_1world_1_1PersistedMob.html">PersistedMob</a> {</div>
+<div class="line"><a name="l00113"></a><span class="lineno"><a class="line" href="structcursestone_1_1world_1_1PersistedMob.html#a5143b711d27b25d63620ce8d2cb07168">  113</a></span>&#160;    int32_t type = 0; </div>
+<div class="line"><a name="l00115"></a><span class="lineno"><a class="line" href="structcursestone_1_1world_1_1PersistedMob.html#a7c6dd334fa7058a26ad3b1dc59314ce2">  115</a></span>&#160;    <span class="keywordtype">double</span> x = 0.0;</div>
+<div class="line"><a name="l00116"></a><span class="lineno">  116</span>&#160;    <span class="keywordtype">double</span> y = 0.0;</div>
+<div class="line"><a name="l00117"></a><span class="lineno">  117</span>&#160;    <span class="keywordtype">double</span> z = 0.0;</div>
+<div class="line"><a name="l00119"></a><span class="lineno"><a class="line" href="structcursestone_1_1world_1_1PersistedMob.html#a056cbd0b6a756480ac2846fe86c766ea">  119</a></span>&#160;    <span class="keywordtype">float</span> yaw = 0.0f;</div>
+<div class="line"><a name="l00120"></a><span class="lineno">  120</span>&#160;    <span class="keywordtype">float</span> pitch = 0.0f;</div>
+<div class="line"><a name="l00127"></a><span class="lineno"><a class="line" href="structcursestone_1_1world_1_1PersistedMob.html#aeb0e053f1c4d314471d10e4ba0352476">  127</a></span>&#160;    <span class="keywordtype">float</span> head_yaw = 0.0f;</div>
+<div class="line"><a name="l00128"></a><span class="lineno"><a class="line" href="structcursestone_1_1world_1_1PersistedMob.html#a86b3cf5e8b5f31c8eb025d029bbe55c4">  128</a></span>&#160;    <span class="keywordtype">float</span> health = 0.0f;     </div>
+<div class="line"><a name="l00129"></a><span class="lineno"><a class="line" href="structcursestone_1_1world_1_1PersistedMob.html#a059cae092f07207a885ef98f84bdbd5c">  129</a></span>&#160;    <span class="keywordtype">float</span> max_health = 0.0f; </div>
+<div class="line"><a name="l00130"></a><span class="lineno">  130</span>&#160; </div>
+<div class="line"><a name="l00131"></a><span class="lineno">  131</span>&#160;    <span class="comment">// ---- Plugin entity-object fields (defaults keep vanilla rows</span></div>
+<div class="line"><a name="l00132"></a><span class="lineno">  132</span>&#160;    <span class="comment">// byte-identical; see the Kind tag in the layout comment) ----</span></div>
+<div class="line"><a name="l00135"></a><span class="lineno"><a class="line" href="structcursestone_1_1world_1_1PersistedMob.html#a64469d65ddf79896dcfb514c7844710f">  135</a></span>&#160;<span class="comment"></span>    uint8_t row_kind = 0;</div>
+<div class="line"><a name="l00136"></a><span class="lineno"><a class="line" href="structcursestone_1_1world_1_1PersistedMob.html#abc36a44969b922f68188f461768e405b">  136</a></span>&#160;    std::string <a class="code" href="structcursestone_1_1world_1_1PersistedMob.html#abc36a44969b922f68188f461768e405b">name_tag</a>;  </div>
+<div class="line"><a name="l00137"></a><span class="lineno"><a class="line" href="structcursestone_1_1world_1_1PersistedMob.html#aca603b075d917cf78eaba6586f2e8ca2">  137</a></span>&#160;    std::string <a class="code" href="structcursestone_1_1world_1_1PersistedMob.html#aca603b075d917cf78eaba6586f2e8ca2">skin_id</a>;   </div>
+<div class="line"><a name="l00142"></a><span class="lineno"><a class="line" href="structcursestone_1_1world_1_1PersistedMob.html#af206f6e8db0c9881d7ffa8c7e850a68f">  142</a></span>&#160;    std::string <a class="code" href="structcursestone_1_1world_1_1PersistedMob.html#af206f6e8db0c9881d7ffa8c7e850a68f">skin_data</a>;</div>
+<div class="line"><a name="l00143"></a><span class="lineno"><a class="line" href="structcursestone_1_1world_1_1PersistedMob.html#a5b76066c953a9f07572aed0da9cb6f9d">  143</a></span>&#160;    <span class="keywordtype">bool</span> no_ai = <span class="keyword">false</span>;    </div>
+<div class="line"><a name="l00144"></a><span class="lineno">  144</span>&#160;};</div>
+<div class="line"><a name="l00145"></a><span class="lineno">  145</span>&#160; </div>
+<div class="line"><a name="l00166"></a><span class="lineno"><a class="line" href="classcursestone_1_1world_1_1MobChunkCodec.html">  166</a></span>&#160;<span class="keyword">class </span>CS_API <a class="code" href="classcursestone_1_1world_1_1MobChunkCodec.html">MobChunkCodec</a> {</div>
+<div class="line"><a name="l00167"></a><span class="lineno">  167</span>&#160;  <span class="keyword">public</span>:</div>
+<div class="line"><a name="l00175"></a><span class="lineno">  175</span>&#160;    <span class="keyword">static</span> std::vector&lt;uint8_t&gt; encodeBlob(<span class="keyword">const</span> <a class="code" href="structcursestone_1_1world_1_1PersistedMob.html">PersistedMob</a>&amp; mob);</div>
+<div class="line"><a name="l00176"></a><span class="lineno">  176</span>&#160; </div>
+<div class="line"><a name="l00195"></a><span class="lineno">  195</span>&#160;    <span class="keyword">static</span> <span class="keywordtype">bool</span> decodeBlob(<span class="keyword">const</span> uint8_t* data, <span class="keywordtype">size_t</span> len, <a class="code" href="structcursestone_1_1world_1_1PersistedMob.html">PersistedMob</a>* out);</div>
+<div class="line"><a name="l00196"></a><span class="lineno">  196</span>&#160; </div>
+<div class="line"><a name="l00207"></a><span class="lineno">  207</span>&#160;    <span class="keyword">static</span> <span class="keywordtype">bool</span> writeChunkEntities(<a class="code" href="structmcp__chunk.html">mcp_chunk_t</a>* chunk,</div>
+<div class="line"><a name="l00208"></a><span class="lineno">  208</span>&#160;                                   <span class="keyword">const</span> std::vector&lt;PersistedMob&gt;&amp; mobs);</div>
+<div class="line"><a name="l00209"></a><span class="lineno">  209</span>&#160; </div>
+<div class="line"><a name="l00217"></a><span class="lineno">  217</span>&#160;    <span class="keyword">static</span> std::vector&lt;PersistedMob&gt; readChunkEntities(<span class="keyword">const</span> <a class="code" href="structmcp__chunk.html">mcp_chunk_t</a>* chunk);</div>
+<div class="line"><a name="l00218"></a><span class="lineno">  218</span>&#160; </div>
+<div class="line"><a name="l00232"></a><span class="lineno">  232</span>&#160;    <span class="keyword">static</span> std::vector&lt;PersistedMob&gt; loadLegacyMobsDat(<span class="keyword">const</span> std::string&amp; path);</div>
+<div class="line"><a name="l00233"></a><span class="lineno">  233</span>&#160;};</div>
+<div class="line"><a name="l00234"></a><span class="lineno">  234</span>&#160; </div>
+<div class="line"><a name="l00235"></a><span class="lineno">  235</span>&#160;} <span class="comment">// namespace cursestone::world</span></div>
+<div class="ttc" id="aclasscursestone_1_1world_1_1MobChunkCodec_html"><div class="ttname"><a href="classcursestone_1_1world_1_1MobChunkCodec.html">cursestone::world::MobChunkCodec</a></div><div class="ttdoc">The serialization seam between the world's entities and the chunk entity lists inside the region file...</div><div class="ttdef"><b>Definition:</b> MobChunkCodec.h:166</div></div>
+<div class="ttc" id="astructcursestone_1_1world_1_1PersistedMob_html"><div class="ttname"><a href="structcursestone_1_1world_1_1PersistedMob.html">cursestone::world::PersistedMob</a></div><div class="ttdoc">One persisted entity: the subset of a world record (and, for plugin entity objects,...</div><div class="ttdef"><b>Definition:</b> MobChunkCodec.h:112</div></div>
+<div class="ttc" id="astructcursestone_1_1world_1_1PersistedMob_html_abc36a44969b922f68188f461768e405b"><div class="ttname"><a href="structcursestone_1_1world_1_1PersistedMob.html#abc36a44969b922f68188f461768e405b">cursestone::world::PersistedMob::name_tag</a></div><div class="ttdeci">std::string name_tag</div><div class="ttdoc">The object's wire nametag (&quot;&quot; = none).</div><div class="ttdef"><b>Definition:</b> MobChunkCodec.h:136</div></div>
+<div class="ttc" id="astructcursestone_1_1world_1_1PersistedMob_html_aca603b075d917cf78eaba6586f2e8ca2"><div class="ttname"><a href="structcursestone_1_1world_1_1PersistedMob.html#aca603b075d917cf78eaba6586f2e8ca2">cursestone::world::PersistedMob::skin_id</a></div><div class="ttdeci">std::string skin_id</div><div class="ttdoc">Custom skin id (&quot;&quot; = none; human bodies only).</div><div class="ttdef"><b>Definition:</b> MobChunkCodec.h:137</div></div>
+<div class="ttc" id="astructcursestone_1_1world_1_1PersistedMob_html_af206f6e8db0c9881d7ffa8c7e850a68f"><div class="ttname"><a href="structcursestone_1_1world_1_1PersistedMob.html#af206f6e8db0c9881d7ffa8c7e850a68f">cursestone::world::PersistedMob::skin_data</a></div><div class="ttdeci">std::string skin_data</div><div class="ttdoc">Exact RGBA bytes (&quot;&quot; = the default pair re-resolves at restore; human bodies only).</div><div class="ttdef"><b>Definition:</b> MobChunkCodec.h:142</div></div>
 <div class="ttc" id="astructmcp__chunk_html"><div class="ttname"><a href="structmcp__chunk.html">mcp_chunk</a></div><div class="ttdef"><b>Definition:</b> Chunk.h:51</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->

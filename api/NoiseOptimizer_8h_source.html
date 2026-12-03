@@ -26,8 +26,9 @@
  <tr style="height: 56px;">
   <td id="projectalign" style="padding-left: 0.5em;">
    <div id="projectname">CurseStone
+   &#160;<span id="projectnumber">1.0.4</span>
    </div>
-   <div id="projectbrief">Open source Minecraft: Pocket Edition 0.15.x server (protocol 84)</div>
+   <div id="projectbrief">Open source Minecraft: Pocket Edition server software</div>
   </td>
  </tr>
  </tbody>
@@ -130,55 +131,56 @@ $(document).ready(function(){initNavTree('NoiseOptimizer_8h_source.html',''); in
 <div class="line"><a name="l00042"></a><span class="lineno">   42</span>&#160;<span class="comment">// one-time runtime guard compares vector vs scalar on fixed inputs and</span></div>
 <div class="line"><a name="l00043"></a><span class="lineno">   43</span>&#160;<span class="comment">// permanently disables the vector path on any mismatch, per process.</span></div>
 <div class="line"><a name="l00044"></a><span class="lineno">   44</span>&#160;<span class="preprocessor">#pragma once</span></div>
-<div class="line"><a name="l00045"></a><span class="lineno">   45</span>&#160; </div>
-<div class="line"><a name="l00046"></a><span class="lineno">   46</span>&#160;<span class="preprocessor">#include &lt;cstdint&gt;</span></div>
-<div class="line"><a name="l00047"></a><span class="lineno">   47</span>&#160; </div>
-<div class="line"><a name="l00048"></a><span class="lineno">   48</span>&#160;<span class="keyword">namespace </span>cursestone::performance::noise {</div>
-<div class="line"><a name="l00049"></a><span class="lineno">   49</span>&#160; </div>
-<div class="line"><a name="l00050"></a><span class="lineno"><a class="line" href="structcursestone_1_1performance_1_1noise_1_1Params.html">   50</a></span>&#160;<span class="keyword">struct </span><a class="code" href="structcursestone_1_1performance_1_1noise_1_1Params.html">Params</a> {</div>
-<div class="line"><a name="l00051"></a><span class="lineno">   51</span>&#160;    <span class="keyword">const</span> <span class="keywordtype">int</span>* map;        <span class="comment">// ImprovedNoise&#39;s 512-entry permutation table</span></div>
-<div class="line"><a name="l00052"></a><span class="lineno">   52</span>&#160;    <span class="keyword">const</span> <span class="keywordtype">float</span>* mapf;     <span class="comment">// float copy of the table, for gathers</span></div>
-<div class="line"><a name="l00053"></a><span class="lineno">   53</span>&#160;    <span class="keywordtype">float</span> ox, oy, oz;      <span class="comment">// noise origin</span></div>
-<div class="line"><a name="l00054"></a><span class="lineno">   54</span>&#160;    <span class="keywordtype">float</span> px, py, pz;      <span class="comment">// region world origin</span></div>
-<div class="line"><a name="l00055"></a><span class="lineno">   55</span>&#160;    <span class="keywordtype">int</span> xSize, ySize, zSize;</div>
-<div class="line"><a name="l00056"></a><span class="lineno">   56</span>&#160;    <span class="keywordtype">float</span> sx, sy, sz;      <span class="comment">// per-octave scale (scale * pow)</span></div>
-<div class="line"><a name="l00057"></a><span class="lineno">   57</span>&#160;    <span class="keywordtype">float</span> pow;             <span class="comment">// octave amplitude</span></div>
-<div class="line"><a name="l00058"></a><span class="lineno">   58</span>&#160;    <span class="keywordtype">float</span>* buffer;         <span class="comment">// out: xSize*ySize*zSize floats</span></div>
-<div class="line"><a name="l00059"></a><span class="lineno">   59</span>&#160;};</div>
-<div class="line"><a name="l00060"></a><span class="lineno">   60</span>&#160; </div>
-<div class="line"><a name="l00061"></a><span class="lineno">   61</span>&#160;<span class="comment">// Vector kernels. Return false when the call must fall back to scalar</span></div>
-<div class="line"><a name="l00062"></a><span class="lineno">   62</span>&#160;<span class="comment">// (vector path disabled, ISA mismatch, or 3D with sy &lt; 1).</span></div>
-<div class="line"><a name="l00063"></a><span class="lineno">   63</span>&#160;<span class="keywordtype">bool</span> readArea2D(<span class="keyword">const</span> <a class="code" href="structcursestone_1_1performance_1_1noise_1_1Params.html">Params</a>&amp; p);</div>
-<div class="line"><a name="l00064"></a><span class="lineno">   64</span>&#160;<span class="keywordtype">bool</span> readArea3D(<span class="keyword">const</span> <a class="code" href="structcursestone_1_1performance_1_1noise_1_1Params.html">Params</a>&amp; p);</div>
-<div class="line"><a name="l00065"></a><span class="lineno">   65</span>&#160; </div>
-<div class="line"><a name="l00066"></a><span class="lineno">   66</span>&#160;<span class="comment">// One-time guard + kernel selection; returns the active kernel name.</span></div>
-<div class="line"><a name="l00067"></a><span class="lineno">   67</span>&#160;<span class="keyword">const</span> <span class="keywordtype">char</span>* initialize();</div>
-<div class="line"><a name="l00068"></a><span class="lineno">   68</span>&#160; </div>
-<div class="line"><a name="l00069"></a><span class="lineno">   69</span>&#160;<span class="comment">// Registers the generator&#39;s own scalar loop as the guard reference.</span></div>
-<div class="line"><a name="l00070"></a><span class="lineno">   70</span>&#160;<span class="comment">// Called once before main() by ImprovedNoise; when set, the guard</span></div>
-<div class="line"><a name="l00071"></a><span class="lineno">   71</span>&#160;<span class="comment">// compares kernels against the platform&#39;s real scalar bits (whatever</span></div>
-<div class="line"><a name="l00072"></a><span class="lineno">   72</span>&#160;<span class="comment">// the compiler did to the scalar expressions) instead of the local</span></div>
-<div class="line"><a name="l00073"></a><span class="lineno">   73</span>&#160;<span class="comment">// mirror below. Returns true on first registration.</span></div>
-<div class="line"><a name="l00074"></a><span class="lineno">   74</span>&#160;<span class="keywordtype">bool</span> setScalarReference(<span class="keywordtype">void</span> (*fn)(<span class="keyword">const</span> <a class="code" href="structcursestone_1_1performance_1_1noise_1_1Params.html">Params</a>&amp;));</div>
-<div class="line"><a name="l00075"></a><span class="lineno">   75</span>&#160; </div>
-<div class="line"><a name="l00076"></a><span class="lineno">   76</span>&#160;<span class="comment">// Scalar reference implementation (mirrors ImprovedNoise::_readArea op</span></div>
-<div class="line"><a name="l00077"></a><span class="lineno">   77</span>&#160;<span class="comment">// for op). The runtime guard compares the vector kernels against it.</span></div>
-<div class="line"><a name="l00078"></a><span class="lineno">   78</span>&#160;<span class="keywordtype">void</span> region_scalar_2d(<span class="keyword">const</span> <a class="code" href="structcursestone_1_1performance_1_1noise_1_1Params.html">Params</a>&amp; p);</div>
-<div class="line"><a name="l00079"></a><span class="lineno">   79</span>&#160;<span class="keywordtype">void</span> region_scalar_3d(<span class="keyword">const</span> <a class="code" href="structcursestone_1_1performance_1_1noise_1_1Params.html">Params</a>&amp; p);</div>
-<div class="line"><a name="l00080"></a><span class="lineno">   80</span>&#160; </div>
-<div class="line"><a name="l00081"></a><span class="lineno">   81</span>&#160;<span class="comment">// Entry points provided by the ISA translation units; declared only for</span></div>
-<div class="line"><a name="l00082"></a><span class="lineno">   82</span>&#160;<span class="comment">// builds of the matching architecture (the TU is empty otherwise).</span></div>
-<div class="line"><a name="l00083"></a><span class="lineno">   83</span>&#160;<span class="preprocessor">#if defined(__x86_64__) || defined(__i386__) || defined(_M_X64) || defined(_M_IX86)</span></div>
-<div class="line"><a name="l00084"></a><span class="lineno">   84</span>&#160;<span class="keywordtype">bool</span> readArea2D_avx2(<span class="keyword">const</span> <a class="code" href="structcursestone_1_1performance_1_1noise_1_1Params.html">Params</a>&amp; p);</div>
-<div class="line"><a name="l00085"></a><span class="lineno">   85</span>&#160;<span class="keywordtype">bool</span> readArea3D_avx2(<span class="keyword">const</span> <a class="code" href="structcursestone_1_1performance_1_1noise_1_1Params.html">Params</a>&amp; p);</div>
-<div class="line"><a name="l00086"></a><span class="lineno">   86</span>&#160;<span class="preprocessor">#endif</span></div>
-<div class="line"><a name="l00087"></a><span class="lineno">   87</span>&#160;<span class="preprocessor">#if defined(__aarch64__)</span></div>
-<div class="line"><a name="l00088"></a><span class="lineno">   88</span>&#160;<span class="keywordtype">bool</span> readArea2D_neon(<span class="keyword">const</span> <a class="code" href="structcursestone_1_1performance_1_1noise_1_1Params.html">Params</a>&amp; p);</div>
-<div class="line"><a name="l00089"></a><span class="lineno">   89</span>&#160;<span class="keywordtype">bool</span> readArea3D_neon(<span class="keyword">const</span> <a class="code" href="structcursestone_1_1performance_1_1noise_1_1Params.html">Params</a>&amp; p);</div>
-<div class="line"><a name="l00090"></a><span class="lineno">   90</span>&#160;<span class="preprocessor">#endif</span></div>
-<div class="line"><a name="l00091"></a><span class="lineno">   91</span>&#160; </div>
-<div class="line"><a name="l00092"></a><span class="lineno">   92</span>&#160;} <span class="comment">// namespace cursestone::performance::noise</span></div>
-<div class="ttc" id="astructcursestone_1_1performance_1_1noise_1_1Params_html"><div class="ttname"><a href="structcursestone_1_1performance_1_1noise_1_1Params.html">cursestone::performance::noise::Params</a></div><div class="ttdef"><b>Definition:</b> NoiseOptimizer.h:50</div></div>
+<div class="line"><a name="l00045"></a><span class="lineno">   45</span>&#160;<span class="preprocessor">#include &quot;cursestone/CsExport.h&quot;</span></div>
+<div class="line"><a name="l00046"></a><span class="lineno">   46</span>&#160; </div>
+<div class="line"><a name="l00047"></a><span class="lineno">   47</span>&#160;<span class="preprocessor">#include &lt;cstdint&gt;</span></div>
+<div class="line"><a name="l00048"></a><span class="lineno">   48</span>&#160; </div>
+<div class="line"><a name="l00049"></a><span class="lineno">   49</span>&#160;<span class="keyword">namespace </span>cursestone::performance::noise {</div>
+<div class="line"><a name="l00050"></a><span class="lineno">   50</span>&#160; </div>
+<div class="line"><a name="l00051"></a><span class="lineno"><a class="line" href="structcursestone_1_1performance_1_1noise_1_1Params.html">   51</a></span>&#160;<span class="keyword">struct </span>CS_API <a class="code" href="structcursestone_1_1performance_1_1noise_1_1Params.html">Params</a> {</div>
+<div class="line"><a name="l00052"></a><span class="lineno">   52</span>&#160;    <span class="keyword">const</span> <span class="keywordtype">int</span>* map;        <span class="comment">// ImprovedNoise&#39;s 512-entry permutation table</span></div>
+<div class="line"><a name="l00053"></a><span class="lineno">   53</span>&#160;    <span class="keyword">const</span> <span class="keywordtype">float</span>* mapf;     <span class="comment">// float copy of the table, for gathers</span></div>
+<div class="line"><a name="l00054"></a><span class="lineno">   54</span>&#160;    <span class="keywordtype">float</span> ox, oy, oz;      <span class="comment">// noise origin</span></div>
+<div class="line"><a name="l00055"></a><span class="lineno">   55</span>&#160;    <span class="keywordtype">float</span> px, py, pz;      <span class="comment">// region world origin</span></div>
+<div class="line"><a name="l00056"></a><span class="lineno">   56</span>&#160;    <span class="keywordtype">int</span> xSize, ySize, zSize;</div>
+<div class="line"><a name="l00057"></a><span class="lineno">   57</span>&#160;    <span class="keywordtype">float</span> sx, sy, sz;      <span class="comment">// per-octave scale (scale * pow)</span></div>
+<div class="line"><a name="l00058"></a><span class="lineno">   58</span>&#160;    <span class="keywordtype">float</span> pow;             <span class="comment">// octave amplitude</span></div>
+<div class="line"><a name="l00059"></a><span class="lineno">   59</span>&#160;    <span class="keywordtype">float</span>* buffer;         <span class="comment">// out: xSize*ySize*zSize floats</span></div>
+<div class="line"><a name="l00060"></a><span class="lineno">   60</span>&#160;};</div>
+<div class="line"><a name="l00061"></a><span class="lineno">   61</span>&#160; </div>
+<div class="line"><a name="l00062"></a><span class="lineno">   62</span>&#160;<span class="comment">// Vector kernels. Return false when the call must fall back to scalar</span></div>
+<div class="line"><a name="l00063"></a><span class="lineno">   63</span>&#160;<span class="comment">// (vector path disabled, ISA mismatch, or 3D with sy &lt; 1).</span></div>
+<div class="line"><a name="l00064"></a><span class="lineno">   64</span>&#160;<span class="keywordtype">bool</span> readArea2D(<span class="keyword">const</span> <a class="code" href="structcursestone_1_1performance_1_1noise_1_1Params.html">Params</a>&amp; p);</div>
+<div class="line"><a name="l00065"></a><span class="lineno">   65</span>&#160;<span class="keywordtype">bool</span> readArea3D(<span class="keyword">const</span> <a class="code" href="structcursestone_1_1performance_1_1noise_1_1Params.html">Params</a>&amp; p);</div>
+<div class="line"><a name="l00066"></a><span class="lineno">   66</span>&#160; </div>
+<div class="line"><a name="l00067"></a><span class="lineno">   67</span>&#160;<span class="comment">// One-time guard + kernel selection; returns the active kernel name.</span></div>
+<div class="line"><a name="l00068"></a><span class="lineno">   68</span>&#160;<span class="keyword">const</span> <span class="keywordtype">char</span>* initialize();</div>
+<div class="line"><a name="l00069"></a><span class="lineno">   69</span>&#160; </div>
+<div class="line"><a name="l00070"></a><span class="lineno">   70</span>&#160;<span class="comment">// Registers the generator&#39;s own scalar loop as the guard reference.</span></div>
+<div class="line"><a name="l00071"></a><span class="lineno">   71</span>&#160;<span class="comment">// Called once before main() by ImprovedNoise; when set, the guard</span></div>
+<div class="line"><a name="l00072"></a><span class="lineno">   72</span>&#160;<span class="comment">// compares kernels against the platform&#39;s real scalar bits (whatever</span></div>
+<div class="line"><a name="l00073"></a><span class="lineno">   73</span>&#160;<span class="comment">// the compiler did to the scalar expressions) instead of the local</span></div>
+<div class="line"><a name="l00074"></a><span class="lineno">   74</span>&#160;<span class="comment">// mirror below. Returns true on first registration.</span></div>
+<div class="line"><a name="l00075"></a><span class="lineno">   75</span>&#160;<span class="keywordtype">bool</span> setScalarReference(<span class="keywordtype">void</span> (*fn)(<span class="keyword">const</span> <a class="code" href="structcursestone_1_1performance_1_1noise_1_1Params.html">Params</a>&amp;));</div>
+<div class="line"><a name="l00076"></a><span class="lineno">   76</span>&#160; </div>
+<div class="line"><a name="l00077"></a><span class="lineno">   77</span>&#160;<span class="comment">// Scalar reference implementation (mirrors ImprovedNoise::_readArea op</span></div>
+<div class="line"><a name="l00078"></a><span class="lineno">   78</span>&#160;<span class="comment">// for op). The runtime guard compares the vector kernels against it.</span></div>
+<div class="line"><a name="l00079"></a><span class="lineno">   79</span>&#160;<span class="keywordtype">void</span> region_scalar_2d(<span class="keyword">const</span> <a class="code" href="structcursestone_1_1performance_1_1noise_1_1Params.html">Params</a>&amp; p);</div>
+<div class="line"><a name="l00080"></a><span class="lineno">   80</span>&#160;<span class="keywordtype">void</span> region_scalar_3d(<span class="keyword">const</span> <a class="code" href="structcursestone_1_1performance_1_1noise_1_1Params.html">Params</a>&amp; p);</div>
+<div class="line"><a name="l00081"></a><span class="lineno">   81</span>&#160; </div>
+<div class="line"><a name="l00082"></a><span class="lineno">   82</span>&#160;<span class="comment">// Entry points provided by the ISA translation units; declared only for</span></div>
+<div class="line"><a name="l00083"></a><span class="lineno">   83</span>&#160;<span class="comment">// builds of the matching architecture (the TU is empty otherwise).</span></div>
+<div class="line"><a name="l00084"></a><span class="lineno">   84</span>&#160;<span class="preprocessor">#if defined(__x86_64__) || defined(__i386__) || defined(_M_X64) || defined(_M_IX86)</span></div>
+<div class="line"><a name="l00085"></a><span class="lineno">   85</span>&#160;<span class="keywordtype">bool</span> readArea2D_avx2(<span class="keyword">const</span> <a class="code" href="structcursestone_1_1performance_1_1noise_1_1Params.html">Params</a>&amp; p);</div>
+<div class="line"><a name="l00086"></a><span class="lineno">   86</span>&#160;<span class="keywordtype">bool</span> readArea3D_avx2(<span class="keyword">const</span> <a class="code" href="structcursestone_1_1performance_1_1noise_1_1Params.html">Params</a>&amp; p);</div>
+<div class="line"><a name="l00087"></a><span class="lineno">   87</span>&#160;<span class="preprocessor">#endif</span></div>
+<div class="line"><a name="l00088"></a><span class="lineno">   88</span>&#160;<span class="preprocessor">#if defined(__aarch64__)</span></div>
+<div class="line"><a name="l00089"></a><span class="lineno">   89</span>&#160;<span class="keywordtype">bool</span> readArea2D_neon(<span class="keyword">const</span> <a class="code" href="structcursestone_1_1performance_1_1noise_1_1Params.html">Params</a>&amp; p);</div>
+<div class="line"><a name="l00090"></a><span class="lineno">   90</span>&#160;<span class="keywordtype">bool</span> readArea3D_neon(<span class="keyword">const</span> <a class="code" href="structcursestone_1_1performance_1_1noise_1_1Params.html">Params</a>&amp; p);</div>
+<div class="line"><a name="l00091"></a><span class="lineno">   91</span>&#160;<span class="preprocessor">#endif</span></div>
+<div class="line"><a name="l00092"></a><span class="lineno">   92</span>&#160; </div>
+<div class="line"><a name="l00093"></a><span class="lineno">   93</span>&#160;} <span class="comment">// namespace cursestone::performance::noise</span></div>
+<div class="ttc" id="astructcursestone_1_1performance_1_1noise_1_1Params_html"><div class="ttname"><a href="structcursestone_1_1performance_1_1noise_1_1Params.html">cursestone::performance::noise::Params</a></div><div class="ttdef"><b>Definition:</b> NoiseOptimizer.h:51</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->

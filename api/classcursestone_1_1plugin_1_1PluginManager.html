@@ -26,8 +26,9 @@
  <tr style="height: 56px;">
   <td id="projectalign" style="padding-left: 0.5em;">
    <div id="projectname">CurseStone
+   &#160;<span id="projectnumber">1.0.4</span>
    </div>
-   <div id="projectbrief">Open source Minecraft: Pocket Edition 0.15.x server (protocol 84)</div>
+   <div id="projectbrief">Open source Minecraft: Pocket Edition server software</div>
   </td>
  </tr>
  </tbody>
@@ -99,6 +100,18 @@ Classes</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
+<tr class="memitem:a89396e9bf4bd4152e62d5a2b9b9c9221"><td class="memItemLeft" align="right" valign="top"><a id="a89396e9bf4bd4152e62d5a2b9b9c9221"></a>
+&#160;</td><td class="memItemRight" valign="bottom"><b>PluginManager</b> (const <a class="el" href="classcursestone_1_1plugin_1_1PluginManager.html">PluginManager</a> &amp;)=delete</td></tr>
+<tr class="separator:a89396e9bf4bd4152e62d5a2b9b9c9221"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a98ade18b48b0be642567178bd2fa417f"><td class="memItemLeft" align="right" valign="top"><a id="a98ade18b48b0be642567178bd2fa417f"></a>
+<a class="el" href="classcursestone_1_1plugin_1_1PluginManager.html">PluginManager</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>operator=</b> (const <a class="el" href="classcursestone_1_1plugin_1_1PluginManager.html">PluginManager</a> &amp;)=delete</td></tr>
+<tr class="separator:a98ade18b48b0be642567178bd2fa417f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1e84a7bc79b278e7c87dc287e1edae9d"><td class="memItemLeft" align="right" valign="top"><a id="a1e84a7bc79b278e7c87dc287e1edae9d"></a>
+&#160;</td><td class="memItemRight" valign="bottom"><b>PluginManager</b> (<a class="el" href="classcursestone_1_1plugin_1_1PluginManager.html">PluginManager</a> &amp;&amp;)=delete</td></tr>
+<tr class="separator:a1e84a7bc79b278e7c87dc287e1edae9d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a426ffce69271595d981a5b407fb19804"><td class="memItemLeft" align="right" valign="top"><a id="a426ffce69271595d981a5b407fb19804"></a>
+<a class="el" href="classcursestone_1_1plugin_1_1PluginManager.html">PluginManager</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>operator=</b> (<a class="el" href="classcursestone_1_1plugin_1_1PluginManager.html">PluginManager</a> &amp;&amp;)=delete</td></tr>
+<tr class="separator:a426ffce69271595d981a5b407fb19804"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7c668fcf9e431c4f31550720e8d6f5ce"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcursestone_1_1plugin_1_1PluginManager.html#a7c668fcf9e431c4f31550720e8d6f5ce">loadAll</a> (const std::string &amp;pluginsDir, const std::string &amp;dataRoot)</td></tr>
 <tr class="memdesc:a7c668fcf9e431c4f31550720e8d6f5ce"><td class="mdescLeft">&#160;</td><td class="mdescRight">Scans pluginsDir, then loads and enables every plugin.  <a href="classcursestone_1_1plugin_1_1PluginManager.html#a7c668fcf9e431c4f31550720e8d6f5ce">More...</a><br /></td></tr>
 <tr class="separator:a7c668fcf9e431c4f31550720e8d6f5ce"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -108,6 +121,9 @@ size_t&#160;</td><td class="memItemRight" valign="bottom"><b>reloadAll</b> ()</t
 <tr class="memitem:ac4f89bbee33052a437497b93be5365d6"><td class="memItemLeft" align="right" valign="top"><a id="ac4f89bbee33052a437497b93be5365d6"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>disableAll</b> ()</td></tr>
 <tr class="separator:ac4f89bbee33052a437497b93be5365d6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa492e3a46ce25ba79932879e27c30808"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcursestone_1_1plugin_1_1PluginManager.html#aa492e3a46ce25ba79932879e27c30808">unloadAll</a> ()</td></tr>
+<tr class="memdesc:aa492e3a46ce25ba79932879e27c30808"><td class="mdescLeft">&#160;</td><td class="mdescRight">Removes plugin commands from the <a class="el" href="classcursestone_1_1CommandMap.html">CommandMap</a> and destroys the plugin objects (lua_States, <a class="el" href="classcs_1_1Plugin.html">cs::Plugin</a> instances, dlcloses).  <a href="classcursestone_1_1plugin_1_1PluginManager.html#aa492e3a46ce25ba79932879e27c30808">More...</a><br /></td></tr>
+<tr class="separator:aa492e3a46ce25ba79932879e27c30808"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7cfdfdf1a3f13bc362bcd3b25babfb0c"><td class="memItemLeft" align="right" valign="top"><a id="a7cfdfdf1a3f13bc362bcd3b25babfb0c"></a>
 std::vector&lt; <a class="el" href="structcursestone_1_1plugin_1_1PluginManager_1_1Info.html">Info</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>list</b> () const</td></tr>
 <tr class="separator:a7cfdfdf1a3f13bc362bcd3b25babfb0c"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -178,6 +194,26 @@ static <a class="el" href="classcursestone_1_1plugin_1_1PluginManager.html">Plug
   </table>
   </dd>
 </dl>
+
+</div>
+</div>
+<a id="aa492e3a46ce25ba79932879e27c30808"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa492e3a46ce25ba79932879e27c30808">&#9670;&nbsp;</a></span>unloadAll()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void cursestone::plugin::PluginManager::unloadAll </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Removes plugin commands from the <a class="el" href="classcursestone_1_1CommandMap.html">CommandMap</a> and destroys the plugin objects (lua_States, <a class="el" href="classcs_1_1Plugin.html">cs::Plugin</a> instances, dlcloses). </p>
+<p><a class="el" href="classcursestone_1_1Server.html#a0700c0a481cbd3fabcbe426445bf8d31" title="Disconnects players, saves worlds, and closes networking.">Server::shutdown</a> calls it so commands never outlive their plugin libraries; /plugins reload calls it internally. </p>
 
 </div>
 </div>

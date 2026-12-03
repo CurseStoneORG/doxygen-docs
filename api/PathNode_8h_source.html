@@ -26,8 +26,9 @@
  <tr style="height: 56px;">
   <td id="projectalign" style="padding-left: 0.5em;">
    <div id="projectname">CurseStone
+   &#160;<span id="projectnumber">1.0.4</span>
    </div>
-   <div id="projectbrief">Open source Minecraft: Pocket Edition 0.15.x server (protocol 84)</div>
+   <div id="projectbrief">Open source Minecraft: Pocket Edition server software</div>
   </td>
  </tr>
  </tbody>
@@ -120,48 +121,48 @@ $(document).ready(function(){initNavTree('PathNode_8h_source.html',''); initResi
 <div class="line"><a name="l00032"></a><span class="lineno">   32</span>&#160;<span class="comment">//   parent (field_20)    — the reconstruct chain.</span></div>
 <div class="line"><a name="l00033"></a><span class="lineno">   33</span>&#160;<span class="comment">//   closed (field_24)    — the closed-set flag.</span></div>
 <div class="line"><a name="l00034"></a><span class="lineno">   34</span>&#160;<span class="preprocessor">#pragma once</span></div>
-<div class="line"><a name="l00035"></a><span class="lineno">   35</span>&#160;<span class="preprocessor">#include &lt;cstdint&gt;</span></div>
-<div class="line"><a name="l00036"></a><span class="lineno">   36</span>&#160;<span class="preprocessor">#include &lt;cmath&gt;</span></div>
-<div class="line"><a name="l00037"></a><span class="lineno">   37</span>&#160; </div>
-<div class="line"><a name="l00038"></a><span class="lineno">   38</span>&#160;<span class="keyword">namespace </span>cursestone::entity::ai {</div>
-<div class="line"><a name="l00039"></a><span class="lineno">   39</span>&#160; </div>
-<div class="line"><a name="l00040"></a><span class="lineno"><a class="line" href="structcursestone_1_1entity_1_1ai_1_1PathNode.html">   40</a></span>&#160;<span class="keyword">struct </span><a class="code" href="structcursestone_1_1entity_1_1ai_1_1PathNode.html">PathNode</a> {</div>
-<div class="line"><a name="l00041"></a><span class="lineno">   41</span>&#160;    int32_t xCoord = 0, yCoord = 0, zCoord = 0;</div>
-<div class="line"><a name="l00042"></a><span class="lineno">   42</span>&#160;    <span class="keywordtype">float</span> g = 0.0f;</div>
-<div class="line"><a name="l00043"></a><span class="lineno">   43</span>&#160;    <span class="keywordtype">float</span> h = 0.0f;</div>
-<div class="line"><a name="l00044"></a><span class="lineno">   44</span>&#160;    <span class="keywordtype">float</span> f = 0.0f;</div>
-<div class="line"><a name="l00045"></a><span class="lineno">   45</span>&#160;    <a class="code" href="structcursestone_1_1entity_1_1ai_1_1PathNode.html">PathNode</a>* parent = <span class="keyword">nullptr</span>;</div>
-<div class="line"><a name="l00046"></a><span class="lineno">   46</span>&#160;    <span class="keywordtype">bool</span> closed = <span class="keyword">false</span>;</div>
-<div class="line"><a name="l00047"></a><span class="lineno"><a class="line" href="structcursestone_1_1entity_1_1ai_1_1PathNode.html#ab2298fc01a080a2cbcefe3aa59e2babf">   47</a></span>&#160;    int32_t <a class="code" href="structcursestone_1_1entity_1_1ai_1_1PathNode.html#ab2298fc01a080a2cbcefe3aa59e2babf">heap_index</a> = -1; </div>
-<div class="line"><a name="l00049"></a><span class="lineno">   49</span>&#160; </div>
-<div class="line"><a name="l00050"></a><span class="lineno">   50</span>&#160;    <a class="code" href="structcursestone_1_1entity_1_1ai_1_1PathNode.html">PathNode</a>() = <span class="keywordflow">default</span>;</div>
-<div class="line"><a name="l00051"></a><span class="lineno">   51</span>&#160;    <a class="code" href="structcursestone_1_1entity_1_1ai_1_1PathNode.html">PathNode</a>(int32_t x, int32_t y, int32_t z)</div>
-<div class="line"><a name="l00052"></a><span class="lineno">   52</span>&#160;        : xCoord(x), yCoord(y), zCoord(z) {}</div>
-<div class="line"><a name="l00053"></a><span class="lineno">   53</span>&#160; </div>
-<div class="line"><a name="l00055"></a><span class="lineno"><a class="line" href="structcursestone_1_1entity_1_1ai_1_1PathNode.html#af14a5c945bffc434aebe5494b22bafe0">   55</a></span>&#160;    <span class="keywordtype">float</span> <a class="code" href="structcursestone_1_1entity_1_1ai_1_1PathNode.html#af14a5c945bffc434aebe5494b22bafe0">distanceTo</a>(<span class="keyword">const</span> <a class="code" href="structcursestone_1_1entity_1_1ai_1_1PathNode.html">PathNode</a>&amp; other)<span class="keyword"> const </span>{</div>
-<div class="line"><a name="l00056"></a><span class="lineno">   56</span>&#160;        <span class="keyword">const</span> <span class="keywordtype">float</span> dx = (float)(xCoord - other.xCoord);</div>
-<div class="line"><a name="l00057"></a><span class="lineno">   57</span>&#160;        <span class="keyword">const</span> <span class="keywordtype">float</span> dy = (float)(yCoord - other.yCoord);</div>
-<div class="line"><a name="l00058"></a><span class="lineno">   58</span>&#160;        <span class="keyword">const</span> <span class="keywordtype">float</span> dz = (float)(zCoord - other.zCoord);</div>
-<div class="line"><a name="l00059"></a><span class="lineno">   59</span>&#160;        <span class="keywordflow">return</span> std::sqrt(dx * dx + dy * dy + dz * dz);</div>
-<div class="line"><a name="l00060"></a><span class="lineno">   60</span>&#160;    }</div>
-<div class="line"><a name="l00061"></a><span class="lineno">   61</span>&#160; </div>
-<div class="line"><a name="l00063"></a><span class="lineno"><a class="line" href="structcursestone_1_1entity_1_1ai_1_1PathNode.html#abf117ce3d8d5c52dba68ee7840e22ebb">   63</a></span>&#160;    <span class="keywordtype">bool</span> <a class="code" href="structcursestone_1_1entity_1_1ai_1_1PathNode.html#abf117ce3d8d5c52dba68ee7840e22ebb">equals</a>(<span class="keyword">const</span> <a class="code" href="structcursestone_1_1entity_1_1ai_1_1PathNode.html">PathNode</a>&amp; other)<span class="keyword"> const </span>{</div>
-<div class="line"><a name="l00064"></a><span class="lineno">   64</span>&#160;        <span class="keywordflow">return</span> xCoord == other.xCoord &amp;&amp; yCoord == other.yCoord &amp;&amp;</div>
-<div class="line"><a name="l00065"></a><span class="lineno">   65</span>&#160;               zCoord == other.zCoord;</div>
-<div class="line"><a name="l00066"></a><span class="lineno">   66</span>&#160;    }</div>
-<div class="line"><a name="l00067"></a><span class="lineno">   67</span>&#160; </div>
-<div class="line"><a name="l00069"></a><span class="lineno"><a class="line" href="structcursestone_1_1entity_1_1ai_1_1PathNode.html#ad36c15e701bd97f94910118a9d47eebf">   69</a></span>&#160;    <span class="keyword">static</span> uint32_t <a class="code" href="structcursestone_1_1entity_1_1ai_1_1PathNode.html#ad36c15e701bd97f94910118a9d47eebf">createHash</a>(int32_t x, int32_t y, int32_t z) {</div>
-<div class="line"><a name="l00070"></a><span class="lineno">   70</span>&#160;        <span class="keywordflow">return</span> (uint32_t)(x &amp; 0x3FF) | ((uint32_t)(z &amp; 0x3FF) &lt;&lt; 10) |</div>
-<div class="line"><a name="l00071"></a><span class="lineno">   71</span>&#160;               ((uint32_t)(y &amp; 0x3FF) &lt;&lt; 20);</div>
-<div class="line"><a name="l00072"></a><span class="lineno">   72</span>&#160;    }</div>
-<div class="line"><a name="l00073"></a><span class="lineno">   73</span>&#160;};</div>
-<div class="line"><a name="l00074"></a><span class="lineno">   74</span>&#160; </div>
-<div class="line"><a name="l00075"></a><span class="lineno">   75</span>&#160;} <span class="comment">// namespace cursestone::entity::ai</span></div>
-<div class="ttc" id="astructcursestone_1_1entity_1_1ai_1_1PathNode_html"><div class="ttname"><a href="structcursestone_1_1entity_1_1ai_1_1PathNode.html">cursestone::entity::ai::PathNode</a></div><div class="ttdef"><b>Definition:</b> PathNode.h:40</div></div>
-<div class="ttc" id="astructcursestone_1_1entity_1_1ai_1_1PathNode_html_ab2298fc01a080a2cbcefe3aa59e2babf"><div class="ttname"><a href="structcursestone_1_1entity_1_1ai_1_1PathNode.html#ab2298fc01a080a2cbcefe3aa59e2babf">cursestone::entity::ai::PathNode::heap_index</a></div><div class="ttdeci">int32_t heap_index</div><div class="ttdoc">Heap position while in the open set (the era nodePositionInHeapMaybe).</div><div class="ttdef"><b>Definition:</b> PathNode.h:47</div></div>
-<div class="ttc" id="astructcursestone_1_1entity_1_1ai_1_1PathNode_html_abf117ce3d8d5c52dba68ee7840e22ebb"><div class="ttname"><a href="structcursestone_1_1entity_1_1ai_1_1PathNode.html#abf117ce3d8d5c52dba68ee7840e22ebb">cursestone::entity::ai::PathNode::equals</a></div><div class="ttdeci">bool equals(const PathNode &amp;other) const</div><div class="ttdoc">Era Node::equals: cell identity.</div><div class="ttdef"><b>Definition:</b> PathNode.h:63</div></div>
-<div class="ttc" id="astructcursestone_1_1entity_1_1ai_1_1PathNode_html_ad36c15e701bd97f94910118a9d47eebf"><div class="ttname"><a href="structcursestone_1_1entity_1_1ai_1_1PathNode.html#ad36c15e701bd97f94910118a9d47eebf">cursestone::entity::ai::PathNode::createHash</a></div><div class="ttdeci">static uint32_t createHash(int32_t x, int32_t y, int32_t z)</div><div class="ttdoc">Era Node::createHash: the 3D cell packed into 32 bits.</div><div class="ttdef"><b>Definition:</b> PathNode.h:69</div></div>
-<div class="ttc" id="astructcursestone_1_1entity_1_1ai_1_1PathNode_html_af14a5c945bffc434aebe5494b22bafe0"><div class="ttname"><a href="structcursestone_1_1entity_1_1ai_1_1PathNode.html#af14a5c945bffc434aebe5494b22bafe0">cursestone::entity::ai::PathNode::distanceTo</a></div><div class="ttdeci">float distanceTo(const PathNode &amp;other) const</div><div class="ttdoc">Euclidean distance to another cell (the era Node::distanceTo).</div><div class="ttdef"><b>Definition:</b> PathNode.h:55</div></div>
+<div class="line"><a name="l00035"></a><span class="lineno">   35</span>&#160;<span class="preprocessor">#include &quot;cursestone/CsExport.h&quot;</span></div>
+<div class="line"><a name="l00036"></a><span class="lineno">   36</span>&#160;<span class="preprocessor">#include &lt;cstdint&gt;</span></div>
+<div class="line"><a name="l00037"></a><span class="lineno">   37</span>&#160;<span class="preprocessor">#include &lt;cmath&gt;</span></div>
+<div class="line"><a name="l00038"></a><span class="lineno">   38</span>&#160; </div>
+<div class="line"><a name="l00039"></a><span class="lineno">   39</span>&#160;<span class="keyword">namespace </span>cursestone::entity::ai {</div>
+<div class="line"><a name="l00040"></a><span class="lineno">   40</span>&#160; </div>
+<div class="line"><a name="l00041"></a><span class="lineno"><a class="line" href="structcursestone_1_1entity_1_1ai_1_1PathNode.html">   41</a></span>&#160;<span class="keyword">struct </span>CS_API <a class="code" href="structcursestone_1_1entity_1_1ai_1_1PathNode.html">PathNode</a> {</div>
+<div class="line"><a name="l00042"></a><span class="lineno">   42</span>&#160;    int32_t xCoord = 0, yCoord = 0, zCoord = 0;</div>
+<div class="line"><a name="l00043"></a><span class="lineno">   43</span>&#160;    <span class="keywordtype">float</span> g = 0.0f;</div>
+<div class="line"><a name="l00044"></a><span class="lineno">   44</span>&#160;    <span class="keywordtype">float</span> h = 0.0f;</div>
+<div class="line"><a name="l00045"></a><span class="lineno">   45</span>&#160;    <span class="keywordtype">float</span> f = 0.0f;</div>
+<div class="line"><a name="l00046"></a><span class="lineno">   46</span>&#160;    <a class="code" href="structcursestone_1_1entity_1_1ai_1_1PathNode.html">PathNode</a>* parent = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a name="l00047"></a><span class="lineno">   47</span>&#160;    <span class="keywordtype">bool</span> closed = <span class="keyword">false</span>;</div>
+<div class="line"><a name="l00048"></a><span class="lineno"><a class="line" href="structcursestone_1_1entity_1_1ai_1_1PathNode.html#ab2298fc01a080a2cbcefe3aa59e2babf">   48</a></span>&#160;    int32_t heap_index = -1; </div>
+<div class="line"><a name="l00050"></a><span class="lineno">   50</span>&#160; </div>
+<div class="line"><a name="l00051"></a><span class="lineno">   51</span>&#160;    <a class="code" href="structcursestone_1_1entity_1_1ai_1_1PathNode.html">PathNode</a>() = <span class="keywordflow">default</span>;</div>
+<div class="line"><a name="l00052"></a><span class="lineno">   52</span>&#160;    <a class="code" href="structcursestone_1_1entity_1_1ai_1_1PathNode.html">PathNode</a>(int32_t x, int32_t y, int32_t z)</div>
+<div class="line"><a name="l00053"></a><span class="lineno">   53</span>&#160;        : xCoord(x), yCoord(y), zCoord(z) {}</div>
+<div class="line"><a name="l00054"></a><span class="lineno">   54</span>&#160; </div>
+<div class="line"><a name="l00056"></a><span class="lineno"><a class="line" href="structcursestone_1_1entity_1_1ai_1_1PathNode.html#af14a5c945bffc434aebe5494b22bafe0">   56</a></span>&#160;    <span class="keywordtype">float</span> <a class="code" href="structcursestone_1_1entity_1_1ai_1_1PathNode.html#af14a5c945bffc434aebe5494b22bafe0">distanceTo</a>(<span class="keyword">const</span> <a class="code" href="structcursestone_1_1entity_1_1ai_1_1PathNode.html">PathNode</a>&amp; other)<span class="keyword"> const </span>{</div>
+<div class="line"><a name="l00057"></a><span class="lineno">   57</span>&#160;        <span class="keyword">const</span> <span class="keywordtype">float</span> dx = (float)(xCoord - other.xCoord);</div>
+<div class="line"><a name="l00058"></a><span class="lineno">   58</span>&#160;        <span class="keyword">const</span> <span class="keywordtype">float</span> dy = (float)(yCoord - other.yCoord);</div>
+<div class="line"><a name="l00059"></a><span class="lineno">   59</span>&#160;        <span class="keyword">const</span> <span class="keywordtype">float</span> dz = (float)(zCoord - other.zCoord);</div>
+<div class="line"><a name="l00060"></a><span class="lineno">   60</span>&#160;        <span class="keywordflow">return</span> std::sqrt(dx * dx + dy * dy + dz * dz);</div>
+<div class="line"><a name="l00061"></a><span class="lineno">   61</span>&#160;    }</div>
+<div class="line"><a name="l00062"></a><span class="lineno">   62</span>&#160; </div>
+<div class="line"><a name="l00064"></a><span class="lineno"><a class="line" href="structcursestone_1_1entity_1_1ai_1_1PathNode.html#abf117ce3d8d5c52dba68ee7840e22ebb">   64</a></span>&#160;    <span class="keywordtype">bool</span> <a class="code" href="structcursestone_1_1entity_1_1ai_1_1PathNode.html#abf117ce3d8d5c52dba68ee7840e22ebb">equals</a>(<span class="keyword">const</span> <a class="code" href="structcursestone_1_1entity_1_1ai_1_1PathNode.html">PathNode</a>&amp; other)<span class="keyword"> const </span>{</div>
+<div class="line"><a name="l00065"></a><span class="lineno">   65</span>&#160;        <span class="keywordflow">return</span> xCoord == other.xCoord &amp;&amp; yCoord == other.yCoord &amp;&amp;</div>
+<div class="line"><a name="l00066"></a><span class="lineno">   66</span>&#160;               zCoord == other.zCoord;</div>
+<div class="line"><a name="l00067"></a><span class="lineno">   67</span>&#160;    }</div>
+<div class="line"><a name="l00068"></a><span class="lineno">   68</span>&#160; </div>
+<div class="line"><a name="l00070"></a><span class="lineno"><a class="line" href="structcursestone_1_1entity_1_1ai_1_1PathNode.html#ad36c15e701bd97f94910118a9d47eebf">   70</a></span>&#160;    <span class="keyword">static</span> uint32_t <a class="code" href="structcursestone_1_1entity_1_1ai_1_1PathNode.html#ad36c15e701bd97f94910118a9d47eebf">createHash</a>(int32_t x, int32_t y, int32_t z) {</div>
+<div class="line"><a name="l00071"></a><span class="lineno">   71</span>&#160;        <span class="keywordflow">return</span> (uint32_t)(x &amp; 0x3FF) | ((uint32_t)(z &amp; 0x3FF) &lt;&lt; 10) |</div>
+<div class="line"><a name="l00072"></a><span class="lineno">   72</span>&#160;               ((uint32_t)(y &amp; 0x3FF) &lt;&lt; 20);</div>
+<div class="line"><a name="l00073"></a><span class="lineno">   73</span>&#160;    }</div>
+<div class="line"><a name="l00074"></a><span class="lineno">   74</span>&#160;};</div>
+<div class="line"><a name="l00075"></a><span class="lineno">   75</span>&#160; </div>
+<div class="line"><a name="l00076"></a><span class="lineno">   76</span>&#160;} <span class="comment">// namespace cursestone::entity::ai</span></div>
+<div class="ttc" id="astructcursestone_1_1entity_1_1ai_1_1PathNode_html"><div class="ttname"><a href="structcursestone_1_1entity_1_1ai_1_1PathNode.html">cursestone::entity::ai::PathNode</a></div><div class="ttdef"><b>Definition:</b> PathNode.h:41</div></div>
+<div class="ttc" id="astructcursestone_1_1entity_1_1ai_1_1PathNode_html_abf117ce3d8d5c52dba68ee7840e22ebb"><div class="ttname"><a href="structcursestone_1_1entity_1_1ai_1_1PathNode.html#abf117ce3d8d5c52dba68ee7840e22ebb">cursestone::entity::ai::PathNode::equals</a></div><div class="ttdeci">bool equals(const PathNode &amp;other) const</div><div class="ttdoc">Era Node::equals: cell identity.</div><div class="ttdef"><b>Definition:</b> PathNode.h:64</div></div>
+<div class="ttc" id="astructcursestone_1_1entity_1_1ai_1_1PathNode_html_ad36c15e701bd97f94910118a9d47eebf"><div class="ttname"><a href="structcursestone_1_1entity_1_1ai_1_1PathNode.html#ad36c15e701bd97f94910118a9d47eebf">cursestone::entity::ai::PathNode::createHash</a></div><div class="ttdeci">static uint32_t createHash(int32_t x, int32_t y, int32_t z)</div><div class="ttdoc">Era Node::createHash: the 3D cell packed into 32 bits.</div><div class="ttdef"><b>Definition:</b> PathNode.h:70</div></div>
+<div class="ttc" id="astructcursestone_1_1entity_1_1ai_1_1PathNode_html_af14a5c945bffc434aebe5494b22bafe0"><div class="ttname"><a href="structcursestone_1_1entity_1_1ai_1_1PathNode.html#af14a5c945bffc434aebe5494b22bafe0">cursestone::entity::ai::PathNode::distanceTo</a></div><div class="ttdeci">float distanceTo(const PathNode &amp;other) const</div><div class="ttdoc">Euclidean distance to another cell (the era Node::distanceTo).</div><div class="ttdef"><b>Definition:</b> PathNode.h:56</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->

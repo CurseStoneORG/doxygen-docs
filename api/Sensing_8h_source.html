@@ -26,8 +26,9 @@
  <tr style="height: 56px;">
   <td id="projectalign" style="padding-left: 0.5em;">
    <div id="projectname">CurseStone
+   &#160;<span id="projectnumber">1.0.4</span>
    </div>
-   <div id="projectbrief">Open source Minecraft: Pocket Edition 0.15.x server (protocol 84)</div>
+   <div id="projectbrief">Open source Minecraft: Pocket Edition server software</div>
   </td>
  </tr>
  </tbody>
@@ -118,33 +119,33 @@ $(document).ready(function(){initNavTree('Sensing_8h_source.html',''); initResiz
 <div class="line"><a name="l00030"></a><span class="lineno">   30</span>&#160;<span class="comment">// blocked by solid blocks, cached per tick per target (the era class</span></div>
 <div class="line"><a name="l00031"></a><span class="lineno">   31</span>&#160;<span class="comment">// clears both caches at the top of every newServerAiStep).</span></div>
 <div class="line"><a name="l00032"></a><span class="lineno">   32</span>&#160;<span class="preprocessor">#pragma once</span></div>
-<div class="line"><a name="l00033"></a><span class="lineno">   33</span>&#160;<span class="preprocessor">#include &lt;cstdint&gt;</span></div>
-<div class="line"><a name="l00034"></a><span class="lineno">   34</span>&#160;<span class="preprocessor">#include &lt;unordered_map&gt;</span></div>
-<div class="line"><a name="l00035"></a><span class="lineno">   35</span>&#160; </div>
-<div class="line"><a name="l00036"></a><span class="lineno">   36</span>&#160;<span class="keyword">namespace </span>cursestone::entity::ai {</div>
-<div class="line"><a name="l00037"></a><span class="lineno">   37</span>&#160; </div>
-<div class="line"><a name="l00038"></a><span class="lineno">   38</span>&#160;<span class="keyword">class </span>Mob;</div>
-<div class="line"><a name="l00039"></a><span class="lineno">   39</span>&#160; </div>
-<div class="line"><a name="l00040"></a><span class="lineno"><a class="line" href="classcursestone_1_1entity_1_1ai_1_1Sensing.html">   40</a></span>&#160;<span class="keyword">class </span><a class="code" href="classcursestone_1_1entity_1_1ai_1_1Sensing.html">Sensing</a> {</div>
-<div class="line"><a name="l00041"></a><span class="lineno">   41</span>&#160;  <span class="keyword">public</span>:</div>
-<div class="line"><a name="l00042"></a><span class="lineno">   42</span>&#160;    <span class="keyword">explicit</span> <a class="code" href="classcursestone_1_1entity_1_1ai_1_1Sensing.html">Sensing</a>(<a class="code" href="classcursestone_1_1entity_1_1ai_1_1Mob.html">Mob</a>* mob) : mob_(mob) {}</div>
-<div class="line"><a name="l00043"></a><span class="lineno">   43</span>&#160; </div>
-<div class="line"><a name="l00047"></a><span class="lineno">   47</span>&#160;    <span class="keywordtype">bool</span> <a class="code" href="classcursestone_1_1entity_1_1ai_1_1Sensing.html#a8fbe7106acb8e715b5a3170c217e3b98">canSee</a>(int64_t targetEid, <span class="keywordtype">double</span> tx, <span class="keywordtype">double</span> ty, <span class="keywordtype">double</span> tz);</div>
-<div class="line"><a name="l00048"></a><span class="lineno">   48</span>&#160; </div>
-<div class="line"><a name="l00050"></a><span class="lineno"><a class="line" href="classcursestone_1_1entity_1_1ai_1_1Sensing.html#a08d53709d050aece6144aff0c3b96a02">   50</a></span>&#160;    <span class="keywordtype">void</span> <a class="code" href="classcursestone_1_1entity_1_1ai_1_1Sensing.html#a08d53709d050aece6144aff0c3b96a02">clearCache</a>() {</div>
-<div class="line"><a name="l00051"></a><span class="lineno">   51</span>&#160;        cache_.clear();</div>
-<div class="line"><a name="l00052"></a><span class="lineno">   52</span>&#160;    }</div>
-<div class="line"><a name="l00053"></a><span class="lineno">   53</span>&#160; </div>
-<div class="line"><a name="l00054"></a><span class="lineno">   54</span>&#160;  <span class="keyword">private</span>:</div>
-<div class="line"><a name="l00055"></a><span class="lineno">   55</span>&#160;    <a class="code" href="classcursestone_1_1entity_1_1ai_1_1Mob.html">Mob</a>* mob_;</div>
-<div class="line"><a name="l00056"></a><span class="lineno">   56</span>&#160;    std::unordered_map&lt;int64_t, bool&gt; cache_;</div>
-<div class="line"><a name="l00057"></a><span class="lineno">   57</span>&#160;};</div>
-<div class="line"><a name="l00058"></a><span class="lineno">   58</span>&#160; </div>
-<div class="line"><a name="l00059"></a><span class="lineno">   59</span>&#160;} <span class="comment">// namespace cursestone::entity::ai</span></div>
-<div class="ttc" id="aclasscursestone_1_1entity_1_1ai_1_1Mob_html"><div class="ttname"><a href="classcursestone_1_1entity_1_1ai_1_1Mob.html">cursestone::entity::ai::Mob</a></div><div class="ttdoc">The era Mob surface the goals and controls call.</div><div class="ttdef"><b>Definition:</b> Mob.h:107</div></div>
-<div class="ttc" id="aclasscursestone_1_1entity_1_1ai_1_1Sensing_html"><div class="ttname"><a href="classcursestone_1_1entity_1_1ai_1_1Sensing.html">cursestone::entity::ai::Sensing</a></div><div class="ttdef"><b>Definition:</b> Sensing.h:40</div></div>
-<div class="ttc" id="aclasscursestone_1_1entity_1_1ai_1_1Sensing_html_a08d53709d050aece6144aff0c3b96a02"><div class="ttname"><a href="classcursestone_1_1entity_1_1ai_1_1Sensing.html#a08d53709d050aece6144aff0c3b96a02">cursestone::entity::ai::Sensing::clearCache</a></div><div class="ttdeci">void clearCache()</div><div class="ttdoc">Era newServerAiStep clears the two caches every tick.</div><div class="ttdef"><b>Definition:</b> Sensing.h:50</div></div>
-<div class="ttc" id="aclasscursestone_1_1entity_1_1ai_1_1Sensing_html_a8fbe7106acb8e715b5a3170c217e3b98"><div class="ttname"><a href="classcursestone_1_1entity_1_1ai_1_1Sensing.html#a8fbe7106acb8e715b5a3170c217e3b98">cursestone::entity::ai::Sensing::canSee</a></div><div class="ttdeci">bool canSee(int64_t targetEid, double tx, double ty, double tz)</div><div class="ttdoc">True when target is visible from the mob's eye.</div><div class="ttdef"><b>Definition:</b> Sensing.cpp:32</div></div>
+<div class="line"><a name="l00033"></a><span class="lineno">   33</span>&#160;<span class="preprocessor">#include &quot;cursestone/CsExport.h&quot;</span></div>
+<div class="line"><a name="l00034"></a><span class="lineno">   34</span>&#160;<span class="preprocessor">#include &lt;cstdint&gt;</span></div>
+<div class="line"><a name="l00035"></a><span class="lineno">   35</span>&#160;<span class="preprocessor">#include &lt;unordered_map&gt;</span></div>
+<div class="line"><a name="l00036"></a><span class="lineno">   36</span>&#160; </div>
+<div class="line"><a name="l00037"></a><span class="lineno">   37</span>&#160;<span class="keyword">namespace </span>cursestone::entity::ai {</div>
+<div class="line"><a name="l00038"></a><span class="lineno">   38</span>&#160; </div>
+<div class="line"><a name="l00039"></a><span class="lineno">   39</span>&#160;<span class="keyword">class </span>CS_API Mob;</div>
+<div class="line"><a name="l00040"></a><span class="lineno">   40</span>&#160; </div>
+<div class="line"><a name="l00041"></a><span class="lineno"><a class="line" href="classcursestone_1_1entity_1_1ai_1_1Sensing.html">   41</a></span>&#160;<span class="keyword">class </span>CS_API <a class="code" href="classcursestone_1_1entity_1_1ai_1_1Sensing.html">Sensing</a> {</div>
+<div class="line"><a name="l00042"></a><span class="lineno">   42</span>&#160;  <span class="keyword">public</span>:</div>
+<div class="line"><a name="l00043"></a><span class="lineno">   43</span>&#160;    <span class="keyword">explicit</span> <a class="code" href="classcursestone_1_1entity_1_1ai_1_1Sensing.html">Sensing</a>(<a class="code" href="classcursestone_1_1entity_1_1ai_1_1Mob.html">Mob</a>* mob) : mob_(mob) {}</div>
+<div class="line"><a name="l00044"></a><span class="lineno">   44</span>&#160; </div>
+<div class="line"><a name="l00048"></a><span class="lineno">   48</span>&#160;    <span class="keywordtype">bool</span> canSee(int64_t targetEid, <span class="keywordtype">double</span> tx, <span class="keywordtype">double</span> ty, <span class="keywordtype">double</span> tz);</div>
+<div class="line"><a name="l00049"></a><span class="lineno">   49</span>&#160; </div>
+<div class="line"><a name="l00051"></a><span class="lineno"><a class="line" href="classcursestone_1_1entity_1_1ai_1_1Sensing.html#a08d53709d050aece6144aff0c3b96a02">   51</a></span>&#160;    <span class="keywordtype">void</span> <a class="code" href="classcursestone_1_1entity_1_1ai_1_1Sensing.html#a08d53709d050aece6144aff0c3b96a02">clearCache</a>() {</div>
+<div class="line"><a name="l00052"></a><span class="lineno">   52</span>&#160;        cache_.clear();</div>
+<div class="line"><a name="l00053"></a><span class="lineno">   53</span>&#160;    }</div>
+<div class="line"><a name="l00054"></a><span class="lineno">   54</span>&#160; </div>
+<div class="line"><a name="l00055"></a><span class="lineno">   55</span>&#160;  <span class="keyword">private</span>:</div>
+<div class="line"><a name="l00056"></a><span class="lineno">   56</span>&#160;    <a class="code" href="classcursestone_1_1entity_1_1ai_1_1Mob.html">Mob</a>* mob_;</div>
+<div class="line"><a name="l00057"></a><span class="lineno">   57</span>&#160;    std::unordered_map&lt;int64_t, bool&gt; cache_;</div>
+<div class="line"><a name="l00058"></a><span class="lineno">   58</span>&#160;};</div>
+<div class="line"><a name="l00059"></a><span class="lineno">   59</span>&#160; </div>
+<div class="line"><a name="l00060"></a><span class="lineno">   60</span>&#160;} <span class="comment">// namespace cursestone::entity::ai</span></div>
+<div class="ttc" id="aclasscursestone_1_1entity_1_1ai_1_1Mob_html"><div class="ttname"><a href="classcursestone_1_1entity_1_1ai_1_1Mob.html">cursestone::entity::ai::Mob</a></div><div class="ttdoc">The era Mob surface the goals and controls call.</div><div class="ttdef"><b>Definition:</b> Mob.h:108</div></div>
+<div class="ttc" id="aclasscursestone_1_1entity_1_1ai_1_1Sensing_html"><div class="ttname"><a href="classcursestone_1_1entity_1_1ai_1_1Sensing.html">cursestone::entity::ai::Sensing</a></div><div class="ttdef"><b>Definition:</b> Sensing.h:41</div></div>
+<div class="ttc" id="aclasscursestone_1_1entity_1_1ai_1_1Sensing_html_a08d53709d050aece6144aff0c3b96a02"><div class="ttname"><a href="classcursestone_1_1entity_1_1ai_1_1Sensing.html#a08d53709d050aece6144aff0c3b96a02">cursestone::entity::ai::Sensing::clearCache</a></div><div class="ttdeci">void clearCache()</div><div class="ttdoc">Era newServerAiStep clears the two caches every tick.</div><div class="ttdef"><b>Definition:</b> Sensing.h:51</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->

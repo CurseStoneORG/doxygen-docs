@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['name_2303',['name',['../structCsPluginDesc.html#a8fde5db8252ee9b74d048dfa08a074dc',1,'CsPluginDesc::name()'],['../structCsCommandSender.html#a44d8d88e190de4b5dd6d9e9c0ebd1064',1,'CsCommandSender::name()']]]
+  ['pitch_2382',['pitch',['../structcursestone_1_1entity_1_1ai_1_1MobBrain_1_1BroadcastCache.html#a181fa0dc6666a3752f684930f433640e',1,'cursestone::entity::ai::MobBrain::BroadcastCache']]],
+  ['prevswelltime_2383',['prevSwellTime',['../classcursestone_1_1entity_1_1ai_1_1Mob.html#ac0993b8ea0b22b6fd3dd830f89fb0b11',1,'cursestone::entity::ai::Mob']]]
 ];

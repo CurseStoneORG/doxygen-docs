@@ -1,5 +1,13 @@
 var annotated_dup =
 [
+    [ "cs", null, [
+      [ "Config", "classcs_1_1Config.html", "classcs_1_1Config" ],
+      [ "Logger", "classcs_1_1Logger.html", "classcs_1_1Logger" ],
+      [ "Plugin", "classcs_1_1Plugin.html", "classcs_1_1Plugin" ],
+      [ "PluginStringList", "structcs_1_1PluginStringList.html", "structcs_1_1PluginStringList" ],
+      [ "PluginDescriptor", "structcs_1_1PluginDescriptor.html", "structcs_1_1PluginDescriptor" ],
+      [ "Server", "classcs_1_1Server.html", "classcs_1_1Server" ]
+    ] ],
     [ "cursestone", "namespacecursestone.html", [
       [ "block", null, [
         [ "Block", "classcursestone_1_1block_1_1Block.html", "classcursestone_1_1block_1_1Block" ],
@@ -167,25 +175,46 @@ var annotated_dup =
       [ "event", null, [
         [ "block", null, [
           [ "BlockBreakEvent", "classcursestone_1_1event_1_1block_1_1BlockBreakEvent.html", "classcursestone_1_1event_1_1block_1_1BlockBreakEvent" ],
+          [ "BlockBurnEvent", "classcursestone_1_1event_1_1block_1_1BlockBurnEvent.html", "classcursestone_1_1event_1_1block_1_1BlockBurnEvent" ],
           [ "BlockEvent", "classcursestone_1_1event_1_1block_1_1BlockEvent.html", "classcursestone_1_1event_1_1block_1_1BlockEvent" ],
+          [ "BlockFormEvent", "classcursestone_1_1event_1_1block_1_1BlockFormEvent.html", "classcursestone_1_1event_1_1block_1_1BlockFormEvent" ],
+          [ "BlockGrowEvent", "classcursestone_1_1event_1_1block_1_1BlockGrowEvent.html", "classcursestone_1_1event_1_1block_1_1BlockGrowEvent" ],
           [ "BlockPlaceEvent", "classcursestone_1_1event_1_1block_1_1BlockPlaceEvent.html", "classcursestone_1_1event_1_1block_1_1BlockPlaceEvent" ],
+          [ "BlockSpreadEvent", "classcursestone_1_1event_1_1block_1_1BlockSpreadEvent.html", "classcursestone_1_1event_1_1block_1_1BlockSpreadEvent" ],
           [ "BlockUpdateEvent", "classcursestone_1_1event_1_1block_1_1BlockUpdateEvent.html", "classcursestone_1_1event_1_1block_1_1BlockUpdateEvent" ],
           [ "DoorToggleEvent", "classcursestone_1_1event_1_1block_1_1DoorToggleEvent.html", "classcursestone_1_1event_1_1block_1_1DoorToggleEvent" ],
+          [ "LeavesDecayEvent", "classcursestone_1_1event_1_1block_1_1LeavesDecayEvent.html", "classcursestone_1_1event_1_1block_1_1LeavesDecayEvent" ],
           [ "SignChangeEvent", "classcursestone_1_1event_1_1block_1_1SignChangeEvent.html", "classcursestone_1_1event_1_1block_1_1SignChangeEvent" ]
         ] ],
         [ "entity", null, [
           [ "EntityDamageByEntityEvent", "classcursestone_1_1event_1_1entity_1_1EntityDamageByEntityEvent.html", "classcursestone_1_1event_1_1entity_1_1EntityDamageByEntityEvent" ],
           [ "EntityDamageEvent", "classcursestone_1_1event_1_1entity_1_1EntityDamageEvent.html", "classcursestone_1_1event_1_1entity_1_1EntityDamageEvent" ],
           [ "EntityDeathEvent", "classcursestone_1_1event_1_1entity_1_1EntityDeathEvent.html", "classcursestone_1_1event_1_1entity_1_1EntityDeathEvent" ],
+          [ "EntityDespawnEvent", "classcursestone_1_1event_1_1entity_1_1EntityDespawnEvent.html", "classcursestone_1_1event_1_1entity_1_1EntityDespawnEvent" ],
+          [ "EntityEffectEvent", "classcursestone_1_1event_1_1entity_1_1EntityEffectEvent.html", "classcursestone_1_1event_1_1entity_1_1EntityEffectEvent" ],
           [ "EntityEvent", "classcursestone_1_1event_1_1entity_1_1EntityEvent.html", "classcursestone_1_1event_1_1entity_1_1EntityEvent" ],
-          [ "EntityPortalEnterEvent", "classcursestone_1_1event_1_1entity_1_1EntityPortalEnterEvent.html", "classcursestone_1_1event_1_1entity_1_1EntityPortalEnterEvent" ]
+          [ "EntityExplosionEvent", "classcursestone_1_1event_1_1entity_1_1EntityExplosionEvent.html", "classcursestone_1_1event_1_1entity_1_1EntityExplosionEvent" ],
+          [ "EntityPortalEnterEvent", "classcursestone_1_1event_1_1entity_1_1EntityPortalEnterEvent.html", "classcursestone_1_1event_1_1entity_1_1EntityPortalEnterEvent" ],
+          [ "EntityRegainHealthEvent", "classcursestone_1_1event_1_1entity_1_1EntityRegainHealthEvent.html", "classcursestone_1_1event_1_1entity_1_1EntityRegainHealthEvent" ],
+          [ "EntitySpawnEvent", "classcursestone_1_1event_1_1entity_1_1EntitySpawnEvent.html", "classcursestone_1_1event_1_1entity_1_1EntitySpawnEvent" ],
+          [ "EntityTeleportEvent", "classcursestone_1_1event_1_1entity_1_1EntityTeleportEvent.html", "classcursestone_1_1event_1_1entity_1_1EntityTeleportEvent" ],
+          [ "ProjectileHitEvent", "classcursestone_1_1event_1_1entity_1_1ProjectileHitEvent.html", "classcursestone_1_1event_1_1entity_1_1ProjectileHitEvent" ],
+          [ "ProjectileLaunchEvent", "classcursestone_1_1event_1_1entity_1_1ProjectileLaunchEvent.html", "classcursestone_1_1event_1_1entity_1_1ProjectileLaunchEvent" ]
         ] ],
         [ "inventory", null, [
           [ "CraftItemEvent", "classcursestone_1_1event_1_1inventory_1_1CraftItemEvent.html", "classcursestone_1_1event_1_1inventory_1_1CraftItemEvent" ],
+          [ "FurnaceBurnEvent", "classcursestone_1_1event_1_1inventory_1_1FurnaceBurnEvent.html", "classcursestone_1_1event_1_1inventory_1_1FurnaceBurnEvent" ],
+          [ "FurnaceSmeltEvent", "classcursestone_1_1event_1_1inventory_1_1FurnaceSmeltEvent.html", "classcursestone_1_1event_1_1inventory_1_1FurnaceSmeltEvent" ],
           [ "InventoryClickEvent", "classcursestone_1_1event_1_1inventory_1_1InventoryClickEvent.html", "classcursestone_1_1event_1_1inventory_1_1InventoryClickEvent" ],
           [ "InventoryCloseEvent", "classcursestone_1_1event_1_1inventory_1_1InventoryCloseEvent.html", "classcursestone_1_1event_1_1inventory_1_1InventoryCloseEvent" ],
           [ "InventoryEvent", "classcursestone_1_1event_1_1inventory_1_1InventoryEvent.html", "classcursestone_1_1event_1_1inventory_1_1InventoryEvent" ],
-          [ "InventoryOpenEvent", "classcursestone_1_1event_1_1inventory_1_1InventoryOpenEvent.html", "classcursestone_1_1event_1_1inventory_1_1InventoryOpenEvent" ]
+          [ "InventoryOpenEvent", "classcursestone_1_1event_1_1inventory_1_1InventoryOpenEvent.html", "classcursestone_1_1event_1_1inventory_1_1InventoryOpenEvent" ],
+          [ "InventoryPickupItemEvent", "classcursestone_1_1event_1_1inventory_1_1InventoryPickupItemEvent.html", "classcursestone_1_1event_1_1inventory_1_1InventoryPickupItemEvent" ],
+          [ "InventoryTransactionEvent", "classcursestone_1_1event_1_1inventory_1_1InventoryTransactionEvent.html", "classcursestone_1_1event_1_1inventory_1_1InventoryTransactionEvent" ]
+        ] ],
+        [ "network", null, [
+          [ "PacketReceiveEvent", "classcursestone_1_1event_1_1network_1_1PacketReceiveEvent.html", "classcursestone_1_1event_1_1network_1_1PacketReceiveEvent" ],
+          [ "PacketSendEvent", "classcursestone_1_1event_1_1network_1_1PacketSendEvent.html", "classcursestone_1_1event_1_1network_1_1PacketSendEvent" ]
         ] ],
         [ "player", null, [
           [ "PlayerAnimationEvent", "classcursestone_1_1event_1_1player_1_1PlayerAnimationEvent.html", "classcursestone_1_1event_1_1player_1_1PlayerAnimationEvent" ],
@@ -201,6 +230,7 @@ var annotated_dup =
           [ "PlayerExhaustEvent", "classcursestone_1_1event_1_1player_1_1PlayerExhaustEvent.html", "classcursestone_1_1event_1_1player_1_1PlayerExhaustEvent" ],
           [ "PlayerGamemodeChangeEvent", "classcursestone_1_1event_1_1player_1_1PlayerGamemodeChangeEvent.html", "classcursestone_1_1event_1_1player_1_1PlayerGamemodeChangeEvent" ],
           [ "PlayerHungerChangeEvent", "classcursestone_1_1event_1_1player_1_1PlayerHungerChangeEvent.html", "classcursestone_1_1event_1_1player_1_1PlayerHungerChangeEvent" ],
+          [ "PlayerInteractEntityEvent", "classcursestone_1_1event_1_1player_1_1PlayerInteractEntityEvent.html", "classcursestone_1_1event_1_1player_1_1PlayerInteractEntityEvent" ],
           [ "PlayerInteractEvent", "classcursestone_1_1event_1_1player_1_1PlayerInteractEvent.html", "classcursestone_1_1event_1_1player_1_1PlayerInteractEvent" ],
           [ "PlayerItemConsumeEvent", "classcursestone_1_1event_1_1player_1_1PlayerItemConsumeEvent.html", "classcursestone_1_1event_1_1player_1_1PlayerItemConsumeEvent" ],
           [ "PlayerItemHeldEvent", "classcursestone_1_1event_1_1player_1_1PlayerItemHeldEvent.html", "classcursestone_1_1event_1_1player_1_1PlayerItemHeldEvent" ],
@@ -213,7 +243,15 @@ var annotated_dup =
           [ "PlayerToggleSneakEvent", "classcursestone_1_1event_1_1player_1_1PlayerToggleSneakEvent.html", "classcursestone_1_1event_1_1player_1_1PlayerToggleSneakEvent" ],
           [ "PlayerToggleSprintEvent", "classcursestone_1_1event_1_1player_1_1PlayerToggleSprintEvent.html", "classcursestone_1_1event_1_1player_1_1PlayerToggleSprintEvent" ]
         ] ],
+        [ "plugin", null, [
+          [ "PluginDisableEvent", "classcursestone_1_1event_1_1plugin_1_1PluginDisableEvent.html", "classcursestone_1_1event_1_1plugin_1_1PluginDisableEvent" ],
+          [ "PluginEnableEvent", "classcursestone_1_1event_1_1plugin_1_1PluginEnableEvent.html", "classcursestone_1_1event_1_1plugin_1_1PluginEnableEvent" ]
+        ] ],
         [ "world", null, [
+          [ "ChunkLoadEvent", "classcursestone_1_1event_1_1world_1_1ChunkLoadEvent.html", "classcursestone_1_1event_1_1world_1_1ChunkLoadEvent" ],
+          [ "ChunkPopulateEvent", "classcursestone_1_1event_1_1world_1_1ChunkPopulateEvent.html", "classcursestone_1_1event_1_1world_1_1ChunkPopulateEvent" ],
+          [ "ChunkUnloadEvent", "classcursestone_1_1event_1_1world_1_1ChunkUnloadEvent.html", "classcursestone_1_1event_1_1world_1_1ChunkUnloadEvent" ],
+          [ "WeatherChangeEvent", "classcursestone_1_1event_1_1world_1_1WeatherChangeEvent.html", "classcursestone_1_1event_1_1world_1_1WeatherChangeEvent" ],
           [ "WorldEvent", "classcursestone_1_1event_1_1world_1_1WorldEvent.html", "classcursestone_1_1event_1_1world_1_1WorldEvent" ],
           [ "WorldLoadEvent", "classcursestone_1_1event_1_1world_1_1WorldLoadEvent.html", "classcursestone_1_1event_1_1world_1_1WorldLoadEvent" ],
           [ "WorldUnloadEvent", "classcursestone_1_1event_1_1world_1_1WorldUnloadEvent.html", "classcursestone_1_1event_1_1world_1_1WorldUnloadEvent" ]
@@ -465,13 +503,19 @@ var annotated_dup =
         [ "MotionResult", "structcursestone_1_1physics_1_1MotionResult.html", "structcursestone_1_1physics_1_1MotionResult" ]
       ] ],
       [ "plugin", null, [
+        [ "Handles", "classcursestone_1_1plugin_1_1Handles.html", "classcursestone_1_1plugin_1_1Handles" ],
+        [ "HandleBox", "structcursestone_1_1plugin_1_1HandleBox.html", "structcursestone_1_1plugin_1_1HandleBox" ],
+        [ "MethodInfo", "structcursestone_1_1plugin_1_1MethodInfo.html", "structcursestone_1_1plugin_1_1MethodInfo" ],
         [ "LuaCommand", "classcursestone_1_1plugin_1_1LuaCommand.html", "classcursestone_1_1plugin_1_1LuaCommand" ],
         [ "PluginLimits", "structcursestone_1_1plugin_1_1PluginLimits.html", "structcursestone_1_1plugin_1_1PluginLimits" ],
         [ "LuaPlugin", "classcursestone_1_1plugin_1_1LuaPlugin.html", "classcursestone_1_1plugin_1_1LuaPlugin" ],
-        [ "NativeCommand", "classcursestone_1_1plugin_1_1NativeCommand.html", "classcursestone_1_1plugin_1_1NativeCommand" ],
-        [ "NativePlugin", "classcursestone_1_1plugin_1_1NativePlugin.html", "classcursestone_1_1plugin_1_1NativePlugin" ],
+        [ "SdkPlugin", "classcursestone_1_1plugin_1_1SdkPlugin.html", "classcursestone_1_1plugin_1_1SdkPlugin" ],
         [ "PluginBase", "classcursestone_1_1plugin_1_1PluginBase.html", "classcursestone_1_1plugin_1_1PluginBase" ],
         [ "PluginManager", "classcursestone_1_1plugin_1_1PluginManager.html", "classcursestone_1_1plugin_1_1PluginManager" ]
+      ] ],
+      [ "registry", null, [
+        [ "EntityTypeInfo", "structcursestone_1_1registry_1_1EntityTypeInfo.html", "structcursestone_1_1registry_1_1EntityTypeInfo" ],
+        [ "PluginRegistries", "classcursestone_1_1registry_1_1PluginRegistries.html", "classcursestone_1_1registry_1_1PluginRegistries" ]
       ] ],
       [ "scheduler", null, [
         [ "PoolStats", "structcursestone_1_1scheduler_1_1PoolStats.html", "structcursestone_1_1scheduler_1_1PoolStats" ],
@@ -594,8 +638,39 @@ var annotated_dup =
           [ "WhiteSmokeParticle", "classcursestone_1_1world_1_1particle_1_1WhiteSmokeParticle.html", "classcursestone_1_1world_1_1particle_1_1WhiteSmokeParticle" ]
         ] ],
         [ "sound", null, [
+          [ "AnvilBreakSound", "classcursestone_1_1world_1_1sound_1_1AnvilBreakSound.html", "classcursestone_1_1world_1_1sound_1_1AnvilBreakSound" ],
+          [ "AnvilFallSound", "classcursestone_1_1world_1_1sound_1_1AnvilFallSound.html", "classcursestone_1_1world_1_1sound_1_1AnvilFallSound" ],
+          [ "AnvilUseSound", "classcursestone_1_1world_1_1sound_1_1AnvilUseSound.html", "classcursestone_1_1world_1_1sound_1_1AnvilUseSound" ],
+          [ "BlazeShootSound", "classcursestone_1_1world_1_1sound_1_1BlazeShootSound.html", "classcursestone_1_1world_1_1sound_1_1BlazeShootSound" ],
+          [ "BlockPlaceSound", "classcursestone_1_1world_1_1sound_1_1BlockPlaceSound.html", "classcursestone_1_1world_1_1sound_1_1BlockPlaceSound" ],
+          [ "ButtonClickSound", "classcursestone_1_1world_1_1sound_1_1ButtonClickSound.html", "classcursestone_1_1world_1_1sound_1_1ButtonClickSound" ],
+          [ "CameraSound", "classcursestone_1_1world_1_1sound_1_1CameraSound.html", "classcursestone_1_1world_1_1sound_1_1CameraSound" ],
+          [ "ClickFailSound", "classcursestone_1_1world_1_1sound_1_1ClickFailSound.html", "classcursestone_1_1world_1_1sound_1_1ClickFailSound" ],
+          [ "ClickSound", "classcursestone_1_1world_1_1sound_1_1ClickSound.html", "classcursestone_1_1world_1_1sound_1_1ClickSound" ],
+          [ "DoorBumpSound", "classcursestone_1_1world_1_1sound_1_1DoorBumpSound.html", "classcursestone_1_1world_1_1sound_1_1DoorBumpSound" ],
+          [ "DoorCrashSound", "classcursestone_1_1world_1_1sound_1_1DoorCrashSound.html", "classcursestone_1_1world_1_1sound_1_1DoorCrashSound" ],
+          [ "DoorSound", "classcursestone_1_1world_1_1sound_1_1DoorSound.html", "classcursestone_1_1world_1_1sound_1_1DoorSound" ],
+          [ "EndermanTeleportSound", "classcursestone_1_1world_1_1sound_1_1EndermanTeleportSound.html", "classcursestone_1_1world_1_1sound_1_1EndermanTeleportSound" ],
+          [ "ExplodeSound", "classcursestone_1_1world_1_1sound_1_1ExplodeSound.html", "classcursestone_1_1world_1_1sound_1_1ExplodeSound" ],
+          [ "ExpPickupSound", "classcursestone_1_1world_1_1sound_1_1ExpPickupSound.html", "classcursestone_1_1world_1_1sound_1_1ExpPickupSound" ],
+          [ "FizzSound", "classcursestone_1_1world_1_1sound_1_1FizzSound.html", "classcursestone_1_1world_1_1sound_1_1FizzSound" ],
           [ "GenericSound", "classcursestone_1_1world_1_1sound_1_1GenericSound.html", "classcursestone_1_1world_1_1sound_1_1GenericSound" ],
-          [ "Sound", "classcursestone_1_1world_1_1sound_1_1Sound.html", "classcursestone_1_1world_1_1sound_1_1Sound" ]
+          [ "GhastShootSound", "classcursestone_1_1world_1_1sound_1_1GhastShootSound.html", "classcursestone_1_1world_1_1sound_1_1GhastShootSound" ],
+          [ "GhastSound", "classcursestone_1_1world_1_1sound_1_1GhastSound.html", "classcursestone_1_1world_1_1sound_1_1GhastSound" ],
+          [ "GraySplashSound", "classcursestone_1_1world_1_1sound_1_1GraySplashSound.html", "classcursestone_1_1world_1_1sound_1_1GraySplashSound" ],
+          [ "ItemFrameAddItemSound", "classcursestone_1_1world_1_1sound_1_1ItemFrameAddItemSound.html", "classcursestone_1_1world_1_1sound_1_1ItemFrameAddItemSound" ],
+          [ "ItemFramePlaceSound", "classcursestone_1_1world_1_1sound_1_1ItemFramePlaceSound.html", "classcursestone_1_1world_1_1sound_1_1ItemFramePlaceSound" ],
+          [ "ItemFrameRemoveItemSound", "classcursestone_1_1world_1_1sound_1_1ItemFrameRemoveItemSound.html", "classcursestone_1_1world_1_1sound_1_1ItemFrameRemoveItemSound" ],
+          [ "ItemFrameRemoveSound", "classcursestone_1_1world_1_1sound_1_1ItemFrameRemoveSound.html", "classcursestone_1_1world_1_1sound_1_1ItemFrameRemoveSound" ],
+          [ "ItemFrameRotateItemSound", "classcursestone_1_1world_1_1sound_1_1ItemFrameRotateItemSound.html", "classcursestone_1_1world_1_1sound_1_1ItemFrameRotateItemSound" ],
+          [ "LaunchSound", "classcursestone_1_1world_1_1sound_1_1LaunchSound.html", "classcursestone_1_1world_1_1sound_1_1LaunchSound" ],
+          [ "PopSound", "classcursestone_1_1world_1_1sound_1_1PopSound.html", "classcursestone_1_1world_1_1sound_1_1PopSound" ],
+          [ "PortalSound", "classcursestone_1_1world_1_1sound_1_1PortalSound.html", "classcursestone_1_1world_1_1sound_1_1PortalSound" ],
+          [ "Sound", "classcursestone_1_1world_1_1sound_1_1Sound.html", "classcursestone_1_1world_1_1sound_1_1Sound" ],
+          [ "SoundEntry", "structcursestone_1_1world_1_1sound_1_1SoundEntry.html", "structcursestone_1_1world_1_1sound_1_1SoundEntry" ],
+          [ "SoundCatalog", "classcursestone_1_1world_1_1sound_1_1SoundCatalog.html", "classcursestone_1_1world_1_1sound_1_1SoundCatalog" ],
+          [ "SplashSound", "classcursestone_1_1world_1_1sound_1_1SplashSound.html", "classcursestone_1_1world_1_1sound_1_1SplashSound" ],
+          [ "TNTPrimeSound", "classcursestone_1_1world_1_1sound_1_1TNTPrimeSound.html", "classcursestone_1_1world_1_1sound_1_1TNTPrimeSound" ]
         ] ],
         [ "ChunkManager", "classcursestone_1_1world_1_1ChunkManager.html", "classcursestone_1_1world_1_1ChunkManager" ],
         [ "Explosion", "classcursestone_1_1world_1_1Explosion.html", "classcursestone_1_1world_1_1Explosion" ],
@@ -645,6 +720,7 @@ var annotated_dup =
       [ "IPlayer", "classcursestone_1_1IPlayer.html", "classcursestone_1_1IPlayer" ],
       [ "MemoryManager", "classcursestone_1_1MemoryManager.html", "classcursestone_1_1MemoryManager" ],
       [ "PortalArrival", "structcursestone_1_1PortalArrival.html", "structcursestone_1_1PortalArrival" ],
+      [ "PlayerSkinView", "structcursestone_1_1PlayerSkinView.html", "structcursestone_1_1PlayerSkinView" ],
       [ "PlayerConfig", "structcursestone_1_1PlayerConfig.html", "structcursestone_1_1PlayerConfig" ],
       [ "Player", "classcursestone_1_1Player.html", "classcursestone_1_1Player" ],
       [ "Server", "classcursestone_1_1Server.html", "classcursestone_1_1Server" ],
@@ -872,21 +948,6 @@ var annotated_dup =
       [ "WeighedRandom", "classvgen_1_1WeighedRandom.html", "classvgen_1_1WeighedRandom" ]
     ] ],
     [ "async_log_entry_t", "structasync__log__entry__t.html", "structasync__log__entry__t" ],
-    [ "CsCommandApi", "structCsCommandApi.html", "structCsCommandApi" ],
-    [ "CsCommandSender", "structCsCommandSender.html", "structCsCommandSender" ],
-    [ "CsDataApi", "structCsDataApi.html", "structCsDataApi" ],
-    [ "CsEvent", "structCsEvent.html", "structCsEvent" ],
-    [ "CsEventApi", "structCsEventApi.html", "structCsEventApi" ],
-    [ "CsFloatingTextInfo", "structCsFloatingTextInfo.html", "structCsFloatingTextInfo" ],
-    [ "CsFloatingTextInfoEx", "structCsFloatingTextInfoEx.html", "structCsFloatingTextInfoEx" ],
-    [ "CsLogApi", "structCsLogApi.html", "structCsLogApi" ],
-    [ "CsPlayerApi", "structCsPlayerApi.html", "structCsPlayerApi" ],
-    [ "CsPluginApi", "structCsPluginApi.html", "structCsPluginApi" ],
-    [ "CsPluginDesc", "structCsPluginDesc.html", "structCsPluginDesc" ],
-    [ "CsPluginVTable", "structCsPluginVTable.html", "structCsPluginVTable" ],
-    [ "CsSchedulerApi", "structCsSchedulerApi.html", "structCsSchedulerApi" ],
-    [ "CsServerApi", "structCsServerApi.html", "structCsServerApi" ],
-    [ "CsWorldApi", "structCsWorldApi.html", "structCsWorldApi" ],
     [ "LightNode", "structLightNode.html", "structLightNode" ],
     [ "mcp_aabb", "structmcp__aabb.html", "structmcp__aabb" ],
     [ "mcp_async_logger", "structmcp__async__logger.html", "structmcp__async__logger" ],

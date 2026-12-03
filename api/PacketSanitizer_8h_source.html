@@ -26,8 +26,9 @@
  <tr style="height: 56px;">
   <td id="projectalign" style="padding-left: 0.5em;">
    <div id="projectname">CurseStone
+   &#160;<span id="projectnumber">1.0.4</span>
    </div>
-   <div id="projectbrief">Open source Minecraft: Pocket Edition 0.15.x server (protocol 84)</div>
+   <div id="projectbrief">Open source Minecraft: Pocket Edition server software</div>
   </td>
  </tr>
  </tbody>
@@ -116,49 +117,50 @@ $(document).ready(function(){initNavTree('PacketSanitizer_8h_source.html',''); i
 <div class="line"><a name="l00028"></a><span class="lineno">   28</span>&#160;<span class="comment">// only thing the operator sees is a dead device. This validator runs on the</span></div>
 <div class="line"><a name="l00029"></a><span class="lineno">   29</span>&#160;<span class="comment">// encoded bytes of every outbound packet (the exact bytes the client will</span></div>
 <div class="line"><a name="l00030"></a><span class="lineno">   30</span>&#160;<span class="comment">// parse) and reports the payload classes that are known to crash real</span></div>
-<div class="line"><a name="l00031"></a><span class="lineno">   31</span>&#160;<span class="comment">// clients, BEFORE they reach the wire. See docs/CRASH_DIAGNOSTICS.md.</span></div>
+<div class="line"><a name="l00031"></a><span class="lineno">   31</span>&#160;<span class="comment">// clients, BEFORE they reach the wire.</span></div>
 <div class="line"><a name="l00032"></a><span class="lineno">   32</span>&#160;<span class="comment">//</span></div>
 <div class="line"><a name="l00033"></a><span class="lineno">   33</span>&#160;<span class="comment">// Every check below mirrors the matching encoder byte-for-byte; the packet</span></div>
 <div class="line"><a name="l00034"></a><span class="lineno">   34</span>&#160;<span class="comment">// header&#39;s &quot;Wire format&quot; comment is the source of truth. That is what makes</span></div>
 <div class="line"><a name="l00035"></a><span class="lineno">   35</span>&#160;<span class="comment">// dropping the packet on violation fail-safe: the validator can only miss a</span></div>
 <div class="line"><a name="l00036"></a><span class="lineno">   36</span>&#160;<span class="comment">// crasher, never invent one.</span></div>
 <div class="line"><a name="l00037"></a><span class="lineno">   37</span>&#160;<span class="preprocessor">#pragma once</span></div>
-<div class="line"><a name="l00038"></a><span class="lineno">   38</span>&#160; </div>
-<div class="line"><a name="l00039"></a><span class="lineno">   39</span>&#160;<span class="preprocessor">#include &lt;cstddef&gt;</span></div>
-<div class="line"><a name="l00040"></a><span class="lineno">   40</span>&#160;<span class="preprocessor">#include &lt;cstdint&gt;</span></div>
-<div class="line"><a name="l00041"></a><span class="lineno">   41</span>&#160;<span class="preprocessor">#include &lt;string&gt;</span></div>
-<div class="line"><a name="l00042"></a><span class="lineno">   42</span>&#160; </div>
-<div class="line"><a name="l00043"></a><span class="lineno">   43</span>&#160;<span class="keyword">namespace </span>cursestone::network::protocol {</div>
-<div class="line"><a name="l00044"></a><span class="lineno">   44</span>&#160; </div>
-<div class="line"><a name="l00045"></a><span class="lineno">   45</span>&#160;<span class="comment">// One detected outbound-byte problem. Fixed-size fields, no allocation:</span></div>
-<div class="line"><a name="l00046"></a><span class="lineno">   46</span>&#160;<span class="comment">// this is filled on the packet hot path.</span></div>
-<div class="line"><a name="l00047"></a><span class="lineno"><a class="line" href="structcursestone_1_1network_1_1protocol_1_1SanitizeViolation.html">   47</a></span>&#160;<span class="keyword">struct </span><a class="code" href="structcursestone_1_1network_1_1protocol_1_1SanitizeViolation.html">SanitizeViolation</a> {</div>
-<div class="line"><a name="l00048"></a><span class="lineno">   48</span>&#160;    <span class="keywordtype">bool</span> violated = <span class="keyword">false</span>;</div>
-<div class="line"><a name="l00049"></a><span class="lineno">   49</span>&#160;    <span class="keyword">const</span> <span class="keywordtype">char</span>* field = <span class="stringliteral">&quot;&quot;</span>;   <span class="comment">// &quot;x&quot;, &quot;motionY&quot;, &quot;slot count&quot;, &quot;metadata&quot;...</span></div>
-<div class="line"><a name="l00050"></a><span class="lineno">   50</span>&#160;    <span class="keyword">const</span> <span class="keywordtype">char</span>* problem = <span class="stringliteral">&quot;&quot;</span>; <span class="comment">// &quot;NaN&quot;, &quot;infinite&quot;, &quot;walk out of bounds&quot;...</span></div>
-<div class="line"><a name="l00051"></a><span class="lineno">   51</span>&#160;    <span class="keywordtype">double</span> value = 0.0;       <span class="comment">// offending float value (0 when not numeric)</span></div>
-<div class="line"><a name="l00052"></a><span class="lineno">   52</span>&#160;    uint32_t bits = 0;        <span class="comment">// raw IEEE-754 bits of an offending float</span></div>
-<div class="line"><a name="l00053"></a><span class="lineno">   53</span>&#160;    <span class="keywordtype">size_t</span> offset = 0;        <span class="comment">// byte offset inside the payload (after the pid)</span></div>
-<div class="line"><a name="l00054"></a><span class="lineno">   54</span>&#160;};</div>
-<div class="line"><a name="l00055"></a><span class="lineno">   55</span>&#160; </div>
-<div class="line"><a name="l00056"></a><span class="lineno">   56</span>&#160;<span class="comment">// Validate an encoded packet payload (the bytes AFTER the leading pid byte).</span></div>
-<div class="line"><a name="l00057"></a><span class="lineno">   57</span>&#160;<span class="comment">// Returns a default-constructed (violated == false) record when clean.</span></div>
-<div class="line"><a name="l00058"></a><span class="lineno">   58</span>&#160;<span class="comment">// Cost: one switch on pid plus a handful of integer bit tests — branch-only,</span></div>
-<div class="line"><a name="l00059"></a><span class="lineno">   59</span>&#160;<span class="comment">// no FPU work, no allocation.</span></div>
-<div class="line"><a name="l00060"></a><span class="lineno">   60</span>&#160;<a class="code" href="structcursestone_1_1network_1_1protocol_1_1SanitizeViolation.html">SanitizeViolation</a> sanitizeOutbound(uint8_t pid, <span class="keyword">const</span> uint8_t* payload, <span class="keywordtype">size_t</span> len);</div>
-<div class="line"><a name="l00061"></a><span class="lineno">   61</span>&#160; </div>
-<div class="line"><a name="l00062"></a><span class="lineno">   62</span>&#160;<span class="comment">// First `max_bytes` payload bytes as lowercase hex with spaces, an ellipsis</span></div>
-<div class="line"><a name="l00063"></a><span class="lineno">   63</span>&#160;<span class="comment">// appended when the payload is longer. Diagnostics formatting helper shared</span></div>
-<div class="line"><a name="l00064"></a><span class="lineno">   64</span>&#160;<span class="comment">// with the forensics renderer; never called on the hot path.</span></div>
-<div class="line"><a name="l00065"></a><span class="lineno">   65</span>&#160;std::string hexPreview(<span class="keyword">const</span> uint8_t* payload, <span class="keywordtype">size_t</span> len, <span class="keywordtype">size_t</span> max_bytes = 64);</div>
-<div class="line"><a name="l00066"></a><span class="lineno">   66</span>&#160; </div>
-<div class="line"><a name="l00067"></a><span class="lineno">   67</span>&#160;<span class="comment">// Formats a suspect float for a log line: finite values print as decimal,</span></div>
-<div class="line"><a name="l00068"></a><span class="lineno">   68</span>&#160;<span class="comment">// NaN/Inf print both the class and the raw bits so the encoding bug that</span></div>
-<div class="line"><a name="l00069"></a><span class="lineno">   69</span>&#160;<span class="comment">// produced them is visible (&quot;NaN(0x7fc01234)&quot;).</span></div>
-<div class="line"><a name="l00070"></a><span class="lineno">   70</span>&#160;std::string formatSuspectFloat(<span class="keywordtype">double</span> v, uint32_t bits);</div>
-<div class="line"><a name="l00071"></a><span class="lineno">   71</span>&#160; </div>
-<div class="line"><a name="l00072"></a><span class="lineno">   72</span>&#160;} <span class="comment">// namespace cursestone::network::protocol</span></div>
-<div class="ttc" id="astructcursestone_1_1network_1_1protocol_1_1SanitizeViolation_html"><div class="ttname"><a href="structcursestone_1_1network_1_1protocol_1_1SanitizeViolation.html">cursestone::network::protocol::SanitizeViolation</a></div><div class="ttdef"><b>Definition:</b> PacketSanitizer.h:47</div></div>
+<div class="line"><a name="l00038"></a><span class="lineno">   38</span>&#160;<span class="preprocessor">#include &quot;cursestone/CsExport.h&quot;</span></div>
+<div class="line"><a name="l00039"></a><span class="lineno">   39</span>&#160; </div>
+<div class="line"><a name="l00040"></a><span class="lineno">   40</span>&#160;<span class="preprocessor">#include &lt;cstddef&gt;</span></div>
+<div class="line"><a name="l00041"></a><span class="lineno">   41</span>&#160;<span class="preprocessor">#include &lt;cstdint&gt;</span></div>
+<div class="line"><a name="l00042"></a><span class="lineno">   42</span>&#160;<span class="preprocessor">#include &lt;string&gt;</span></div>
+<div class="line"><a name="l00043"></a><span class="lineno">   43</span>&#160; </div>
+<div class="line"><a name="l00044"></a><span class="lineno">   44</span>&#160;<span class="keyword">namespace </span>cursestone::network::protocol {</div>
+<div class="line"><a name="l00045"></a><span class="lineno">   45</span>&#160; </div>
+<div class="line"><a name="l00046"></a><span class="lineno">   46</span>&#160;<span class="comment">// One detected outbound-byte problem. Fixed-size fields, no allocation:</span></div>
+<div class="line"><a name="l00047"></a><span class="lineno">   47</span>&#160;<span class="comment">// this is filled on the packet hot path.</span></div>
+<div class="line"><a name="l00048"></a><span class="lineno"><a class="line" href="structcursestone_1_1network_1_1protocol_1_1SanitizeViolation.html">   48</a></span>&#160;<span class="keyword">struct </span>CS_API <a class="code" href="structcursestone_1_1network_1_1protocol_1_1SanitizeViolation.html">SanitizeViolation</a> {</div>
+<div class="line"><a name="l00049"></a><span class="lineno">   49</span>&#160;    <span class="keywordtype">bool</span> violated = <span class="keyword">false</span>;</div>
+<div class="line"><a name="l00050"></a><span class="lineno">   50</span>&#160;    <span class="keyword">const</span> <span class="keywordtype">char</span>* field = <span class="stringliteral">&quot;&quot;</span>;   <span class="comment">// &quot;x&quot;, &quot;motionY&quot;, &quot;slot count&quot;, &quot;metadata&quot;...</span></div>
+<div class="line"><a name="l00051"></a><span class="lineno">   51</span>&#160;    <span class="keyword">const</span> <span class="keywordtype">char</span>* problem = <span class="stringliteral">&quot;&quot;</span>; <span class="comment">// &quot;NaN&quot;, &quot;infinite&quot;, &quot;walk out of bounds&quot;...</span></div>
+<div class="line"><a name="l00052"></a><span class="lineno">   52</span>&#160;    <span class="keywordtype">double</span> value = 0.0;       <span class="comment">// offending float value (0 when not numeric)</span></div>
+<div class="line"><a name="l00053"></a><span class="lineno">   53</span>&#160;    uint32_t bits = 0;        <span class="comment">// raw IEEE-754 bits of an offending float</span></div>
+<div class="line"><a name="l00054"></a><span class="lineno">   54</span>&#160;    <span class="keywordtype">size_t</span> offset = 0;        <span class="comment">// byte offset inside the payload (after the pid)</span></div>
+<div class="line"><a name="l00055"></a><span class="lineno">   55</span>&#160;};</div>
+<div class="line"><a name="l00056"></a><span class="lineno">   56</span>&#160; </div>
+<div class="line"><a name="l00057"></a><span class="lineno">   57</span>&#160;<span class="comment">// Validate an encoded packet payload (the bytes AFTER the leading pid byte).</span></div>
+<div class="line"><a name="l00058"></a><span class="lineno">   58</span>&#160;<span class="comment">// Returns a default-constructed (violated == false) record when clean.</span></div>
+<div class="line"><a name="l00059"></a><span class="lineno">   59</span>&#160;<span class="comment">// Cost: one switch on pid plus a handful of integer bit tests — branch-only,</span></div>
+<div class="line"><a name="l00060"></a><span class="lineno">   60</span>&#160;<span class="comment">// no FPU work, no allocation.</span></div>
+<div class="line"><a name="l00061"></a><span class="lineno">   61</span>&#160;<a class="code" href="structcursestone_1_1network_1_1protocol_1_1SanitizeViolation.html">SanitizeViolation</a> sanitizeOutbound(uint8_t pid, <span class="keyword">const</span> uint8_t* payload, <span class="keywordtype">size_t</span> len);</div>
+<div class="line"><a name="l00062"></a><span class="lineno">   62</span>&#160; </div>
+<div class="line"><a name="l00063"></a><span class="lineno">   63</span>&#160;<span class="comment">// First `max_bytes` payload bytes as lowercase hex with spaces, an ellipsis</span></div>
+<div class="line"><a name="l00064"></a><span class="lineno">   64</span>&#160;<span class="comment">// appended when the payload is longer. Diagnostics formatting helper shared</span></div>
+<div class="line"><a name="l00065"></a><span class="lineno">   65</span>&#160;<span class="comment">// with the forensics renderer; never called on the hot path.</span></div>
+<div class="line"><a name="l00066"></a><span class="lineno">   66</span>&#160;std::string hexPreview(<span class="keyword">const</span> uint8_t* payload, <span class="keywordtype">size_t</span> len, <span class="keywordtype">size_t</span> max_bytes = 64);</div>
+<div class="line"><a name="l00067"></a><span class="lineno">   67</span>&#160; </div>
+<div class="line"><a name="l00068"></a><span class="lineno">   68</span>&#160;<span class="comment">// Formats a suspect float for a log line: finite values print as decimal,</span></div>
+<div class="line"><a name="l00069"></a><span class="lineno">   69</span>&#160;<span class="comment">// NaN/Inf print both the class and the raw bits so the encoding bug that</span></div>
+<div class="line"><a name="l00070"></a><span class="lineno">   70</span>&#160;<span class="comment">// produced them is visible (&quot;NaN(0x7fc01234)&quot;).</span></div>
+<div class="line"><a name="l00071"></a><span class="lineno">   71</span>&#160;std::string formatSuspectFloat(<span class="keywordtype">double</span> v, uint32_t bits);</div>
+<div class="line"><a name="l00072"></a><span class="lineno">   72</span>&#160; </div>
+<div class="line"><a name="l00073"></a><span class="lineno">   73</span>&#160;} <span class="comment">// namespace cursestone::network::protocol</span></div>
+<div class="ttc" id="astructcursestone_1_1network_1_1protocol_1_1SanitizeViolation_html"><div class="ttname"><a href="structcursestone_1_1network_1_1protocol_1_1SanitizeViolation.html">cursestone::network::protocol::SanitizeViolation</a></div><div class="ttdef"><b>Definition:</b> PacketSanitizer.h:48</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->

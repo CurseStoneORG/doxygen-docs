@@ -1,7 +1,6 @@
 var searchData=
 [
-  ['blockid_2214',['blockId',['../structCsEvent.html#ad0149495ed4d46b3b5570a1210cc4032',1,'CsEvent']]],
-  ['broadcast_2215',['broadcast',['../structCsServerApi.html#a0b995282110c411ed202d8d613cba814',1,'CsServerApi']]],
-  ['broadcastpopup_2216',['broadcastPopup',['../structCsServerApi.html#aad3bbabad1bb8cf92c49e6614fbfa56a',1,'CsServerApi']]],
-  ['broadcasttip_2217',['broadcastTip',['../structCsServerApi.html#a41733668dc002ab213a66f3bdc9991ef',1,'CsServerApi']]]
+  ['charging_2342',['charging',['../structcursestone_1_1entity_1_1ai_1_1MobBrain_1_1PoseSync.html#af43c22bc5c92e9151117b92848f9144e',1,'cursestone::entity::ai::MobBrain::PoseSync']]],
+  ['chargingsent_2343',['chargingSent',['../structcursestone_1_1entity_1_1ai_1_1MobBrain_1_1PoseSync.html#aa3f03c3578da5923d6a731640b52b89b',1,'cursestone::entity::ai::MobBrain::PoseSync']]],
+  ['crtflags_2344',['crtFlags',['../structcs_1_1PluginDescriptor.html#af26724fc7807dcb2dbb87132b8f5b0e7',1,'cs::PluginDescriptor']]]
 ];

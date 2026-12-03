@@ -2,6 +2,8 @@ var classvgen_1_1CompoundTag =
 [
     [ "CompoundTag", "classvgen_1_1CompoundTag.html#ace4237b38f4165a85fea4d0efb826ea4", null ],
     [ "CompoundTag", "classvgen_1_1CompoundTag.html#a0ee4cc6e1035dfb8680c6d5e14b3727e", null ],
+    [ "CompoundTag", "classvgen_1_1CompoundTag.html#a9a0e5758046ef2dcae7a90dbdb41557d", null ],
+    [ "CompoundTag", "classvgen_1_1CompoundTag.html#a23f35834bb93568192479418935db25d", null ],
     [ "contains", "classvgen_1_1CompoundTag.html#a132896658c13ecca95fb885202adba12", null ],
     [ "getBoolean", "classvgen_1_1CompoundTag.html#ae9cbd22e0e67486fbb24eaa43b8cbb3a", null ],
     [ "getCompound", "classvgen_1_1CompoundTag.html#ac608d673e6dde000b95f4c0463eeb843", null ],
@@ -11,6 +13,8 @@ var classvgen_1_1CompoundTag =
     [ "getList", "classvgen_1_1CompoundTag.html#a1aa9c56e68c4ca4e785ee78af0c40687", null ],
     [ "getString", "classvgen_1_1CompoundTag.html#ae2ccdab0240a49bd58e074e893ff5f25", null ],
     [ "isEmpty", "classvgen_1_1CompoundTag.html#ae58af96136f85eb4842de20d8d72989d", null ],
+    [ "operator=", "classvgen_1_1CompoundTag.html#ab0ad93d7047e34783d960d147336dcde", null ],
+    [ "operator=", "classvgen_1_1CompoundTag.html#a0a3a8d34a7c9788a7d4a485e0420afbe", null ],
     [ "put", "classvgen_1_1CompoundTag.html#ab092895e7020c9f7bc2df3237eefdbd0", null ],
     [ "put", "classvgen_1_1CompoundTag.html#a18768495da9e15bd4913fbb0a98486eb", null ],
     [ "putBoolean", "classvgen_1_1CompoundTag.html#ac724a2c8d831172ecf8a72a1e6753b1b", null ],

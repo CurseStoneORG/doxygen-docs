@@ -26,8 +26,9 @@
  <tr style="height: 56px;">
   <td id="projectalign" style="padding-left: 0.5em;">
    <div id="projectname">CurseStone
+   &#160;<span id="projectnumber">1.0.4</span>
    </div>
-   <div id="projectbrief">Open source Minecraft: Pocket Edition 0.15.x server (protocol 84)</div>
+   <div id="projectbrief">Open source Minecraft: Pocket Edition server software</div>
   </td>
  </tr>
  </tbody>
@@ -138,68 +139,112 @@ $(document).ready(function(){initNavTree('LevelEventPacket_8h_source.html',''); 
 <div class="line"><a name="l00050"></a><span class="lineno">   50</span>&#160;<span class="comment">//   - For break particle: BLOCK CENTER  = x+0.5, y+0.5, z+0.5</span></div>
 <div class="line"><a name="l00051"></a><span class="lineno">   51</span>&#160;<span class="comment">//   - For place sound:    BLOCK CORNER  = x, y, z  (no +0.5)</span></div>
 <div class="line"><a name="l00052"></a><span class="lineno">   52</span>&#160;<span class="preprocessor">#pragma once</span></div>
-<div class="line"><a name="l00053"></a><span class="lineno">   53</span>&#160; </div>
-<div class="line"><a name="l00054"></a><span class="lineno">   54</span>&#160;<span class="preprocessor">#include &quot;DataPacket.h&quot;</span></div>
-<div class="line"><a name="l00055"></a><span class="lineno">   55</span>&#160;<span class="preprocessor">#include &lt;vector&gt;</span></div>
-<div class="line"><a name="l00056"></a><span class="lineno">   56</span>&#160;<span class="preprocessor">#include &lt;cstdint&gt;</span></div>
-<div class="line"><a name="l00057"></a><span class="lineno">   57</span>&#160; </div>
-<div class="line"><a name="l00058"></a><span class="lineno">   58</span>&#160;<span class="keyword">namespace </span>cursestone::network::protocol {</div>
-<div class="line"><a name="l00059"></a><span class="lineno">   59</span>&#160; </div>
-<div class="line"><a name="l00060"></a><span class="lineno"><a class="line" href="classcursestone_1_1network_1_1protocol_1_1LevelEventPacket.html">   60</a></span>&#160;<span class="keyword">class </span><a class="code" href="classcursestone_1_1network_1_1protocol_1_1LevelEventPacket.html">LevelEventPacket</a> : <span class="keyword">public</span> <a class="code" href="classcursestone_1_1network_1_1protocol_1_1DataPacket.html">DataPacket</a> {</div>
-<div class="line"><a name="l00061"></a><span class="lineno">   61</span>&#160;  <span class="keyword">public</span>:</div>
-<div class="line"><a name="l00062"></a><span class="lineno">   62</span>&#160;    uint8_t pid()<span class="keyword"> const override </span>{</div>
-<div class="line"><a name="l00063"></a><span class="lineno">   63</span>&#160;        <span class="keywordflow">return</span> LEVEL_EVENT_PACKET;</div>
-<div class="line"><a name="l00064"></a><span class="lineno">   64</span>&#160;    }</div>
-<div class="line"><a name="l00065"></a><span class="lineno">   65</span>&#160; </div>
-<div class="line"><a name="l00066"></a><span class="lineno">   66</span>&#160;    <span class="comment">// ---- Sound event ids (the reference server LevelEventPacket::EVENT_SOUND_*) ----</span></div>
-<div class="line"><a name="l00067"></a><span class="lineno">   67</span>&#160;    <span class="keyword">static</span> constexpr int16_t EVENT_SOUND_BLOCK_PLACE = 1052;</div>
-<div class="line"><a name="l00068"></a><span class="lineno">   68</span>&#160;    <span class="keyword">static</span> constexpr int16_t EVENT_SOUND_SHOOT = 1002; <span class="comment">// bow release (the reference server LaunchSound)</span></div>
-<div class="line"><a name="l00069"></a><span class="lineno">   69</span>&#160;    <span class="comment">// XP orb pickup (&quot;random.orb&quot; string @ 0x152e885; the 0.15.10 binary</span></div>
-<div class="line"><a name="l00070"></a><span class="lineno">   70</span>&#160;    <span class="comment">// broadcasts it via Level::broadcastDimensionEvent with event 1051 at</span></div>
-<div class="line"><a name="l00071"></a><span class="lineno">   71</span>&#160;    <span class="comment">// player.pos + 0.5 and data 0 — ExperienceOrb::playerTouch).</span></div>
-<div class="line"><a name="l00072"></a><span class="lineno">   72</span>&#160;    <span class="keyword">static</span> constexpr int16_t EVENT_SOUND_ORB = 1051;</div>
-<div class="line"><a name="l00073"></a><span class="lineno">   73</span>&#160;    <span class="comment">// Door open/close (the reference server level/sound/DoorSound: EVENT_SOUND_DOOR).</span></div>
-<div class="line"><a name="l00074"></a><span class="lineno">   74</span>&#160;    <span class="comment">// Sent as a LevelEventPacket at the door block position; data = pitch*1000</span></div>
-<div class="line"><a name="l00075"></a><span class="lineno">   75</span>&#160;    <span class="comment">// (the reference server always passes pitch 0 for doors). This is the sound the</span></div>
-<div class="line"><a name="l00076"></a><span class="lineno">   76</span>&#160;    <span class="comment">// wooden door makes when it is toggled open/closed — by hand or by</span></div>
-<div class="line"><a name="l00077"></a><span class="lineno">   77</span>&#160;    <span class="comment">// redstone — and the only &quot;door sound&quot; of protocol 84.</span></div>
-<div class="line"><a name="l00078"></a><span class="lineno">   78</span>&#160;    <span class="keyword">static</span> constexpr int16_t EVENT_SOUND_DOOR = 1003;</div>
-<div class="line"><a name="l00079"></a><span class="lineno">   79</span>&#160;    <span class="comment">// ---- Particle event ids (the reference server LevelEventPacket::EVENT_PARTICLE_*) ----</span></div>
-<div class="line"><a name="l00080"></a><span class="lineno">   80</span>&#160;    <span class="keyword">static</span> constexpr int16_t EVENT_PARTICLE_DESTROY = 2001; <span class="comment">// break particle + sound</span></div>
-<div class="line"><a name="l00081"></a><span class="lineno">   81</span>&#160;    <span class="comment">// Splash potion shatter: this single event makes the 0.15.10 client play</span></div>
-<div class="line"><a name="l00082"></a><span class="lineno">   82</span>&#160;    <span class="comment">// the glass smash sound and draw the colored splash swirl at the position.</span></div>
-<div class="line"><a name="l00083"></a><span class="lineno">   83</span>&#160;    <span class="comment">// data = ARGB with a full alpha byte (0xFF000000 | RGB).</span></div>
-<div class="line"><a name="l00084"></a><span class="lineno">   84</span>&#160;    <span class="keyword">static</span> constexpr int16_t EVENT_PARTICLE_SPLASH = 2002;</div>
-<div class="line"><a name="l00085"></a><span class="lineno">   85</span>&#160;    <span class="comment">// Generic particle events: evid = EVENT_ADD_PARTICLE_MASK | type, with</span></div>
-<div class="line"><a name="l00086"></a><span class="lineno">   86</span>&#160;    <span class="comment">// the type in the low 12 bits (protocol 84 — e.g. critical particles</span></div>
-<div class="line"><a name="l00087"></a><span class="lineno">   87</span>&#160;    <span class="comment">// are 0x4000 | 2). data carries the particle payload (scale / color).</span></div>
-<div class="line"><a name="l00088"></a><span class="lineno">   88</span>&#160;    <span class="keyword">static</span> constexpr int16_t EVENT_ADD_PARTICLE_MASK = 0x4000;</div>
-<div class="line"><a name="l00089"></a><span class="lineno">   89</span>&#160;    <span class="comment">// ---- Weather event ids (the reference implementation LevelEventPacket, MCPE 0.15.10) ----</span></div>
-<div class="line"><a name="l00090"></a><span class="lineno">   90</span>&#160;    <span class="comment">// NOTE: on protocol 84 START_THUNDER is 3002 and STOP_RAIN is 3003 —</span></div>
-<div class="line"><a name="l00091"></a><span class="lineno">   91</span>&#160;    <span class="comment">// the intuitive order (start=odd, stop=even) is WRONG here and the</span></div>
-<div class="line"><a name="l00092"></a><span class="lineno">   92</span>&#160;    <span class="comment">// client silently ignores mis-numbered events.</span></div>
-<div class="line"><a name="l00093"></a><span class="lineno">   93</span>&#160;    <span class="comment">// CRITICAL: the client renders NOTHING unless `data` carries a</span></div>
-<div class="line"><a name="l00094"></a><span class="lineno">   94</span>&#160;    <span class="comment">// non-zero strength. The reference server always sends</span></div>
-<div class="line"><a name="l00095"></a><span class="lineno">   95</span>&#160;    <span class="comment">//   rain:    mt_rand(90000, 110000)</span></div>
-<div class="line"><a name="l00096"></a><span class="lineno">   96</span>&#160;    <span class="comment">//   thunder: mt_rand(30000, 40000)</span></div>
-<div class="line"><a name="l00097"></a><span class="lineno">   97</span>&#160;    <span class="comment">// A LevelEventPacket with evid=3001 and data=0 is a no-op on the</span></div>
-<div class="line"><a name="l00098"></a><span class="lineno">   98</span>&#160;    <span class="comment">// 0.15.10 client (sky stays clear) — that was the original bug.</span></div>
-<div class="line"><a name="l00099"></a><span class="lineno">   99</span>&#160;    <span class="keyword">static</span> constexpr int16_t EVENT_START_RAIN = 3001;</div>
-<div class="line"><a name="l00100"></a><span class="lineno">  100</span>&#160;    <span class="keyword">static</span> constexpr int16_t EVENT_START_THUNDER = 3002;</div>
-<div class="line"><a name="l00101"></a><span class="lineno">  101</span>&#160;    <span class="keyword">static</span> constexpr int16_t EVENT_STOP_RAIN = 3003;</div>
-<div class="line"><a name="l00102"></a><span class="lineno">  102</span>&#160;    <span class="keyword">static</span> constexpr int16_t EVENT_STOP_THUNDER = 3004;</div>
-<div class="line"><a name="l00103"></a><span class="lineno">  103</span>&#160; </div>
-<div class="line"><a name="l00104"></a><span class="lineno">  104</span>&#160;    int16_t evid = 0;</div>
-<div class="line"><a name="l00105"></a><span class="lineno">  105</span>&#160;    <span class="keywordtype">float</span> x = 0, y = 0, z = 0;</div>
-<div class="line"><a name="l00106"></a><span class="lineno">  106</span>&#160;    int32_t data = 0;</div>
-<div class="line"><a name="l00107"></a><span class="lineno">  107</span>&#160; </div>
-<div class="line"><a name="l00108"></a><span class="lineno">  108</span>&#160;    <span class="keywordtype">void</span> encode(std::vector&lt;uint8_t&gt;&amp; out) <span class="keyword">const override</span>;</div>
-<div class="line"><a name="l00109"></a><span class="lineno">  109</span>&#160;    <span class="keywordtype">bool</span> decode(<span class="keyword">const</span> uint8_t* data, <span class="keywordtype">size_t</span> len) <span class="keyword">override</span>;</div>
-<div class="line"><a name="l00110"></a><span class="lineno">  110</span>&#160;};</div>
-<div class="line"><a name="l00111"></a><span class="lineno">  111</span>&#160; </div>
-<div class="line"><a name="l00112"></a><span class="lineno">  112</span>&#160;} <span class="comment">// namespace cursestone::network::protocol</span></div>
-<div class="ttc" id="aclasscursestone_1_1network_1_1protocol_1_1DataPacket_html"><div class="ttname"><a href="classcursestone_1_1network_1_1protocol_1_1DataPacket.html">cursestone::network::protocol::DataPacket</a></div><div class="ttdef"><b>Definition:</b> DataPacket.h:44</div></div>
-<div class="ttc" id="aclasscursestone_1_1network_1_1protocol_1_1LevelEventPacket_html"><div class="ttname"><a href="classcursestone_1_1network_1_1protocol_1_1LevelEventPacket.html">cursestone::network::protocol::LevelEventPacket</a></div><div class="ttdef"><b>Definition:</b> LevelEventPacket.h:60</div></div>
+<div class="line"><a name="l00053"></a><span class="lineno">   53</span>&#160;<span class="preprocessor">#include &quot;cursestone/CsExport.h&quot;</span></div>
+<div class="line"><a name="l00054"></a><span class="lineno">   54</span>&#160; </div>
+<div class="line"><a name="l00055"></a><span class="lineno">   55</span>&#160;<span class="preprocessor">#include &quot;DataPacket.h&quot;</span></div>
+<div class="line"><a name="l00056"></a><span class="lineno">   56</span>&#160;<span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"><a name="l00057"></a><span class="lineno">   57</span>&#160;<span class="preprocessor">#include &lt;cstdint&gt;</span></div>
+<div class="line"><a name="l00058"></a><span class="lineno">   58</span>&#160; </div>
+<div class="line"><a name="l00059"></a><span class="lineno">   59</span>&#160;<span class="keyword">namespace </span>cursestone::network::protocol {</div>
+<div class="line"><a name="l00060"></a><span class="lineno">   60</span>&#160; </div>
+<div class="line"><a name="l00061"></a><span class="lineno"><a class="line" href="classcursestone_1_1network_1_1protocol_1_1LevelEventPacket.html">   61</a></span>&#160;<span class="keyword">class </span>CS_API <a class="code" href="classcursestone_1_1network_1_1protocol_1_1LevelEventPacket.html">LevelEventPacket</a> : <span class="keyword">public</span> <a class="code" href="classcursestone_1_1network_1_1protocol_1_1DataPacket.html">DataPacket</a> {</div>
+<div class="line"><a name="l00062"></a><span class="lineno">   62</span>&#160;  <span class="keyword">public</span>:</div>
+<div class="line"><a name="l00063"></a><span class="lineno">   63</span>&#160;    uint8_t pid()<span class="keyword"> const override </span>{</div>
+<div class="line"><a name="l00064"></a><span class="lineno">   64</span>&#160;        <span class="keywordflow">return</span> LEVEL_EVENT_PACKET;</div>
+<div class="line"><a name="l00065"></a><span class="lineno">   65</span>&#160;    }</div>
+<div class="line"><a name="l00066"></a><span class="lineno">   66</span>&#160; </div>
+<div class="line"><a name="l00067"></a><span class="lineno">   67</span>&#160;    <span class="comment">// ---- Sound event ids (the reference server LevelEventPacket::EVENT_SOUND_*) ----</span></div>
+<div class="line"><a name="l00068"></a><span class="lineno">   68</span>&#160;    <span class="comment">// The 1000..1051 range is the reference sound-event set (Genisys</span></div>
+<div class="line"><a name="l00069"></a><span class="lineno">   69</span>&#160;    <span class="comment">// LevelEventPacket); the 0.15.10 client routes all of them through</span></div>
+<div class="line"><a name="l00070"></a><span class="lineno">   70</span>&#160;    <span class="comment">// Level::handleLevelEvent -&gt; its LevelListeners (verified in the</span></div>
+<div class="line"><a name="l00071"></a><span class="lineno">   71</span>&#160;    <span class="comment">// 0.15.10 binary: the packet handler special-cases only the 0x4000</span></div>
+<div class="line"><a name="l00072"></a><span class="lineno">   72</span>&#160;    <span class="comment">// particle mask, EVENT_SET_DATA 4000 and EVENT_PLAYERS_SLEEPING 9800).</span></div>
+<div class="line"><a name="l00073"></a><span class="lineno">   73</span>&#160;    <span class="keyword">static</span> constexpr int16_t EVENT_SOUND_CLICK = 1000;             <span class="comment">// random.click (UI / generic click)</span></div>
+<div class="line"><a name="l00074"></a><span class="lineno">   74</span>&#160;    <span class="keyword">static</span> constexpr int16_t EVENT_SOUND_CLICK_FAIL = 1001;        <span class="comment">// click variant (the reference PopSound id on Genisys)</span></div>
+<div class="line"><a name="l00075"></a><span class="lineno">   75</span>&#160;    <span class="keyword">static</span> constexpr int16_t EVENT_SOUND_SHOOT = 1002;             <span class="comment">// bow release (the reference server LaunchSound)</span></div>
+<div class="line"><a name="l00076"></a><span class="lineno">   76</span>&#160;    <span class="comment">// Door open/close (the reference server level/sound/DoorSound: EVENT_SOUND_DOOR).</span></div>
+<div class="line"><a name="l00077"></a><span class="lineno">   77</span>&#160;    <span class="comment">// Sent as a LevelEventPacket at the door block position; data = pitch*1000</span></div>
+<div class="line"><a name="l00078"></a><span class="lineno">   78</span>&#160;    <span class="comment">// (the reference server always passes pitch 0 for doors). This is the sound the</span></div>
+<div class="line"><a name="l00079"></a><span class="lineno">   79</span>&#160;    <span class="comment">// wooden door makes when it is toggled open/closed — by hand or by</span></div>
+<div class="line"><a name="l00080"></a><span class="lineno">   80</span>&#160;    <span class="comment">// redstone — and the only &quot;door sound&quot; of protocol 84.</span></div>
+<div class="line"><a name="l00081"></a><span class="lineno">   81</span>&#160;    <span class="keyword">static</span> constexpr int16_t EVENT_SOUND_DOOR = 1003;</div>
+<div class="line"><a name="l00082"></a><span class="lineno">   82</span>&#160;    <span class="keyword">static</span> constexpr int16_t EVENT_SOUND_FIZZ = 1004;              <span class="comment">// random.fizz (fire extinguished / gone sour)</span></div>
+<div class="line"><a name="l00083"></a><span class="lineno">   83</span>&#160;    <span class="keyword">static</span> constexpr int16_t EVENT_SOUND_IGNITE = 1005;            <span class="comment">// TNT fuse hiss (the reference TNTPrimeSound)</span></div>
+<div class="line"><a name="l00084"></a><span class="lineno">   84</span>&#160;    <span class="keyword">static</span> constexpr int16_t EVENT_SOUND_GHAST = 1007;             <span class="comment">// mob.ghast moan</span></div>
+<div class="line"><a name="l00085"></a><span class="lineno">   85</span>&#160;    <span class="keyword">static</span> constexpr int16_t EVENT_SOUND_GHAST_SHOOT = 1008;       <span class="comment">// mob.ghast.shooting fireball charge</span></div>
+<div class="line"><a name="l00086"></a><span class="lineno">   86</span>&#160;    <span class="keyword">static</span> constexpr int16_t EVENT_SOUND_BLAZE_SHOOT = 1009;       <span class="comment">// mob.blaze fireball</span></div>
+<div class="line"><a name="l00087"></a><span class="lineno">   87</span>&#160;    <span class="keyword">static</span> constexpr int16_t EVENT_SOUND_DOOR_BUMP = 1010;         <span class="comment">// door bumped (iron door deny)</span></div>
+<div class="line"><a name="l00088"></a><span class="lineno">   88</span>&#160;    <span class="keyword">static</span> constexpr int16_t EVENT_SOUND_DOOR_CRASH = 1012;        <span class="comment">// door crash (locked door kick)</span></div>
+<div class="line"><a name="l00089"></a><span class="lineno">   89</span>&#160;    <span class="keyword">static</span> constexpr int16_t EVENT_SOUND_ENDERMAN_TELEPORT = 1018; <span class="comment">// mob.endermen.portal</span></div>
+<div class="line"><a name="l00090"></a><span class="lineno">   90</span>&#160;    <span class="comment">// Anvil: 1020 fires on the anvil&#39;s FINAL use (it breaks), NOT when a</span></div>
+<div class="line"><a name="l00091"></a><span class="lineno">   91</span>&#160;    <span class="comment">// block breaks — the comment is verbatim from the reference packet.</span></div>
+<div class="line"><a name="l00092"></a><span class="lineno">   92</span>&#160;    <span class="keyword">static</span> constexpr int16_t EVENT_SOUND_ANVIL_BREAK = 1020;</div>
+<div class="line"><a name="l00093"></a><span class="lineno">   93</span>&#160;    <span class="keyword">static</span> constexpr int16_t EVENT_SOUND_ANVIL_USE = 1021;         <span class="comment">// random.anvil_use</span></div>
+<div class="line"><a name="l00094"></a><span class="lineno">   94</span>&#160;    <span class="keyword">static</span> constexpr int16_t EVENT_SOUND_ANVIL_FALL = 1022;        <span class="comment">// random.anvil_land (anvil lands)</span></div>
+<div class="line"><a name="l00095"></a><span class="lineno">   95</span>&#160;    <span class="keyword">static</span> constexpr int16_t EVENT_SOUND_POP = 1030;               <span class="comment">// random.pop (item pickup)</span></div>
+<div class="line"><a name="l00096"></a><span class="lineno">   96</span>&#160;    <span class="keyword">static</span> constexpr int16_t EVENT_SOUND_PORTAL = 1032;            <span class="comment">// portal.trigger</span></div>
+<div class="line"><a name="l00097"></a><span class="lineno">   97</span>&#160;    <span class="comment">// Item frame interactions (reference constants; no dedicated</span></div>
+<div class="line"><a name="l00098"></a><span class="lineno">   98</span>&#160;    <span class="comment">// reference sound classes — the events go straight on the wire).</span></div>
+<div class="line"><a name="l00099"></a><span class="lineno">   99</span>&#160;    <span class="keyword">static</span> constexpr int16_t EVENT_SOUND_ITEMFRAME_ADD_ITEM = 1040;</div>
+<div class="line"><a name="l00100"></a><span class="lineno">  100</span>&#160;    <span class="keyword">static</span> constexpr int16_t EVENT_SOUND_ITEMFRAME_REMOVE = 1041;</div>
+<div class="line"><a name="l00101"></a><span class="lineno">  101</span>&#160;    <span class="keyword">static</span> constexpr int16_t EVENT_SOUND_ITEMFRAME_PLACE = 1042;</div>
+<div class="line"><a name="l00102"></a><span class="lineno">  102</span>&#160;    <span class="keyword">static</span> constexpr int16_t EVENT_SOUND_ITEMFRAME_REMOVE_ITEM = 1043;</div>
+<div class="line"><a name="l00103"></a><span class="lineno">  103</span>&#160;    <span class="keyword">static</span> constexpr int16_t EVENT_SOUND_ITEMFRAME_ROTATE_ITEM = 1044;</div>
+<div class="line"><a name="l00104"></a><span class="lineno">  104</span>&#160;    <span class="keyword">static</span> constexpr int16_t EVENT_SOUND_CAMERA = 1050;</div>
+<div class="line"><a name="l00105"></a><span class="lineno">  105</span>&#160;    <span class="comment">// XP orb pickup (&quot;random.orb&quot; string @ 0x152e885; the 0.15.10 binary</span></div>
+<div class="line"><a name="l00106"></a><span class="lineno">  106</span>&#160;    <span class="comment">// broadcasts it via Level::broadcastDimensionEvent with event 1051 at</span></div>
+<div class="line"><a name="l00107"></a><span class="lineno">  107</span>&#160;    <span class="comment">// player.pos + 0.5 and data 0 — ExperienceOrb::playerTouch).</span></div>
+<div class="line"><a name="l00108"></a><span class="lineno">  108</span>&#160;    <span class="keyword">static</span> constexpr int16_t EVENT_SOUND_ORB = 1051;</div>
+<div class="line"><a name="l00109"></a><span class="lineno">  109</span>&#160;    <span class="comment">// Block place: data = the placed block id (the wire sound resolves</span></div>
+<div class="line"><a name="l00110"></a><span class="lineno">  110</span>&#160;    <span class="comment">// from the block, like the dig sound of event 2001).</span></div>
+<div class="line"><a name="l00111"></a><span class="lineno">  111</span>&#160;    <span class="keyword">static</span> constexpr int16_t EVENT_SOUND_BLOCK_PLACE = 1052;</div>
+<div class="line"><a name="l00112"></a><span class="lineno">  112</span>&#160;    <span class="comment">// Redstone button/lever trigger: the in-world click (Genisys</span></div>
+<div class="line"><a name="l00113"></a><span class="lineno">  113</span>&#160;    <span class="comment">// ButtonClickSound). data = 6 is the reference button payload.</span></div>
+<div class="line"><a name="l00114"></a><span class="lineno">  114</span>&#160;    <span class="keyword">static</span> constexpr int16_t EVENT_REDSTONE_TRIGGER = 3500;</div>
+<div class="line"><a name="l00115"></a><span class="lineno">  115</span>&#160;    <span class="comment">// Explosion blast sound at the detonation point (Genisys ExplodeSound;</span></div>
+<div class="line"><a name="l00116"></a><span class="lineno">  116</span>&#160;    <span class="comment">// the constant is named CAULDRON_EXPLODE there, its only real user is</span></div>
+<div class="line"><a name="l00117"></a><span class="lineno">  117</span>&#160;    <span class="comment">// the explosion sound path).</span></div>
+<div class="line"><a name="l00118"></a><span class="lineno">  118</span>&#160;    <span class="keyword">static</span> constexpr int16_t EVENT_EXPLODE = 3501;</div>
+<div class="line"><a name="l00119"></a><span class="lineno">  119</span>&#160;    <span class="comment">// Cauldron water interactions (the reference SplashSound /</span></div>
+<div class="line"><a name="l00120"></a><span class="lineno">  120</span>&#160;    <span class="comment">// GraySplashSound): fill and take, playing random.splash variants.</span></div>
+<div class="line"><a name="l00121"></a><span class="lineno">  121</span>&#160;    <span class="keyword">static</span> constexpr int16_t EVENT_CAULDRON_FILL_WATER = 3506;</div>
+<div class="line"><a name="l00122"></a><span class="lineno">  122</span>&#160;    <span class="keyword">static</span> constexpr int16_t EVENT_CAULDRON_TAKE_WATER = 3507;</div>
+<div class="line"><a name="l00123"></a><span class="lineno">  123</span>&#160;    <span class="comment">// ---- Particle event ids (the reference server LevelEventPacket::EVENT_PARTICLE_*) ----</span></div>
+<div class="line"><a name="l00124"></a><span class="lineno">  124</span>&#160;    <span class="keyword">static</span> constexpr int16_t EVENT_PARTICLE_DESTROY = 2001; <span class="comment">// break particle + sound</span></div>
+<div class="line"><a name="l00125"></a><span class="lineno">  125</span>&#160;    <span class="comment">// Splash potion shatter: this single event makes the 0.15.10 client play</span></div>
+<div class="line"><a name="l00126"></a><span class="lineno">  126</span>&#160;    <span class="comment">// the glass smash sound and draw the colored splash swirl at the position.</span></div>
+<div class="line"><a name="l00127"></a><span class="lineno">  127</span>&#160;    <span class="comment">// data = ARGB with a full alpha byte (0xFF000000 | RGB).</span></div>
+<div class="line"><a name="l00128"></a><span class="lineno">  128</span>&#160;    <span class="keyword">static</span> constexpr int16_t EVENT_PARTICLE_SPLASH = 2002;</div>
+<div class="line"><a name="l00129"></a><span class="lineno">  129</span>&#160;    <span class="comment">// Generic particle events: evid = EVENT_ADD_PARTICLE_MASK | type, with</span></div>
+<div class="line"><a name="l00130"></a><span class="lineno">  130</span>&#160;    <span class="comment">// the type in the low 12 bits (protocol 84 — e.g. critical particles</span></div>
+<div class="line"><a name="l00131"></a><span class="lineno">  131</span>&#160;    <span class="comment">// are 0x4000 | 2). data carries the particle payload (scale / color).</span></div>
+<div class="line"><a name="l00132"></a><span class="lineno">  132</span>&#160;    <span class="keyword">static</span> constexpr int16_t EVENT_ADD_PARTICLE_MASK = 0x4000;</div>
+<div class="line"><a name="l00133"></a><span class="lineno">  133</span>&#160;    <span class="comment">// ---- Weather event ids (the reference implementation LevelEventPacket, MCPE 0.15.10) ----</span></div>
+<div class="line"><a name="l00134"></a><span class="lineno">  134</span>&#160;    <span class="comment">// NOTE: on protocol 84 START_THUNDER is 3002 and STOP_RAIN is 3003 —</span></div>
+<div class="line"><a name="l00135"></a><span class="lineno">  135</span>&#160;    <span class="comment">// the intuitive order (start=odd, stop=even) is WRONG here and the</span></div>
+<div class="line"><a name="l00136"></a><span class="lineno">  136</span>&#160;    <span class="comment">// client silently ignores mis-numbered events.</span></div>
+<div class="line"><a name="l00137"></a><span class="lineno">  137</span>&#160;    <span class="comment">// CRITICAL: the client renders NOTHING unless `data` carries a</span></div>
+<div class="line"><a name="l00138"></a><span class="lineno">  138</span>&#160;    <span class="comment">// non-zero strength. The reference server always sends</span></div>
+<div class="line"><a name="l00139"></a><span class="lineno">  139</span>&#160;    <span class="comment">//   rain:    mt_rand(90000, 110000)</span></div>
+<div class="line"><a name="l00140"></a><span class="lineno">  140</span>&#160;    <span class="comment">//   thunder: mt_rand(30000, 40000)</span></div>
+<div class="line"><a name="l00141"></a><span class="lineno">  141</span>&#160;    <span class="comment">// A LevelEventPacket with evid=3001 and data=0 is a no-op on the</span></div>
+<div class="line"><a name="l00142"></a><span class="lineno">  142</span>&#160;    <span class="comment">// 0.15.10 client (sky stays clear) — that was the original bug.</span></div>
+<div class="line"><a name="l00143"></a><span class="lineno">  143</span>&#160;    <span class="keyword">static</span> constexpr int16_t EVENT_START_RAIN = 3001;</div>
+<div class="line"><a name="l00144"></a><span class="lineno">  144</span>&#160;    <span class="keyword">static</span> constexpr int16_t EVENT_START_THUNDER = 3002;</div>
+<div class="line"><a name="l00145"></a><span class="lineno">  145</span>&#160;    <span class="keyword">static</span> constexpr int16_t EVENT_STOP_RAIN = 3003;</div>
+<div class="line"><a name="l00146"></a><span class="lineno">  146</span>&#160;    <span class="keyword">static</span> constexpr int16_t EVENT_STOP_THUNDER = 3004;</div>
+<div class="line"><a name="l00147"></a><span class="lineno">  147</span>&#160; </div>
+<div class="line"><a name="l00148"></a><span class="lineno">  148</span>&#160;    int16_t evid = 0;</div>
+<div class="line"><a name="l00149"></a><span class="lineno">  149</span>&#160;    <span class="keywordtype">float</span> x = 0, y = 0, z = 0;</div>
+<div class="line"><a name="l00150"></a><span class="lineno">  150</span>&#160;    int32_t data = 0;</div>
+<div class="line"><a name="l00151"></a><span class="lineno">  151</span>&#160; </div>
+<div class="line"><a name="l00152"></a><span class="lineno">  152</span>&#160;    <span class="keywordtype">void</span> encode(std::vector&lt;uint8_t&gt;&amp; out) <span class="keyword">const override</span>;</div>
+<div class="line"><a name="l00153"></a><span class="lineno">  153</span>&#160;    <span class="keywordtype">bool</span> decode(<span class="keyword">const</span> uint8_t* data, <span class="keywordtype">size_t</span> len) <span class="keyword">override</span>;</div>
+<div class="line"><a name="l00154"></a><span class="lineno">  154</span>&#160;};</div>
+<div class="line"><a name="l00155"></a><span class="lineno">  155</span>&#160; </div>
+<div class="line"><a name="l00156"></a><span class="lineno">  156</span>&#160;} <span class="comment">// namespace cursestone::network::protocol</span></div>
+<div class="ttc" id="aclasscursestone_1_1network_1_1protocol_1_1DataPacket_html"><div class="ttname"><a href="classcursestone_1_1network_1_1protocol_1_1DataPacket.html">cursestone::network::protocol::DataPacket</a></div><div class="ttdef"><b>Definition:</b> DataPacket.h:45</div></div>
+<div class="ttc" id="aclasscursestone_1_1network_1_1protocol_1_1LevelEventPacket_html"><div class="ttname"><a href="classcursestone_1_1network_1_1protocol_1_1LevelEventPacket.html">cursestone::network::protocol::LevelEventPacket</a></div><div class="ttdef"><b>Definition:</b> LevelEventPacket.h:61</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->

@@ -1,7 +1,6 @@
 var searchData=
 [
-  ['resetnoactiontimeifplayernear_2158',['resetNoActionTimeIfPlayerNear',['../classcursestone_1_1entity_1_1ai_1_1Mob.html#a02b351ee7bf6d8b152877ff7e15b6a94',1,'cursestone::entity::ai::Mob']]],
-  ['resolve_2159',['resolve',['../classcursestone_1_1entity_1_1ai_1_1Mob.html#a354f091a7e7645c63216d0538f0f9d71',1,'cursestone::entity::ai::Mob']]],
-  ['rungc_2160',['runGc',['../classcursestone_1_1MemoryManager.html#abe6056f1dc8807e76032c33c90b00ee8',1,'cursestone::MemoryManager']]],
-  ['runtickloop_2161',['runTickLoop',['../classcursestone_1_1Server.html#aab680d3e8e197fb5d19b48983b539131',1,'cursestone::Server']]]
+  ['ondisable_2258',['onDisable',['../classcs_1_1Plugin.html#aa7dbc4a56f2efbb0033abb26c3b1344a',1,'cs::Plugin']]],
+  ['onenable_2259',['onEnable',['../classcs_1_1Plugin.html#a628951eb63734669284419e12a3d8c60',1,'cs::Plugin']]],
+  ['onload_2260',['onLoad',['../classcs_1_1Plugin.html#a7d191447f3d6dfb2c4f8141dafe67708',1,'cs::Plugin']]]
 ];
