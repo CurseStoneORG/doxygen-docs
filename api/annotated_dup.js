@@ -187,6 +187,7 @@ var annotated_dup =
           [ "SignChangeEvent", "classcursestone_1_1event_1_1block_1_1SignChangeEvent.html", "classcursestone_1_1event_1_1block_1_1SignChangeEvent" ]
         ] ],
         [ "entity", null, [
+          [ "EntityCombustByEntityEvent", "classcursestone_1_1event_1_1entity_1_1EntityCombustByEntityEvent.html", "classcursestone_1_1event_1_1entity_1_1EntityCombustByEntityEvent" ],
           [ "EntityDamageByEntityEvent", "classcursestone_1_1event_1_1entity_1_1EntityDamageByEntityEvent.html", "classcursestone_1_1event_1_1entity_1_1EntityDamageByEntityEvent" ],
           [ "EntityDamageEvent", "classcursestone_1_1event_1_1entity_1_1EntityDamageEvent.html", "classcursestone_1_1event_1_1entity_1_1EntityDamageEvent" ],
           [ "EntityDeathEvent", "classcursestone_1_1event_1_1entity_1_1EntityDeathEvent.html", "classcursestone_1_1event_1_1entity_1_1EntityDeathEvent" ],

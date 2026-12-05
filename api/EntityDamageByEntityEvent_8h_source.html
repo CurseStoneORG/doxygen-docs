@@ -140,11 +140,26 @@ $(document).ready(function(){initNavTree('EntityDamageByEntityEvent_8h_source.ht
 <div class="line"><a name="l00051"></a><span class="lineno">   51</span>&#160;        <span class="keyword">static</span> std::string n = <span class="stringliteral">&quot;EntityDamageByEntityEvent&quot;</span>;</div>
 <div class="line"><a name="l00052"></a><span class="lineno">   52</span>&#160;        <span class="keywordflow">return</span> n;</div>
 <div class="line"><a name="l00053"></a><span class="lineno">   53</span>&#160;    }</div>
-<div class="line"><a name="l00054"></a><span class="lineno">   54</span>&#160;};</div>
-<div class="line"><a name="l00055"></a><span class="lineno">   55</span>&#160;} <span class="comment">// namespace</span></div>
+<div class="line"><a name="l00054"></a><span class="lineno">   54</span>&#160; </div>
+<div class="line"><a name="l00060"></a><span class="lineno"><a class="line" href="classcursestone_1_1event_1_1entity_1_1EntityDamageByEntityEvent.html#a145c7d91d7289a7bfff23a99f98ac9b9">   60</a></span>&#160;    <span class="keywordtype">float</span> <a class="code" href="classcursestone_1_1event_1_1entity_1_1EntityDamageByEntityEvent.html#a145c7d91d7289a7bfff23a99f98ac9b9">getKnockBack</a>()<span class="keyword"> const </span>{</div>
+<div class="line"><a name="l00061"></a><span class="lineno">   61</span>&#160;        <span class="keywordflow">return</span> knock_back_;</div>
+<div class="line"><a name="l00062"></a><span class="lineno">   62</span>&#160;    }</div>
+<div class="line"><a name="l00063"></a><span class="lineno">   63</span>&#160; </div>
+<div class="line"><a name="l00069"></a><span class="lineno"><a class="line" href="classcursestone_1_1event_1_1entity_1_1EntityDamageByEntityEvent.html#ab0b67f568a032949a6c7b390499989ba">   69</a></span>&#160;    <span class="keywordtype">void</span> <a class="code" href="classcursestone_1_1event_1_1entity_1_1EntityDamageByEntityEvent.html#ab0b67f568a032949a6c7b390499989ba">setKnockBack</a>(<span class="keywordtype">float</span> knockBack) {</div>
+<div class="line"><a name="l00070"></a><span class="lineno">   70</span>&#160;        knock_back_ = knockBack;</div>
+<div class="line"><a name="l00071"></a><span class="lineno">   71</span>&#160;    }</div>
+<div class="line"><a name="l00072"></a><span class="lineno">   72</span>&#160; </div>
+<div class="line"><a name="l00078"></a><span class="lineno">   78</span>&#160;    <span class="keywordtype">void</span> addAttackerModifiers();</div>
+<div class="line"><a name="l00079"></a><span class="lineno">   79</span>&#160; </div>
+<div class="line"><a name="l00080"></a><span class="lineno">   80</span>&#160;  <span class="keyword">private</span>:</div>
+<div class="line"><a name="l00081"></a><span class="lineno">   81</span>&#160;    <span class="keywordtype">float</span> knock_back_ = 0.4f;</div>
+<div class="line"><a name="l00082"></a><span class="lineno">   82</span>&#160;};</div>
+<div class="line"><a name="l00083"></a><span class="lineno">   83</span>&#160;} <span class="comment">// namespace</span></div>
 <div class="ttc" id="aclasscursestone_1_1entity_1_1Entity_html"><div class="ttname"><a href="classcursestone_1_1entity_1_1Entity.html">cursestone::entity::Entity</a></div><div class="ttdef"><b>Definition:</b> Entity.h:37</div></div>
 <div class="ttc" id="aclasscursestone_1_1event_1_1entity_1_1EntityDamageByEntityEvent_html"><div class="ttname"><a href="classcursestone_1_1event_1_1entity_1_1EntityDamageByEntityEvent.html">cursestone::event::entity::EntityDamageByEntityEvent</a></div><div class="ttdef"><b>Definition:</b> EntityDamageByEntityEvent.h:34</div></div>
-<div class="ttc" id="aclasscursestone_1_1event_1_1entity_1_1EntityDamageEvent_html"><div class="ttname"><a href="classcursestone_1_1event_1_1entity_1_1EntityDamageEvent.html">cursestone::event::entity::EntityDamageEvent</a></div><div class="ttdef"><b>Definition:</b> EntityDamageEvent.h:53</div></div>
+<div class="ttc" id="aclasscursestone_1_1event_1_1entity_1_1EntityDamageByEntityEvent_html_a145c7d91d7289a7bfff23a99f98ac9b9"><div class="ttname"><a href="classcursestone_1_1event_1_1entity_1_1EntityDamageByEntityEvent.html#a145c7d91d7289a7bfff23a99f98ac9b9">cursestone::event::entity::EntityDamageByEntityEvent::getKnockBack</a></div><div class="ttdeci">float getKnockBack() const</div><div class="ttdoc">Returns the knockback strength this hit applies to the victim.</div><div class="ttdef"><b>Definition:</b> EntityDamageByEntityEvent.h:60</div></div>
+<div class="ttc" id="aclasscursestone_1_1event_1_1entity_1_1EntityDamageByEntityEvent_html_ab0b67f568a032949a6c7b390499989ba"><div class="ttname"><a href="classcursestone_1_1event_1_1entity_1_1EntityDamageByEntityEvent.html#ab0b67f568a032949a6c7b390499989ba">cursestone::event::entity::EntityDamageByEntityEvent::setKnockBack</a></div><div class="ttdeci">void setKnockBack(float knockBack)</div><div class="ttdoc">Overrides the knockback strength this hit applies to the victim.</div><div class="ttdef"><b>Definition:</b> EntityDamageByEntityEvent.h:69</div></div>
+<div class="ttc" id="aclasscursestone_1_1event_1_1entity_1_1EntityDamageEvent_html"><div class="ttname"><a href="classcursestone_1_1event_1_1entity_1_1EntityDamageEvent.html">cursestone::event::entity::EntityDamageEvent</a></div><div class="ttdef"><b>Definition:</b> EntityDamageEvent.h:72</div></div>
 <div class="ttc" id="anamespacecursestone_html"><div class="ttname"><a href="namespacecursestone.html">cursestone</a></div><div class="ttdoc">Writes a crash dump when the server hits a fatal error.</div><div class="ttdef"><b>Definition:</b> Forward.h:31</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->

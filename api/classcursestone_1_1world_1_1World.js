@@ -38,7 +38,7 @@ var classcursestone_1_1world_1_1World =
     [ "collisionBoxes", "classcursestone_1_1world_1_1World.html#af1b4ad7a802995814b9801f015481fb9", null ],
     [ "collisionBoxes", "classcursestone_1_1world_1_1World.html#a8d30a31622d292fd585b24a4aa507f53", null ],
     [ "config", "classcursestone_1_1world_1_1World.html#aa963b6ff4068185c8a03ca98db191036", null ],
-    [ "damageMob", "classcursestone_1_1world_1_1World.html#ae71a1bf61ab21f547de9432c0bab829c", null ],
+    [ "damageMob", "classcursestone_1_1world_1_1World.html#ab88fc7a4357ff61153dabd5c5af99c50", null ],
     [ "despawnEntitiesFor", "classcursestone_1_1world_1_1World.html#af26ff5a24ede2e136dbed5a9020a4a14", null ],
     [ "despawnEntitiesOfTypes", "classcursestone_1_1world_1_1World.html#a7a79577deae40e99bb1cbe0198ae882b", null ],
     [ "despawnEntityFrom", "classcursestone_1_1world_1_1World.html#adeec199671a12b2b8531cd70492036f1", null ],

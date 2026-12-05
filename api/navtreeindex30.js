@@ -1,10 +1,5 @@
 var NAVTREEINDEX30 =
 {
-"classvgen_1_1MineshaftCorridor.html#a8695084522193519ad75c6689eeb3d92":[3,0,3,122,5],
-"classvgen_1_1MineshaftCorridor.html#a874b5bbffb6737017fbcbe3b1fe71d7e":[3,0,3,122,4],
-"classvgen_1_1MineshaftCorridor.html#a9d17c870416f9328d6cdcebda35e4ff2":[3,0,3,122,7],
-"classvgen_1_1MineshaftCorridor.html#ad399fdad26060a75eff4807fb7ea78bb":[3,0,3,122,8],
-"classvgen_1_1MineshaftCorridor.html#aeffd8f350db9f3e3926c53ececa14ff1":[3,0,3,122,2],
 "classvgen_1_1MineshaftCorridor.html#af183cef666d7d678dd70162f4004e6a2":[3,0,3,122,1],
 "classvgen_1_1MineshaftCrossing.html":[3,0,3,123],
 "classvgen_1_1MineshaftCrossing.html#a1e62beb3040b4cc92721a46418626026":[3,0,3,123,4],
@@ -249,5 +244,10 @@ var NAVTREEINDEX30 =
 "classvgen_1_1PerlinSimplexNoise.html#a8495b238ea8f316ccf4db446f4e888d4":[3,0,3,174,2],
 "classvgen_1_1PerlinSimplexNoise.html#ae599221dfea7f778e40a232c33a59210":[3,0,3,174,0],
 "classvgen_1_1PieceWeight.html":[3,0,3,152],
-"classvgen_1_1PieceWeight.html#a0008173faa5f52b5ddcab2dd1249597a":[3,0,3,152,4]
+"classvgen_1_1PieceWeight.html#a0008173faa5f52b5ddcab2dd1249597a":[3,0,3,152,4],
+"classvgen_1_1PieceWeight.html#a000845d5f764e06b858e8a50de0c3a30":[3,0,3,152,7],
+"classvgen_1_1PieceWeight.html#a501fdf044e6af5d5c30ec6f0953ae3e2":[3,0,3,152,1],
+"classvgen_1_1PieceWeight.html#a5ff641b3d6fd6ae3c042bfb117547319":[3,0,3,152,0],
+"classvgen_1_1PieceWeight.html#a7ac3a03c4e6a09655af136f7eb54d52c":[3,0,3,152,8],
+"classvgen_1_1PieceWeight.html#aaacc671155af99d45b1344385ab83c0c":[3,0,3,152,5]
 };

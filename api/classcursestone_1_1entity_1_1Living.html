@@ -120,6 +120,9 @@ virtual DamageApply&#160;</td><td class="memItemRight" valign="bottom"><b>damage
 <tr class="memitem:accbba971b4a76afb26f9f8a9076e5472"><td class="memItemLeft" align="right" valign="top"><a id="accbba971b4a76afb26f9f8a9076e5472"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>attack</b> (float amount) override</td></tr>
 <tr class="separator:accbba971b4a76afb26f9f8a9076e5472"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9f39d50b39d9c87c7564161fa6a458a2"><td class="memItemLeft" align="right" valign="top">virtual DamageApply&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcursestone_1_1entity_1_1Living.html#a9f39d50b39d9c87c7564161fa6a458a2">attack</a> (float amount, <a class="el" href="classcursestone_1_1event_1_1entity_1_1EntityDamageEvent.html">event::entity::EntityDamageEvent</a> &amp;source)</td></tr>
+<tr class="memdesc:a9f39d50b39d9c87c7564161fa6a458a2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Applies a prepared damage event following the reference attack pipeline.  <a href="classcursestone_1_1entity_1_1Living.html#a9f39d50b39d9c87c7564161fa6a458a2">More...</a><br /></td></tr>
+<tr class="separator:a9f39d50b39d9c87c7564161fa6a458a2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad7b17f8ca2bf7e551beba3fa1124d0c2"><td class="memItemLeft" align="right" valign="top"><a id="ad7b17f8ca2bf7e551beba3fa1124d0c2"></a>
 virtual DamageApply&#160;</td><td class="memItemRight" valign="bottom"><b>damage</b> (float amount, event::entity::DamageCause cause)</td></tr>
 <tr class="separator:ad7b17f8ca2bf7e551beba3fa1124d0c2"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -265,6 +268,9 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>broadcastHurtFlash</b
 <tr class="memitem:a05e798591f7f8347b2c0bb4aac78db10"><td class="memItemLeft" align="right" valign="top"><a id="a05e798591f7f8347b2c0bb4aac78db10"></a>
 virtual void&#160;</td><td class="memItemRight" valign="bottom"><b>onDeath</b> ()</td></tr>
 <tr class="separator:a05e798591f7f8347b2c0bb4aac78db10"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae0658be385df9fc1de7572ceb22e5dd9"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcursestone_1_1entity_1_1Living.html#ae0658be385df9fc1de7572ceb22e5dd9">applyKnockbackFrom</a> (double source_x, double source_z, double base=0.4)</td></tr>
+<tr class="memdesc:ae0658be385df9fc1de7572ceb22e5dd9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Shoves this living body away from a source point.  <a href="classcursestone_1_1entity_1_1Living.html#ae0658be385df9fc1de7572ceb22e5dd9">More...</a><br /></td></tr>
+<tr class="separator:ae0658be385df9fc1de7572ceb22e5dd9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7347bb149aad5a171a74e0b94642db2d"><td class="memItemLeft" align="right" valign="top"><a id="a7347bb149aad5a171a74e0b94642db2d"></a>
 bool&#160;</td><td class="memItemRight" valign="bottom"><b>applyDamage</b> (float amount)</td></tr>
 <tr class="separator:a7347bb149aad5a171a74e0b94642db2d"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -295,6 +301,12 @@ float&#160;</td><td class="memItemRight" valign="bottom"><b>health_</b> = 20.0f<
 <tr class="memitem:a8d135268b9e0f335b8b29d11abc991e4"><td class="memItemLeft" align="right" valign="top"><a id="a8d135268b9e0f335b8b29d11abc991e4"></a>
 float&#160;</td><td class="memItemRight" valign="bottom"><b>max_health_</b> = 20.0f</td></tr>
 <tr class="separator:a8d135268b9e0f335b8b29d11abc991e4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5bc8ba2c39db8d679d3c74fa0647f01a"><td class="memItemLeft" align="right" valign="top"><a id="a5bc8ba2c39db8d679d3c74fa0647f01a"></a>
+uint64_t&#160;</td><td class="memItemRight" valign="bottom"><b>attack_time_until_tick_</b> = 0</td></tr>
+<tr class="separator:a5bc8ba2c39db8d679d3c74fa0647f01a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a59a73558d276fa4e123db6eaa4bd1f37"><td class="memItemLeft" align="right" valign="top"><a id="a59a73558d276fa4e123db6eaa4bd1f37"></a>
+float&#160;</td><td class="memItemRight" valign="bottom"><b>last_damage_amount_</b> = 0.0f</td></tr>
+<tr class="separator:a59a73558d276fa4e123db6eaa4bd1f37"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa9a073fed92979b8af4c94322d5a564e"><td class="memItemLeft" align="right" valign="top"><a id="aa9a073fed92979b8af4c94322d5a564e"></a>
 float&#160;</td><td class="memItemRight" valign="bottom"><b>absorption_</b> = 0.0f</td></tr>
 <tr class="separator:aa9a073fed92979b8af4c94322d5a564e"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -342,6 +354,111 @@ float&#160;</td><td class="memItemRight" valign="bottom"><b>scale_</b> = 1.0f</t
 std::shared_ptr&lt; <a class="el" href="classcursestone_1_1world_1_1World.html">World</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>world_</b></td></tr>
 <tr class="separator:ac2622abbd99f6e6906a465521cffaeac inherit pro_attribs_classcursestone_1_1entity_1_1Entity"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="ae0658be385df9fc1de7572ceb22e5dd9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae0658be385df9fc1de7572ceb22e5dd9">&#9670;&nbsp;</a></span>applyKnockbackFrom()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void cursestone::entity::Living::applyKnockbackFrom </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>source_x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>source_z</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>base</em> = <code>0.4</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">protected</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Shoves this living body away from a source point. </p>
+<p>The reference knockback halves the current motion, then adds the horizontal shove scaled by the base and a vertical pop clamped at the base, and streams the new motion to the same-world viewers.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">source_x</td><td>Source point X the shove pushes away from. </td></tr>
+    <tr><td class="paramname">source_z</td><td>Source point Z the shove pushes away from. </td></tr>
+    <tr><td class="paramname">base</td><td>Knockback strength (the reference default is 0.4). </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p>Reimplemented in <a class="el" href="classcursestone_1_1Player.html#a50d1bc1842a18f6b780c221cff5a3e40">cursestone::Player</a>.</p>
+
+</div>
+</div>
+<a id="a9f39d50b39d9c87c7564161fa6a458a2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9f39d50b39d9c87c7564161fa6a458a2">&#9670;&nbsp;</a></span>attack()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">DamageApply cursestone::entity::Living::attack </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>amount</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classcursestone_1_1event_1_1entity_1_1EntityDamageEvent.html">event::entity::EntityDamageEvent</a> &amp;&#160;</td>
+          <td class="paramname"><em>source</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Applies a prepared damage event following the reference attack pipeline. </p>
+<p>The caller constructs the event (with its modifier rates filled and the knockback set) and passes the projected final damage. The victim cancels fire-family causes for Fire Resistance, enforces the 10-tick damage immunity window, fires the event, applies the rounded final damage, re-arms the window, and shoves by-entity attackers away with the event's knockback (projectile hits keep the call-site shove because the reference projectile pipeline knocks the victim away from the projectile's own position, which is not carried here).</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">amount</td><td>The projected final damage used by the immunity window. </td></tr>
+    <tr><td class="paramname">source</td><td>The prepared damage event to fire. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>CANCELLED when the event was cancelled, otherwise HURT/KILLED. </dd></dl>
+
+<p>Reimplemented in <a class="el" href="classcursestone_1_1Player.html#a4719a41bbf5d5c5c27ac79508c771069">cursestone::Player</a>.</p>
+
+</div>
+</div>
 <hr/>The documentation for this class was generated from the following files:<ul>
 <li>src/entity/<a class="el" href="Living_8h_source.html">Living.h</a></li>
 <li>src/entity/Living.cpp</li>

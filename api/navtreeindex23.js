@@ -1,10 +1,5 @@
 var NAVTREEINDEX23 =
 {
-"classcursestone_1_1plugin_1_1LuaCommand.html#a3f60dd4b2f7c04362988d007b6a06b35a0cc25b606fe928a0c9a58f7f209c4495":[3,0,1,13,3,0,2],
-"classcursestone_1_1plugin_1_1LuaCommand.html#a3f60dd4b2f7c04362988d007b6a06b35a7457cdd15d09bfc6c4dbb5d2b6f87390":[3,0,1,13,3,0,1],
-"classcursestone_1_1plugin_1_1LuaCommand.html#a3f60dd4b2f7c04362988d007b6a06b35acd0c6092d6a6874f379fe4827ed1db8b":[3,0,1,13,3,0,0],
-"classcursestone_1_1plugin_1_1LuaCommand.html#a5f1f60bc30cf172309fd41e478f91af5":[3,0,1,13,3,3],
-"classcursestone_1_1plugin_1_1LuaCommand.html#a600951f93224bb4007a0f433df5f873c":[3,0,1,13,3,1],
 "classcursestone_1_1plugin_1_1LuaCommand.html#ab3c67994263813c4ab248e4a35fcad96":[3,0,1,13,3,2],
 "classcursestone_1_1plugin_1_1LuaPlugin.html":[3,0,1,13,5],
 "classcursestone_1_1plugin_1_1LuaPlugin.html#a13db146e48e495b42328da72a2314e93":[3,0,1,13,5,4],
@@ -249,5 +244,10 @@ var NAVTREEINDEX23 =
 "classcursestone_1_1utils_1_1Config.html#aea4ead28c200f835441ba5ec067b36e2":[3,0,1,17,1,5],
 "classcursestone_1_1utils_1_1Config.html#aec53b127bf18e44eabaec7b96814278d":[3,0,1,17,1,1],
 "classcursestone_1_1utils_1_1Config.html#af3eb19c18e355442d45adda44bcbc563":[3,0,1,17,1,8],
-"classcursestone_1_1utils_1_1MainLogger.html":[3,0,1,17,3]
+"classcursestone_1_1utils_1_1MainLogger.html":[3,0,1,17,3],
+"classcursestone_1_1utils_1_1MainLogger.html#a17ef55991f79e5e8afdd30fe542892cc":[3,0,1,17,3,5],
+"classcursestone_1_1utils_1_1MainLogger.html#a26a23c1eaf9a66c9c15e3d496e9e2590":[3,0,1,17,3,3],
+"classcursestone_1_1utils_1_1MainLogger.html#a30ee60fe34e20926a8e6368b2e42c630":[3,0,1,17,3,4],
+"classcursestone_1_1utils_1_1MainLogger.html#a526af40205faeb62f269664f5157afad":[3,0,1,17,3,6],
+"classcursestone_1_1utils_1_1MainLogger.html#a5bd8e52e765c1241507d5292b39bf764":[3,0,1,17,3,7]
 };

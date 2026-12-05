@@ -1,10 +1,5 @@
 var NAVTREEINDEX21 =
 {
-"classcursestone_1_1network_1_1protocol_1_1BatchPacket.html#a6b211943e87a122095931dcdcb723b4b":[3,0,1,9,0,5,2],
-"classcursestone_1_1network_1_1protocol_1_1BatchPacket.html#a7219d8c315d69235121bb44d04d49a46":[3,0,1,9,0,5,6],
-"classcursestone_1_1network_1_1protocol_1_1BatchPacket.html#a8a470f4df7c1ba8f30d68dc09fb01962":[3,0,1,9,0,5,5],
-"classcursestone_1_1network_1_1protocol_1_1BatchPacket.html#acbebeb3e923e65c724a9bba2a75e238f":[3,0,1,9,0,5,1],
-"classcursestone_1_1network_1_1protocol_1_1BatchPacket.html#ae5e7a5ec781f6c66c8626cbc80d1f98e":[3,0,1,9,0,5,8],
 "classcursestone_1_1network_1_1protocol_1_1BlockEntityDataPacket.html":[3,0,1,9,0,6],
 "classcursestone_1_1network_1_1protocol_1_1BlockEntityDataPacket.html#a423ffe8c802212dfa9070ea0f374e59d":[3,0,1,9,0,6,2],
 "classcursestone_1_1network_1_1protocol_1_1BlockEntityDataPacket.html#a5f24703cf11eca1f6423956275d7a896":[3,0,1,9,0,6,5],
@@ -249,5 +244,10 @@ var NAVTREEINDEX21 =
 "classcursestone_1_1network_1_1protocol_1_1PacketReader.html#a313236139452ae5c882241762027a17d":[3,0,1,9,0,19,8],
 "classcursestone_1_1network_1_1protocol_1_1PacketReader.html#a4eb9d9b8ba51fafaa0b675f1e0cd88c4":[3,0,1,9,0,19,17],
 "classcursestone_1_1network_1_1protocol_1_1PacketReader.html#a51a0cfb6cf47544992250ef8fc344738":[3,0,1,9,0,19,22],
-"classcursestone_1_1network_1_1protocol_1_1PacketReader.html#a54b988e0b9937452ad01182c873ef39a":[3,0,1,9,0,19,18]
+"classcursestone_1_1network_1_1protocol_1_1PacketReader.html#a54b988e0b9937452ad01182c873ef39a":[3,0,1,9,0,19,18],
+"classcursestone_1_1network_1_1protocol_1_1PacketReader.html#a627c21c31ef78e0d4c64aa8dd5896247":[3,0,1,9,0,19,23],
+"classcursestone_1_1network_1_1protocol_1_1PacketReader.html#a66eda5c3847619af0b4720c18e2dec1a":[3,0,1,9,0,19,2],
+"classcursestone_1_1network_1_1protocol_1_1PacketReader.html#a6a4b416f87256f910cfc466946fccafc":[3,0,1,9,0,19,25],
+"classcursestone_1_1network_1_1protocol_1_1PacketReader.html#a720c210200c981520a5a654e894078c1":[3,0,1,9,0,19,3],
+"classcursestone_1_1network_1_1protocol_1_1PacketReader.html#a7511460fc8388c5621eb205fc7827ea0":[3,0,1,9,0,19,0]
 };

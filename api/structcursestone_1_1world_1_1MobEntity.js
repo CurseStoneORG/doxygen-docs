@@ -9,6 +9,7 @@ var structcursestone_1_1world_1_1MobEntity =
     [ "kb_tick", "structcursestone_1_1world_1_1MobEntity.html#a93cbe63d151a848979d653fc88af4a4e", null ],
     [ "kbx", "structcursestone_1_1world_1_1MobEntity.html#abff2aa9ebeb9870419a652aa3a33e719", null ],
     [ "kbz", "structcursestone_1_1world_1_1MobEntity.html#aefd1ef58f8e31a75eb6dde7505bf5cdd", null ],
+    [ "last_damage", "structcursestone_1_1world_1_1MobEntity.html#ae6bede99e41bed0b29a7e2bf2257eedb", null ],
     [ "last_hurt_by_eid", "structcursestone_1_1world_1_1MobEntity.html#a40e8b8f53cbe8cac540ad89969bbaf06", null ],
     [ "last_hurt_by_player", "structcursestone_1_1world_1_1MobEntity.html#ade56d4c342b618f66aaa5adc7cac8c7b", null ],
     [ "last_hurt_tick", "structcursestone_1_1world_1_1MobEntity.html#af4df0b8093b2a48223aa15ac4834e0b2", null ],

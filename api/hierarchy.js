@@ -142,6 +142,7 @@ var hierarchy =
       ] ],
       [ "cursestone::event::block::LeavesDecayEvent", "classcursestone_1_1event_1_1block_1_1LeavesDecayEvent.html", null ],
       [ "cursestone::event::block::SignChangeEvent", "classcursestone_1_1event_1_1block_1_1SignChangeEvent.html", null ],
+      [ "cursestone::event::entity::EntityCombustByEntityEvent", "classcursestone_1_1event_1_1entity_1_1EntityCombustByEntityEvent.html", null ],
       [ "cursestone::event::entity::EntityDamageEvent", "classcursestone_1_1event_1_1entity_1_1EntityDamageEvent.html", [
         [ "cursestone::event::entity::EntityDamageByEntityEvent", "classcursestone_1_1event_1_1entity_1_1EntityDamageByEntityEvent.html", null ]
       ] ],
@@ -371,6 +372,7 @@ var hierarchy =
         [ "cursestone::event::block::SignChangeEvent", "classcursestone_1_1event_1_1block_1_1SignChangeEvent.html", null ]
       ] ],
       [ "cursestone::event::block::BlockPlaceEvent", "classcursestone_1_1event_1_1block_1_1BlockPlaceEvent.html", null ],
+      [ "cursestone::event::entity::EntityCombustByEntityEvent", "classcursestone_1_1event_1_1entity_1_1EntityCombustByEntityEvent.html", null ],
       [ "cursestone::event::entity::EntityDamageEvent", "classcursestone_1_1event_1_1entity_1_1EntityDamageEvent.html", null ],
       [ "cursestone::event::entity::EntityDeathEvent", "classcursestone_1_1event_1_1entity_1_1EntityDeathEvent.html", null ],
       [ "cursestone::event::entity::EntityDespawnEvent", "classcursestone_1_1event_1_1entity_1_1EntityDespawnEvent.html", null ],

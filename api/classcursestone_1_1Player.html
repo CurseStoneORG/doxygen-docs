@@ -627,6 +627,9 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>resetSpawnToDefault</
 <tr class="memitem:a2865ad5125ca9b52ed6b2764bfdaf126"><td class="memItemLeft" align="right" valign="top"><a id="a2865ad5125ca9b52ed6b2764bfdaf126"></a>
 bool&#160;</td><td class="memItemRight" valign="bottom"><b>canInteract</b> (<a class="el" href="structmcp__vector3.html">math::Vector3</a> pos, double maxDistance) const</td></tr>
 <tr class="separator:a2865ad5125ca9b52ed6b2764bfdaf126"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3a3e6d84bacd6a9da14dc3f39ccc4ac3"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcursestone_1_1Player.html#a3a3e6d84bacd6a9da14dc3f39ccc4ac3">canInteract</a> (<a class="el" href="structmcp__vector3.html">math::Vector3</a> pos, double maxDistance, double maxDiff) const</td></tr>
+<tr class="memdesc:a3a3e6d84bacd6a9da14dc3f39ccc4ac3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns whether a position is within the interaction reach.  <a href="classcursestone_1_1Player.html#a3a3e6d84bacd6a9da14dc3f39ccc4ac3">More...</a><br /></td></tr>
+<tr class="separator:a3a3e6d84bacd6a9da14dc3f39ccc4ac3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad34b0a99886df6aff2c3340ad4fe6507"><td class="memItemLeft" align="right" valign="top"><a id="ad34b0a99886df6aff2c3340ad4fe6507"></a>
 bool&#160;</td><td class="memItemRight" valign="bottom"><b>canCollideWith</b> (Entity *) const</td></tr>
 <tr class="separator:ad34b0a99886df6aff2c3340ad4fe6507"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -738,6 +741,9 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>dataPacket</b> (std::
 <tr class="memitem:a095856482539ecd9e13dc1495388725d"><td class="memItemLeft" align="right" valign="top"><a id="a095856482539ecd9e13dc1495388725d"></a>
 bool&#160;</td><td class="memItemRight" valign="bottom"><b>directDataPacket</b> (std::shared_ptr&lt; <a class="el" href="classcursestone_1_1network_1_1protocol_1_1DataPacket.html">network::protocol::DataPacket</a> &gt; pk)</td></tr>
 <tr class="separator:a095856482539ecd9e13dc1495388725d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4719a41bbf5d5c5c27ac79508c771069"><td class="memItemLeft" align="right" valign="top">entity::DamageApply&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcursestone_1_1Player.html#a4719a41bbf5d5c5c27ac79508c771069">attack</a> (float amount, <a class="el" href="classcursestone_1_1event_1_1entity_1_1EntityDamageEvent.html">event::entity::EntityDamageEvent</a> &amp;source) override</td></tr>
+<tr class="memdesc:a4719a41bbf5d5c5c27ac79508c771069"><td class="mdescLeft">&#160;</td><td class="mdescRight">Applies a prepared damage event following the reference attack pipeline.  <a href="classcursestone_1_1Player.html#a4719a41bbf5d5c5c27ac79508c771069">More...</a><br /></td></tr>
+<tr class="separator:a4719a41bbf5d5c5c27ac79508c771069"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a208dca4a52e73f89541645dc8d81790d"><td class="memItemLeft" align="right" valign="top"><a id="a208dca4a52e73f89541645dc8d81790d"></a>
 entity::DamageApply&#160;</td><td class="memItemRight" valign="bottom"><b>damage</b> (float amount) override</td></tr>
 <tr class="separator:a208dca4a52e73f89541645dc8d81790d"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -747,9 +753,9 @@ entity::DamageApply&#160;</td><td class="memItemRight" valign="bottom"><b>damage
 <tr class="memitem:a94f44b504fbc7310b837b6045d0af85a"><td class="memItemLeft" align="right" valign="top"><a id="a94f44b504fbc7310b837b6045d0af85a"></a>
 entity::DamageApply&#160;</td><td class="memItemRight" valign="bottom"><b>damageByEntity</b> (float amount, <a class="el" href="classcursestone_1_1entity_1_1Entity.html">entity::Entity</a> *damager, event::entity::DamageCause cause=event::entity::DamageCause::ENTITY_ATTACK) override</td></tr>
 <tr class="separator:a94f44b504fbc7310b837b6045d0af85a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a034debd4568834624db5503259da61bc"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcursestone_1_1Player.html#a034debd4568834624db5503259da61bc">applyKnockbackFrom</a> (double source_x, double source_z)</td></tr>
-<tr class="memdesc:a034debd4568834624db5503259da61bc"><td class="mdescLeft">&#160;</td><td class="mdescRight">The era Mob::knockback applied to this player as the victim: halves the current motion and shoves it away from the horizontal source point at the era 0.4 strength, then streams the SetEntityMotion to the victim's own client and the chunk viewers.  <a href="classcursestone_1_1Player.html#a034debd4568834624db5503259da61bc">More...</a><br /></td></tr>
-<tr class="separator:a034debd4568834624db5503259da61bc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a50d1bc1842a18f6b780c221cff5a3e40"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcursestone_1_1Player.html#a50d1bc1842a18f6b780c221cff5a3e40">applyKnockbackFrom</a> (double source_x, double source_z, double base=0.4) override</td></tr>
+<tr class="memdesc:a50d1bc1842a18f6b780c221cff5a3e40"><td class="mdescLeft">&#160;</td><td class="mdescRight">The era Mob::knockback applied to this player as the victim: halves the current motion and shoves it away from the horizontal source point at the given strength, then streams the SetEntityMotion to the victim's own client and the chunk viewers.  <a href="classcursestone_1_1Player.html#a50d1bc1842a18f6b780c221cff5a3e40">More...</a><br /></td></tr>
+<tr class="separator:a50d1bc1842a18f6b780c221cff5a3e40"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a65b7ff04ca34157645e4809f1fc2729a"><td class="memItemLeft" align="right" valign="top"><a id="a65b7ff04ca34157645e4809f1fc2729a"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>setOnFire</b> (int seconds) override</td></tr>
 <tr class="separator:a65b7ff04ca34157645e4809f1fc2729a"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -974,9 +980,6 @@ Static Public Attributes</h2></td></tr>
 <tr class="memitem:a276d74b8d6ba932371a0e00f16cb220b"><td class="memItemLeft" align="right" valign="top"><a id="a276d74b8d6ba932371a0e00f16cb220b"></a>
 static constexpr float&#160;</td><td class="memItemRight" valign="bottom"><b>BASE_ATTACK_DAMAGE</b> = 1.0f</td></tr>
 <tr class="separator:a276d74b8d6ba932371a0e00f16cb220b"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae895e604c157d56cbd949673d71bc104"><td class="memItemLeft" align="right" valign="top"><a id="ae895e604c157d56cbd949673d71bc104"></a>
-static constexpr uint64_t&#160;</td><td class="memItemRight" valign="bottom"><b>ATTACK_COOLDOWN_MS</b> = 250</td></tr>
-<tr class="separator:ae895e604c157d56cbd949673d71bc104"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="pro-methods"></a>
 Protected Member Functions</h2></td></tr>
@@ -1046,6 +1049,12 @@ float&#160;</td><td class="memItemRight" valign="bottom"><b>health_</b> = 20.0f<
 <tr class="memitem:a8d135268b9e0f335b8b29d11abc991e4 inherit pro_attribs_classcursestone_1_1entity_1_1Living"><td class="memItemLeft" align="right" valign="top"><a id="a8d135268b9e0f335b8b29d11abc991e4"></a>
 float&#160;</td><td class="memItemRight" valign="bottom"><b>max_health_</b> = 20.0f</td></tr>
 <tr class="separator:a8d135268b9e0f335b8b29d11abc991e4 inherit pro_attribs_classcursestone_1_1entity_1_1Living"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5bc8ba2c39db8d679d3c74fa0647f01a inherit pro_attribs_classcursestone_1_1entity_1_1Living"><td class="memItemLeft" align="right" valign="top"><a id="a5bc8ba2c39db8d679d3c74fa0647f01a"></a>
+uint64_t&#160;</td><td class="memItemRight" valign="bottom"><b>attack_time_until_tick_</b> = 0</td></tr>
+<tr class="separator:a5bc8ba2c39db8d679d3c74fa0647f01a inherit pro_attribs_classcursestone_1_1entity_1_1Living"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a59a73558d276fa4e123db6eaa4bd1f37 inherit pro_attribs_classcursestone_1_1entity_1_1Living"><td class="memItemLeft" align="right" valign="top"><a id="a59a73558d276fa4e123db6eaa4bd1f37"></a>
+float&#160;</td><td class="memItemRight" valign="bottom"><b>last_damage_amount_</b> = 0.0f</td></tr>
+<tr class="separator:a59a73558d276fa4e123db6eaa4bd1f37 inherit pro_attribs_classcursestone_1_1entity_1_1Living"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa9a073fed92979b8af4c94322d5a564e inherit pro_attribs_classcursestone_1_1entity_1_1Living"><td class="memItemLeft" align="right" valign="top"><a id="aa9a073fed92979b8af4c94322d5a564e"></a>
 float&#160;</td><td class="memItemRight" valign="bottom"><b>absorption_</b> = 0.0f</td></tr>
 <tr class="separator:aa9a073fed92979b8af4c94322d5a564e inherit pro_attribs_classcursestone_1_1entity_1_1Living"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -1094,11 +1103,14 @@ std::shared_ptr&lt; <a class="el" href="classcursestone_1_1world_1_1World.html">
 <tr class="separator:ac2622abbd99f6e6906a465521cffaeac inherit pro_attribs_classcursestone_1_1entity_1_1Entity"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <h2 class="groupheader">Member Function Documentation</h2>
-<a id="a034debd4568834624db5503259da61bc"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a034debd4568834624db5503259da61bc">&#9670;&nbsp;</a></span>applyKnockbackFrom()</h2>
+<a id="a50d1bc1842a18f6b780c221cff5a3e40"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a50d1bc1842a18f6b780c221cff5a3e40">&#9670;&nbsp;</a></span>applyKnockbackFrom()</h2>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">void cursestone::Player::applyKnockbackFrom </td>
@@ -1110,7 +1122,13 @@ std::shared_ptr&lt; <a class="el" href="classcursestone_1_1world_1_1World.html">
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype">double&#160;</td>
-          <td class="paramname"><em>source_z</em>&#160;</td>
+          <td class="paramname"><em>source_z</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>base</em> = <code>0.4</code>&#160;</td>
         </tr>
         <tr>
           <td></td>
@@ -1118,10 +1136,112 @@ std::shared_ptr&lt; <a class="el" href="classcursestone_1_1world_1_1World.html">
           <td></td><td></td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
-<p>The era Mob::knockback applied to this player as the victim: halves the current motion and shoves it away from the horizontal source point at the era 0.4 strength, then streams the SetEntityMotion to the victim's own client and the chunk viewers. </p>
+<p>The era Mob::knockback applied to this player as the victim: halves the current motion and shoves it away from the horizontal source point at the given strength, then streams the SetEntityMotion to the victim's own client and the chunk viewers. </p>
 <p>The hit feedback a mob melee or a projectile owes its victim beyond the red flash. </p>
+
+<p>Reimplemented from <a class="el" href="classcursestone_1_1entity_1_1Living.html#ae0658be385df9fc1de7572ceb22e5dd9">cursestone::entity::Living</a>.</p>
+
+</div>
+</div>
+<a id="a4719a41bbf5d5c5c27ac79508c771069"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4719a41bbf5d5c5c27ac79508c771069">&#9670;&nbsp;</a></span>attack()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">entity::DamageApply cursestone::Player::attack </td>
+          <td>(</td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>amount</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classcursestone_1_1event_1_1entity_1_1EntityDamageEvent.html">event::entity::EntityDamageEvent</a> &amp;&#160;</td>
+          <td class="paramname"><em>source</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Applies a prepared damage event following the reference attack pipeline. </p>
+<p>Players keep their creative immunity rules (creative victims only take void and custom damage), stamp the death-message source before the pipeline runs, and pay the damage exhaustion after a hit lands.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">amount</td><td>The projected final damage used by the immunity window. </td></tr>
+    <tr><td class="paramname">source</td><td>The prepared damage event to fire. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>CANCELLED when the event was cancelled, otherwise HURT/KILLED. </dd></dl>
+
+<p>Reimplemented from <a class="el" href="classcursestone_1_1entity_1_1Living.html#a9f39d50b39d9c87c7564161fa6a458a2">cursestone::entity::Living</a>.</p>
+
+</div>
+</div>
+<a id="a3a3e6d84bacd6a9da14dc3f39ccc4ac3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3a3e6d84bacd6a9da14dc3f39ccc4ac3">&#9670;&nbsp;</a></span>canInteract()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool cursestone::Player::canInteract </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structmcp__vector3.html">math::Vector3</a>&#160;</td>
+          <td class="paramname"><em>pos</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>maxDistance</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>maxDiff</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns whether a position is within the interaction reach. </p>
+<p>Mirrors the reference check: the distance from the attacker's eye line stays inside the range, and the position lies roughly ahead of the attacker's facing direction (within the tolerance on the direction-plane dot difference).</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">pos</td><td>The target position. </td></tr>
+    <tr><td class="paramname">maxDistance</td><td>The maximum reach. </td></tr>
+    <tr><td class="paramname">maxDiff</td><td>Tolerance of the direction-plane dot difference. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>True when the position is reachable. </dd></dl>
 
 </div>
 </div>

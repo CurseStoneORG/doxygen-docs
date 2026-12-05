@@ -162,6 +162,9 @@ std::array&lt; <a class="el" href="structcursestone_1_1item_1_1ItemStack.html">i
 <tr class="memitem:a94b2a1f538f86cdac2535fc653faab20"><td class="memItemLeft" align="right" valign="top"><a id="a94b2a1f538f86cdac2535fc653faab20"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>setArmorContents</b> (const std::array&lt; <a class="el" href="structcursestone_1_1item_1_1ItemStack.html">item::ItemStack</a>, 4 &gt; &amp;items)</td></tr>
 <tr class="separator:a94b2a1f538f86cdac2535fc653faab20"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad7e7ece7f5a1dde2c90ec7009f1f63be"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcursestone_1_1inventory_1_1PlayerInventory.html#ad7e7ece7f5a1dde2c90ec7009f1f63be">damageArmor</a> (int index, int cost)</td></tr>
+<tr class="memdesc:ad7e7ece7f5a1dde2c90ec7009f1f63be"><td class="mdescLeft">&#160;</td><td class="mdescRight">Wears one armor slot by the given cost after the Unbreaking roll, and breaks the armor when its damage reaches the material durability.  <a href="classcursestone_1_1inventory_1_1PlayerInventory.html#ad7e7ece7f5a1dde2c90ec7009f1f63be">More...</a><br /></td></tr>
+<tr class="separator:ad7e7ece7f5a1dde2c90ec7009f1f63be"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4986b2839aa5d3475ebdde3e371a7f2d"><td class="memItemLeft" align="right" valign="top"><a id="a4986b2839aa5d3475ebdde3e371a7f2d"></a>
 int&#160;</td><td class="memItemRight" valign="bottom"><b>getSize</b> () const override</td></tr>
 <tr class="separator:a4986b2839aa5d3475ebdde3e371a7f2d"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -310,6 +313,44 @@ std::unordered_map&lt; int, <a class="el" href="structcursestone_1_1item_1_1Item
 <a class="el" href="classcursestone_1_1inventory_1_1InventoryHolder.html">InventoryHolder</a> *&#160;</td><td class="memItemRight" valign="bottom"><b>holder_</b> = nullptr</td></tr>
 <tr class="separator:aa4506920797ce953b067b3f5f4cdd2e7 inherit pro_attribs_classcursestone_1_1inventory_1_1BaseInventory"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="ad7e7ece7f5a1dde2c90ec7009f1f63be"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad7e7ece7f5a1dde2c90ec7009f1f63be">&#9670;&nbsp;</a></span>damageArmor()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void cursestone::inventory::PlayerInventory::damageArmor </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>index</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>cost</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Wears one armor slot by the given cost after the Unbreaking roll, and breaks the armor when its damage reaches the material durability. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">index</td><td>Armor slot index (0 = helmet .. 3 = boots). </td></tr>
+    <tr><td class="paramname">cost</td><td>Durability damage the slot takes on a successful roll. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <hr/>The documentation for this class was generated from the following files:<ul>
 <li>src/inventory/<a class="el" href="PlayerInventory_8h_source.html">PlayerInventory.h</a></li>
 <li>src/inventory/PlayerInventory.cpp</li>

@@ -4,7 +4,9 @@ var classcursestone_1_1entity_1_1Living =
     [ "addEffect", "classcursestone_1_1entity_1_1Living.html#ae7222436a4b7792fb045e813e42dc178", null ],
     [ "applyDamage", "classcursestone_1_1entity_1_1Living.html#a7347bb149aad5a171a74e0b94642db2d", null ],
     [ "applyEffectBehavior", "classcursestone_1_1entity_1_1Living.html#ab7efd2c533105571e7d1ea147f0ca990", null ],
+    [ "applyKnockbackFrom", "classcursestone_1_1entity_1_1Living.html#ae0658be385df9fc1de7572ceb22e5dd9", null ],
     [ "attack", "classcursestone_1_1entity_1_1Living.html#accbba971b4a76afb26f9f8a9076e5472", null ],
+    [ "attack", "classcursestone_1_1entity_1_1Living.html#a9f39d50b39d9c87c7564161fa6a458a2", null ],
     [ "broadcastHurtFlash", "classcursestone_1_1entity_1_1Living.html#a3bec970010a8f23c955d9586e77fc2de", null ],
     [ "damage", "classcursestone_1_1entity_1_1Living.html#a6377e0d84150681063f8bcd9f6c564cb", null ],
     [ "damage", "classcursestone_1_1entity_1_1Living.html#ad7b17f8ca2bf7e551beba3fa1124d0c2", null ],
@@ -33,7 +35,9 @@ var classcursestone_1_1entity_1_1Living =
     [ "tick", "classcursestone_1_1entity_1_1Living.html#ac0c2a0b49074e4ed83df48ceca9600c0", null ],
     [ "tickEffects", "classcursestone_1_1entity_1_1Living.html#a4f3dc21c5a5a766ae456649a3a8dbfe4", null ],
     [ "absorption_", "classcursestone_1_1entity_1_1Living.html#aa9a073fed92979b8af4c94322d5a564e", null ],
+    [ "attack_time_until_tick_", "classcursestone_1_1entity_1_1Living.html#a5bc8ba2c39db8d679d3c74fa0647f01a", null ],
     [ "effects_", "classcursestone_1_1entity_1_1Living.html#ac9f73a3ece05440bc1cb92afcb69e1ca", null ],
     [ "health_", "classcursestone_1_1entity_1_1Living.html#a98cadd85f58648a81d2b416ab75eacb4", null ],
+    [ "last_damage_amount_", "classcursestone_1_1entity_1_1Living.html#a59a73558d276fa4e123db6eaa4bd1f37", null ],
     [ "max_health_", "classcursestone_1_1entity_1_1Living.html#a8d135268b9e0f335b8b29d11abc991e4", null ]
 ];

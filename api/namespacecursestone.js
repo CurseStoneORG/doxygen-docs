@@ -481,6 +481,8 @@ var namespacecursestone =
         [ "EFF_SATURATION", "Effect_8h.html#a8838c0d1a6070e90c5a456a1ca1719adab2a1c0e47f7b79ed15332f116572f0d3", null ]
       ] ],
       [ "builtinMobTypeFromName", "EntityTypes_8cpp.html#a3617ee8572f85fa9b57ed76f6dbc6313", null ],
+      [ "isArthropodMob", "EntityTypes_8cpp.html#af3ee9fd33437da9b2e21066e43a0b067", null ],
+      [ "isUndeadMob", "EntityTypes_8cpp.html#a9cd487d9b84e5f050effd16b7af776e8", null ],
       [ "isValidBuiltinMobType", "EntityTypes_8cpp.html#a584f794dce0b374397dbba1e757e1904", null ],
       [ "isValidMobType", "EntityTypes_8cpp.html#aa62951bf1e54477b3b7801899b6197cf", null ],
       [ "mobMaxHealth", "EntityTypes_8cpp.html#ae27fe61dd4b83cb8ca2f9290fd17dd84", null ],
@@ -505,6 +507,7 @@ var namespacecursestone =
         [ "SignChangeEvent", "classcursestone_1_1event_1_1block_1_1SignChangeEvent.html", "classcursestone_1_1event_1_1block_1_1SignChangeEvent" ]
       ] ],
       [ "entity", null, [
+        [ "EntityCombustByEntityEvent", "classcursestone_1_1event_1_1entity_1_1EntityCombustByEntityEvent.html", "classcursestone_1_1event_1_1entity_1_1EntityCombustByEntityEvent" ],
         [ "EntityDamageByEntityEvent", "classcursestone_1_1event_1_1entity_1_1EntityDamageByEntityEvent.html", "classcursestone_1_1event_1_1entity_1_1EntityDamageByEntityEvent" ],
         [ "EntityDamageEvent", "classcursestone_1_1event_1_1entity_1_1EntityDamageEvent.html", "classcursestone_1_1event_1_1entity_1_1EntityDamageEvent" ],
         [ "EntityDeathEvent", "classcursestone_1_1event_1_1entity_1_1EntityDeathEvent.html", "classcursestone_1_1event_1_1entity_1_1EntityDeathEvent" ],
@@ -532,7 +535,17 @@ var namespacecursestone =
           [ "VOID", "EntityDamageEvent_8h.html#a8d24cddd45c24516815ae09edb2678bca6d0c9fc747131795e6e5d0c5119f12cb", null ],
           [ "PROJECTILE", "EntityDamageEvent_8h.html#a8d24cddd45c24516815ae09edb2678bca46dccab75ce652352e52086601fdc294", null ],
           [ "MAGIC", "EntityDamageEvent_8h.html#a8d24cddd45c24516815ae09edb2678bcacff42d769fc6a027224a1a20c4ab567a", null ]
-        ] ]
+        ] ],
+        [ "DamageModifier", "EntityDamageEvent_8h.html#a0f6576d8788f2268d749d1a0e9a296b4", [
+          [ "MODIFIER_BASE", "EntityDamageEvent_8h.html#a0f6576d8788f2268d749d1a0e9a296b4a30fd6c8306aab9728bfa87ded630784f", null ],
+          [ "MODIFIER_RESISTANCE", "EntityDamageEvent_8h.html#a0f6576d8788f2268d749d1a0e9a296b4a9d77ff212f3bb3f3caa7335264e744c5", null ],
+          [ "MODIFIER_ARMOR", "EntityDamageEvent_8h.html#a0f6576d8788f2268d749d1a0e9a296b4a86505d583e4ec7a14246e7f5b85c607a", null ],
+          [ "MODIFIER_PROTECTION", "EntityDamageEvent_8h.html#a0f6576d8788f2268d749d1a0e9a296b4a2569e8d315cd0792bafd37b5dbe632a1", null ],
+          [ "MODIFIER_STRENGTH", "EntityDamageEvent_8h.html#a0f6576d8788f2268d749d1a0e9a296b4aa421c23c50858057a719c2165d020c12", null ],
+          [ "MODIFIER_WEAKNESS", "EntityDamageEvent_8h.html#a0f6576d8788f2268d749d1a0e9a296b4a897622729f265294ad378691ed02d91d", null ],
+          [ "MODIFIER_COUNT", "EntityDamageEvent_8h.html#a0f6576d8788f2268d749d1a0e9a296b4a9e512517a6591ca9dee7a59ac13f4b3f", null ]
+        ] ],
+        [ "DAMAGE_ARMOR_SLOTS", "EntityDamageEvent_8h.html#a092e3639b057baa0434e41b6c15389e4", null ]
       ] ],
       [ "inventory", null, [
         [ "CraftItemEvent", "classcursestone_1_1event_1_1inventory_1_1CraftItemEvent.html", "classcursestone_1_1event_1_1inventory_1_1CraftItemEvent" ],
@@ -2261,6 +2274,7 @@ var namespacecursestone =
       [ "kLightStormBudget", "World_8cpp.html#ae8431540649d535ce36af7699c2df794", null ],
       [ "kLightStormInstalls", "World_8cpp.html#a1116750301691c255bd1e7045c21f981", null ],
       [ "kLiquidWakeBudget", "World_8cpp.html#abd183b7a4fbd865f35dfacc3ca93f880", null ],
+      [ "kMobKnockbackBase", "World_8h.html#a0b5251df232be8f095ad4980f2e17ce7", null ],
       [ "kPersistedRowHumanBody", "MobChunkCodec_8h.html#aefec5761a7054ee9f22d531e7c8c2259", null ],
       [ "kPersistedRowItemObject", "MobChunkCodec_8h.html#a7b1bc9b3862ab46072afd05366e93d7e", null ],
       [ "kPersistedRowMobObject", "MobChunkCodec_8h.html#a1c95839ca3c6b0f2938836121ebba89a", null ],
@@ -2314,6 +2328,7 @@ var namespacecursestone =
     [ "NbtPtr", "namespacecursestone.html#a1c8c3fee428f4c665f076f22f4b0ac7c", null ],
     [ "World", "namespacecursestone.html#a8c184c5b29406134bd48d0f71345bb3e", null ],
     [ "adoptNbt", "namespacecursestone.html#a9ff205cb621b43c64560c1d0fe4a7907", null ],
+    [ "applyMeleeToolWear", "namespacecursestone.html#a864bb58cd8e42e8b76e77793e019a233", null ],
     [ "makePoseFlagEntry", "namespacecursestone.html#a754f903e8c9fc1e27eb09492df12a5fa", null ],
     [ "poseFlagByte", "namespacecursestone.html#adec485e08dd2b6fe4a06b0549e970f1a", null ],
     [ "registerDefaultCommands", "namespacecursestone.html#ad95da57fc03b5aca9e60e25013fd7223", null ],

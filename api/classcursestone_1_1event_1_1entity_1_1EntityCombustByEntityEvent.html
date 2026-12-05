@@ -26,8 +26,9 @@
  <tr style="height: 56px;">
   <td id="projectalign" style="padding-left: 0.5em;">
    <div id="projectname">CurseStone
+   &#160;<span id="projectnumber">1.0.4</span>
    </div>
-   <div id="projectbrief">Open source Minecraft: Pocket Edition 0.15.x server (protocol 84)</div>
+   <div id="projectbrief">Open source Minecraft: Pocket Edition server software</div>
   </td>
  </tr>
  </tbody>
@@ -91,33 +92,25 @@ $(document).ready(function(){initNavTree('classcursestone_1_1event_1_1entity_1_1
 </div><!--header-->
 <div class="contents">
 
-<p>Inherits <a class="el" href="classcursestone_1_1event_1_1entity_1_1EntityCombustEvent.html">cursestone::event::entity::EntityCombustEvent</a>.</p>
+<p>Inherits <a class="el" href="classcursestone_1_1event_1_1Event.html">cursestone::event::Event</a>, and <a class="el" href="classcursestone_1_1event_1_1Cancellable.html">cursestone::event::Cancellable</a>.</p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:af2da08350f9cd0d23b1878f231fff927"><td class="memItemLeft" align="right" valign="top"><a id="af2da08350f9cd0d23b1878f231fff927"></a>
-&#160;</td><td class="memItemRight" valign="bottom"><b>EntityCombustByEntityEvent</b> (<a class="el" href="classcursestone_1_1entity_1_1Entity.html">cursestone::entity::Entity</a> *e, int s, <a class="el" href="classcursestone_1_1entity_1_1Entity.html">cursestone::entity::Entity</a> *c)</td></tr>
-<tr class="separator:af2da08350f9cd0d23b1878f231fff927"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6924ee397f99cb75f7b1cb2fb26de56e"><td class="memItemLeft" align="right" valign="top"><a id="a6924ee397f99cb75f7b1cb2fb26de56e"></a>
+&#160;</td><td class="memItemRight" valign="bottom"><b>EntityCombustByEntityEvent</b> (<a class="el" href="classcursestone_1_1entity_1_1Entity.html">cursestone::entity::Entity</a> *combuster, <a class="el" href="classcursestone_1_1entity_1_1Entity.html">cursestone::entity::Entity</a> *combustee, int seconds, int fireProtectLevel=0)</td></tr>
+<tr class="separator:a6924ee397f99cb75f7b1cb2fb26de56e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:abd190a51a2e7189ba907b2e83849c3e7"><td class="memItemLeft" align="right" valign="top"><a id="abd190a51a2e7189ba907b2e83849c3e7"></a>
 const std::string &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>eventName</b> () const override</td></tr>
 <tr class="separator:abd190a51a2e7189ba907b2e83849c3e7"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="inherit_header pub_methods_classcursestone_1_1event_1_1entity_1_1EntityCombustEvent"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classcursestone_1_1event_1_1entity_1_1EntityCombustEvent')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="classcursestone_1_1event_1_1entity_1_1EntityCombustEvent.html">cursestone::event::entity::EntityCombustEvent</a></td></tr>
-<tr class="memitem:a8ac857295291ce3e86e79f84d881721a inherit pub_methods_classcursestone_1_1event_1_1entity_1_1EntityCombustEvent"><td class="memItemLeft" align="right" valign="top"><a id="a8ac857295291ce3e86e79f84d881721a"></a>
-&#160;</td><td class="memItemRight" valign="bottom"><b>EntityCombustEvent</b> (<a class="el" href="classcursestone_1_1entity_1_1Entity.html">cursestone::entity::Entity</a> *e, int s)</td></tr>
-<tr class="separator:a8ac857295291ce3e86e79f84d881721a inherit pub_methods_classcursestone_1_1event_1_1entity_1_1EntityCombustEvent"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a01bc8c87715ec1acd140a3e03ee732a7 inherit pub_methods_classcursestone_1_1event_1_1entity_1_1EntityCombustEvent"><td class="memItemLeft" align="right" valign="top"><a id="a01bc8c87715ec1acd140a3e03ee732a7"></a>
-const std::string &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>eventName</b> () const override</td></tr>
-<tr class="separator:a01bc8c87715ec1acd140a3e03ee732a7 inherit pub_methods_classcursestone_1_1event_1_1entity_1_1EntityCombustEvent"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="inherit_header pub_methods_classcursestone_1_1event_1_1entity_1_1EntityEvent"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classcursestone_1_1event_1_1entity_1_1EntityEvent')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="classcursestone_1_1event_1_1entity_1_1EntityEvent.html">cursestone::event::entity::EntityEvent</a></td></tr>
-<tr class="memitem:aae1ca5938eb0ed8a4f89c9d2f8ca1765 inherit pub_methods_classcursestone_1_1event_1_1entity_1_1EntityEvent"><td class="memItemLeft" align="right" valign="top"><a id="aae1ca5938eb0ed8a4f89c9d2f8ca1765"></a>
-&#160;</td><td class="memItemRight" valign="bottom"><b>EntityEvent</b> (<a class="el" href="classcursestone_1_1entity_1_1Entity.html">cursestone::entity::Entity</a> *e=nullptr)</td></tr>
-<tr class="separator:aae1ca5938eb0ed8a4f89c9d2f8ca1765 inherit pub_methods_classcursestone_1_1event_1_1entity_1_1EntityEvent"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a2c44d294a73fe66766a442c00b5e573b inherit pub_methods_classcursestone_1_1event_1_1entity_1_1EntityEvent"><td class="memItemLeft" align="right" valign="top"><a id="a2c44d294a73fe66766a442c00b5e573b"></a>
-<a class="el" href="classcursestone_1_1entity_1_1Entity.html">cursestone::entity::Entity</a> *&#160;</td><td class="memItemRight" valign="bottom"><b>getEntity</b> ()</td></tr>
-<tr class="separator:a2c44d294a73fe66766a442c00b5e573b inherit pub_methods_classcursestone_1_1event_1_1entity_1_1EntityEvent"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a1b6b6c17e9c53abaf74e8ddc0d3f1203 inherit pub_methods_classcursestone_1_1event_1_1entity_1_1EntityEvent"><td class="memItemLeft" align="right" valign="top"><a id="a1b6b6c17e9c53abaf74e8ddc0d3f1203"></a>
-const std::string &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>eventName</b> () const override</td></tr>
-<tr class="separator:a1b6b6c17e9c53abaf74e8ddc0d3f1203 inherit pub_methods_classcursestone_1_1event_1_1entity_1_1EntityEvent"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1220607ac59f4c9621721859f077340f"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcursestone_1_1event_1_1entity_1_1EntityCombustByEntityEvent.html#a1220607ac59f4c9621721859f077340f">getDuration</a> () const</td></tr>
+<tr class="memdesc:a1220607ac59f4c9621721859f077340f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the burn duration the victim would receive.  <a href="classcursestone_1_1event_1_1entity_1_1EntityCombustByEntityEvent.html#a1220607ac59f4c9621721859f077340f">More...</a><br /></td></tr>
+<tr class="separator:a1220607ac59f4c9621721859f077340f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a267a003ff6df6e6593c07515e2d98ea9"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcursestone_1_1event_1_1entity_1_1EntityCombustByEntityEvent.html#a267a003ff6df6e6593c07515e2d98ea9">setDuration</a> (int seconds)</td></tr>
+<tr class="memdesc:a267a003ff6df6e6593c07515e2d98ea9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Overrides the burn duration the victim will receive.  <a href="classcursestone_1_1event_1_1entity_1_1EntityCombustByEntityEvent.html#a267a003ff6df6e6593c07515e2d98ea9">More...</a><br /></td></tr>
+<tr class="separator:a267a003ff6df6e6593c07515e2d98ea9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a715bf4b7bc441a649cf07e6704e9e851"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcursestone_1_1event_1_1entity_1_1EntityCombustByEntityEvent.html#a715bf4b7bc441a649cf07e6704e9e851">getFireProtectLevel</a> () const</td></tr>
+<tr class="memdesc:a715bf4b7bc441a649cf07e6704e9e851"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the highest Fire Protection level of the victim's armor for the hit that produced this combustion.  <a href="classcursestone_1_1event_1_1entity_1_1EntityCombustByEntityEvent.html#a715bf4b7bc441a649cf07e6704e9e851">More...</a><br /></td></tr>
+<tr class="separator:a715bf4b7bc441a649cf07e6704e9e851"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="inherit_header pub_methods_classcursestone_1_1event_1_1Cancellable"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classcursestone_1_1event_1_1Cancellable')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="classcursestone_1_1event_1_1Cancellable.html">cursestone::event::Cancellable</a></td></tr>
 <tr class="memitem:a70b3a5b65b82e505858d9d856d6daea5 inherit pub_methods_classcursestone_1_1event_1_1Cancellable"><td class="memItemLeft" align="right" valign="top"><a id="a70b3a5b65b82e505858d9d856d6daea5"></a>
 bool&#160;</td><td class="memItemRight" valign="bottom"><b>isCancelled</b> () const</td></tr>
@@ -128,18 +121,104 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>setCancelled</b> (boo
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
-<tr class="memitem:ac561f50cec5e81ab27df10c5a95ee3bc"><td class="memItemLeft" align="right" valign="top"><a id="ac561f50cec5e81ab27df10c5a95ee3bc"></a>
-<a class="el" href="classcursestone_1_1entity_1_1Entity.html">cursestone::entity::Entity</a> *&#160;</td><td class="memItemRight" valign="bottom"><b>combustor</b> = nullptr</td></tr>
-<tr class="separator:ac561f50cec5e81ab27df10c5a95ee3bc"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="inherit_header pub_attribs_classcursestone_1_1event_1_1entity_1_1EntityCombustEvent"><td colspan="2" onclick="javascript:toggleInherit('pub_attribs_classcursestone_1_1event_1_1entity_1_1EntityCombustEvent')"><img src="closed.png" alt="-"/>&#160;Public Attributes inherited from <a class="el" href="classcursestone_1_1event_1_1entity_1_1EntityCombustEvent.html">cursestone::event::entity::EntityCombustEvent</a></td></tr>
-<tr class="memitem:a12bb13d805c88d8c7f03592c09f8a988 inherit pub_attribs_classcursestone_1_1event_1_1entity_1_1EntityCombustEvent"><td class="memItemLeft" align="right" valign="top"><a id="a12bb13d805c88d8c7f03592c09f8a988"></a>
-int&#160;</td><td class="memItemRight" valign="bottom"><b>seconds</b> = 0</td></tr>
-<tr class="separator:a12bb13d805c88d8c7f03592c09f8a988 inherit pub_attribs_classcursestone_1_1event_1_1entity_1_1EntityCombustEvent"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="inherit_header pub_attribs_classcursestone_1_1event_1_1entity_1_1EntityEvent"><td colspan="2" onclick="javascript:toggleInherit('pub_attribs_classcursestone_1_1event_1_1entity_1_1EntityEvent')"><img src="closed.png" alt="-"/>&#160;Public Attributes inherited from <a class="el" href="classcursestone_1_1event_1_1entity_1_1EntityEvent.html">cursestone::event::entity::EntityEvent</a></td></tr>
-<tr class="memitem:aa07c83a5a0f1fd84a336f55651489fd6 inherit pub_attribs_classcursestone_1_1event_1_1entity_1_1EntityEvent"><td class="memItemLeft" align="right" valign="top"><a id="aa07c83a5a0f1fd84a336f55651489fd6"></a>
-<a class="el" href="classcursestone_1_1entity_1_1Entity.html">cursestone::entity::Entity</a> *&#160;</td><td class="memItemRight" valign="bottom"><b>entity</b> = nullptr</td></tr>
-<tr class="separator:aa07c83a5a0f1fd84a336f55651489fd6 inherit pub_attribs_classcursestone_1_1event_1_1entity_1_1EntityEvent"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8d1fd2ae0fd3c86a6d25267731a40199"><td class="memItemLeft" align="right" valign="top"><a id="a8d1fd2ae0fd3c86a6d25267731a40199"></a>
+<a class="el" href="classcursestone_1_1entity_1_1Entity.html">cursestone::entity::Entity</a> *&#160;</td><td class="memItemRight" valign="bottom"><b>combuster</b> = nullptr</td></tr>
+<tr class="separator:a8d1fd2ae0fd3c86a6d25267731a40199"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acd5cdc0b3143ce0c6ee086b682030aac"><td class="memItemLeft" align="right" valign="top"><a id="acd5cdc0b3143ce0c6ee086b682030aac"></a>
+<a class="el" href="classcursestone_1_1entity_1_1Entity.html">cursestone::entity::Entity</a> *&#160;</td><td class="memItemRight" valign="bottom"><b>combustee</b> = nullptr</td></tr>
+<tr class="separator:acd5cdc0b3143ce0c6ee086b682030aac"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a1220607ac59f4c9621721859f077340f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1220607ac59f4c9621721859f077340f">&#9670;&nbsp;</a></span>getDuration()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int cursestone::event::entity::EntityCombustByEntityEvent::getDuration </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the burn duration the victim would receive. </p>
+<dl class="section return"><dt>Returns</dt><dd>The burn duration in seconds. </dd></dl>
+
+</div>
+</div>
+<a id="a715bf4b7bc441a649cf07e6704e9e851"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a715bf4b7bc441a649cf07e6704e9e851">&#9670;&nbsp;</a></span>getFireProtectLevel()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int cursestone::event::entity::EntityCombustByEntityEvent::getFireProtectLevel </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the highest Fire Protection level of the victim's armor for the hit that produced this combustion. </p>
+<dl class="section return"><dt>Returns</dt><dd>The Fire Protection level, or 0 when none was present. </dd></dl>
+
+</div>
+</div>
+<a id="a267a003ff6df6e6593c07515e2d98ea9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a267a003ff6df6e6593c07515e2d98ea9">&#9670;&nbsp;</a></span>setDuration()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void cursestone::event::entity::EntityCombustByEntityEvent::setDuration </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>seconds</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Overrides the burn duration the victim will receive. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">seconds</td><td>The new burn duration in seconds. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <hr/>The documentation for this class was generated from the following file:<ul>
 <li>src/event/entity/<a class="el" href="EntityCombustByEntityEvent_8h_source.html">EntityCombustByEntityEvent.h</a></li>
 </ul>

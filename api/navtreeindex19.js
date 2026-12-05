@@ -1,11 +1,5 @@
 var NAVTREEINDEX19 =
 {
-"classcursestone_1_1item_1_1ItemCookedMutton.html#a8b50434f55e2d49e1b21bbd951286393":[3,0,1,5,21,1],
-"classcursestone_1_1item_1_1ItemCookedPorkchop.html":[3,0,1,5,22],
-"classcursestone_1_1item_1_1ItemCookedPorkchop.html#adf717131aec96155f2c7b80d3f45a119":[3,0,1,5,22,0],
-"classcursestone_1_1item_1_1ItemCookedPorkchop.html#af6f82808203bc34b5bcd1bc4a8af56a0":[3,0,1,5,22,1],
-"classcursestone_1_1item_1_1ItemCookedRabbit.html":[3,0,1,5,23],
-"classcursestone_1_1item_1_1ItemCookedRabbit.html#a2fcff4fdecc9e7261e5982fd6cf7906d":[3,0,1,5,23,0],
 "classcursestone_1_1item_1_1ItemCookedRabbit.html#a3ee976115fab57d823ea7e6d7ea484e6":[3,0,1,5,23,1],
 "classcursestone_1_1item_1_1ItemCookie.html":[3,0,1,5,24],
 "classcursestone_1_1item_1_1ItemCookie.html#a1403adeb7d1c4454d214d621b081f413":[3,0,1,5,24,0],
@@ -249,5 +243,11 @@ var NAVTREEINDEX19 =
 "classcursestone_1_1item_1_1ItemSwordGolden.html":[3,0,1,5,96],
 "classcursestone_1_1item_1_1ItemSwordGolden.html#a34514fa4bac5efc5f864ae0412d20c84":[3,0,1,5,96,1],
 "classcursestone_1_1item_1_1ItemSwordGolden.html#aad781c3a8f2d2b8bbe0eb6025597576b":[3,0,1,5,96,0],
-"classcursestone_1_1item_1_1ItemSwordIron.html":[3,0,1,5,97]
+"classcursestone_1_1item_1_1ItemSwordIron.html":[3,0,1,5,97],
+"classcursestone_1_1item_1_1ItemSwordIron.html#a340ba55fd49410e56c09c6cf65a370e5":[3,0,1,5,97,1],
+"classcursestone_1_1item_1_1ItemSwordIron.html#a9add654cad682db74f74e347a8f08b88":[3,0,1,5,97,0],
+"classcursestone_1_1item_1_1ItemSwordStone.html":[3,0,1,5,98],
+"classcursestone_1_1item_1_1ItemSwordStone.html#a417f53f0e11748bd40cc71fd773ce578":[3,0,1,5,98,1],
+"classcursestone_1_1item_1_1ItemSwordStone.html#ad43019a42b53f3bfe747351fb4f4b797":[3,0,1,5,98,0],
+"classcursestone_1_1item_1_1ItemSwordWooden.html":[3,0,1,5,99]
 };

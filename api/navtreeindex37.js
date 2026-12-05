@@ -1,8 +1,5 @@
 var NAVTREEINDEX37 =
 {
-"structmcp__hit__result.html#a7419eb1c3751adbfdff12acdadf06f1c":[3,0,15,7],
-"structmcp__hit__result.html#a92e17b8cc3d1350cc249321aa4dd3b44":[3,0,15,2],
-"structmcp__hit__result.html#a9ecf31b0d33a2f75679bc3ad84412c2e":[3,0,15,6],
 "structmcp__hit__result.html#aaa778635e894b72c4c257b40cd8b08a5":[3,0,15,4],
 "structmcp__hit__result.html#ac02f9934db7cffe26065a18e15be8cd0":[3,0,15,5],
 "structmcp__logger.html":[3,0,16],
@@ -249,5 +246,8 @@ var NAVTREEINDEX37 =
 "structvgen_1_1Biome_1_1BiomeHeight.html#a78fd5d20a92515deff1e9eb1ab96ab08":[3,0,3,1,0,1],
 "structvgen_1_1Biome_1_1BiomeHeight.html#a9a8058a3025e9dd10b323b94af676a19":[3,0,3,1,0,0],
 "structvgen_1_1Biome_1_1BiomeHeight.html#aa39073314e9ddd446391e68243b1b0f0":[3,0,3,1,0,2],
-"structvgen_1_1Biome_1_1BiomeHeight.html#af6a228bb6da95e386304ea21b646ee25":[3,0,3,1,0,3]
+"structvgen_1_1Biome_1_1BiomeHeight.html#af6a228bb6da95e386304ea21b646ee25":[3,0,3,1,0,3],
+"structvgen_1_1Biome_1_1SurfaceMats.html":[3,0,3,1,1],
+"structvgen_1_1Biome_1_1SurfaceMats.html#a31f5ccca57e9040ae77b1cc4d818b8c0":[3,0,3,1,1,0],
+"structvgen_1_1Biome_1_1SurfaceMats.html#a7f916ad617e7c7b93e9bb56a1a125c5f":[3,0,3,1,1,2]
 };

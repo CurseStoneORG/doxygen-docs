@@ -3,6 +3,7 @@ var classcursestone_1_1inventory_1_1PlayerInventory =
     [ "PlayerInventory", "classcursestone_1_1inventory_1_1PlayerInventory.html#ae8636ba8b3dd062693642e754750765e", null ],
     [ "clear", "classcursestone_1_1inventory_1_1PlayerInventory.html#a89c4131376221a24d56c91a81490aa3e", null ],
     [ "clearAll", "classcursestone_1_1inventory_1_1PlayerInventory.html#ac7e3b3336ab10568474e64d30d8a4e0d", null ],
+    [ "damageArmor", "classcursestone_1_1inventory_1_1PlayerInventory.html#ad7e7ece7f5a1dde2c90ec7009f1f63be", null ],
     [ "getArmorContents", "classcursestone_1_1inventory_1_1PlayerInventory.html#adce4f2673b73f49e6f9259b7bd3db544", null ],
     [ "getArmorItem", "classcursestone_1_1inventory_1_1PlayerInventory.html#afe24a8bcb6cf75b963607b7f8e09f682", null ],
     [ "getBoots", "classcursestone_1_1inventory_1_1PlayerInventory.html#a68b8fefd136054aa35e1a945fc4bb63b", null ],
