@@ -5,7 +5,7 @@ var classcursestone_1_1plugin_1_1CApiContext =
     [ "CApiContext", "classcursestone_1_1plugin_1_1CApiContext.html#a705006096a4b45e543b61e44f602f1bf", null ],
     [ "addTask", "classcursestone_1_1plugin_1_1CApiContext.html#a40c5c634c077f1c5417ead9198b18268", null ],
     [ "cancelTask", "classcursestone_1_1plugin_1_1CApiContext.html#aa18f437528075f55438cfe96befb63d1", null ],
-    [ "invokeEntry", "classcursestone_1_1plugin_1_1CApiContext.html#a1cd445ae9de22f11120b1edf868736f4", null ],
+    [ "invokeEntry", "classcursestone_1_1plugin_1_1CApiContext.html#accc7cb27d6bcb31ce8888809829c6edd", null ],
     [ "logger", "classcursestone_1_1plugin_1_1CApiContext.html#a7efd4678786be2665490a5736a3fcd7b", null ],
     [ "name", "classcursestone_1_1plugin_1_1CApiContext.html#ac78024c4d01aa2ec6887058939a2e2f0", null ],
     [ "operator=", "classcursestone_1_1plugin_1_1CApiContext.html#a8770b02a32e85f6e3078cdfd5669af03", null ],

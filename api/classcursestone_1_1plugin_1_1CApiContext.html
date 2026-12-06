@@ -107,9 +107,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a8770b02a32e85f6e3078cdfd5669af03"><td class="memItemLeft" align="right" valign="top"><a id="a8770b02a32e85f6e3078cdfd5669af03"></a>
 <a class="el" href="classcursestone_1_1plugin_1_1CApiContext.html">CApiContext</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>operator=</b> (const <a class="el" href="classcursestone_1_1plugin_1_1CApiContext.html">CApiContext</a> &amp;)=delete</td></tr>
 <tr class="separator:a8770b02a32e85f6e3078cdfd5669af03"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a1cd445ae9de22f11120b1edf868736f4"><td class="memItemLeft" align="right" valign="top">CApiEntryResult&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcursestone_1_1plugin_1_1CApiContext.html#a1cd445ae9de22f11120b1edf868736f4">invokeEntry</a> (const void *entrySym)</td></tr>
-<tr class="memdesc:a1cd445ae9de22f11120b1edf868736f4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calls the plugin's cursestone_plugin_entry and stores the callbacks it fills.  <a href="classcursestone_1_1plugin_1_1CApiContext.html#a1cd445ae9de22f11120b1edf868736f4">More...</a><br /></td></tr>
-<tr class="separator:a1cd445ae9de22f11120b1edf868736f4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:accc7cb27d6bcb31ce8888809829c6edd"><td class="memItemLeft" align="right" valign="top">CApiEntryResult&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcursestone_1_1plugin_1_1CApiContext.html#accc7cb27d6bcb31ce8888809829c6edd">invokeEntry</a> (void *entrySym)</td></tr>
+<tr class="memdesc:accc7cb27d6bcb31ce8888809829c6edd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calls the plugin's cursestone_plugin_entry and stores the callbacks it fills.  <a href="classcursestone_1_1plugin_1_1CApiContext.html#accc7cb27d6bcb31ce8888809829c6edd">More...</a><br /></td></tr>
+<tr class="separator:accc7cb27d6bcb31ce8888809829c6edd"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9b61fb6fe08829ae19d9bd930de090b8"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcursestone_1_1plugin_1_1CApiContext.html#a9b61fb6fe08829ae19d9bd930de090b8">runOnLoad</a> ()</td></tr>
 <tr class="memdesc:a9b61fb6fe08829ae19d9bd930de090b8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Runs the plugin's onLoad callback.  <a href="classcursestone_1_1plugin_1_1CApiContext.html#a9b61fb6fe08829ae19d9bd930de090b8">More...</a><br /></td></tr>
 <tr class="separator:a9b61fb6fe08829ae19d9bd930de090b8"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -147,8 +147,8 @@ const std::string &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>na
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>The server-side state of one C-API plugin: lifecycle callbacks from the entry point, tracked scheduler tasks and the handle boxes this plugin handed out. </p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
-<a id="a1cd445ae9de22f11120b1edf868736f4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1cd445ae9de22f11120b1edf868736f4">&#9670;&nbsp;</a></span>invokeEntry()</h2>
+<a id="accc7cb27d6bcb31ce8888809829c6edd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#accc7cb27d6bcb31ce8888809829c6edd">&#9670;&nbsp;</a></span>invokeEntry()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -156,7 +156,7 @@ const std::string &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>na
         <tr>
           <td class="memname">CApiEntryResult cursestone::plugin::CApiContext::invokeEntry </td>
           <td>(</td>
-          <td class="paramtype">const void *&#160;</td>
+          <td class="paramtype">void *&#160;</td>
           <td class="paramname"><em>entrySym</em></td><td>)</td>
           <td></td>
         </tr>
