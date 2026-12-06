@@ -1,8 +1,5 @@
 var NAVTREEINDEX32 =
 {
-"classvgen_1_1SmallTemple.html#a564a6802fd353440ce07a6bcfad11683":[3,0,3,162,3],
-"classvgen_1_1SmallTemple.html#a6e262e9c36f502c7bb25812f14884fc2":[3,0,3,162,4],
-"classvgen_1_1SmallTemple.html#a87f0cded5c0f7f1df1c560d772bb0854":[3,0,3,162,2],
 "classvgen_1_1SmallTemple.html#a8db5f83c6a6e6a669f14411ad7f5a111":[3,0,3,162,7],
 "classvgen_1_1SmallTemple.html#ad57be232a68d780acbf3b906d45addb7":[3,0,3,162,1],
 "classvgen_1_1SmallTemple.html#aee5674fa0cb8c14266641bed3e89d375":[3,0,3,162,6],
@@ -249,5 +246,8 @@ var NAVTREEINDEX32 =
 "classvgen_1_1VillageStart.html":[3,0,3,156],
 "classvgen_1_1VillageStart.html#a21c39b1b8286530dbede6b242aa2dd62":[3,0,3,156,0],
 "classvgen_1_1VillageStart.html#a50717eef15b96823d46a1fb312916c9c":[3,0,3,156,4],
-"classvgen_1_1VillageStart.html#a5fe35f71c1adfc50c5fd0ab9881ed7f2":[3,0,3,156,3]
+"classvgen_1_1VillageStart.html#a5fe35f71c1adfc50c5fd0ab9881ed7f2":[3,0,3,156,3],
+"classvgen_1_1VillageStart.html#a9208769d41e8b83cf3750ad3aca1e9dc":[3,0,3,156,2],
+"classvgen_1_1VillageStart.html#a95bde94a0f60f28ae81a0b358203d150":[3,0,3,156,1],
+"classvgen_1_1VineBlock.html":[3,0,3,26]
 };

@@ -4,6 +4,7 @@ var classcursestone_1_1plugin_1_1SdkPlugin =
     [ "SdkPlugin", "classcursestone_1_1plugin_1_1SdkPlugin.html#ab6514a90091aef7cdb3367c5a15a74e8", null ],
     [ "~SdkPlugin", "classcursestone_1_1plugin_1_1SdkPlugin.html#a0a0ad36211f5d3e53ab8d68e82c9d192", null ],
     [ "author", "classcursestone_1_1plugin_1_1SdkPlugin.html#a88e03c1a053a9beb4f86bd83f844c788", null ],
+    [ "cApiContext", "classcursestone_1_1plugin_1_1SdkPlugin.html#ae439b03aa490c6a901e6db75c850c8eb", null ],
     [ "dataDir", "classcursestone_1_1plugin_1_1SdkPlugin.html#a6568c4b5c234bb6b2b8db0e0f1d003d6", null ],
     [ "disable", "classcursestone_1_1plugin_1_1SdkPlugin.html#af4a7ebc6984f33dc364b7d996451e425", null ],
     [ "enable", "classcursestone_1_1plugin_1_1SdkPlugin.html#a835a243c267c4cc82a1ed85bc6917af3", null ],

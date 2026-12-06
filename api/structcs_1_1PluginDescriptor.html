@@ -122,7 +122,7 @@ const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" hr
 <tr class="memdesc:af6200a50908ad19b6c8294b6c6ab3ba9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Plugins that must load AFTER this one, when they exist. <br /></td></tr>
 <tr class="separator:af6200a50908ad19b6c8294b6c6ab3ba9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa9b76c551e58df6841bc8b3d5c974a45"><td class="memItemLeft" align="right" valign="top">const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structcs_1_1PluginDescriptor.html#aa9b76c551e58df6841bc8b3d5c974a45">abiHash</a></td></tr>
-<tr class="memdesc:aa9b76c551e58df6841bc8b3d5c974a45"><td class="mdescLeft">&#160;</td><td class="mdescRight">MD5 of the SDK headers the plugin was built against (CURSESTONE_ABI_HASH).  <a href="structcs_1_1PluginDescriptor.html#aa9b76c551e58df6841bc8b3d5c974a45">More...</a><br /></td></tr>
+<tr class="memdesc:aa9b76c551e58df6841bc8b3d5c974a45"><td class="mdescLeft">&#160;</td><td class="mdescRight">ABI-hash stamp of the SDK headers the plugin was built against (CURSESTONE_ABI_HASH).  <a href="structcs_1_1PluginDescriptor.html#aa9b76c551e58df6841bc8b3d5c974a45">More...</a><br /></td></tr>
 <tr class="separator:aa9b76c551e58df6841bc8b3d5c974a45"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af26724fc7807dcb2dbb87132b8f5b0e7"><td class="memItemLeft" align="right" valign="top">const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structcs_1_1PluginDescriptor.html#af26724fc7807dcb2dbb87132b8f5b0e7">crtFlags</a></td></tr>
 <tr class="memdesc:af26724fc7807dcb2dbb87132b8f5b0e7"><td class="mdescLeft">&#160;</td><td class="mdescRight">CRT configuration banner of the plugin's translation unit (CS_CRT_FLAGS: "release" / "debug" on MSVC, "" elsewhere).  <a href="structcs_1_1PluginDescriptor.html#af26724fc7807dcb2dbb87132b8f5b0e7">More...</a><br /></td></tr>
@@ -141,8 +141,8 @@ const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" hr
       </table>
 </div><div class="memdoc">
 
-<p>MD5 of the SDK headers the plugin was built against (CURSESTONE_ABI_HASH). </p>
-<p>NULL/"" = no claim (accepted without the extra validation); a mismatch refuses the load with a clear message. Appended LAST so older descriptors stay a prefix. </p>
+<p>ABI-hash stamp of the SDK headers the plugin was built against (CURSESTONE_ABI_HASH). </p>
+<p>Older SDK builds stamped an MD5 here; nothing computes or validates it anymore, so an empty value is the norm and a non-empty stamp only earns one load-time warning. Kept last so older descriptors stay a prefix. </p>
 
 </div>
 </div>
@@ -159,7 +159,7 @@ const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" hr
 </div><div class="memdoc">
 
 <p>CRT configuration banner of the plugin's translation unit (CS_CRT_FLAGS: "release" / "debug" on MSVC, "" elsewhere). </p>
-<p>W3: the loader refuses a Debug-built plugin against a Release server (and vice versa) BEFORE any plugin code runs — MSVC's STL layout flips with _ITERATOR_DEBUG_LEVEL and the mix aborts the process. APPEND-ONLY contract: this field is READ only when the plugin's abiHash claim equals this server's hash (i.e. built against this exact header set), so older, shorter descriptors are never read past their end. NULL/"" = no claim (accepted). </p>
+<p>The loader no longer reads this field: only the newest header sets appended it, and with ABI-hash validation removed nothing proves it exists on a descriptor shorter than this one. </p>
 
 </div>
 </div>

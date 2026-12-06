@@ -1,8 +1,5 @@
 var NAVTREEINDEX24 =
 {
-"classcursestone_1_1tile_1_1TileChest.html#ad1a7a400ea7b1b16615bc432c37eeb9f":[3,0,1,16,4,15],
-"classcursestone_1_1tile_1_1TileChest.html#ad9d45eb989aa4b069775447e950492b3":[3,0,1,16,4,3],
-"classcursestone_1_1tile_1_1TileChest.html#ae2edfbc89495764527bd4bcf1366aa08":[3,0,1,16,4,1],
 "classcursestone_1_1tile_1_1TileChest.html#ae91129eb2eef86af12d6d5f92af3e913":[3,0,1,16,4,11],
 "classcursestone_1_1tile_1_1TileChest.html#af07f32e64de613a1adea54ecc3aa1245":[3,0,1,16,4,16],
 "classcursestone_1_1tile_1_1TileChest.html#afb685fcbdbcdbc859c1e3dd478281401":[3,0,1,16,4,12],
@@ -249,5 +246,8 @@ var NAVTREEINDEX24 =
 "classcursestone_1_1world_1_1World.html#a847a82060e86acde97ad81719c1d2ce9":[3,0,1,19,23,11],
 "classcursestone_1_1world_1_1World.html#a85c5023a23dacd0369dc9f410155d3a7":[3,0,1,19,23,130],
 "classcursestone_1_1world_1_1World.html#a8621bc7f70eb220b1365f10e8d69947b":[3,0,1,19,23,102],
-"classcursestone_1_1world_1_1World.html#a88d6c3ad6f41a586f2146fe6dba94ef5":[3,0,1,19,23,106]
+"classcursestone_1_1world_1_1World.html#a88d6c3ad6f41a586f2146fe6dba94ef5":[3,0,1,19,23,106],
+"classcursestone_1_1world_1_1World.html#a8cf529d14558fc9fd9b77b4f9878ca7d":[3,0,1,19,23,4],
+"classcursestone_1_1world_1_1World.html#a8d30a31622d292fd585b24a4aa507f53":[3,0,1,19,23,32],
+"classcursestone_1_1world_1_1World.html#a8d5b81d24680b894f45753ede45606a0":[3,0,1,19,23,131]
 };

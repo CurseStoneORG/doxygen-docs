@@ -1,6 +1,8 @@
 var searchData=
 [
-  ['data_2416',['data',['../classcursestone_1_1network_1_1protocol_1_1EntityEventPacket.html#ac110f4c99e09e684632b1683f091d431',1,'cursestone::network::protocol::EntityEventPacket::data()'],['../structcursestone_1_1PlayerSkinView.html#a8d510ea4f194a388e4cc89ea38b2eac9',1,'cursestone::PlayerSkinView::data()']]],
-  ['depend_2417',['depend',['../structcs_1_1PluginDescriptor.html#a4fd3a7b1a051d4215866bc76da0009b0',1,'cs::PluginDescriptor']]],
-  ['dimension_2418',['dimension',['../classcursestone_1_1network_1_1protocol_1_1ChangeDimensionPacket.html#af0a15c1f9993b742f4294f53b6297db3',1,'cursestone::network::protocol::ChangeDimensionPacket::dimension()'],['../structcursestone_1_1world_1_1WorldConfig.html#a856c8d9cd0cc6fb1919f3d3a804df90a',1,'cursestone::world::WorldConfig::dimension()']]]
+  ['canceltask_2477',['cancelTask',['../structCsServerApi.html#a51e62582028282f35225e341f5a158c8',1,'CsServerApi']]],
+  ['charging_2478',['charging',['../structcursestone_1_1entity_1_1ai_1_1MobBrain_1_1PoseSync.html#af43c22bc5c92e9151117b92848f9144e',1,'cursestone::entity::ai::MobBrain::PoseSync']]],
+  ['chargingsent_2479',['chargingSent',['../structcursestone_1_1entity_1_1ai_1_1MobBrain_1_1PoseSync.html#aa3f03c3578da5923d6a731640b52b89b',1,'cursestone::entity::ai::MobBrain::PoseSync']]],
+  ['commandreply_2480',['commandReply',['../structCsServerApi.html#acb17b7d545936b5250fa9f5ad4df4ba7',1,'CsServerApi']]],
+  ['crtflags_2481',['crtFlags',['../structcs_1_1PluginDescriptor.html#af26724fc7807dcb2dbb87132b8f5b0e7',1,'cs::PluginDescriptor']]]
 ];

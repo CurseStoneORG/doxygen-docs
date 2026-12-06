@@ -26,8 +26,9 @@
  <tr style="height: 56px;">
   <td id="projectalign" style="padding-left: 0.5em;">
    <div id="projectname">CurseStone
+   &#160;<span id="projectnumber">1.0.4</span>
    </div>
-   <div id="projectbrief">Open source Minecraft: Pocket Edition 0.15.x server (protocol 84)</div>
+   <div id="projectbrief">Open source Minecraft: Pocket Edition server software</div>
   </td>
  </tr>
  </tbody>
@@ -90,123 +91,794 @@ $(document).ready(function(){initNavTree('structCsServerApi.html',''); initResiz
 </div><!--header-->
 <div class="contents">
 
-<p>Server-wide queries and world management.  
+<p>The versioned function table the server passes to cursestone_plugin_entry().  
  <a href="structCsServerApi.html#details">More...</a></p>
 
-<p><code>#include &lt;<a class="el" href="NativeAPI_8h_source.html">NativeAPI.h</a>&gt;</code></p>
+<p><code>#include &lt;<a class="el" href="cursestone__api_8h_source.html">cursestone_api.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
-<tr class="memitem:a0b995282110c411ed202d8d613cba814"><td class="memItemLeft" align="right" valign="top"><a id="a0b995282110c411ed202d8d613cba814"></a>
-void(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structCsServerApi.html#a0b995282110c411ed202d8d613cba814">broadcast</a> )(const char *msg)</td></tr>
-<tr class="memdesc:a0b995282110c411ed202d8d613cba814"><td class="mdescLeft">&#160;</td><td class="mdescRight">Chat line to every player. <br /></td></tr>
-<tr class="separator:a0b995282110c411ed202d8d613cba814"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad33f709b32670b30fd09323c78b676c7"><td class="memItemLeft" align="right" valign="top"><a id="ad33f709b32670b30fd09323c78b676c7"></a>
+uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structCsServerApi.html#ad33f709b32670b30fd09323c78b676c7">size</a></td></tr>
+<tr class="memdesc:ad33f709b32670b30fd09323c78b676c7"><td class="mdescLeft">&#160;</td><td class="mdescRight">sizeof(CsServerApi) of the server's header set. <br /></td></tr>
+<tr class="separator:ad33f709b32670b30fd09323c78b676c7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a67d6594557fb0d3240ae3d80206a27e7"><td class="memItemLeft" align="right" valign="top"><a id="a67d6594557fb0d3240ae3d80206a27e7"></a>
+uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structCsServerApi.html#a67d6594557fb0d3240ae3d80206a27e7">versionMajor</a></td></tr>
+<tr class="memdesc:a67d6594557fb0d3240ae3d80206a27e7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Server plugin API major; a plugin whose required major differs must return 0 from its entry point. <br /></td></tr>
+<tr class="separator:a67d6594557fb0d3240ae3d80206a27e7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aebc51759713361fe5a2ac72f30e7fea4"><td class="memItemLeft" align="right" valign="top"><a id="aebc51759713361fe5a2ac72f30e7fea4"></a>
+uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structCsServerApi.html#aebc51759713361fe5a2ac72f30e7fea4">versionMinor</a></td></tr>
+<tr class="memdesc:aebc51759713361fe5a2ac72f30e7fea4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Server plugin API minor; &gt;= the plugin's minor when the major matches. <br /></td></tr>
+<tr class="separator:aebc51759713361fe5a2ac72f30e7fea4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4879bcb7909e28670cb42e0d9b6ce592"><td class="memItemLeft" align="right" valign="top">void(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structCsServerApi.html#a4879bcb7909e28670cb42e0d9b6ce592">logInfo</a> )(CsPlugin *plugin, const char *message)</td></tr>
+<tr class="memdesc:a4879bcb7909e28670cb42e0d9b6ce592"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes an informational log line prefixed with the plugin's name.  <a href="structCsServerApi.html#a4879bcb7909e28670cb42e0d9b6ce592">More...</a><br /></td></tr>
+<tr class="separator:a4879bcb7909e28670cb42e0d9b6ce592"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a21094fe908dbb124681995faa0150e28"><td class="memItemLeft" align="right" valign="top">void(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structCsServerApi.html#a21094fe908dbb124681995faa0150e28">logWarn</a> )(CsPlugin *plugin, const char *message)</td></tr>
+<tr class="memdesc:a21094fe908dbb124681995faa0150e28"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes a warning log line prefixed with the plugin's name.  <a href="structCsServerApi.html#a21094fe908dbb124681995faa0150e28">More...</a><br /></td></tr>
+<tr class="separator:a21094fe908dbb124681995faa0150e28"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:add761bf7fb8e3b55be5de9b4d4194b03"><td class="memItemLeft" align="right" valign="top">void(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structCsServerApi.html#add761bf7fb8e3b55be5de9b4d4194b03">logError</a> )(CsPlugin *plugin, const char *message)</td></tr>
+<tr class="memdesc:add761bf7fb8e3b55be5de9b4d4194b03"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes an error log line prefixed with the plugin's name.  <a href="structCsServerApi.html#add761bf7fb8e3b55be5de9b4d4194b03">More...</a><br /></td></tr>
+<tr class="separator:add761bf7fb8e3b55be5de9b4d4194b03"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a72a097772e80e1e71cfd1709deeddabd"><td class="memItemLeft" align="right" valign="top">const char *(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structCsServerApi.html#a72a097772e80e1e71cfd1709deeddabd">dataFolder</a> )(CsPlugin *plugin)</td></tr>
+<tr class="memdesc:a72a097772e80e1e71cfd1709deeddabd"><td class="mdescLeft">&#160;</td><td class="mdescRight">The plugin's private data folder.  <a href="structCsServerApi.html#a72a097772e80e1e71cfd1709deeddabd">More...</a><br /></td></tr>
+<tr class="separator:a72a097772e80e1e71cfd1709deeddabd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2967182125008d5225d139ebb07d7472"><td class="memItemLeft" align="right" valign="top">void(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structCsServerApi.html#a2967182125008d5225d139ebb07d7472">broadcast</a> )(const char *message)</td></tr>
+<tr class="memdesc:a2967182125008d5225d139ebb07d7472"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sends a chat line to every connected player.  <a href="structCsServerApi.html#a2967182125008d5225d139ebb07d7472">More...</a><br /></td></tr>
+<tr class="separator:a2967182125008d5225d139ebb07d7472"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7601657a844b440290ddacedefee771e"><td class="memItemLeft" align="right" valign="top">CsPlayer *(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structCsServerApi.html#a7601657a844b440290ddacedefee771e">findPlayer</a> )(CsPlugin *plugin, const char *name)</td></tr>
+<tr class="memdesc:a7601657a844b440290ddacedefee771e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Finds one online player by exact name.  <a href="structCsServerApi.html#a7601657a844b440290ddacedefee771e">More...</a><br /></td></tr>
+<tr class="separator:a7601657a844b440290ddacedefee771e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab03a6a2a1d3ffcd5d85ebb82ba85ccb6"><td class="memItemLeft" align="right" valign="top"><a id="ab03a6a2a1d3ffcd5d85ebb82ba85ccb6"></a>
 uint32_t(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structCsServerApi.html#ab03a6a2a1d3ffcd5d85ebb82ba85ccb6">playerCount</a> )(void)</td></tr>
-<tr class="memdesc:ab03a6a2a1d3ffcd5d85ebb82ba85ccb6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Online players. <br /></td></tr>
+<tr class="memdesc:ab03a6a2a1d3ffcd5d85ebb82ba85ccb6"><td class="mdescLeft">&#160;</td><td class="mdescRight">The number of currently online players. <br /></td></tr>
 <tr class="separator:ab03a6a2a1d3ffcd5d85ebb82ba85ccb6"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aaba1c8458fc8bf031a476d73868374c7"><td class="memItemLeft" align="right" valign="top"><a id="aaba1c8458fc8bf031a476d73868374c7"></a>
-bool(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structCsServerApi.html#aaba1c8458fc8bf031a476d73868374c7">playerNameAt</a> )(uint32_t idx, char *out, uint32_t cap)</td></tr>
-<tr class="memdesc:aaba1c8458fc8bf031a476d73868374c7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Name by index. <br /></td></tr>
-<tr class="separator:aaba1c8458fc8bf031a476d73868374c7"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a547bd5484d35bac34b66b0953c19b57a"><td class="memItemLeft" align="right" valign="top"><a id="a547bd5484d35bac34b66b0953c19b57a"></a>
-bool(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structCsServerApi.html#a547bd5484d35bac34b66b0953c19b57a">isPlayerOnline</a> )(const char *name)</td></tr>
-<tr class="memdesc:a547bd5484d35bac34b66b0953c19b57a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Exact-name lookup. <br /></td></tr>
-<tr class="separator:a547bd5484d35bac34b66b0953c19b57a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a38e3589d8d8ef79c826da63e0c7c32f0"><td class="memItemLeft" align="right" valign="top"><a id="a38e3589d8d8ef79c826da63e0c7c32f0"></a>
-int(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structCsServerApi.html#a38e3589d8d8ef79c826da63e0c7c32f0">tps</a> )(void)</td></tr>
-<tr class="memdesc:a38e3589d8d8ef79c826da63e0c7c32f0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Integer TPS (0..20). <br /></td></tr>
-<tr class="separator:a38e3589d8d8ef79c826da63e0c7c32f0"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a49350e117ab93c63964d7f7a9729ff4f"><td class="memItemLeft" align="right" valign="top"><a id="a49350e117ab93c63964d7f7a9729ff4f"></a>
-double(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structCsServerApi.html#a49350e117ab93c63964d7f7a9729ff4f">mspt</a> )(void)</td></tr>
-<tr class="memdesc:a49350e117ab93c63964d7f7a9729ff4f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mean tick cost in ms. <br /></td></tr>
-<tr class="separator:a49350e117ab93c63964d7f7a9729ff4f"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:afa3898086985e277ca35afe8172382e2"><td class="memItemLeft" align="right" valign="top"><a id="afa3898086985e277ca35afe8172382e2"></a>
-uint64_t(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structCsServerApi.html#afa3898086985e277ca35afe8172382e2">currentTick</a> )(void)</td></tr>
-<tr class="memdesc:afa3898086985e277ca35afe8172382e2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Server uptime in ticks. <br /></td></tr>
-<tr class="separator:afa3898086985e277ca35afe8172382e2"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a104973de2412c3dff8f10f71cafbe2e6"><td class="memItemLeft" align="right" valign="top"><a id="a104973de2412c3dff8f10f71cafbe2e6"></a>
-bool(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structCsServerApi.html#a104973de2412c3dff8f10f71cafbe2e6">dispatchCommand</a> )(const char *consoleLine)</td></tr>
-<tr class="memdesc:a104973de2412c3dff8f10f71cafbe2e6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Runs "/&lt;line&gt;" as console. <br /></td></tr>
-<tr class="separator:a104973de2412c3dff8f10f71cafbe2e6"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a81b072b17a064542a422c5805d5b7caf"><td class="memItemLeft" align="right" valign="top"><a id="a81b072b17a064542a422c5805d5b7caf"></a>
-uint32_t(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structCsServerApi.html#a81b072b17a064542a422c5805d5b7caf">worldCount</a> )(void)</td></tr>
-<tr class="memdesc:a81b072b17a064542a422c5805d5b7caf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loaded worlds. <br /></td></tr>
-<tr class="separator:a81b072b17a064542a422c5805d5b7caf"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:abc0c3f8999e7d0910834f17488a4f27e"><td class="memItemLeft" align="right" valign="top"><a id="abc0c3f8999e7d0910834f17488a4f27e"></a>
-bool(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structCsServerApi.html#abc0c3f8999e7d0910834f17488a4f27e">worldNameAt</a> )(uint32_t idx, char *out, uint32_t cap)</td></tr>
-<tr class="memdesc:abc0c3f8999e7d0910834f17488a4f27e"><td class="mdescLeft">&#160;</td><td class="mdescRight">World name by index. <br /></td></tr>
-<tr class="separator:abc0c3f8999e7d0910834f17488a4f27e"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:abe752d34cccc2cbbb6aa203b8fde5450"><td class="memItemLeft" align="right" valign="top"><a id="abe752d34cccc2cbbb6aa203b8fde5450"></a>
-bool(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structCsServerApi.html#abe752d34cccc2cbbb6aa203b8fde5450">worldExists</a> )(const char *name)</td></tr>
-<tr class="memdesc:abe752d34cccc2cbbb6aa203b8fde5450"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loaded-world lookup. <br /></td></tr>
-<tr class="separator:abe752d34cccc2cbbb6aa203b8fde5450"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aff48f63f6cdb3dfd1ae14b8ade0a7d8c"><td class="memItemLeft" align="right" valign="top"><a id="aff48f63f6cdb3dfd1ae14b8ade0a7d8c"></a>
-bool(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structCsServerApi.html#aff48f63f6cdb3dfd1ae14b8ade0a7d8c">loadWorld</a> )(const char *name, const char *generator)</td></tr>
-<tr class="memdesc:aff48f63f6cdb3dfd1ae14b8ade0a7d8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Loads (or returns) a world. <br /></td></tr>
-<tr class="separator:aff48f63f6cdb3dfd1ae14b8ade0a7d8c"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af631ba8d15349e27037cf142c81070cc"><td class="memItemLeft" align="right" valign="top"><a id="af631ba8d15349e27037cf142c81070cc"></a>
-bool(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structCsServerApi.html#af631ba8d15349e27037cf142c81070cc">unloadWorld</a> )(const char *name)</td></tr>
-<tr class="memdesc:af631ba8d15349e27037cf142c81070cc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fails for the default world. <br /></td></tr>
-<tr class="separator:af631ba8d15349e27037cf142c81070cc"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a4647ff8b0d8f2ff1ddc68ff511ae6d00"><td class="memItemLeft" align="right" valign="top"><a id="a4647ff8b0d8f2ff1ddc68ff511ae6d00"></a>
-bool(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structCsServerApi.html#a4647ff8b0d8f2ff1ddc68ff511ae6d00">motd</a> )(char *out, uint32_t cap)</td></tr>
-<tr class="memdesc:a4647ff8b0d8f2ff1ddc68ff511ae6d00"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configured MOTD. <br /></td></tr>
-<tr class="separator:a4647ff8b0d8f2ff1ddc68ff511ae6d00"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af294a337a0f54fcb7d248291dcefa01a"><td class="memItemLeft" align="right" valign="top"><a id="af294a337a0f54fcb7d248291dcefa01a"></a>
-int(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structCsServerApi.html#af294a337a0f54fcb7d248291dcefa01a">maxPlayers</a> )(void)</td></tr>
-<tr class="memdesc:af294a337a0f54fcb7d248291dcefa01a"><td class="mdescLeft">&#160;</td><td class="mdescRight">server.properties max-players. <br /></td></tr>
-<tr class="separator:af294a337a0f54fcb7d248291dcefa01a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a94703bd3c1a6c9dc80e7f1034589cdc9"><td class="memItemLeft" align="right" valign="top">int(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structCsServerApi.html#a94703bd3c1a6c9dc80e7f1034589cdc9">difficulty</a> )(void)</td></tr>
-<tr class="memdesc:a94703bd3c1a6c9dc80e7f1034589cdc9"><td class="mdescLeft">&#160;</td><td class="mdescRight">0 peaceful .  <a href="structCsServerApi.html#a94703bd3c1a6c9dc80e7f1034589cdc9">More...</a><br /></td></tr>
-<tr class="separator:a94703bd3c1a6c9dc80e7f1034589cdc9"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ad35c6cedc15128c0911150004fc744e0"><td class="memItemLeft" align="right" valign="top"><a id="ad35c6cedc15128c0911150004fc744e0"></a>
-bool(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structCsServerApi.html#ad35c6cedc15128c0911150004fc744e0">whitelistEnabled</a> )(void)</td></tr>
-<tr class="memdesc:ad35c6cedc15128c0911150004fc744e0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whitelist toggle state. <br /></td></tr>
-<tr class="separator:ad35c6cedc15128c0911150004fc744e0"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aee78779277daf1a94a9a8f1a69b43adb"><td class="memItemLeft" align="right" valign="top"><a id="aee78779277daf1a94a9a8f1a69b43adb"></a>
-bool(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structCsServerApi.html#aee78779277daf1a94a9a8f1a69b43adb">isBanned</a> )(const char *name)</td></tr>
-<tr class="memdesc:aee78779277daf1a94a9a8f1a69b43adb"><td class="mdescLeft">&#160;</td><td class="mdescRight">True when the name is banned. <br /></td></tr>
-<tr class="separator:aee78779277daf1a94a9a8f1a69b43adb"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a90a0249dd800302345ee16c2f7eee6a9"><td class="memItemLeft" align="right" valign="top"><a id="a90a0249dd800302345ee16c2f7eee6a9"></a>
-bool(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structCsServerApi.html#a90a0249dd800302345ee16c2f7eee6a9">setBanned</a> )(const char *name, bool value)</td></tr>
-<tr class="memdesc:a90a0249dd800302345ee16c2f7eee6a9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bans / pardons by name; banning kicks the player. <br /></td></tr>
-<tr class="separator:a90a0249dd800302345ee16c2f7eee6a9"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a41733668dc002ab213a66f3bdc9991ef"><td class="memItemLeft" align="right" valign="top"><a id="a41733668dc002ab213a66f3bdc9991ef"></a>
-void(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structCsServerApi.html#a41733668dc002ab213a66f3bdc9991ef">broadcastTip</a> )(const char *msg)</td></tr>
-<tr class="memdesc:a41733668dc002ab213a66f3bdc9991ef"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tip line above the hotbar to every player. <br /></td></tr>
-<tr class="separator:a41733668dc002ab213a66f3bdc9991ef"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aad3bbabad1bb8cf92c49e6614fbfa56a"><td class="memItemLeft" align="right" valign="top"><a id="aad3bbabad1bb8cf92c49e6614fbfa56a"></a>
-void(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structCsServerApi.html#aad3bbabad1bb8cf92c49e6614fbfa56a">broadcastPopup</a> )(const char *msg)</td></tr>
-<tr class="memdesc:aad3bbabad1bb8cf92c49e6614fbfa56a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Popup line to every player. <br /></td></tr>
-<tr class="separator:aad3bbabad1bb8cf92c49e6614fbfa56a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac4304f5f46250463b230239a24af0b7b"><td class="memItemLeft" align="right" valign="top"><a id="ac4304f5f46250463b230239a24af0b7b"></a>
-bool(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structCsServerApi.html#ac4304f5f46250463b230239a24af0b7b">defaultWorldName</a> )(char *out, uint32_t cap)</td></tr>
-<tr class="memdesc:ac4304f5f46250463b230239a24af0b7b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Default (spawn) world name; false when unavailable. <br /></td></tr>
-<tr class="separator:ac4304f5f46250463b230239a24af0b7b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7d1d9b2d96a57f66d6a94b98b279d69f"><td class="memItemLeft" align="right" valign="top">uint32_t(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structCsServerApi.html#a7d1d9b2d96a57f66d6a94b98b279d69f">listPlayers</a> )(CsPlugin *plugin, CsPlayer **out, uint32_t max)</td></tr>
+<tr class="memdesc:a7d1d9b2d96a57f66d6a94b98b279d69f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copies up to <code>max</code> live player handles into <code>out</code>; the handles are owned by <code>plugin</code> and expire when it is disabled.  <a href="structCsServerApi.html#a7d1d9b2d96a57f66d6a94b98b279d69f">More...</a><br /></td></tr>
+<tr class="separator:a7d1d9b2d96a57f66d6a94b98b279d69f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a57a2ef42f3e871687dab7c6b41187d07"><td class="memItemLeft" align="right" valign="top">uint32_t(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structCsServerApi.html#a57a2ef42f3e871687dab7c6b41187d07">playerName</a> )(CsPlayer *player, char *out, uint32_t cap)</td></tr>
+<tr class="memdesc:a57a2ef42f3e871687dab7c6b41187d07"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copies the player's name into a caller buffer.  <a href="structCsServerApi.html#a57a2ef42f3e871687dab7c6b41187d07">More...</a><br /></td></tr>
+<tr class="separator:a57a2ef42f3e871687dab7c6b41187d07"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8a320bdfafdc8eee1044116a7675292d"><td class="memItemLeft" align="right" valign="top">void(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structCsServerApi.html#a8a320bdfafdc8eee1044116a7675292d">playerMessage</a> )(CsPlayer *player, const char *message)</td></tr>
+<tr class="memdesc:a8a320bdfafdc8eee1044116a7675292d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sends one chat line to the player; ignored when the handle is expired.  <a href="structCsServerApi.html#a8a320bdfafdc8eee1044116a7675292d">More...</a><br /></td></tr>
+<tr class="separator:a8a320bdfafdc8eee1044116a7675292d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a18b2e189b6c0f662879a9c93768d4342"><td class="memItemLeft" align="right" valign="top">void(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structCsServerApi.html#a18b2e189b6c0f662879a9c93768d4342">playerKick</a> )(CsPlayer *player, const char *reason)</td></tr>
+<tr class="memdesc:a18b2e189b6c0f662879a9c93768d4342"><td class="mdescLeft">&#160;</td><td class="mdescRight">Disconnects the player with a reason; ignored when the handle is expired.  <a href="structCsServerApi.html#a18b2e189b6c0f662879a9c93768d4342">More...</a><br /></td></tr>
+<tr class="separator:a18b2e189b6c0f662879a9c93768d4342"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ace6ecb6acb24033422308def63541ad2"><td class="memItemLeft" align="right" valign="top">int(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structCsServerApi.html#ace6ecb6acb24033422308def63541ad2">playerTeleport</a> )(CsPlayer *player, double x, double y, double z)</td></tr>
+<tr class="memdesc:ace6ecb6acb24033422308def63541ad2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Teleports the player inside their current world.  <a href="structCsServerApi.html#ace6ecb6acb24033422308def63541ad2">More...</a><br /></td></tr>
+<tr class="separator:ace6ecb6acb24033422308def63541ad2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab066f9088923184930821b18abf077f8"><td class="memItemLeft" align="right" valign="top">int(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structCsServerApi.html#ab066f9088923184930821b18abf077f8">playerPosition</a> )(CsPlayer *player, <a class="el" href="structCsVec3.html">CsVec3</a> *out)</td></tr>
+<tr class="memdesc:ab066f9088923184930821b18abf077f8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads the player's current position.  <a href="structCsServerApi.html#ab066f9088923184930821b18abf077f8">More...</a><br /></td></tr>
+<tr class="separator:ab066f9088923184930821b18abf077f8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abdcea30948691473201a3d972179539e"><td class="memItemLeft" align="right" valign="top">float(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structCsServerApi.html#abdcea30948691473201a3d972179539e">playerHealth</a> )(CsPlayer *player)</td></tr>
+<tr class="memdesc:abdcea30948691473201a3d972179539e"><td class="mdescLeft">&#160;</td><td class="mdescRight">The player's current health.  <a href="structCsServerApi.html#abdcea30948691473201a3d972179539e">More...</a><br /></td></tr>
+<tr class="separator:abdcea30948691473201a3d972179539e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a18fdd4ec6c13498963bdee5b77c2a413"><td class="memItemLeft" align="right" valign="top">int(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structCsServerApi.html#a18fdd4ec6c13498963bdee5b77c2a413">playerIsOp</a> )(CsPlayer *player)</td></tr>
+<tr class="memdesc:a18fdd4ec6c13498963bdee5b77c2a413"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether the player has operator status.  <a href="structCsServerApi.html#a18fdd4ec6c13498963bdee5b77c2a413">More...</a><br /></td></tr>
+<tr class="separator:a18fdd4ec6c13498963bdee5b77c2a413"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab17352f3683a7b95501d6e937475b8e5"><td class="memItemLeft" align="right" valign="top">int(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structCsServerApi.html#ab17352f3683a7b95501d6e937475b8e5">playerHasPermission</a> )(CsPlayer *player, const char *node)</td></tr>
+<tr class="memdesc:ab17352f3683a7b95501d6e937475b8e5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether the player holds a permission node.  <a href="structCsServerApi.html#ab17352f3683a7b95501d6e937475b8e5">More...</a><br /></td></tr>
+<tr class="separator:ab17352f3683a7b95501d6e937475b8e5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a54beaae66730a2fdb2ea3d7cd2bb00f4"><td class="memItemLeft" align="right" valign="top">CsWorld *(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structCsServerApi.html#a54beaae66730a2fdb2ea3d7cd2bb00f4">defaultWorld</a> )(CsPlugin *plugin)</td></tr>
+<tr class="memdesc:a54beaae66730a2fdb2ea3d7cd2bb00f4"><td class="mdescLeft">&#160;</td><td class="mdescRight">The default (spawn) world.  <a href="structCsServerApi.html#a54beaae66730a2fdb2ea3d7cd2bb00f4">More...</a><br /></td></tr>
+<tr class="separator:a54beaae66730a2fdb2ea3d7cd2bb00f4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a57292fe43e2303c80241f11db66c5580"><td class="memItemLeft" align="right" valign="top">CsWorld *(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structCsServerApi.html#a57292fe43e2303c80241f11db66c5580">findWorld</a> )(CsPlugin *plugin, const char *name)</td></tr>
+<tr class="memdesc:a57292fe43e2303c80241f11db66c5580"><td class="mdescLeft">&#160;</td><td class="mdescRight">Finds one loaded world by name.  <a href="structCsServerApi.html#a57292fe43e2303c80241f11db66c5580">More...</a><br /></td></tr>
+<tr class="separator:a57292fe43e2303c80241f11db66c5580"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af9be90945a3e86d138708a149b6e1d69"><td class="memItemLeft" align="right" valign="top">uint32_t(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structCsServerApi.html#af9be90945a3e86d138708a149b6e1d69">worldName</a> )(CsWorld *world, char *out, uint32_t cap)</td></tr>
+<tr class="memdesc:af9be90945a3e86d138708a149b6e1d69"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copies the world's name into a caller buffer.  <a href="structCsServerApi.html#af9be90945a3e86d138708a149b6e1d69">More...</a><br /></td></tr>
+<tr class="separator:af9be90945a3e86d138708a149b6e1d69"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8ad4dcaed3c8443b99ea56b328c5af75"><td class="memItemLeft" align="right" valign="top">uint8_t(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structCsServerApi.html#a8ad4dcaed3c8443b99ea56b328c5af75">worldGetBlock</a> )(CsWorld *world, int32_t x, int32_t y, int32_t z)</td></tr>
+<tr class="memdesc:a8ad4dcaed3c8443b99ea56b328c5af75"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads one block id; unloaded chunks are not generated.  <a href="structCsServerApi.html#a8ad4dcaed3c8443b99ea56b328c5af75">More...</a><br /></td></tr>
+<tr class="separator:a8ad4dcaed3c8443b99ea56b328c5af75"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a36cae8a625c3c00dbc49ad3c4221778d"><td class="memItemLeft" align="right" valign="top">void(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structCsServerApi.html#a36cae8a625c3c00dbc49ad3c4221778d">worldSetBlock</a> )(CsWorld *world, int32_t x, int32_t y, int32_t z, uint8_t id, uint8_t data)</td></tr>
+<tr class="memdesc:a36cae8a625c3c00dbc49ad3c4221778d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes one block id and metadata value; ignored when the handle is expired.  <a href="structCsServerApi.html#a36cae8a625c3c00dbc49ad3c4221778d">More...</a><br /></td></tr>
+<tr class="separator:a36cae8a625c3c00dbc49ad3c4221778d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5ee129d2b437a52763d22847bd4d52d0"><td class="memItemLeft" align="right" valign="top">uint64_t(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structCsServerApi.html#a5ee129d2b437a52763d22847bd4d52d0">subscribeEvent</a> )(CsPlugin *plugin, const char *type, int priority, int ignoreCancelled, void(*callback)(CsEvent *event, void *userData), void *userData)</td></tr>
+<tr class="memdesc:a5ee129d2b437a52763d22847bd4d52d0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Subscribes one event callback.  <a href="structCsServerApi.html#a5ee129d2b437a52763d22847bd4d52d0">More...</a><br /></td></tr>
+<tr class="separator:a5ee129d2b437a52763d22847bd4d52d0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab4d7ebe09d30a1bf7f069ddde965c672"><td class="memItemLeft" align="right" valign="top">void(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structCsServerApi.html#ab4d7ebe09d30a1bf7f069ddde965c672">eventCancel</a> )(CsEvent *event)</td></tr>
+<tr class="memdesc:ab4d7ebe09d30a1bf7f069ddde965c672"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cancels the event being dispatched; a no-op for event types that cannot be cancelled.  <a href="structCsServerApi.html#ab4d7ebe09d30a1bf7f069ddde965c672">More...</a><br /></td></tr>
+<tr class="separator:ab4d7ebe09d30a1bf7f069ddde965c672"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a90b2f385e040276e7b1b80f4eece6717"><td class="memItemLeft" align="right" valign="top">int(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structCsServerApi.html#a90b2f385e040276e7b1b80f4eece6717">eventIsCancelled</a> )(CsEvent *event)</td></tr>
+<tr class="memdesc:a90b2f385e040276e7b1b80f4eece6717"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether the event being dispatched is cancelled.  <a href="structCsServerApi.html#a90b2f385e040276e7b1b80f4eece6717">More...</a><br /></td></tr>
+<tr class="separator:a90b2f385e040276e7b1b80f4eece6717"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a326188737d2c3d843ac1c9b683b2ad0e"><td class="memItemLeft" align="right" valign="top">int(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structCsServerApi.html#a326188737d2c3d843ac1c9b683b2ad0e">registerCommand</a> )(CsPlugin *plugin, const char *name, const char *description, void(*execute)(CsCommandSender *sender, const char *args, void *userData), void *userData)</td></tr>
+<tr class="memdesc:a326188737d2c3d843ac1c9b683b2ad0e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registers one chat command in the plugin's name; the registration is dropped automatically when the plugin is disabled.  <a href="structCsServerApi.html#a326188737d2c3d843ac1c9b683b2ad0e">More...</a><br /></td></tr>
+<tr class="separator:a326188737d2c3d843ac1c9b683b2ad0e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acb17b7d545936b5250fa9f5ad4df4ba7"><td class="memItemLeft" align="right" valign="top">void(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structCsServerApi.html#acb17b7d545936b5250fa9f5ad4df4ba7">commandReply</a> )(CsCommandSender *sender, const char *message)</td></tr>
+<tr class="memdesc:acb17b7d545936b5250fa9f5ad4df4ba7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replies to the sender of the command being executed: chat for a player, the server log for the console.  <a href="structCsServerApi.html#acb17b7d545936b5250fa9f5ad4df4ba7">More...</a><br /></td></tr>
+<tr class="separator:acb17b7d545936b5250fa9f5ad4df4ba7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a671dfdcd3cddd08209dcaca86ca8ceaa"><td class="memItemLeft" align="right" valign="top">uint64_t(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structCsServerApi.html#a671dfdcd3cddd08209dcaca86ca8ceaa">scheduleLater</a> )(CsPlugin *plugin, uint32_t ticks, void(*callback)(CsPlugin *plugin, void *userData), void *userData)</td></tr>
+<tr class="memdesc:a671dfdcd3cddd08209dcaca86ca8ceaa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Runs the callback once after <code>ticks</code> server ticks.  <a href="structCsServerApi.html#a671dfdcd3cddd08209dcaca86ca8ceaa">More...</a><br /></td></tr>
+<tr class="separator:a671dfdcd3cddd08209dcaca86ca8ceaa"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5242676848e942cd2a1d2560189b49ff"><td class="memItemLeft" align="right" valign="top">uint64_t(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structCsServerApi.html#a5242676848e942cd2a1d2560189b49ff">scheduleEvery</a> )(CsPlugin *plugin, uint32_t ticks, void(*callback)(CsPlugin *plugin, void *userData), void *userData)</td></tr>
+<tr class="memdesc:a5242676848e942cd2a1d2560189b49ff"><td class="mdescLeft">&#160;</td><td class="mdescRight">Runs the callback every <code>server</code> ticks until cancelled or the plugin is disabled.  <a href="structCsServerApi.html#a5242676848e942cd2a1d2560189b49ff">More...</a><br /></td></tr>
+<tr class="separator:a5242676848e942cd2a1d2560189b49ff"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a51e62582028282f35225e341f5a158c8"><td class="memItemLeft" align="right" valign="top">void(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structCsServerApi.html#a51e62582028282f35225e341f5a158c8">cancelTask</a> )(CsPlugin *plugin, uint64_t taskId)</td></tr>
+<tr class="memdesc:a51e62582028282f35225e341f5a158c8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cancels one task scheduled by this plugin; harmless for an unknown or already finished id.  <a href="structCsServerApi.html#a51e62582028282f35225e341f5a158c8">More...</a><br /></td></tr>
+<tr class="separator:a51e62582028282f35225e341f5a158c8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Server-wide queries and world management. </p>
+<div class="textblock"><p>The versioned function table the server passes to cursestone_plugin_entry(). </p>
+<p><code>size</code> comes first so a plugin built against an older header never reads past the table it received; <code>versionMajor/<code>versionMinor</code> carry</code> the server's plugin API version. Every function runs on the main thread and reports an expired handle by returning 0/NULL or writing "" — never by dereferencing freed memory. </p>
 </div><h2 class="groupheader">Member Data Documentation</h2>
-<a id="a94703bd3c1a6c9dc80e7f1034589cdc9"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a94703bd3c1a6c9dc80e7f1034589cdc9">&#9670;&nbsp;</a></span>difficulty</h2>
+<a id="a2967182125008d5225d139ebb07d7472"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2967182125008d5225d139ebb07d7472">&#9670;&nbsp;</a></span>broadcast</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">int(* CsServerApi::difficulty) (void)</td>
+          <td class="memname">void(* CsServerApi::broadcast) (const char *message)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>0 peaceful . </p>
-<p>. 3 hard. </p>
+<p>Sends a chat line to every connected player. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">message</td><td>NUL-terminated chat line. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a51e62582028282f35225e341f5a158c8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a51e62582028282f35225e341f5a158c8">&#9670;&nbsp;</a></span>cancelTask</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void(* CsServerApi::cancelTask) (CsPlugin *plugin, uint64_t taskId)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Cancels one task scheduled by this plugin; harmless for an unknown or already finished id. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">plugin</td><td>Handle from the entry point. </td></tr>
+    <tr><td class="paramname">taskId</td><td>Id returned by scheduleLater/scheduleEvery. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="acb17b7d545936b5250fa9f5ad4df4ba7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acb17b7d545936b5250fa9f5ad4df4ba7">&#9670;&nbsp;</a></span>commandReply</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void(* CsServerApi::commandReply) (CsCommandSender *sender, const char *message)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Replies to the sender of the command being executed: chat for a player, the server log for the console. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">sender</td><td>Handle from the current command callback. </td></tr>
+    <tr><td class="paramname">message</td><td>NUL-terminated reply line. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a72a097772e80e1e71cfd1709deeddabd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a72a097772e80e1e71cfd1709deeddabd">&#9670;&nbsp;</a></span>dataFolder</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const char*(* CsServerApi::dataFolder) (CsPlugin *plugin)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The plugin's private data folder. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">plugin</td><td>Handle from the entry point. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>A NUL-terminated path owned by the server, valid until the plugin is disabled. </dd></dl>
+
+</div>
+</div>
+<a id="a54beaae66730a2fdb2ea3d7cd2bb00f4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a54beaae66730a2fdb2ea3d7cd2bb00f4">&#9670;&nbsp;</a></span>defaultWorld</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">CsWorld*(* CsServerApi::defaultWorld) (CsPlugin *plugin)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The default (spawn) world. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">plugin</td><td>Handle from the entry point; owns the returned handle (it expires when the plugin is disabled). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>A live world handle, or NULL before boot completes. </dd></dl>
+
+</div>
+</div>
+<a id="ab4d7ebe09d30a1bf7f069ddde965c672"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab4d7ebe09d30a1bf7f069ddde965c672">&#9670;&nbsp;</a></span>eventCancel</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void(* CsServerApi::eventCancel) (CsEvent *event)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Cancels the event being dispatched; a no-op for event types that cannot be cancelled. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">event</td><td>Handle from the current callback. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a90b2f385e040276e7b1b80f4eece6717"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a90b2f385e040276e7b1b80f4eece6717">&#9670;&nbsp;</a></span>eventIsCancelled</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int(* CsServerApi::eventIsCancelled) (CsEvent *event)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Whether the event being dispatched is cancelled. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">event</td><td>Handle from the current callback. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>1 when cancelled (always 0 for non-cancellable types). </dd></dl>
+
+</div>
+</div>
+<a id="a7601657a844b440290ddacedefee771e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7601657a844b440290ddacedefee771e">&#9670;&nbsp;</a></span>findPlayer</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">CsPlayer*(* CsServerApi::findPlayer) (CsPlugin *plugin, const char *name)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Finds one online player by exact name. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">plugin</td><td>Handle from the entry point; owns the returned handle (it expires when the plugin is disabled). </td></tr>
+    <tr><td class="paramname">name</td><td>Player name to match. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>A live player handle, or NULL when nobody is online under that name. </dd></dl>
+
+</div>
+</div>
+<a id="a57292fe43e2303c80241f11db66c5580"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a57292fe43e2303c80241f11db66c5580">&#9670;&nbsp;</a></span>findWorld</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">CsWorld*(* CsServerApi::findWorld) (CsPlugin *plugin, const char *name)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Finds one loaded world by name. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">plugin</td><td>Handle from the entry point; owns the returned handle (it expires when the plugin is disabled). </td></tr>
+    <tr><td class="paramname">name</td><td>World name to match. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>A live world handle, or NULL when no world carries that name. </dd></dl>
+
+</div>
+</div>
+<a id="a7d1d9b2d96a57f66d6a94b98b279d69f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7d1d9b2d96a57f66d6a94b98b279d69f">&#9670;&nbsp;</a></span>listPlayers</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t(* CsServerApi::listPlayers) (CsPlugin *plugin, CsPlayer **out, uint32_t max)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Copies up to <code>max</code> live player handles into <code>out</code>; the handles are owned by <code>plugin</code> and expire when it is disabled. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">plugin</td><td>Handle from the entry point. </td></tr>
+    <tr><td class="paramname">out</td><td>Destination array, may be NULL when <code>max</code> is 0. </td></tr>
+    <tr><td class="paramname">max</td><td>Capacity of <code>out</code>. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The number of handles written. </dd></dl>
+
+</div>
+</div>
+<a id="add761bf7fb8e3b55be5de9b4d4194b03"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#add761bf7fb8e3b55be5de9b4d4194b03">&#9670;&nbsp;</a></span>logError</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void(* CsServerApi::logError) (CsPlugin *plugin, const char *message)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Writes an error log line prefixed with the plugin's name. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">plugin</td><td>Handle from the entry point. </td></tr>
+    <tr><td class="paramname">message</td><td>NUL-terminated line, no trailing newline. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a4879bcb7909e28670cb42e0d9b6ce592"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4879bcb7909e28670cb42e0d9b6ce592">&#9670;&nbsp;</a></span>logInfo</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void(* CsServerApi::logInfo) (CsPlugin *plugin, const char *message)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Writes an informational log line prefixed with the plugin's name. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">plugin</td><td>Handle from the entry point. </td></tr>
+    <tr><td class="paramname">message</td><td>NUL-terminated line, no trailing newline. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a21094fe908dbb124681995faa0150e28"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a21094fe908dbb124681995faa0150e28">&#9670;&nbsp;</a></span>logWarn</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void(* CsServerApi::logWarn) (CsPlugin *plugin, const char *message)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Writes a warning log line prefixed with the plugin's name. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">plugin</td><td>Handle from the entry point. </td></tr>
+    <tr><td class="paramname">message</td><td>NUL-terminated line, no trailing newline. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ab17352f3683a7b95501d6e937475b8e5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab17352f3683a7b95501d6e937475b8e5">&#9670;&nbsp;</a></span>playerHasPermission</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int(* CsServerApi::playerHasPermission) (CsPlayer *player, const char *node)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Whether the player holds a permission node. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">player</td><td>Player handle. </td></tr>
+    <tr><td class="paramname">node</td><td>Permission node to check. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>1 when granted, 0 otherwise or when the handle is expired. </dd></dl>
+
+</div>
+</div>
+<a id="abdcea30948691473201a3d972179539e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abdcea30948691473201a3d972179539e">&#9670;&nbsp;</a></span>playerHealth</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float(* CsServerApi::playerHealth) (CsPlayer *player)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The player's current health. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">player</td><td>Player handle. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Current health; 0 when the handle is expired. </dd></dl>
+
+</div>
+</div>
+<a id="a18fdd4ec6c13498963bdee5b77c2a413"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a18fdd4ec6c13498963bdee5b77c2a413">&#9670;&nbsp;</a></span>playerIsOp</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int(* CsServerApi::playerIsOp) (CsPlayer *player)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Whether the player has operator status. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">player</td><td>Player handle. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>1 for operators, 0 otherwise or when the handle is expired. </dd></dl>
+
+</div>
+</div>
+<a id="a18b2e189b6c0f662879a9c93768d4342"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a18b2e189b6c0f662879a9c93768d4342">&#9670;&nbsp;</a></span>playerKick</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void(* CsServerApi::playerKick) (CsPlayer *player, const char *reason)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Disconnects the player with a reason; ignored when the handle is expired. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">player</td><td>Player handle. </td></tr>
+    <tr><td class="paramname">reason</td><td>NUL-terminated reason shown to the player. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a8a320bdfafdc8eee1044116a7675292d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8a320bdfafdc8eee1044116a7675292d">&#9670;&nbsp;</a></span>playerMessage</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void(* CsServerApi::playerMessage) (CsPlayer *player, const char *message)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sends one chat line to the player; ignored when the handle is expired. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">player</td><td>Player handle. </td></tr>
+    <tr><td class="paramname">message</td><td>NUL-terminated chat line. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a57a2ef42f3e871687dab7c6b41187d07"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a57a2ef42f3e871687dab7c6b41187d07">&#9670;&nbsp;</a></span>playerName</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t(* CsServerApi::playerName) (CsPlayer *player, char *out, uint32_t cap)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Copies the player's name into a caller buffer. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">player</td><td>Player handle. </td></tr>
+    <tr><td class="paramname">out</td><td>Destination buffer, may be NULL when <code>cap</code> is 0. </td></tr>
+    <tr><td class="paramname">cap</td><td>Capacity of <code>out</code> including the NUL. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The full name length without the NUL; 0 when the handle is expired. <code>out</code> is NUL-terminated when <code>cap</code> &gt; 0. </dd></dl>
+
+</div>
+</div>
+<a id="ab066f9088923184930821b18abf077f8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab066f9088923184930821b18abf077f8">&#9670;&nbsp;</a></span>playerPosition</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int(* CsServerApi::playerPosition) (CsPlayer *player, <a class="el" href="structCsVec3.html">CsVec3</a> *out)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Reads the player's current position. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">player</td><td>Player handle. </td></tr>
+    <tr><td class="paramname">out</td><td>Destination position, may be NULL. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>1 and fills <code>out</code> on success, 0 when the handle is expired. </dd></dl>
+
+</div>
+</div>
+<a id="ace6ecb6acb24033422308def63541ad2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ace6ecb6acb24033422308def63541ad2">&#9670;&nbsp;</a></span>playerTeleport</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int(* CsServerApi::playerTeleport) (CsPlayer *player, double x, double y, double z)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Teleports the player inside their current world. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">player</td><td>Player handle. </td></tr>
+    <tr><td class="paramname">x,y,z</td><td>Target position in world coordinates. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>1 on success, 0 when the handle is expired. </dd></dl>
+
+</div>
+</div>
+<a id="a326188737d2c3d843ac1c9b683b2ad0e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a326188737d2c3d843ac1c9b683b2ad0e">&#9670;&nbsp;</a></span>registerCommand</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int(* CsServerApi::registerCommand) (CsPlugin *plugin, const char *name, const char *description, void(*execute)(CsCommandSender *sender, const char *args, void *userData), void *userData)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Registers one chat command in the plugin's name; the registration is dropped automatically when the plugin is disabled. </p>
+<p>Fails when the name is already taken.</p>
+<p>The callback runs one tick AFTER the invocation, on the main thread; the CsCommandSender* it receives expires when the callback returns. <code>args</code> is the argument string after the command name, "" when absent.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">plugin</td><td>Handle from the entry point. </td></tr>
+    <tr><td class="paramname">name</td><td>Lowercase command name without the leading slash. </td></tr>
+    <tr><td class="paramname">description</td><td>One-line description for /help, may be "". </td></tr>
+    <tr><td class="paramname">execute</td><td>Function called for every invocation. </td></tr>
+    <tr><td class="paramname">userData</td><td>Opaque pointer passed back to every call. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>1 when registered, 0 when the name is taken. </dd></dl>
+
+</div>
+</div>
+<a id="a5242676848e942cd2a1d2560189b49ff"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5242676848e942cd2a1d2560189b49ff">&#9670;&nbsp;</a></span>scheduleEvery</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint64_t(* CsServerApi::scheduleEvery) (CsPlugin *plugin, uint32_t ticks, void(*callback)(CsPlugin *plugin, void *userData), void *userData)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Runs the callback every <code>server</code> ticks until cancelled or the plugin is disabled. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">plugin</td><td>Handle from the entry point. </td></tr>
+    <tr><td class="paramname">ticks</td><td>Period in server ticks (at least 1). </td></tr>
+    <tr><td class="paramname">callback</td><td>Function called on the main thread each period. </td></tr>
+    <tr><td class="paramname">userData</td><td>Opaque pointer passed back to every call. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The task id, or 0 when the plugin handle is invalid. </dd></dl>
+
+</div>
+</div>
+<a id="a671dfdcd3cddd08209dcaca86ca8ceaa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a671dfdcd3cddd08209dcaca86ca8ceaa">&#9670;&nbsp;</a></span>scheduleLater</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint64_t(* CsServerApi::scheduleLater) (CsPlugin *plugin, uint32_t ticks, void(*callback)(CsPlugin *plugin, void *userData), void *userData)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Runs the callback once after <code>ticks</code> server ticks. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">plugin</td><td>Handle from the entry point; the task is dropped automatically when the plugin is disabled. </td></tr>
+    <tr><td class="paramname">ticks</td><td>Delay in server ticks (at least 1). </td></tr>
+    <tr><td class="paramname">callback</td><td>Function called on the main thread. </td></tr>
+    <tr><td class="paramname">userData</td><td>Opaque pointer passed back to the call. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The task id, or 0 when the plugin handle is invalid. </dd></dl>
+
+</div>
+</div>
+<a id="a5ee129d2b437a52763d22847bd4d52d0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5ee129d2b437a52763d22847bd4d52d0">&#9670;&nbsp;</a></span>subscribeEvent</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint64_t(* CsServerApi::subscribeEvent) (CsPlugin *plugin, const char *type, int priority, int ignoreCancelled, void(*callback)(CsEvent *event, void *userData), void *userData)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Subscribes one event callback. </p>
+<p>The accepted type names are the shared event names: "PlayerJoin", "PlayerQuit", "PlayerChat", "BlockBreak", "BlockPlace" and "EntityDamage". The callback runs on the main thread; the CsEvent* it receives expires when the callback returns.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">plugin</td><td>Handle from the entry point; the subscription is dropped automatically when the plugin is disabled. </td></tr>
+    <tr><td class="paramname">type</td><td>One of the accepted event names. </td></tr>
+    <tr><td class="paramname">priority</td><td>A CS_PRIORITY_* value. </td></tr>
+    <tr><td class="paramname">ignoreCancelled</td><td>1 to keep receiving cancelled events. </td></tr>
+    <tr><td class="paramname">callback</td><td>Function called for every dispatched event. </td></tr>
+    <tr><td class="paramname">userData</td><td>Opaque pointer passed back to every call. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The subscription id, or 0 for an unknown type. </dd></dl>
+
+</div>
+</div>
+<a id="a8ad4dcaed3c8443b99ea56b328c5af75"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8ad4dcaed3c8443b99ea56b328c5af75">&#9670;&nbsp;</a></span>worldGetBlock</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t(* CsServerApi::worldGetBlock) (CsWorld *world, int32_t x, int32_t y, int32_t z)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Reads one block id; unloaded chunks are not generated. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">world</td><td>World handle. </td></tr>
+    <tr><td class="paramname">x,y,z</td><td>Block coordinates. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The block id, or 0 outside loaded chunks or when the handle is expired. </dd></dl>
+
+</div>
+</div>
+<a id="af9be90945a3e86d138708a149b6e1d69"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af9be90945a3e86d138708a149b6e1d69">&#9670;&nbsp;</a></span>worldName</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t(* CsServerApi::worldName) (CsWorld *world, char *out, uint32_t cap)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Copies the world's name into a caller buffer. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">world</td><td>World handle. </td></tr>
+    <tr><td class="paramname">out</td><td>Destination buffer, may be NULL when <code>cap</code> is 0. </td></tr>
+    <tr><td class="paramname">cap</td><td>Capacity of <code>out</code> including the NUL. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The full name length without the NUL; 0 when the handle is expired. <code>out</code> is NUL-terminated when <code>cap</code> &gt; 0. </dd></dl>
+
+</div>
+</div>
+<a id="a36cae8a625c3c00dbc49ad3c4221778d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a36cae8a625c3c00dbc49ad3c4221778d">&#9670;&nbsp;</a></span>worldSetBlock</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void(* CsServerApi::worldSetBlock) (CsWorld *world, int32_t x, int32_t y, int32_t z, uint8_t id, uint8_t data)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Writes one block id and metadata value; ignored when the handle is expired. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">world</td><td>World handle. </td></tr>
+    <tr><td class="paramname">x,y,z</td><td>Block coordinates. </td></tr>
+    <tr><td class="paramname">id</td><td>Block id to write. </td></tr>
+    <tr><td class="paramname">data</td><td>Block metadata value to write. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
 <hr/>The documentation for this struct was generated from the following file:<ul>
-<li>src/plugin/<a class="el" href="NativeAPI_8h_source.html">NativeAPI.h</a></li>
+<li>include/cursestone/<a class="el" href="cursestone__api_8h_source.html">cursestone_api.h</a></li>
 </ul>
 </div><!-- contents -->
 </div><!-- doc-content -->

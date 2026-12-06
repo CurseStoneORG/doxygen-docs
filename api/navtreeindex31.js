@@ -1,8 +1,5 @@
 var NAVTREEINDEX31 =
 {
-"classvgen_1_1NetherBridgeFeature.html":[3,0,3,125],
-"classvgen_1_1NetherBridgeFeature.html#a2a6c8d2ff03fd2d1c8c761ce8555cb12":[3,0,3,125,2],
-"classvgen_1_1NetherBridgeFeature.html#a518465c10e7b49088563d127a9aa7a51":[3,0,3,125,1],
 "classvgen_1_1NetherBridgeFeature.html#a8c601e36b5c83e41189d0dfcdf7c04fe":[3,0,3,125,3],
 "classvgen_1_1NetherBridgeFeature.html#ac09340da82aefeda9a92025945a5d7d8":[3,0,3,125,0],
 "classvgen_1_1NetherBridgeFeature.html#acf6d33c845e0065b25e687f469654eaf":[3,0,3,125,4],
@@ -249,5 +246,8 @@ var NAVTREEINDEX31 =
 "classvgen_1_1SmallHut.html#afce057cc43d20f33c710680f9118deeb":[3,0,3,164,5],
 "classvgen_1_1SmallTemple.html":[3,0,3,162],
 "classvgen_1_1SmallTemple.html#a26e04025296feb457456a13e547660ac":[3,0,3,162,5],
-"classvgen_1_1SmallTemple.html#a32b98499f27c2b26ab0e2c7f83f8fc46":[3,0,3,162,0]
+"classvgen_1_1SmallTemple.html#a32b98499f27c2b26ab0e2c7f83f8fc46":[3,0,3,162,0],
+"classvgen_1_1SmallTemple.html#a564a6802fd353440ce07a6bcfad11683":[3,0,3,162,3],
+"classvgen_1_1SmallTemple.html#a6e262e9c36f502c7bb25812f14884fc2":[3,0,3,162,4],
+"classvgen_1_1SmallTemple.html#a87f0cded5c0f7f1df1c560d772bb0854":[3,0,3,162,2]
 };

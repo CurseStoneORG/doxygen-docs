@@ -1,8 +1,5 @@
 var NAVTREEINDEX33 =
 {
-"classvgen_1_1VillageStart.html#a9208769d41e8b83cf3750ad3aca1e9dc":[3,0,3,156,2],
-"classvgen_1_1VillageStart.html#a95bde94a0f60f28ae81a0b358203d150":[3,0,3,156,1],
-"classvgen_1_1VineBlock.html":[3,0,3,26],
 "classvgen_1_1VinesFeature.html":[3,0,3,84],
 "classvgen_1_1VinesFeature.html#a6f3054f2db0cc4c946ca50160178339c":[3,0,3,84,0],
 "classvgen_1_1VoronoiZoom.html":[3,0,3,110],
@@ -51,6 +48,7 @@ var NAVTREEINDEX33 =
 "classvgen_1_1buffer__span__mut.html#a82bf6d466dc64878f1054507b146b28a":[3,0,3,185,3],
 "classvgen_1_1buffer__span__mut.html#a8670a51e1db41f1645118406e132d251":[3,0,3,185,0],
 "classvgen_1_1buffer__span__mut.html#aed22cfcf604bb6f031d9cdb13adb4850":[3,0,3,185,5],
+"cursestone__api_8h_source.html":[4,0,0,0,2],
 "dir_0ba1847fcee0b8a07939e8ab349ef420.html":[4,0,1,4,2],
 "dir_16186a19f23878c1e54fe138c5420315.html":[4,0,1,17],
 "dir_189d9121c2bb0ae382f01fce339361f3.html":[4,0,1,21,3],
@@ -120,8 +118,8 @@ var NAVTREEINDEX33 =
 "dir_fc4c7f03e1a69a98c370fae55a743828.html":[4,0,1,10],
 "dir_ffde1fbcaa8d6b0d34e29c3bddf7a801.html":[4,0,1,7],
 "files.html":[4,0],
-"functions.html":[3,3,0,0],
 "functions.html":[3,3,0],
+"functions.html":[3,3,0,0],
 "functions_b.html":[3,3,0,1],
 "functions_c.html":[3,3,0,2],
 "functions_d.html":[3,3,0,3],
@@ -178,8 +176,8 @@ var NAVTREEINDEX33 =
 "globals_type.html":[4,1,2],
 "hierarchy.html":[3,2],
 "include_2cursestone_2Config_8h_source.html":[4,0,0,0,0],
-"include_2cursestone_2Logger_8h_source.html":[4,0,0,0,3],
-"include_2cursestone_2Server_8h_source.html":[4,0,0,0,7],
+"include_2cursestone_2Logger_8h_source.html":[4,0,0,0,4],
+"include_2cursestone_2Server_8h_source.html":[4,0,0,0,8],
 "index.html":[],
 "index.html#autotoc_md0":[0],
 "index.html#autotoc_md2":[0,0],
@@ -249,5 +247,7 @@ var NAVTREEINDEX33 =
 "noise_2PerlinNoise_8h.html#a8c57d72a0569d33a978e0c8b55ba947d":[2,0,1,22,1,22],
 "noise_2PerlinNoise_8h_source.html":[4,0,1,21,1,0,2],
 "pages.html":[],
-"src_2Server_8h.html#a100325ed9c649645eb690c90fa045a6b":[2,0,1,17,9]
+"src_2Server_8h.html#a100325ed9c649645eb690c90fa045a6b":[2,0,1,17,9],
+"src_2Server_8h.html#aec94d90a44f0397227e6b0619e1fbdfb":[2,0,1,12,7],
+"src_2Server_8h_source.html":[4,0,1,27]
 };

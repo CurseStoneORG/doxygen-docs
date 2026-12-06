@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['walk_5fspeed_2468',['walk_speed',['../structcursestone_1_1entity_1_1MobProfile.html#ab542cdc0baf929a2bf7c44bd759d37d6',1,'cursestone::entity::MobProfile']]],
-  ['width_2469',['width',['../structcursestone_1_1entity_1_1ai_1_1TargetRef.html#a3089f9be9503fa1d21c5ef8ff5042322',1,'cursestone::entity::ai::TargetRef::width()'],['../structcursestone_1_1entity_1_1MobProfile.html#a984e33896ffca0ceefd6552d21532ebe',1,'cursestone::entity::MobProfile::width()']]]
+  ['unknown_2559',['unknown',['../classcursestone_1_1network_1_1protocol_1_1ChangeDimensionPacket.html#ad290920f3248153574791558bf032da2',1,'cursestone::network::protocol::ChangeDimensionPacket']]],
+  ['userdata_2560',['userData',['../structCsPluginCallbacks.html#a8054f5eba7dc4b1e6fbded31d6ecedbc',1,'CsPluginCallbacks']]]
 ];

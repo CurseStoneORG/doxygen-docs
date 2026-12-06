@@ -1,4 +1,6 @@
 var searchData=
 [
-  ['x_2470',['x',['../classcursestone_1_1network_1_1protocol_1_1ChangeDimensionPacket.html#a804bab03d83e35b2062ca875f1200335',1,'cursestone::network::protocol::ChangeDimensionPacket::x()'],['../structcursestone_1_1world_1_1PersistedMob.html#a7c6dd334fa7058a26ad3b1dc59314ce2',1,'cursestone::world::PersistedMob::x()']]]
+  ['version_2561',['version',['../structCsPluginInfo.html#a3469e401f53e7ebe25d6ff2c68d1c35f',1,'CsPluginInfo::version()'],['../structcs_1_1PluginDescriptor.html#a79df441a6e6ff3170cda9e68f90bc27e',1,'cs::PluginDescriptor::version()']]],
+  ['versionmajor_2562',['versionMajor',['../structCsServerApi.html#a67d6594557fb0d3240ae3d80206a27e7',1,'CsServerApi']]],
+  ['versionminor_2563',['versionMinor',['../structCsServerApi.html#aebc51759713361fe5a2ac72f30e7fea4',1,'CsServerApi']]]
 ];

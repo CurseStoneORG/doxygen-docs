@@ -511,6 +511,8 @@ var annotated_dup =
         [ "LuaCommand", "classcursestone_1_1plugin_1_1LuaCommand.html", "classcursestone_1_1plugin_1_1LuaCommand" ],
         [ "PluginLimits", "structcursestone_1_1plugin_1_1PluginLimits.html", "structcursestone_1_1plugin_1_1PluginLimits" ],
         [ "LuaPlugin", "classcursestone_1_1plugin_1_1LuaPlugin.html", "classcursestone_1_1plugin_1_1LuaPlugin" ],
+        [ "CsHandleBox", "structcursestone_1_1plugin_1_1CsHandleBox.html", "structcursestone_1_1plugin_1_1CsHandleBox" ],
+        [ "CApiContext", "classcursestone_1_1plugin_1_1CApiContext.html", "classcursestone_1_1plugin_1_1CApiContext" ],
         [ "SdkPlugin", "classcursestone_1_1plugin_1_1SdkPlugin.html", "classcursestone_1_1plugin_1_1SdkPlugin" ],
         [ "PluginBase", "classcursestone_1_1plugin_1_1PluginBase.html", "classcursestone_1_1plugin_1_1PluginBase" ],
         [ "PluginManager", "classcursestone_1_1plugin_1_1PluginManager.html", "classcursestone_1_1plugin_1_1PluginManager" ]
@@ -952,6 +954,11 @@ var annotated_dup =
       [ "WeighedRandom", "classvgen_1_1WeighedRandom.html", "classvgen_1_1WeighedRandom" ]
     ] ],
     [ "async_log_entry_t", "structasync__log__entry__t.html", "structasync__log__entry__t" ],
+    [ "CsPluginCallbacks", "structCsPluginCallbacks.html", "structCsPluginCallbacks" ],
+    [ "CsPluginInfo", "structCsPluginInfo.html", "structCsPluginInfo" ],
+    [ "CsServerApi", "structCsServerApi.html", "structCsServerApi" ],
+    [ "CsStringList", "structCsStringList.html", "structCsStringList" ],
+    [ "CsVec3", "structCsVec3.html", "structCsVec3" ],
     [ "LightNode", "structLightNode.html", "structLightNode" ],
     [ "mcp_aabb", "structmcp__aabb.html", "structmcp__aabb" ],
     [ "mcp_async_logger", "structmcp__async__logger.html", "structmcp__async__logger" ],

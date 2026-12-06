@@ -1,8 +1,5 @@
 var NAVTREEINDEX27 =
 {
-"classcursestone_1_1world_1_1sound_1_1GhastShootSound.html#a568ffe3335793bf1203d9ee6b82fd426":[3,0,1,19,3,17,0],
-"classcursestone_1_1world_1_1sound_1_1GhastSound.html":[3,0,1,19,3,18],
-"classcursestone_1_1world_1_1sound_1_1GhastSound.html#aa6ef27fff929f8d571814437741ea415":[3,0,1,19,3,18,0],
 "classcursestone_1_1world_1_1sound_1_1GraySplashSound.html":[3,0,1,19,3,19],
 "classcursestone_1_1world_1_1sound_1_1GraySplashSound.html#a7bb834e3098a1bb75c7e80534cec0cd8":[3,0,1,19,3,19,0],
 "classcursestone_1_1world_1_1sound_1_1ItemFrameAddItemSound.html":[3,0,1,19,3,20],
@@ -249,5 +246,8 @@ var NAVTREEINDEX27 =
 "classvgen_1_1BiomeInitLayer.html#aa6c52f1dd798ad2bb128c1391dd33248":[3,0,3,94,0],
 "classvgen_1_1BiomeInitLayer.html#af11c7c9f5baad27b55e34936f97d8506":[3,0,3,94,1],
 "classvgen_1_1BiomeSource.html":[3,0,3,3],
-"classvgen_1_1BiomeSource.html#a05a39a0c5f4d69fb72facb95027d49b4":[3,0,3,3,4]
+"classvgen_1_1BiomeSource.html#a05a39a0c5f4d69fb72facb95027d49b4":[3,0,3,3,4],
+"classvgen_1_1BiomeSource.html#a602ab0f54e374881056caaa8f02fa720":[3,0,3,3,0],
+"classvgen_1_1BiomeSource.html#a6874b539ac6f09dad30f1ce852f368e1":[3,0,3,3,7],
+"classvgen_1_1BiomeSource.html#a6cc622c0807b80d59d45f75fda5747bf":[3,0,3,3,5]
 };

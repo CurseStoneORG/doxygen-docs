@@ -190,6 +190,7 @@ var hierarchy =
       [ "cursestone::event::world::WeatherChangeEvent", "classcursestone_1_1event_1_1world_1_1WeatherChangeEvent.html", null ],
       [ "cursestone::event::world::WorldUnloadEvent", "classcursestone_1_1event_1_1world_1_1WorldUnloadEvent.html", null ]
     ] ],
+    [ "cursestone::plugin::CApiContext", "classcursestone_1_1plugin_1_1CApiContext.html", null ],
     [ "vgen::CauldronBlock", "classvgen_1_1CauldronBlock.html", null ],
     [ "vgen::ChunkBlockPos", "structvgen_1_1ChunkBlockPos.html", null ],
     [ "vgen::ChunkPos", "structvgen_1_1ChunkPos.html", null ],
@@ -239,6 +240,12 @@ var hierarchy =
     [ "cursestone::inventory::CraftingManager", "classcursestone_1_1inventory_1_1CraftingManager.html", null ],
     [ "cursestone::CrashDump", "classcursestone_1_1CrashDump.html", null ],
     [ "cursestone::inventory::CreativeItemDef", "structcursestone_1_1inventory_1_1CreativeItemDef.html", null ],
+    [ "cursestone::plugin::CsHandleBox< T >", "structcursestone_1_1plugin_1_1CsHandleBox.html", null ],
+    [ "CsPluginCallbacks", "structCsPluginCallbacks.html", null ],
+    [ "CsPluginInfo", "structCsPluginInfo.html", null ],
+    [ "CsServerApi", "structCsServerApi.html", null ],
+    [ "CsStringList", "structCsStringList.html", null ],
+    [ "CsVec3", "structCsVec3.html", null ],
     [ "cursestone::network::protocol::DataPacket", "classcursestone_1_1network_1_1protocol_1_1DataPacket.html", [
       [ "cursestone::network::protocol::AddEntityPacket", "classcursestone_1_1network_1_1protocol_1_1AddEntityPacket.html", null ],
       [ "cursestone::network::protocol::AddItemEntityPacket", "classcursestone_1_1network_1_1protocol_1_1AddItemEntityPacket.html", null ],

@@ -1,8 +1,5 @@
 var NAVTREEINDEX26 =
 {
-"classcursestone_1_1world_1_1generator_1_1Generator.html#a987c5f89d2cb215685b9e9f9d86b2a50":[3,0,1,19,1,6,0],
-"classcursestone_1_1world_1_1generator_1_1Generator.html#aacd542575def74cf3e6e78f2c9aa67fc":[3,0,1,19,1,6,7],
-"classcursestone_1_1world_1_1generator_1_1Generator.html#aba3d4661e0fc34f7104ba352a060b176":[3,0,1,19,1,6,1],
 "classcursestone_1_1world_1_1generator_1_1Generator.html#ad4cef21ba38642c7a4bd88e43d5b3025":[3,0,1,19,1,6,2],
 "classcursestone_1_1world_1_1generator_1_1Generator.html#ad596a40e6afd8ca1feef48ee127bf68d":[3,0,1,19,1,6,3],
 "classcursestone_1_1world_1_1generator_1_1Generator.html#aef51b6019fb50c94b21969c5cce86fb8":[3,0,1,19,1,6,5],
@@ -249,5 +246,8 @@ var NAVTREEINDEX26 =
 "classcursestone_1_1world_1_1sound_1_1FizzSound.html#a04d5adeb1a3603ade7d8160c3f56d423":[3,0,1,19,3,15,0],
 "classcursestone_1_1world_1_1sound_1_1GenericSound.html":[3,0,1,19,3,16],
 "classcursestone_1_1world_1_1sound_1_1GenericSound.html#a31f6694eaf582526f89989b3c2ef2520":[3,0,1,19,3,16,0],
-"classcursestone_1_1world_1_1sound_1_1GhastShootSound.html":[3,0,1,19,3,17]
+"classcursestone_1_1world_1_1sound_1_1GhastShootSound.html":[3,0,1,19,3,17],
+"classcursestone_1_1world_1_1sound_1_1GhastShootSound.html#a568ffe3335793bf1203d9ee6b82fd426":[3,0,1,19,3,17,0],
+"classcursestone_1_1world_1_1sound_1_1GhastSound.html":[3,0,1,19,3,18],
+"classcursestone_1_1world_1_1sound_1_1GhastSound.html#aa6ef27fff929f8d571814437741ea415":[3,0,1,19,3,18,0]
 };
