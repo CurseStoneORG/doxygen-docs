@@ -262,6 +262,8 @@ var namespacecursestone =
         [ "WOOL_ID", "BlockIds_8h.html#afffd59fac8da24da79a88bfd701003d4afc6963192593c1283f83e00d34d09393", null ],
         [ "WORKBENCH", "BlockIds_8h.html#afffd59fac8da24da79a88bfd701003d4a6b145c8f6d8bb64d88f9eed54f7edbdf", null ]
       ] ],
+      [ "blastResistance", "BlockMining_8cpp.html#a92085a6a49d9c63475627850608a8f7b", null ],
+      [ "blockDropFor", "BlockMining_8cpp.html#a30849f04541b3f05217121ebd58f0d99", null ],
       [ "breakSeconds", "BlockMining_8cpp.html#a7d74b33e42b88ccb369fba832713cb8e", null ],
       [ "canHarvest", "BlockMining_8cpp.html#a31e78685bbfaeb8e17a3bc3c32531aa1", null ],
       [ "register_all_blocks", "BlockRegistry_8cpp.html#a70927c4e1e24a8987cde584bcb16ba36", null ],
@@ -519,6 +521,7 @@ var namespacecursestone =
         [ "EntityRegainHealthEvent", "classcursestone_1_1event_1_1entity_1_1EntityRegainHealthEvent.html", "classcursestone_1_1event_1_1entity_1_1EntityRegainHealthEvent" ],
         [ "EntitySpawnEvent", "classcursestone_1_1event_1_1entity_1_1EntitySpawnEvent.html", "classcursestone_1_1event_1_1entity_1_1EntitySpawnEvent" ],
         [ "EntityTeleportEvent", "classcursestone_1_1event_1_1entity_1_1EntityTeleportEvent.html", "classcursestone_1_1event_1_1entity_1_1EntityTeleportEvent" ],
+        [ "MobAIEvent", "classcursestone_1_1event_1_1entity_1_1MobAIEvent.html", "classcursestone_1_1event_1_1entity_1_1MobAIEvent" ],
         [ "ProjectileHitEvent", "classcursestone_1_1event_1_1entity_1_1ProjectileHitEvent.html", "classcursestone_1_1event_1_1entity_1_1ProjectileHitEvent" ],
         [ "ProjectileLaunchEvent", "classcursestone_1_1event_1_1entity_1_1ProjectileLaunchEvent.html", "classcursestone_1_1event_1_1entity_1_1ProjectileLaunchEvent" ],
         [ "DamageCause", "EntityDamageEvent_8h.html#a8d24cddd45c24516815ae09edb2678bc", [
@@ -534,7 +537,9 @@ var namespacecursestone =
           [ "STARVATION", "EntityDamageEvent_8h.html#a8d24cddd45c24516815ae09edb2678bca402a77fc41920bd39b23d0b99cf14cb3", null ],
           [ "VOID", "EntityDamageEvent_8h.html#a8d24cddd45c24516815ae09edb2678bca6d0c9fc747131795e6e5d0c5119f12cb", null ],
           [ "PROJECTILE", "EntityDamageEvent_8h.html#a8d24cddd45c24516815ae09edb2678bca46dccab75ce652352e52086601fdc294", null ],
-          [ "MAGIC", "EntityDamageEvent_8h.html#a8d24cddd45c24516815ae09edb2678bcacff42d769fc6a027224a1a20c4ab567a", null ]
+          [ "MAGIC", "EntityDamageEvent_8h.html#a8d24cddd45c24516815ae09edb2678bcacff42d769fc6a027224a1a20c4ab567a", null ],
+          [ "ENTITY_EXPLOSION", "EntityDamageEvent_8h.html#a8d24cddd45c24516815ae09edb2678bca9295999bb69cd01d441dba35336555bd", null ],
+          [ "BLOCK_EXPLOSION", "EntityDamageEvent_8h.html#a8d24cddd45c24516815ae09edb2678bca1431b802e1e50081f7db7d4f7f057d4c", null ]
         ] ],
         [ "DamageModifier", "EntityDamageEvent_8h.html#a0f6576d8788f2268d749d1a0e9a296b4", [
           [ "MODIFIER_BASE", "EntityDamageEvent_8h.html#a0f6576d8788f2268d749d1a0e9a296b4a30fd6c8306aab9728bfa87ded630784f", null ],
@@ -1760,6 +1765,7 @@ var namespacecursestone =
         [ "sounds_list", "Bridges_8h.html#ac1668826f91680d8fff21b6c726eff6d", null ],
         [ "world_afterticks", "Bridges_8h.html#ac35829b92b83073b4b37680dd5813620", null ],
         [ "world_chunkcount", "Bridges_8h.html#a154b5849cc0a2e9a3d78389397d045d6", null ],
+        [ "world_createexplosion", "Bridges_8h.html#a3c81eacf66b5b5813b8f69488dcbd052", null ],
         [ "world_damageentity", "Bridges_8h.html#a982610d3f2e47a799e7b696ada06a3a1", null ],
         [ "world_despawnentityfrom", "Bridges_8h.html#af385cfc9260a44cfceb8bb7fa58c96c4", null ],
         [ "world_dimension", "Bridges_8h.html#acaa809f27a3eae1cb5d3aee36900cd73", null ],
@@ -1814,6 +1820,7 @@ var namespacecursestone =
         [ "world_spawnentityto", "Bridges_8h.html#a22045350bfb3d4f3379899131e39b2cd", null ],
         [ "world_spawnfloatingtext", "Bridges_8h.html#ad64cb55313b5754027076786ed745d7f", null ],
         [ "world_spawnparticle", "Bridges_8h.html#a2f75abdd973b58a8c36a42e2244d664b", null ],
+        [ "world_spawnprimedtnt", "Bridges_8h.html#ae4279acf6e51e3f8f1d1d216015900e5", null ],
         [ "world_splashparticles", "Bridges_8h.html#a6d517efbe32d6f4b15e2e9b7c6ee63e5", null ],
         [ "world_unload", "Bridges_8h.html#ab38cfe84076e896f5e090d828343529a", null ]
       ] ],
@@ -1871,6 +1878,7 @@ var namespacecursestone =
       [ "updateLampAt", "RedstoneManager_8cpp.html#a5a56f4970a92fa0750478772a6012663", null ],
       [ "updatePistonAt", "RedstoneManager_8cpp.html#ad170bfe888ef5c26fba252f9f4746e50", null ],
       [ "updateRedstoneTorchAt", "RedstoneManager_8cpp.html#ad113dcaa6d6b8c9c8630344bdf91d851", null ],
+      [ "updateTntAt", "RedstoneManager_8cpp.html#a3729a32c725af5eb775c8a6a80bc7847", null ],
       [ "updateWireAt", "RedstoneManager_8cpp.html#a0fd0f07441251c71898b8e3d4c3d1c53", null ]
     ] ],
     [ "registry", null, [
@@ -2252,6 +2260,7 @@ var namespacecursestone =
       [ "MobChunkCodec", "classcursestone_1_1world_1_1MobChunkCodec.html", null ],
       [ "PortalRegistry", "classcursestone_1_1world_1_1PortalRegistry.html", "classcursestone_1_1world_1_1PortalRegistry" ],
       [ "Position", "classcursestone_1_1world_1_1Position.html", "classcursestone_1_1world_1_1Position" ],
+      [ "PendingBlockUpdate", "structcursestone_1_1world_1_1PendingBlockUpdate.html", "structcursestone_1_1world_1_1PendingBlockUpdate" ],
       [ "TouchedCell", "structcursestone_1_1world_1_1TouchedCell.html", "structcursestone_1_1world_1_1TouchedCell" ],
       [ "ArrowEntity", "structcursestone_1_1world_1_1ArrowEntity.html", "structcursestone_1_1world_1_1ArrowEntity" ],
       [ "SplashPotionEntity", "structcursestone_1_1world_1_1SplashPotionEntity.html", "structcursestone_1_1world_1_1SplashPotionEntity" ],
@@ -2259,13 +2268,16 @@ var namespacecursestone =
       [ "ExperienceOrbEntity", "structcursestone_1_1world_1_1ExperienceOrbEntity.html", "structcursestone_1_1world_1_1ExperienceOrbEntity" ],
       [ "DroppedItem", "structcursestone_1_1world_1_1DroppedItem.html", "structcursestone_1_1world_1_1DroppedItem" ],
       [ "FallingBlockEntity", "structcursestone_1_1world_1_1FallingBlockEntity.html", "structcursestone_1_1world_1_1FallingBlockEntity" ],
+      [ "PrimedTntEntity", "structcursestone_1_1world_1_1PrimedTntEntity.html", "structcursestone_1_1world_1_1PrimedTntEntity" ],
       [ "MobEntity", "structcursestone_1_1world_1_1MobEntity.html", "structcursestone_1_1world_1_1MobEntity" ],
       [ "WorldConfig", "structcursestone_1_1world_1_1WorldConfig.html", "structcursestone_1_1world_1_1WorldConfig" ],
       [ "World", "classcursestone_1_1world_1_1World.html", "classcursestone_1_1world_1_1World" ],
       [ "TouchedMap", "World_8cpp.html#a6dcaf8213533f8cd566bad4050723aae", null ],
+      [ "flushPendingBlockUpdates", "World_8cpp.html#a369586a52aef52e782891a1ee5f96b41", null ],
       [ "itemWithinPickupVolume", "World_8h.html#a55e11e04a6f986e214645a0651f6126c", null ],
       [ "itemWithinPickupVolume", "World_8h.html#a8d69047032d095c6cfc45e36f4a10c6a", null ],
       [ "sendUpdateBlock", "World_8cpp.html#a2a7c4703a041fddf4633646ca7537d7d", null ],
+      [ "g_pendingBlockUpdates", "World_8cpp.html#a8c63a66478d834e59914d9e350e07718", null ],
       [ "g_recentChunkInstalls", "World_8cpp.html#a30cba97cd0ab302a0a8afba80340a82c", null ],
       [ "kArrowClientFreezeDist", "World_8h.html#a920a524bc23bc911a4902e520e798b56", null ],
       [ "kHeadYawFollowBody", "World_8h.html#aab0d73345738d0873e62c372deee8577", null ],

@@ -12,6 +12,7 @@ var dir_9d6fa2a8476abc8567ee5f18d995c0e6 =
     [ "EntityRegainHealthEvent.h", "EntityRegainHealthEvent_8h_source.html", null ],
     [ "EntitySpawnEvent.h", "EntitySpawnEvent_8h_source.html", null ],
     [ "EntityTeleportEvent.h", "EntityTeleportEvent_8h_source.html", null ],
+    [ "MobAIEvent.h", "MobAIEvent_8h_source.html", null ],
     [ "ProjectileHitEvent.h", "ProjectileHitEvent_8h_source.html", null ],
     [ "ProjectileLaunchEvent.h", "ProjectileLaunchEvent_8h_source.html", null ]
 ];

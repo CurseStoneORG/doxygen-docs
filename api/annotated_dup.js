@@ -199,6 +199,7 @@ var annotated_dup =
           [ "EntityRegainHealthEvent", "classcursestone_1_1event_1_1entity_1_1EntityRegainHealthEvent.html", "classcursestone_1_1event_1_1entity_1_1EntityRegainHealthEvent" ],
           [ "EntitySpawnEvent", "classcursestone_1_1event_1_1entity_1_1EntitySpawnEvent.html", "classcursestone_1_1event_1_1entity_1_1EntitySpawnEvent" ],
           [ "EntityTeleportEvent", "classcursestone_1_1event_1_1entity_1_1EntityTeleportEvent.html", "classcursestone_1_1event_1_1entity_1_1EntityTeleportEvent" ],
+          [ "MobAIEvent", "classcursestone_1_1event_1_1entity_1_1MobAIEvent.html", "classcursestone_1_1event_1_1entity_1_1MobAIEvent" ],
           [ "ProjectileHitEvent", "classcursestone_1_1event_1_1entity_1_1ProjectileHitEvent.html", "classcursestone_1_1event_1_1entity_1_1ProjectileHitEvent" ],
           [ "ProjectileLaunchEvent", "classcursestone_1_1event_1_1entity_1_1ProjectileLaunchEvent.html", "classcursestone_1_1event_1_1entity_1_1ProjectileLaunchEvent" ]
         ] ],
@@ -681,6 +682,7 @@ var annotated_dup =
         [ "MobChunkCodec", "classcursestone_1_1world_1_1MobChunkCodec.html", null ],
         [ "PortalRegistry", "classcursestone_1_1world_1_1PortalRegistry.html", "classcursestone_1_1world_1_1PortalRegistry" ],
         [ "Position", "classcursestone_1_1world_1_1Position.html", "classcursestone_1_1world_1_1Position" ],
+        [ "PendingBlockUpdate", "structcursestone_1_1world_1_1PendingBlockUpdate.html", "structcursestone_1_1world_1_1PendingBlockUpdate" ],
         [ "TouchedCell", "structcursestone_1_1world_1_1TouchedCell.html", "structcursestone_1_1world_1_1TouchedCell" ],
         [ "ArrowEntity", "structcursestone_1_1world_1_1ArrowEntity.html", "structcursestone_1_1world_1_1ArrowEntity" ],
         [ "SplashPotionEntity", "structcursestone_1_1world_1_1SplashPotionEntity.html", "structcursestone_1_1world_1_1SplashPotionEntity" ],
@@ -688,6 +690,7 @@ var annotated_dup =
         [ "ExperienceOrbEntity", "structcursestone_1_1world_1_1ExperienceOrbEntity.html", "structcursestone_1_1world_1_1ExperienceOrbEntity" ],
         [ "DroppedItem", "structcursestone_1_1world_1_1DroppedItem.html", "structcursestone_1_1world_1_1DroppedItem" ],
         [ "FallingBlockEntity", "structcursestone_1_1world_1_1FallingBlockEntity.html", "structcursestone_1_1world_1_1FallingBlockEntity" ],
+        [ "PrimedTntEntity", "structcursestone_1_1world_1_1PrimedTntEntity.html", "structcursestone_1_1world_1_1PrimedTntEntity" ],
         [ "MobEntity", "structcursestone_1_1world_1_1MobEntity.html", "structcursestone_1_1world_1_1MobEntity" ],
         [ "WorldConfig", "structcursestone_1_1world_1_1WorldConfig.html", "structcursestone_1_1world_1_1WorldConfig" ],
         [ "World", "classcursestone_1_1world_1_1World.html", "classcursestone_1_1world_1_1World" ]

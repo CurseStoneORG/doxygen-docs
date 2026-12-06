@@ -90,14 +90,18 @@ $(document).ready(function(){initNavTree('classcursestone_1_1world_1_1Explosion.
 <div class="title">cursestone::world::Explosion Class Reference</div>  </div>
 </div><!--header-->
 <div class="contents">
+
+<p>The reference-shaped blast (world/Explosion of the era server): rays over the source cube shell collect the affected blocks by blast resistance, then the blast removes them, spills a yield share as items, damages and shoves nearby players and mob records, and streams the client blast as one ExplodePacket.  
+ <a href="classcursestone_1_1world_1_1Explosion.html#details">More...</a></p>
+
+<p><code>#include &lt;<a class="el" href="Explosion_8h_source.html">Explosion.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a5c11da951b3f0e28cdaa6c91aa917e74"><td class="memItemLeft" align="right" valign="top"><a id="a5c11da951b3f0e28cdaa6c91aa917e74"></a>
-&#160;</td><td class="memItemRight" valign="bottom"><b>Explosion</b> (<a class="el" href="classcursestone_1_1world_1_1Position.html">Position</a> pos, float power)</td></tr>
-<tr class="separator:a5c11da951b3f0e28cdaa6c91aa917e74"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a9e60a00ac49010da8616070f93477987"><td class="memItemLeft" align="right" valign="top"><a id="a9e60a00ac49010da8616070f93477987"></a>
-int&#160;</td><td class="memItemRight" valign="bottom"><b>explode</b> ()</td></tr>
+<tr class="memitem:a475806155c985722f3b64762bd8486c5"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcursestone_1_1world_1_1Explosion.html#a475806155c985722f3b64762bd8486c5">Explosion</a> (<a class="el" href="classcursestone_1_1world_1_1Position.html">Position</a> pos, float power, bool breaksBlocks=true, bool fromEntity=true)</td></tr>
+<tr class="separator:a475806155c985722f3b64762bd8486c5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9e60a00ac49010da8616070f93477987"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcursestone_1_1world_1_1Explosion.html#a9e60a00ac49010da8616070f93477987">explode</a> ()</td></tr>
+<tr class="memdesc:a9e60a00ac49010da8616070f93477987"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes and applies the whole blast.  <a href="classcursestone_1_1world_1_1Explosion.html#a9e60a00ac49010da8616070f93477987">More...</a><br /></td></tr>
 <tr class="separator:a9e60a00ac49010da8616070f93477987"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad2b84cdb018108b2a8b7a973c38c9593"><td class="memItemLeft" align="right" valign="top"><a id="ad2b84cdb018108b2a8b7a973c38c9593"></a>
 float&#160;</td><td class="memItemRight" valign="bottom"><b>power</b> () const</td></tr>
@@ -106,6 +110,87 @@ float&#160;</td><td class="memItemRight" valign="bottom"><b>power</b> () const</
 const <a class="el" href="classcursestone_1_1world_1_1Position.html">Position</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>position</b> () const</td></tr>
 <tr class="separator:ab5cb74c3262fb105baf4b9bc4dc4cc2e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>The reference-shaped blast (world/Explosion of the era server): rays over the source cube shell collect the affected blocks by blast resistance, then the blast removes them, spills a yield share as items, damages and shoves nearby players and mob records, and streams the client blast as one ExplodePacket. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a475806155c985722f3b64762bd8486c5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a475806155c985722f3b64762bd8486c5">&#9670;&nbsp;</a></span>Explosion()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">cursestone::world::Explosion::Explosion </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classcursestone_1_1world_1_1Position.html">Position</a>&#160;</td>
+          <td class="paramname"><em>pos</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>power</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>breaksBlocks</em> = <code>true</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>fromEntity</em> = <code>true</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">pos</td><td>The blast center (the detonating body's position). </td></tr>
+    <tr><td class="paramname">power</td><td>The blast radius in blocks (vanilla TNT = 4, creeper = 3). </td></tr>
+    <tr><td class="paramname">breaksBlocks</td><td>False keeps the damage, knockback and client blast while leaving every block intact (the reference ExplosionPrimeEvent block-breaking gate). </td></tr>
+    <tr><td class="paramname">fromEntity</td><td>True damages with the ENTITY_EXPLOSION cause (TNT, creeper); false uses BLOCK_EXPLOSION (bed in the Nether). </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a9e60a00ac49010da8616070f93477987"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9e60a00ac49010da8616070f93477987">&#9670;&nbsp;</a></span>explode()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int cursestone::world::Explosion::explode </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Computes and applies the whole blast. </p>
+<dl class="section return"><dt>Returns</dt><dd>The count of blocks destroyed. </dd></dl>
+
+</div>
+</div>
 <hr/>The documentation for this class was generated from the following files:<ul>
 <li>src/world/<a class="el" href="Explosion_8h_source.html">Explosion.h</a></li>
 <li>src/world/Explosion.cpp</li>

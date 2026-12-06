@@ -73,6 +73,5 @@ var classcursestone_1_1entity_1_1ai_1_1Mob =
     [ "tick", "classcursestone_1_1entity_1_1ai_1_1Mob.html#a6ef9e5bd3a497d2f232f103650e42da0", null ],
     [ "type", "classcursestone_1_1entity_1_1ai_1_1Mob.html#ac5a05100bf9109e5c0a118823fd8ec2b", null ],
     [ "yaw", "classcursestone_1_1entity_1_1ai_1_1Mob.html#a68b31280a70ee1f63e51801adc71328a", null ],
-    [ "prevSwellTime", "classcursestone_1_1entity_1_1ai_1_1Mob.html#ac0993b8ea0b22b6fd3dd830f89fb0b11", null ],
     [ "swellTime", "classcursestone_1_1entity_1_1ai_1_1Mob.html#abbf721055f6bca5950491fea7694987d", null ]
 ];

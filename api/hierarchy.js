@@ -152,6 +152,7 @@ var hierarchy =
       [ "cursestone::event::entity::EntityRegainHealthEvent", "classcursestone_1_1event_1_1entity_1_1EntityRegainHealthEvent.html", null ],
       [ "cursestone::event::entity::EntitySpawnEvent", "classcursestone_1_1event_1_1entity_1_1EntitySpawnEvent.html", null ],
       [ "cursestone::event::entity::EntityTeleportEvent", "classcursestone_1_1event_1_1entity_1_1EntityTeleportEvent.html", null ],
+      [ "cursestone::event::entity::MobAIEvent", "classcursestone_1_1event_1_1entity_1_1MobAIEvent.html", null ],
       [ "cursestone::event::entity::ProjectileHitEvent", "classcursestone_1_1event_1_1entity_1_1ProjectileHitEvent.html", null ],
       [ "cursestone::event::entity::ProjectileLaunchEvent", "classcursestone_1_1event_1_1entity_1_1ProjectileLaunchEvent.html", null ],
       [ "cursestone::event::inventory::CraftItemEvent", "classcursestone_1_1event_1_1inventory_1_1CraftItemEvent.html", null ],
@@ -384,6 +385,7 @@ var hierarchy =
       [ "cursestone::event::entity::EntityRegainHealthEvent", "classcursestone_1_1event_1_1entity_1_1EntityRegainHealthEvent.html", null ],
       [ "cursestone::event::entity::EntitySpawnEvent", "classcursestone_1_1event_1_1entity_1_1EntitySpawnEvent.html", null ],
       [ "cursestone::event::entity::EntityTeleportEvent", "classcursestone_1_1event_1_1entity_1_1EntityTeleportEvent.html", null ],
+      [ "cursestone::event::entity::MobAIEvent", "classcursestone_1_1event_1_1entity_1_1MobAIEvent.html", null ],
       [ "cursestone::event::entity::ProjectileHitEvent", "classcursestone_1_1event_1_1entity_1_1ProjectileHitEvent.html", null ],
       [ "cursestone::event::entity::ProjectileLaunchEvent", "classcursestone_1_1event_1_1entity_1_1ProjectileLaunchEvent.html", null ],
       [ "cursestone::event::inventory::InventoryEvent", "classcursestone_1_1event_1_1inventory_1_1InventoryEvent.html", [
@@ -844,6 +846,7 @@ var hierarchy =
     [ "cursestone::entity::ai::PathNavigation", "classcursestone_1_1entity_1_1ai_1_1PathNavigation.html", null ],
     [ "cursestone::entity::ai::PathNode", "structcursestone_1_1entity_1_1ai_1_1PathNode.html", null ],
     [ "cursestone::plugin::SdkPlugin::Peek", "structcursestone_1_1plugin_1_1SdkPlugin_1_1Peek.html", null ],
+    [ "cursestone::world::PendingBlockUpdate", "structcursestone_1_1world_1_1PendingBlockUpdate.html", null ],
     [ "cursestone::performance::PerformanceManager", "classcursestone_1_1performance_1_1PerformanceManager.html", null ],
     [ "vgen::PerlinNoise", "classvgen_1_1PerlinNoise.html", null ],
     [ "vgen::PerlinSimplexNoise", "classvgen_1_1PerlinSimplexNoise.html", null ],
@@ -887,12 +890,14 @@ var hierarchy =
     [ "cursestone::world::Position", "classcursestone_1_1world_1_1Position.html", [
       [ "cursestone::world::Location", "classcursestone_1_1world_1_1Location.html", null ]
     ] ],
+    [ "cursestone::world::PrimedTntEntity", "structcursestone_1_1world_1_1PrimedTntEntity.html", null ],
     [ "cursestone::network::RakLibAction", "structcursestone_1_1network_1_1RakLibAction.html", null ],
     [ "cursestone::network::RakLibEvent", "structcursestone_1_1network_1_1RakLibEvent.html", null ],
     [ "vgen::Random", "classvgen_1_1Random.html", null ],
     [ "vgen::Range< INDEX, STEP >", "classvgen_1_1Range.html", null ],
     [ "cursestone::network::RCONInstance", "classcursestone_1_1network_1_1RCONInstance.html", null ],
     [ "cursestone::inventory::Recipe", "classcursestone_1_1inventory_1_1Recipe.html", null ],
+    [ "cursestone::network::protocol::ExplodePacket::Record", "structcursestone_1_1network_1_1protocol_1_1ExplodePacket_1_1Record.html", null ],
     [ "cursestone::event::RegisteredListener", "structcursestone_1_1event_1_1RegisteredListener.html", null ],
     [ "vgen::RotatedPillarBlock", "classvgen_1_1RotatedPillarBlock.html", null ],
     [ "vgen::SandBlock", "classvgen_1_1SandBlock.html", null ],

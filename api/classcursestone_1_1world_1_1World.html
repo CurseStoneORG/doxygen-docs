@@ -477,6 +477,21 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>spawnFallingBlock</b>
 <tr class="memitem:aaeb37b776e72f68f27f84814af0ec05b"><td class="memItemLeft" align="right" valign="top"><a id="aaeb37b776e72f68f27f84814af0ec05b"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>tickFallingBlocks</b> (uint64_t current_tick)</td></tr>
 <tr class="separator:aaeb37b776e72f68f27f84814af0ec05b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab7529c65c315416f9b633dca3c4b49b3"><td class="memItemLeft" align="right" valign="top">int64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcursestone_1_1world_1_1World.html#ab7529c65c315416f9b633dca3c4b49b3">spawnPrimedTnt</a> (double x, double y, double z, int fuseTicks, double vx=0.0, double vy=0.0, double vz=0.0)</td></tr>
+<tr class="memdesc:ab7529c65c315416f9b633dca3c4b49b3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Spawns a primed TNT body and streams it to the chunk viewers.  <a href="classcursestone_1_1world_1_1World.html#ab7529c65c315416f9b633dca3c4b49b3">More...</a><br /></td></tr>
+<tr class="separator:ab7529c65c315416f9b633dca3c4b49b3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3433956c5fde81a382ce2404d612872a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcursestone_1_1world_1_1World.html#a3433956c5fde81a382ce2404d612872a">tickPrimedTnts</a> (uint64_t current_tick)</td></tr>
+<tr class="memdesc:a3433956c5fde81a382ce2404d612872a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ticks the primed TNT bodies: fuse countdown, physics, move broadcast and detonation.  <a href="classcursestone_1_1world_1_1World.html#a3433956c5fde81a382ce2404d612872a">More...</a><br /></td></tr>
+<tr class="separator:a3433956c5fde81a382ce2404d612872a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa8f3f0b4a9a26cd0f96d9c368153ea27"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcursestone_1_1world_1_1World.html#aa8f3f0b4a9a26cd0f96d9c368153ea27">blastPushRecords</a> (double x, double y, double z, double blastSize)</td></tr>
+<tr class="memdesc:aa8f3f0b4a9a26cd0f96d9c368153ea27"><td class="mdescLeft">&#160;</td><td class="mdescRight">Overwrites the motion of every dropped item, falling block and primed TNT inside the blast radius with the reference setMotion shove (direction from the source, scaled by the impact share).  <a href="classcursestone_1_1world_1_1World.html#aa8f3f0b4a9a26cd0f96d9c368153ea27">More...</a><br /></td></tr>
+<tr class="separator:aa8f3f0b4a9a26cd0f96d9c368153ea27"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1b828cd8030c8a3338db569f46d600c2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcursestone_1_1world_1_1World.html#a1b828cd8030c8a3338db569f46d600c2">primeTntBlock</a> (int32_t x, int32_t y, int32_t z)</td></tr>
+<tr class="memdesc:a1b828cd8030c8a3338db569f46d600c2"><td class="mdescLeft">&#160;</td><td class="mdescRight">The vanilla ignition of one TNT block: swaps the block to air, spawns the primed body with the reference toss motion and 80-tick fuse, and plays the fuse hiss.  <a href="classcursestone_1_1world_1_1World.html#a1b828cd8030c8a3338db569f46d600c2">More...</a><br /></td></tr>
+<tr class="separator:a1b828cd8030c8a3338db569f46d600c2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a558f0ca9689f31a0d553002bd7915c28"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcursestone_1_1world_1_1World.html#a558f0ca9689f31a0d553002bd7915c28">createExplosion</a> (double x, double y, double z, float power, bool breaksBlocks=true)</td></tr>
+<tr class="memdesc:a558f0ca9689f31a0d553002bd7915c28"><td class="mdescLeft">&#160;</td><td class="mdescRight">Runs a full blast at (x, y, z) in this world: the cancellable EntityExplosionEvent, resistance-gated block removal with the yield drops, the entity damage/knockback pass, and the client blast packet.  <a href="classcursestone_1_1world_1_1World.html#a558f0ca9689f31a0d553002bd7915c28">More...</a><br /></td></tr>
+<tr class="separator:a558f0ca9689f31a0d553002bd7915c28"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab31f2681d75632e0ed0af2b8299709d8"><td class="memItemLeft" align="right" valign="top"><a id="ab31f2681d75632e0ed0af2b8299709d8"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>checkFallingSupport</b> (int32_t x, int32_t y, int32_t z)</td></tr>
 <tr class="separator:ab31f2681d75632e0ed0af2b8299709d8"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -648,6 +663,112 @@ static constexpr uint64_t&#160;</td><td class="memItemRight" valign="bottom"><b>
 
 </div>
 </div>
+<a id="aa8f3f0b4a9a26cd0f96d9c368153ea27"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa8f3f0b4a9a26cd0f96d9c368153ea27">&#9670;&nbsp;</a></span>blastPushRecords()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void cursestone::world::World::blastPushRecords </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>z</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>blastSize</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Overwrites the motion of every dropped item, falling block and primed TNT inside the blast radius with the reference setMotion shove (direction from the source, scaled by the impact share). </p>
+<p>Their own tick passes broadcast the change. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">x,y,z</td><td>The blast center. </td></tr>
+    <tr><td class="paramname">blastSize</td><td>Twice the blast power, the reference shove radius. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a558f0ca9689f31a0d553002bd7915c28"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a558f0ca9689f31a0d553002bd7915c28">&#9670;&nbsp;</a></span>createExplosion()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int cursestone::world::World::createExplosion </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>z</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float&#160;</td>
+          <td class="paramname"><em>power</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>breaksBlocks</em> = <code>true</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Runs a full blast at (x, y, z) in this world: the cancellable EntityExplosionEvent, resistance-gated block removal with the yield drops, the entity damage/knockback pass, and the client blast packet. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">x,y,z</td><td>The blast center. </td></tr>
+    <tr><td class="paramname">power</td><td>The blast radius in blocks (vanilla TNT = 4). </td></tr>
+    <tr><td class="paramname">breaksBlocks</td><td>False keeps the damage and the client blast while leaving every block intact. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The count of blocks destroyed. </dd></dl>
+
+</div>
+</div>
 <a id="aaf18ede39b0833e2e4f4c9dc50dc3629"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aaf18ede39b0833e2e4f4c9dc50dc3629">&#9670;&nbsp;</a></span>entityObject()</h2>
 
@@ -666,6 +787,44 @@ static constexpr uint64_t&#160;</td><td class="memItemRight" valign="bottom"><b>
 
 <p>The live plugin entity object behind a record id. </p>
 <dl class="section return"><dt>Returns</dt><dd>The live object for <code>eid</code>, or null when the id is a vanilla mob record (or unknown). The shared_ptr keeps the body alive across the plugin's own tick callbacks. </dd></dl>
+
+</div>
+</div>
+<a id="a1b828cd8030c8a3338db569f46d600c2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1b828cd8030c8a3338db569f46d600c2">&#9670;&nbsp;</a></span>primeTntBlock()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void cursestone::world::World::primeTntBlock </td>
+          <td>(</td>
+          <td class="paramtype">int32_t&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int32_t&#160;</td>
+          <td class="paramname"><em>y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int32_t&#160;</td>
+          <td class="paramname"><em>z</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The vanilla ignition of one TNT block: swaps the block to air, spawns the primed body with the reference toss motion and 80-tick fuse, and plays the fuse hiss. </p>
+<p>No-op for a cell that is not TNT.</p>
+<p>Internal: the flint-and-steel path and the redstone power update call it; plugins prime through spawnPrimedTnt instead. </p>
 
 </div>
 </div>
@@ -768,6 +927,97 @@ static constexpr uint64_t&#160;</td><td class="memItemRight" valign="bottom"><b>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The entity id, or -1 when EntitySpawnEvent was cancelled or the entity cap is hit.</dd></dl>
 <dl class="section note"><dt>Note</dt><dd>Fires EntitySpawnEvent before the body is shown; a cancelled event leaves no record and no object slot. </dd></dl>
+
+</div>
+</div>
+<a id="ab7529c65c315416f9b633dca3c4b49b3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab7529c65c315416f9b633dca3c4b49b3">&#9670;&nbsp;</a></span>spawnPrimedTnt()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int64_t cursestone::world::World::spawnPrimedTnt </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>y</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>z</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>fuseTicks</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>vx</em> = <code>0.0</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>vy</em> = <code>0.0</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>vz</em> = <code>0.0</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Spawns a primed TNT body and streams it to the chunk viewers. </p>
+<p>The body falls with gravity, bounces on landing and detonates a power-4 blast when the fuse reaches zero.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">x,y,z</td><td>The feet position of the body (block bottom, centered on the block for vanilla ignition). </td></tr>
+    <tr><td class="paramname">fuseTicks</td><td>Ticks before the detonation (vanilla ignition = 80). </td></tr>
+    <tr><td class="paramname">vx,vy,vz</td><td>The initial motion. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The runtime entity id, or -1 when the spawn limit was hit. </dd></dl>
+
+</div>
+</div>
+<a id="a3433956c5fde81a382ce2404d612872a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3433956c5fde81a382ce2404d612872a">&#9670;&nbsp;</a></span>tickPrimedTnts()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void cursestone::world::World::tickPrimedTnts </td>
+          <td>(</td>
+          <td class="paramtype">uint64_t&#160;</td>
+          <td class="paramname"><em>current_tick</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Ticks the primed TNT bodies: fuse countdown, physics, move broadcast and detonation. </p>
+<p>Driven from tick(). </p>
 
 </div>
 </div>
