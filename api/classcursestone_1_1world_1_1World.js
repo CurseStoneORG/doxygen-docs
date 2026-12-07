@@ -2,6 +2,7 @@ var classcursestone_1_1world_1_1World =
 [
     [ "BlockWrite", "structcursestone_1_1world_1_1World_1_1BlockWrite.html", "structcursestone_1_1world_1_1World_1_1BlockWrite" ],
     [ "ChunkViewer", "structcursestone_1_1world_1_1World_1_1ChunkViewer.html", "structcursestone_1_1world_1_1World_1_1ChunkViewer" ],
+    [ "EntityCounts", "structcursestone_1_1world_1_1World_1_1EntityCounts.html", "structcursestone_1_1world_1_1World_1_1EntityCounts" ],
     [ "FloatingTextSnapshot", "structcursestone_1_1world_1_1World_1_1FloatingTextSnapshot.html", "structcursestone_1_1world_1_1World_1_1FloatingTextSnapshot" ],
     [ "WeatherState", "classcursestone_1_1world_1_1World.html#a7c390f5e8ab751509f3508b58c9bb455", [
       [ "WEATHER_CLEAR", "classcursestone_1_1world_1_1World.html#a7c390f5e8ab751509f3508b58c9bb455a8a84a30f86940a307ab1d4cc05804b17", null ],
@@ -51,6 +52,7 @@ var classcursestone_1_1world_1_1World =
     [ "droppedItem", "classcursestone_1_1world_1_1World.html#a96544ede3cedd1025d39eef7646622f5", null ],
     [ "droppedItems", "classcursestone_1_1world_1_1World.html#a3fc476422a77feda847aea52a5b18647", null ],
     [ "dropResidentTileBlob", "classcursestone_1_1world_1_1World.html#a335b7f96fdb6d337159f7647e171feac", null ],
+    [ "entityCounts", "classcursestone_1_1world_1_1World.html#a510214fea707ecf1c2bf6db708e76955", null ],
     [ "entityObject", "classcursestone_1_1world_1_1World.html#aaf18ede39b0833e2e4f4c9dc50dc3629", null ],
     [ "entityObjects", "classcursestone_1_1world_1_1World.html#a2581c87a825be7d008340b2c2f1c3644", null ],
     [ "evictMobsForChunk", "classcursestone_1_1world_1_1World.html#a6dcb56b9c21ee71a9e4a4c741dfbbc93", null ],
@@ -147,6 +149,7 @@ var classcursestone_1_1world_1_1World =
     [ "tickPrimedTnts", "classcursestone_1_1world_1_1World.html#a3433956c5fde81a382ce2404d612872a", null ],
     [ "tickSplashPotions", "classcursestone_1_1world_1_1World.html#aaa0624b007be46807836defc0887dde5", null ],
     [ "tickTiles", "classcursestone_1_1world_1_1World.html#a9443380e0e3fb5a1c20825f075409343", null ],
+    [ "tileCount", "classcursestone_1_1world_1_1World.html#ab59fda3f86198cc165f321bb47a7412f", null ],
     [ "time", "classcursestone_1_1world_1_1World.html#aee96755f96eb2616f5ba078bb8142f80", null ],
     [ "tryClaimArrow", "classcursestone_1_1world_1_1World.html#aa75ab2c0fa1c73ed23538d72896553c8", null ],
     [ "tryClaimDroppedItem", "classcursestone_1_1world_1_1World.html#a48d7f431f7665d3c4bf65648734ddbe4", null ],

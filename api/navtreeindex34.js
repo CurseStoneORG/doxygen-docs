@@ -1,5 +1,7 @@
 var NAVTREEINDEX34 =
 {
+"md_CONTRIBUTING.html#autotoc_md26":[1,7],
+"md_CONTRIBUTING.html#autotoc_md28":[1,8],
 "md_CONTRIBUTING.html#autotoc_md30":[1,9],
 "md_CONTRIBUTING.html#autotoc_md32":[1,10],
 "md_CONTRIBUTING.html#autotoc_md9":[1,0],
@@ -247,7 +249,5 @@ var NAVTREEINDEX34 =
 "structcursestone_1_1entity_1_1MobProfile.html#a984e33896ffca0ceefd6552d21532ebe":[3,0,1,2,9,4],
 "structcursestone_1_1entity_1_1MobProfile.html#ab542cdc0baf929a2bf7c44bd759d37d6":[3,0,1,2,9,3],
 "structcursestone_1_1entity_1_1MobProfile.html#ae5dfbfc913580c2e8fd8544872d0232b":[3,0,1,2,9,2],
-"structcursestone_1_1entity_1_1ai_1_1MobAIManager_1_1PlayerContext.html":[3,0,1,2,0,24,0],
-"structcursestone_1_1entity_1_1ai_1_1MobAIManager_1_1PlayerContext.html#a14b529ea4125693df19bcafc1fa5e882":[3,0,1,2,0,24,0,3],
-"structcursestone_1_1entity_1_1ai_1_1MobAIManager_1_1PlayerContext.html#a191c42c23aaf99a92e3bdaec6618eace":[3,0,1,2,0,24,0,1]
+"structcursestone_1_1entity_1_1ai_1_1MobAIManager_1_1PlayerContext.html":[3,0,1,2,0,24,0]
 };

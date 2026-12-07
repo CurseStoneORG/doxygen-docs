@@ -1,5 +1,16 @@
 var NAVTREEINDEX39 =
 {
+"structvgen_1_1BlockPos.html#a73f49448e4f3621d3a492b5c1447a5cb":[3,0,3,193,26],
+"structvgen_1_1BlockPos.html#a8219a892720a3518080ff7f6f456ab01":[3,0,3,193,5],
+"structvgen_1_1BlockPos.html#a8452e3a21d15980587aab2c7311f4a38":[3,0,3,193,13],
+"structvgen_1_1BlockPos.html#a8fd54cb0183a49e7590489cf245d51c1":[3,0,3,193,15],
+"structvgen_1_1BlockPos.html#a94a501337b1931a7b950c7c244e72644":[3,0,3,193,18],
+"structvgen_1_1BlockPos.html#a9b4094b8cca2031811d7952d8af40329":[3,0,3,193,16],
+"structvgen_1_1BlockPos.html#aa62c60e3386b593c384186895c585fcb":[3,0,3,193,7],
+"structvgen_1_1BlockPos.html#aadc96d77e52d3b9735a1fbe688eaa41e":[3,0,3,193,25],
+"structvgen_1_1BlockPos.html#ab205063d60acb84de6dd8d5ac6ed6770":[3,0,3,193,9],
+"structvgen_1_1BlockPos.html#ac891be305000649894b2c8480dc75e2a":[3,0,3,193,0],
+"structvgen_1_1BlockPos.html#ad41fc0e070a7900ef28a4c30a1368f7e":[3,0,3,193,6],
 "structvgen_1_1BlockPos.html#ad8c89227b399cb3d07e169290bccd3f0":[3,0,3,193,3],
 "structvgen_1_1BlockPos.html#adf1fb91e56b9e4febf42b5e07c1e6d02":[3,0,3,193,1],
 "structvgen_1_1Brightness.html":[3,0,3,188],

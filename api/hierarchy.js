@@ -360,6 +360,7 @@ var hierarchy =
       [ "vgen::Player", "classvgen_1_1Player.html", null ]
     ] ],
     [ "vgen::EntityClassTree", "structvgen_1_1EntityClassTree.html", null ],
+    [ "cursestone::world::World::EntityCounts", "structcursestone_1_1world_1_1World_1_1EntityCounts.html", null ],
     [ "vgen::EntityDefinitionIdentifier", "structvgen_1_1EntityDefinitionIdentifier.html", null ],
     [ "cursestone::registry::EntityTypeInfo", "structcursestone_1_1registry_1_1EntityTypeInfo.html", null ],
     [ "cursestone::network::protocol::PlayerListPacket::Entry", "structcursestone_1_1network_1_1protocol_1_1PlayerListPacket_1_1Entry.html", null ],

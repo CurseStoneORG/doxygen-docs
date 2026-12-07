@@ -1,5 +1,7 @@
 var NAVTREEINDEX26 =
 {
+"classcursestone_1_1world_1_1format_1_1leveldb_1_1LevelDB.html":[3,0,1,19,0,1,4],
+"classcursestone_1_1world_1_1format_1_1leveldb_1_1LevelDB.html#a02d892ac274e8b71da362de4b73cf46c":[3,0,1,19,0,1,4,4],
 "classcursestone_1_1world_1_1format_1_1leveldb_1_1LevelDB.html#a1c270dc6f40e68e255922b218b885916":[3,0,1,19,0,1,4,6],
 "classcursestone_1_1world_1_1format_1_1leveldb_1_1LevelDB.html#a1cab923fbb1199f5d13a49132626fcce":[3,0,1,19,0,1,4,8],
 "classcursestone_1_1world_1_1format_1_1leveldb_1_1LevelDB.html#a1f3c6f89a028c70d489ede6909e8e3c9":[3,0,1,19,0,1,4,7],
@@ -247,7 +249,5 @@ var NAVTREEINDEX26 =
 "classcursestone_1_1world_1_1particle_1_1RedstoneParticle.html#a7ddf7fbbc929a0a5b20f27f4a72a1415":[3,0,1,19,2,24,0],
 "classcursestone_1_1world_1_1particle_1_1SlimeParticle.html":[3,0,1,19,2,25],
 "classcursestone_1_1world_1_1particle_1_1SlimeParticle.html#ae02768e6ea4b66e0cf181fe0fd32d33f":[3,0,1,19,2,25,0],
-"classcursestone_1_1world_1_1particle_1_1SmokeParticle.html":[3,0,1,19,2,26],
-"classcursestone_1_1world_1_1particle_1_1SmokeParticle.html#ae5aa4bdca281ce242ca676ab2dc21337":[3,0,1,19,2,26,0],
-"classcursestone_1_1world_1_1particle_1_1SnowballPoofParticle.html":[3,0,1,19,2,27]
+"classcursestone_1_1world_1_1particle_1_1SmokeParticle.html":[3,0,1,19,2,26]
 };

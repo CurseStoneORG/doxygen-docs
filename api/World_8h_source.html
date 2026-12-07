@@ -26,7 +26,7 @@
  <tr style="height: 56px;">
   <td id="projectalign" style="padding-left: 0.5em;">
    <div id="projectname">CurseStone
-   &#160;<span id="projectnumber">1.0.4</span>
+   &#160;<span id="projectnumber">2.0.0</span>
    </div>
    <div id="projectbrief">Open source Minecraft: Pocket Edition server software</div>
   </td>
@@ -1038,425 +1038,444 @@ $(document).ready(function(){initNavTree('World_8h_source.html',''); initResizab
 <div class="line"><a name="l01031"></a><span class="lineno"> 1031</span>&#160;    std::vector&lt;MobEntity*&gt; mobs();</div>
 <div class="line"><a name="l01032"></a><span class="lineno"> 1032</span>&#160;    <span class="keywordtype">size_t</span> mobCount();</div>
 <div class="line"><a name="l01033"></a><span class="lineno"> 1033</span>&#160; </div>
-<div class="line"><a name="l01034"></a><span class="lineno"> 1034</span>&#160;    <span class="comment">// Sends AddEntityPacket for every mob in the chunk that @p viewer has</span></div>
-<div class="line"><a name="l01035"></a><span class="lineno"> 1035</span>&#160;    <span class="comment">// not received yet. Called when a chunk streams to a player, so</span></div>
-<div class="line"><a name="l01036"></a><span class="lineno"> 1036</span>&#160;    <span class="comment">// viewers that arrive later (join, walk-in) still see the mobs. The</span></div>
-<div class="line"><a name="l01037"></a><span class="lineno"> 1037</span>&#160;    <span class="comment">// per-viewer dedup lives on the Player (known_mobs_); zero cost for</span></div>
-<div class="line"><a name="l01038"></a><span class="lineno"> 1038</span>&#160;    <span class="comment">// viewers who already hold the entity.</span></div>
-<div class="line"><a name="l01039"></a><span class="lineno"> 1039</span>&#160;    <span class="keywordtype">void</span> sendMobsInChunk(int32_t cx, int32_t cz, <a class="code" href="classcursestone_1_1Player.html">Player</a>* viewer);</div>
-<div class="line"><a name="l01040"></a><span class="lineno"> 1040</span>&#160; </div>
-<div class="line"><a name="l01041"></a><span class="lineno"> 1041</span>&#160;    <span class="comment">// Sends the AddItemEntityPacket for every dropped item currently in one</span></div>
-<div class="line"><a name="l01042"></a><span class="lineno"> 1042</span>&#160;    <span class="comment">// chunk to one player. Rides the chunk stream (and the post-spawn pass)</span></div>
-<div class="line"><a name="l01043"></a><span class="lineno"> 1043</span>&#160;    <span class="comment">// so items that existed before the player entered range — drops from</span></div>
-<div class="line"><a name="l01044"></a><span class="lineno"> 1044</span>&#160;    <span class="comment">// other players, mob loot, previous sessions — render for them too; the</span></div>
-<div class="line"><a name="l01045"></a><span class="lineno"> 1045</span>&#160;    <span class="comment">// era reference spawns exactly this way (sendChunk -&gt; spawnTo() for the</span></div>
-<div class="line"><a name="l01046"></a><span class="lineno"> 1046</span>&#160;    <span class="comment">// chunk&#39;s entities). There is no per-viewer dedup on purpose: the 0.15.10</span></div>
-<div class="line"><a name="l01047"></a><span class="lineno"> 1047</span>&#160;    <span class="comment">// client&#39;s MultiPlayerLevel::putEntity removes the stale entity and</span></div>
-<div class="line"><a name="l01048"></a><span class="lineno"> 1048</span>&#160;    <span class="comment">// inserts the new one when an eid repeats, so a re-send is a safe</span></div>
-<div class="line"><a name="l01049"></a><span class="lineno"> 1049</span>&#160;    <span class="comment">// position/motion resync rather than a duplicate.</span></div>
-<div class="line"><a name="l01050"></a><span class="lineno"> 1050</span>&#160;    <span class="keywordtype">void</span> sendDroppedItemsInChunk(int32_t cx, int32_t cz, <a class="code" href="classcursestone_1_1Player.html">Player</a>* viewer);</div>
-<div class="line"><a name="l01051"></a><span class="lineno"> 1051</span>&#160; </div>
-<div class="line"><a name="l01052"></a><span class="lineno"> 1052</span>&#160;    <span class="comment">// Removes every entity of this world from one player&#39;s view (mobs,</span></div>
-<div class="line"><a name="l01053"></a><span class="lineno"> 1053</span>&#160;    <span class="comment">// dropped items, arrows, falling blocks, floating-text carriers) and</span></div>
-<div class="line"><a name="l01054"></a><span class="lineno"> 1054</span>&#160;    <span class="comment">// forgets the mob ids. Sent when the player switches to another world</span></div>
-<div class="line"><a name="l01055"></a><span class="lineno"> 1055</span>&#160;    <span class="comment">// in the SAME dimension: that client does not clear its entity map on</span></div>
-<div class="line"><a name="l01056"></a><span class="lineno"> 1056</span>&#160;    <span class="comment">// the switch, so anything left behind would render as a ghost in the</span></div>
-<div class="line"><a name="l01057"></a><span class="lineno"> 1057</span>&#160;    <span class="comment">// destination world. Idempotent per entity (unknown ids are ignored).</span></div>
-<div class="line"><a name="l01058"></a><span class="lineno"> 1058</span>&#160;    <span class="keywordtype">void</span> despawnEntitiesFor(<a class="code" href="classcursestone_1_1Player.html">Player</a>* viewer);</div>
-<div class="line"><a name="l01059"></a><span class="lineno"> 1059</span>&#160; </div>
-<div class="line"><a name="l01060"></a><span class="lineno"> 1060</span>&#160;    <span class="comment">// ----- Falling-block physics -----</span></div>
-<div class="line"><a name="l01061"></a><span class="lineno"> 1061</span>&#160;    <span class="comment">// Converts a supported falling block into an entity and checks the block above.</span></div>
-<div class="line"><a name="l01062"></a><span class="lineno"> 1062</span>&#160;    <span class="keywordtype">void</span> spawnFallingBlock(int32_t bx, int32_t by, int32_t bz);</div>
-<div class="line"><a name="l01063"></a><span class="lineno"> 1063</span>&#160; </div>
-<div class="line"><a name="l01064"></a><span class="lineno"> 1064</span>&#160;    <span class="comment">// Updates falling-block physics, landing, damage, sounds, and cleanup.</span></div>
-<div class="line"><a name="l01065"></a><span class="lineno"> 1065</span>&#160;    <span class="keywordtype">void</span> tickFallingBlocks(uint64_t current_tick);</div>
-<div class="line"><a name="l01066"></a><span class="lineno"> 1066</span>&#160; </div>
-<div class="line"><a name="l01077"></a><span class="lineno"> 1077</span>&#160;    int64_t spawnPrimedTnt(<span class="keywordtype">double</span> x, <span class="keywordtype">double</span> y, <span class="keywordtype">double</span> z, <span class="keywordtype">int</span> fuseTicks, <span class="keywordtype">double</span> vx = 0.0,</div>
-<div class="line"><a name="l01078"></a><span class="lineno"> 1078</span>&#160;                           <span class="keywordtype">double</span> vy = 0.0, <span class="keywordtype">double</span> vz = 0.0);</div>
-<div class="line"><a name="l01079"></a><span class="lineno"> 1079</span>&#160; </div>
-<div class="line"><a name="l01082"></a><span class="lineno"> 1082</span>&#160;    <span class="keywordtype">void</span> tickPrimedTnts(uint64_t current_tick);</div>
-<div class="line"><a name="l01083"></a><span class="lineno"> 1083</span>&#160; </div>
-<div class="line"><a name="l01090"></a><span class="lineno"> 1090</span>&#160;    <span class="keywordtype">void</span> blastPushRecords(<span class="keywordtype">double</span> x, <span class="keywordtype">double</span> y, <span class="keywordtype">double</span> z, <span class="keywordtype">double</span> blastSize);</div>
-<div class="line"><a name="l01091"></a><span class="lineno"> 1091</span>&#160; </div>
-<div class="line"><a name="l01099"></a><span class="lineno"> 1099</span>&#160;    <span class="keywordtype">void</span> primeTntBlock(int32_t x, int32_t y, int32_t z);</div>
-<div class="line"><a name="l01100"></a><span class="lineno"> 1100</span>&#160; </div>
-<div class="line"><a name="l01110"></a><span class="lineno"> 1110</span>&#160;    <span class="keywordtype">int</span> createExplosion(<span class="keywordtype">double</span> x, <span class="keywordtype">double</span> y, <span class="keywordtype">double</span> z, <span class="keywordtype">float</span> power,</div>
-<div class="line"><a name="l01111"></a><span class="lineno"> 1111</span>&#160;                        <span class="keywordtype">bool</span> breaksBlocks = <span class="keyword">true</span>);</div>
+<div class="line"><a name="l01038"></a><span class="lineno"><a class="line" href="structcursestone_1_1world_1_1World_1_1EntityCounts.html"> 1038</a></span>&#160;    <span class="keyword">struct </span>CS_API <a class="code" href="structcursestone_1_1world_1_1World_1_1EntityCounts.html">EntityCounts</a> {</div>
+<div class="line"><a name="l01039"></a><span class="lineno"> 1039</span>&#160;        <span class="keywordtype">size_t</span> mobs = 0;           <span class="comment">// Standing mobs (mobCount()).</span></div>
+<div class="line"><a name="l01040"></a><span class="lineno"> 1040</span>&#160;        <span class="keywordtype">size_t</span> droppedItems = 0;   <span class="comment">// Dropped item entities on the ground.</span></div>
+<div class="line"><a name="l01041"></a><span class="lineno"> 1041</span>&#160;        <span class="keywordtype">size_t</span> projectiles = 0;    <span class="comment">// Arrows, splash potions, thrown XP bottles.</span></div>
+<div class="line"><a name="l01042"></a><span class="lineno"> 1042</span>&#160;        <span class="keywordtype">size_t</span> xpOrbs = 0;         <span class="comment">// Experience orbs.</span></div>
+<div class="line"><a name="l01043"></a><span class="lineno"> 1043</span>&#160;        <span class="keywordtype">size_t</span> physics = 0;        <span class="comment">// Falling blocks and primed TNT.</span></div>
+<div class="line"><a name="l01044"></a><span class="lineno"> 1044</span>&#160;        <span class="keywordtype">size_t</span> floatingTexts = 0;  <span class="comment">// Floating text carriers.</span></div>
+<div class="line"><a name="l01045"></a><span class="lineno"> 1045</span>&#160;        <span class="keywordtype">size_t</span> pluginEntities = 0; <span class="comment">// Plugin entity registry objects.</span></div>
+<div class="line"><a name="l01046"></a><span class="lineno"> 1046</span>&#160; </div>
+<div class="line"><a name="l01048"></a><span class="lineno"><a class="line" href="structcursestone_1_1world_1_1World_1_1EntityCounts.html#ac12970cc29560964d7f814a3e3bf4cff"> 1048</a></span>&#160;        <span class="keywordtype">size_t</span> <a class="code" href="structcursestone_1_1world_1_1World_1_1EntityCounts.html#ac12970cc29560964d7f814a3e3bf4cff">total</a>()<span class="keyword"> const </span>{</div>
+<div class="line"><a name="l01049"></a><span class="lineno"> 1049</span>&#160;            <span class="keywordflow">return</span> mobs + droppedItems + projectiles + xpOrbs + physics +</div>
+<div class="line"><a name="l01050"></a><span class="lineno"> 1050</span>&#160;                   floatingTexts + pluginEntities;</div>
+<div class="line"><a name="l01051"></a><span class="lineno"> 1051</span>&#160;        }</div>
+<div class="line"><a name="l01052"></a><span class="lineno"> 1052</span>&#160;    };</div>
+<div class="line"><a name="l01053"></a><span class="lineno"> 1053</span>&#160; </div>
+<div class="line"><a name="l01056"></a><span class="lineno"> 1056</span>&#160;    EntityCounts entityCounts();</div>
+<div class="line"><a name="l01057"></a><span class="lineno"> 1057</span>&#160; </div>
+<div class="line"><a name="l01061"></a><span class="lineno"> 1061</span>&#160;    <span class="keywordtype">size_t</span> tileCount();</div>
+<div class="line"><a name="l01062"></a><span class="lineno"> 1062</span>&#160; </div>
+<div class="line"><a name="l01063"></a><span class="lineno"> 1063</span>&#160;    <span class="comment">// Sends AddEntityPacket for every mob in the chunk that @p viewer has</span></div>
+<div class="line"><a name="l01064"></a><span class="lineno"> 1064</span>&#160;    <span class="comment">// not received yet. Called when a chunk streams to a player, so</span></div>
+<div class="line"><a name="l01065"></a><span class="lineno"> 1065</span>&#160;    <span class="comment">// viewers that arrive later (join, walk-in) still see the mobs. The</span></div>
+<div class="line"><a name="l01066"></a><span class="lineno"> 1066</span>&#160;    <span class="comment">// per-viewer dedup lives on the Player (known_mobs_); zero cost for</span></div>
+<div class="line"><a name="l01067"></a><span class="lineno"> 1067</span>&#160;    <span class="comment">// viewers who already hold the entity.</span></div>
+<div class="line"><a name="l01068"></a><span class="lineno"> 1068</span>&#160;    <span class="keywordtype">void</span> sendMobsInChunk(int32_t cx, int32_t cz, <a class="code" href="classcursestone_1_1Player.html">Player</a>* viewer);</div>
+<div class="line"><a name="l01069"></a><span class="lineno"> 1069</span>&#160; </div>
+<div class="line"><a name="l01070"></a><span class="lineno"> 1070</span>&#160;    <span class="comment">// Sends the AddItemEntityPacket for every dropped item currently in one</span></div>
+<div class="line"><a name="l01071"></a><span class="lineno"> 1071</span>&#160;    <span class="comment">// chunk to one player. Rides the chunk stream (and the post-spawn pass)</span></div>
+<div class="line"><a name="l01072"></a><span class="lineno"> 1072</span>&#160;    <span class="comment">// so items that existed before the player entered range — drops from</span></div>
+<div class="line"><a name="l01073"></a><span class="lineno"> 1073</span>&#160;    <span class="comment">// other players, mob loot, previous sessions — render for them too; the</span></div>
+<div class="line"><a name="l01074"></a><span class="lineno"> 1074</span>&#160;    <span class="comment">// era reference spawns exactly this way (sendChunk -&gt; spawnTo() for the</span></div>
+<div class="line"><a name="l01075"></a><span class="lineno"> 1075</span>&#160;    <span class="comment">// chunk&#39;s entities). There is no per-viewer dedup on purpose: the 0.15.10</span></div>
+<div class="line"><a name="l01076"></a><span class="lineno"> 1076</span>&#160;    <span class="comment">// client&#39;s MultiPlayerLevel::putEntity removes the stale entity and</span></div>
+<div class="line"><a name="l01077"></a><span class="lineno"> 1077</span>&#160;    <span class="comment">// inserts the new one when an eid repeats, so a re-send is a safe</span></div>
+<div class="line"><a name="l01078"></a><span class="lineno"> 1078</span>&#160;    <span class="comment">// position/motion resync rather than a duplicate.</span></div>
+<div class="line"><a name="l01079"></a><span class="lineno"> 1079</span>&#160;    <span class="keywordtype">void</span> sendDroppedItemsInChunk(int32_t cx, int32_t cz, <a class="code" href="classcursestone_1_1Player.html">Player</a>* viewer);</div>
+<div class="line"><a name="l01080"></a><span class="lineno"> 1080</span>&#160; </div>
+<div class="line"><a name="l01081"></a><span class="lineno"> 1081</span>&#160;    <span class="comment">// Removes every entity of this world from one player&#39;s view (mobs,</span></div>
+<div class="line"><a name="l01082"></a><span class="lineno"> 1082</span>&#160;    <span class="comment">// dropped items, arrows, falling blocks, floating-text carriers) and</span></div>
+<div class="line"><a name="l01083"></a><span class="lineno"> 1083</span>&#160;    <span class="comment">// forgets the mob ids. Sent when the player switches to another world</span></div>
+<div class="line"><a name="l01084"></a><span class="lineno"> 1084</span>&#160;    <span class="comment">// in the SAME dimension: that client does not clear its entity map on</span></div>
+<div class="line"><a name="l01085"></a><span class="lineno"> 1085</span>&#160;    <span class="comment">// the switch, so anything left behind would render as a ghost in the</span></div>
+<div class="line"><a name="l01086"></a><span class="lineno"> 1086</span>&#160;    <span class="comment">// destination world. Idempotent per entity (unknown ids are ignored).</span></div>
+<div class="line"><a name="l01087"></a><span class="lineno"> 1087</span>&#160;    <span class="keywordtype">void</span> despawnEntitiesFor(<a class="code" href="classcursestone_1_1Player.html">Player</a>* viewer);</div>
+<div class="line"><a name="l01088"></a><span class="lineno"> 1088</span>&#160; </div>
+<div class="line"><a name="l01089"></a><span class="lineno"> 1089</span>&#160;    <span class="comment">// ----- Falling-block physics -----</span></div>
+<div class="line"><a name="l01090"></a><span class="lineno"> 1090</span>&#160;    <span class="comment">// Converts a supported falling block into an entity and checks the block above.</span></div>
+<div class="line"><a name="l01091"></a><span class="lineno"> 1091</span>&#160;    <span class="keywordtype">void</span> spawnFallingBlock(int32_t bx, int32_t by, int32_t bz);</div>
+<div class="line"><a name="l01092"></a><span class="lineno"> 1092</span>&#160; </div>
+<div class="line"><a name="l01093"></a><span class="lineno"> 1093</span>&#160;    <span class="comment">// Updates falling-block physics, landing, damage, sounds, and cleanup.</span></div>
+<div class="line"><a name="l01094"></a><span class="lineno"> 1094</span>&#160;    <span class="keywordtype">void</span> tickFallingBlocks(uint64_t current_tick);</div>
+<div class="line"><a name="l01095"></a><span class="lineno"> 1095</span>&#160; </div>
+<div class="line"><a name="l01106"></a><span class="lineno"> 1106</span>&#160;    int64_t spawnPrimedTnt(<span class="keywordtype">double</span> x, <span class="keywordtype">double</span> y, <span class="keywordtype">double</span> z, <span class="keywordtype">int</span> fuseTicks, <span class="keywordtype">double</span> vx = 0.0,</div>
+<div class="line"><a name="l01107"></a><span class="lineno"> 1107</span>&#160;                           <span class="keywordtype">double</span> vy = 0.0, <span class="keywordtype">double</span> vz = 0.0);</div>
+<div class="line"><a name="l01108"></a><span class="lineno"> 1108</span>&#160; </div>
+<div class="line"><a name="l01111"></a><span class="lineno"> 1111</span>&#160;    <span class="keywordtype">void</span> tickPrimedTnts(uint64_t current_tick);</div>
 <div class="line"><a name="l01112"></a><span class="lineno"> 1112</span>&#160; </div>
-<div class="line"><a name="l01113"></a><span class="lineno"> 1113</span>&#160;    <span class="comment">// Converts unsupported sand, gravel, or anvils into falling entities.</span></div>
-<div class="line"><a name="l01114"></a><span class="lineno"> 1114</span>&#160;    <span class="keywordtype">void</span> checkFallingSupport(int32_t x, int32_t y, int32_t z);</div>
-<div class="line"><a name="l01115"></a><span class="lineno"> 1115</span>&#160; </div>
-<div class="line"><a name="l01116"></a><span class="lineno"> 1116</span>&#160;    <span class="comment">// Checks whether a block follows gravity in MCPE 0.15.10.</span></div>
-<div class="line"><a name="l01117"></a><span class="lineno"> 1117</span>&#160;    <span class="keyword">static</span> <span class="keywordtype">bool</span> isFallableBlockId(uint8_t <span class="keywordtype">id</span>);</div>
-<div class="line"><a name="l01118"></a><span class="lineno"> 1118</span>&#160; </div>
-<div class="line"><a name="l01119"></a><span class="lineno"> 1119</span>&#160;    <span class="comment">// Drops an item at a world position without player context.</span></div>
-<div class="line"><a name="l01120"></a><span class="lineno"> 1120</span>&#160;    <span class="keywordtype">void</span> dropItemAt(<span class="keywordtype">double</span> x, <span class="keywordtype">double</span> y, <span class="keywordtype">double</span> z, uint16_t itemId, uint8_t count, uint16_t damage);</div>
-<div class="line"><a name="l01121"></a><span class="lineno"> 1121</span>&#160; </div>
-<div class="line"><a name="l01122"></a><span class="lineno"> 1122</span>&#160;    <span class="comment">// Updates block entities such as furnaces once per server tick.</span></div>
-<div class="line"><a name="l01123"></a><span class="lineno"> 1123</span>&#160;    <span class="keywordtype">size_t</span> tickTiles(uint64_t current_tick);</div>
-<div class="line"><a name="l01124"></a><span class="lineno"> 1124</span>&#160; </div>
-<div class="line"><a name="l01125"></a><span class="lineno"> 1125</span>&#160;    <span class="comment">// Removes expired or claimed dropped items during global garbage collection.</span></div>
-<div class="line"><a name="l01126"></a><span class="lineno"> 1126</span>&#160;    <span class="keywordtype">size_t</span> collectDroppedItems(uint64_t current_tick);</div>
-<div class="line"><a name="l01127"></a><span class="lineno"> 1127</span>&#160; </div>
-<div class="line"><a name="l01128"></a><span class="lineno"> 1128</span>&#160;    <span class="comment">// Returns the configured world generator.</span></div>
-<div class="line"><a name="l01129"></a><span class="lineno"> 1129</span>&#160;    std::shared_ptr&lt;generator::Generator&gt; generator()<span class="keyword"> const </span>{</div>
-<div class="line"><a name="l01130"></a><span class="lineno"> 1130</span>&#160;        <span class="keywordflow">return</span> generator_;</div>
-<div class="line"><a name="l01131"></a><span class="lineno"> 1131</span>&#160;    }</div>
-<div class="line"><a name="l01132"></a><span class="lineno"> 1132</span>&#160; </div>
-<div class="line"><a name="l01133"></a><span class="lineno"> 1133</span>&#160;    <span class="comment">// Returns the active world provider.</span></div>
-<div class="line"><a name="l01134"></a><span class="lineno"> 1134</span>&#160;    std::shared_ptr&lt;format::WorldProvider&gt; provider()<span class="keyword"> const </span>{</div>
-<div class="line"><a name="l01135"></a><span class="lineno"> 1135</span>&#160;        <span class="keywordflow">return</span> provider_;</div>
-<div class="line"><a name="l01136"></a><span class="lineno"> 1136</span>&#160;    }</div>
-<div class="line"><a name="l01137"></a><span class="lineno"> 1137</span>&#160; </div>
-<div class="line"><a name="l01138"></a><span class="lineno"> 1138</span>&#160;    <span class="comment">// Registers or unregisters chunk loaders.</span></div>
-<div class="line"><a name="l01139"></a><span class="lineno"> 1139</span>&#160;    <span class="keywordtype">void</span> registerLoader(uint64_t loader_id, <span class="keyword">class</span> ChunkLoader* loader);</div>
-<div class="line"><a name="l01140"></a><span class="lineno"> 1140</span>&#160;    <span class="keywordtype">void</span> unregisterLoader(uint64_t loader_id);</div>
+<div class="line"><a name="l01119"></a><span class="lineno"> 1119</span>&#160;    <span class="keywordtype">void</span> blastPushRecords(<span class="keywordtype">double</span> x, <span class="keywordtype">double</span> y, <span class="keywordtype">double</span> z, <span class="keywordtype">double</span> blastSize);</div>
+<div class="line"><a name="l01120"></a><span class="lineno"> 1120</span>&#160; </div>
+<div class="line"><a name="l01128"></a><span class="lineno"> 1128</span>&#160;    <span class="keywordtype">void</span> primeTntBlock(int32_t x, int32_t y, int32_t z);</div>
+<div class="line"><a name="l01129"></a><span class="lineno"> 1129</span>&#160; </div>
+<div class="line"><a name="l01139"></a><span class="lineno"> 1139</span>&#160;    <span class="keywordtype">int</span> createExplosion(<span class="keywordtype">double</span> x, <span class="keywordtype">double</span> y, <span class="keywordtype">double</span> z, <span class="keywordtype">float</span> power,</div>
+<div class="line"><a name="l01140"></a><span class="lineno"> 1140</span>&#160;                        <span class="keywordtype">bool</span> breaksBlocks = <span class="keyword">true</span>);</div>
 <div class="line"><a name="l01141"></a><span class="lineno"> 1141</span>&#160; </div>
-<div class="line"><a name="l01142"></a><span class="lineno"> 1142</span>&#160;    <span class="comment">// ----- Dropped-item registry -----</span></div>
-<div class="line"><a name="l01143"></a><span class="lineno"> 1143</span>&#160;    <span class="comment">// Returns a non-owning pointer to a dropped item, or nullptr.</span></div>
-<div class="line"><a name="l01144"></a><span class="lineno"> 1144</span>&#160;    DroppedItem* droppedItem(int64_t eid);</div>
-<div class="line"><a name="l01145"></a><span class="lineno"> 1145</span>&#160; </div>
-<div class="line"><a name="l01146"></a><span class="lineno"> 1146</span>&#160;    <span class="comment">// Returns a snapshot of dropped items for pickup scans.</span></div>
-<div class="line"><a name="l01147"></a><span class="lineno"> 1147</span>&#160;    std::vector&lt;DroppedItem*&gt; droppedItems();</div>
-<div class="line"><a name="l01148"></a><span class="lineno"> 1148</span>&#160; </div>
-<div class="line"><a name="l01149"></a><span class="lineno"> 1149</span>&#160;    <span class="comment">// Registers a newly dropped item.</span></div>
-<div class="line"><a name="l01150"></a><span class="lineno"> 1150</span>&#160;    <span class="keywordtype">void</span> addDroppedItem(<span class="keyword">const</span> DroppedItem&amp; di);</div>
-<div class="line"><a name="l01151"></a><span class="lineno"> 1151</span>&#160; </div>
-<div class="line"><a name="l01152"></a><span class="lineno"> 1152</span>&#160;    <span class="comment">// Marks an item for removal.</span></div>
-<div class="line"><a name="l01153"></a><span class="lineno"> 1153</span>&#160;    <span class="keywordtype">void</span> removeDroppedItem(int64_t eid);</div>
-<div class="line"><a name="l01154"></a><span class="lineno"> 1154</span>&#160; </div>
-<div class="line"><a name="l01155"></a><span class="lineno"> 1155</span>&#160;    <span class="comment">// Atomically claims an item to prevent duplicate pickups.</span></div>
-<div class="line"><a name="l01156"></a><span class="lineno"> 1156</span>&#160;    <span class="keywordtype">bool</span> tryClaimDroppedItem(int64_t eid);</div>
-<div class="line"><a name="l01157"></a><span class="lineno"> 1157</span>&#160; </div>
-<div class="line"><a name="l01158"></a><span class="lineno"> 1158</span>&#160;    <span class="comment">// ----- Tile-entity registry -----</span></div>
-<div class="line"><a name="l01159"></a><span class="lineno"> 1159</span>&#160;    <span class="comment">// Maintains persistent tile instances for chests, furnaces, signs, and other blocks.</span></div>
-<div class="line"><a name="l01160"></a><span class="lineno"> 1160</span>&#160;    std::shared_ptr&lt;cursestone::tile::Tile&gt; getTile(int32_t x, int32_t y, int32_t z);</div>
-<div class="line"><a name="l01161"></a><span class="lineno"> 1161</span>&#160;    <span class="keywordtype">void</span> setTile(int32_t x, int32_t y, int32_t z, std::shared_ptr&lt;cursestone::tile::Tile&gt; t);</div>
-<div class="line"><a name="l01162"></a><span class="lineno"> 1162</span>&#160;    <span class="keywordtype">void</span> removeTile(int32_t x, int32_t y, int32_t z);</div>
-<div class="line"><a name="l01163"></a><span class="lineno"> 1163</span>&#160; </div>
-<div class="line"><a name="l01164"></a><span class="lineno"> 1164</span>&#160;    <span class="comment">// Drops the resident chunk&#39;s stored tile blob for @p pos, if any.</span></div>
-<div class="line"><a name="l01165"></a><span class="lineno"> 1165</span>&#160;    <span class="comment">// MAIN THREAD ONLY (it walks the live chunk&#39;s blob list that the tick</span></div>
-<div class="line"><a name="l01166"></a><span class="lineno"> 1166</span>&#160;    <span class="comment">// thread owns and the generation workers never touch). The companion</span></div>
-<div class="line"><a name="l01167"></a><span class="lineno"> 1167</span>&#160;    <span class="comment">// of removeTile() on the player-edit paths: the blob is what the next</span></div>
-<div class="line"><a name="l01168"></a><span class="lineno"> 1168</span>&#160;    <span class="comment">// hydration pass would re-register — and then heal the block back for</span></div>
-<div class="line"><a name="l01169"></a><span class="lineno"> 1169</span>&#160;    <span class="comment">// — resurrecting a chest the player just broke (the phantom chest that</span></div>
-<div class="line"><a name="l01170"></a><span class="lineno"> 1170</span>&#160;    <span class="comment">// survives breaks and reappears after a relog). The generation-spill</span></div>
-<div class="line"><a name="l01171"></a><span class="lineno"> 1171</span>&#160;    <span class="comment">// path does NOT call this: its blobs are reconciled at install time.</span></div>
-<div class="line"><a name="l01172"></a><span class="lineno"> 1172</span>&#160;    <span class="keywordtype">void</span> dropResidentTileBlob(int32_t x, int32_t y, int32_t z);</div>
-<div class="line"><a name="l01173"></a><span class="lineno"> 1173</span>&#160; </div>
-<div class="line"><a name="l01174"></a><span class="lineno"> 1174</span>&#160;    <span class="comment">// Materializes the tile a structure-chest NBT blob describes (id/x/y/z</span></div>
-<div class="line"><a name="l01175"></a><span class="lineno"> 1175</span>&#160;    <span class="comment">// + payload) into the registry — only if the position is free. Wired</span></div>
-<div class="line"><a name="l01176"></a><span class="lineno"> 1176</span>&#160;    <span class="comment">// as ChunkManager&#39;s tile-blob sink: when a chest blob generated by a</span></div>
-<div class="line"><a name="l01177"></a><span class="lineno"> 1177</span>&#160;    <span class="comment">// neighbor population lands in a live chunk, the tile exists beside</span></div>
-<div class="line"><a name="l01178"></a><span class="lineno"> 1178</span>&#160;    <span class="comment">// its block immediately instead of waiting for the next hydration</span></div>
-<div class="line"><a name="l01179"></a><span class="lineno"> 1179</span>&#160;    <span class="comment">// pass (which a tile_entities rebuild from the registry between the</span></div>
-<div class="line"><a name="l01180"></a><span class="lineno"> 1180</span>&#160;    <span class="comment">// two moments would otherwise wipe). Never overwrites: a live tile —</span></div>
-<div class="line"><a name="l01181"></a><span class="lineno"> 1181</span>&#160;    <span class="comment">// hydration-made or player-made — is always newer than the blob.</span></div>
-<div class="line"><a name="l01182"></a><span class="lineno"> 1182</span>&#160;    <span class="keywordtype">void</span> applyTileBlob(<span class="keyword">const</span> uint8_t* data, <span class="keywordtype">size_t</span> len);</div>
+<div class="line"><a name="l01142"></a><span class="lineno"> 1142</span>&#160;    <span class="comment">// Converts unsupported sand, gravel, or anvils into falling entities.</span></div>
+<div class="line"><a name="l01143"></a><span class="lineno"> 1143</span>&#160;    <span class="keywordtype">void</span> checkFallingSupport(int32_t x, int32_t y, int32_t z);</div>
+<div class="line"><a name="l01144"></a><span class="lineno"> 1144</span>&#160; </div>
+<div class="line"><a name="l01145"></a><span class="lineno"> 1145</span>&#160;    <span class="comment">// Checks whether a block follows gravity in MCPE 0.15.10.</span></div>
+<div class="line"><a name="l01146"></a><span class="lineno"> 1146</span>&#160;    <span class="keyword">static</span> <span class="keywordtype">bool</span> isFallableBlockId(uint8_t <span class="keywordtype">id</span>);</div>
+<div class="line"><a name="l01147"></a><span class="lineno"> 1147</span>&#160; </div>
+<div class="line"><a name="l01148"></a><span class="lineno"> 1148</span>&#160;    <span class="comment">// Drops an item at a world position without player context.</span></div>
+<div class="line"><a name="l01149"></a><span class="lineno"> 1149</span>&#160;    <span class="keywordtype">void</span> dropItemAt(<span class="keywordtype">double</span> x, <span class="keywordtype">double</span> y, <span class="keywordtype">double</span> z, uint16_t itemId, uint8_t count, uint16_t damage);</div>
+<div class="line"><a name="l01150"></a><span class="lineno"> 1150</span>&#160; </div>
+<div class="line"><a name="l01151"></a><span class="lineno"> 1151</span>&#160;    <span class="comment">// Updates block entities such as furnaces once per server tick.</span></div>
+<div class="line"><a name="l01152"></a><span class="lineno"> 1152</span>&#160;    <span class="keywordtype">size_t</span> tickTiles(uint64_t current_tick);</div>
+<div class="line"><a name="l01153"></a><span class="lineno"> 1153</span>&#160; </div>
+<div class="line"><a name="l01154"></a><span class="lineno"> 1154</span>&#160;    <span class="comment">// Removes expired or claimed dropped items during global garbage collection.</span></div>
+<div class="line"><a name="l01155"></a><span class="lineno"> 1155</span>&#160;    <span class="keywordtype">size_t</span> collectDroppedItems(uint64_t current_tick);</div>
+<div class="line"><a name="l01156"></a><span class="lineno"> 1156</span>&#160; </div>
+<div class="line"><a name="l01157"></a><span class="lineno"> 1157</span>&#160;    <span class="comment">// Returns the configured world generator.</span></div>
+<div class="line"><a name="l01158"></a><span class="lineno"> 1158</span>&#160;    std::shared_ptr&lt;generator::Generator&gt; generator()<span class="keyword"> const </span>{</div>
+<div class="line"><a name="l01159"></a><span class="lineno"> 1159</span>&#160;        <span class="keywordflow">return</span> generator_;</div>
+<div class="line"><a name="l01160"></a><span class="lineno"> 1160</span>&#160;    }</div>
+<div class="line"><a name="l01161"></a><span class="lineno"> 1161</span>&#160; </div>
+<div class="line"><a name="l01162"></a><span class="lineno"> 1162</span>&#160;    <span class="comment">// Returns the active world provider.</span></div>
+<div class="line"><a name="l01163"></a><span class="lineno"> 1163</span>&#160;    std::shared_ptr&lt;format::WorldProvider&gt; provider()<span class="keyword"> const </span>{</div>
+<div class="line"><a name="l01164"></a><span class="lineno"> 1164</span>&#160;        <span class="keywordflow">return</span> provider_;</div>
+<div class="line"><a name="l01165"></a><span class="lineno"> 1165</span>&#160;    }</div>
+<div class="line"><a name="l01166"></a><span class="lineno"> 1166</span>&#160; </div>
+<div class="line"><a name="l01167"></a><span class="lineno"> 1167</span>&#160;    <span class="comment">// Registers or unregisters chunk loaders.</span></div>
+<div class="line"><a name="l01168"></a><span class="lineno"> 1168</span>&#160;    <span class="keywordtype">void</span> registerLoader(uint64_t loader_id, <span class="keyword">class</span> ChunkLoader* loader);</div>
+<div class="line"><a name="l01169"></a><span class="lineno"> 1169</span>&#160;    <span class="keywordtype">void</span> unregisterLoader(uint64_t loader_id);</div>
+<div class="line"><a name="l01170"></a><span class="lineno"> 1170</span>&#160; </div>
+<div class="line"><a name="l01171"></a><span class="lineno"> 1171</span>&#160;    <span class="comment">// ----- Dropped-item registry -----</span></div>
+<div class="line"><a name="l01172"></a><span class="lineno"> 1172</span>&#160;    <span class="comment">// Returns a non-owning pointer to a dropped item, or nullptr.</span></div>
+<div class="line"><a name="l01173"></a><span class="lineno"> 1173</span>&#160;    DroppedItem* droppedItem(int64_t eid);</div>
+<div class="line"><a name="l01174"></a><span class="lineno"> 1174</span>&#160; </div>
+<div class="line"><a name="l01175"></a><span class="lineno"> 1175</span>&#160;    <span class="comment">// Returns a snapshot of dropped items for pickup scans.</span></div>
+<div class="line"><a name="l01176"></a><span class="lineno"> 1176</span>&#160;    std::vector&lt;DroppedItem*&gt; droppedItems();</div>
+<div class="line"><a name="l01177"></a><span class="lineno"> 1177</span>&#160; </div>
+<div class="line"><a name="l01178"></a><span class="lineno"> 1178</span>&#160;    <span class="comment">// Registers a newly dropped item.</span></div>
+<div class="line"><a name="l01179"></a><span class="lineno"> 1179</span>&#160;    <span class="keywordtype">void</span> addDroppedItem(<span class="keyword">const</span> DroppedItem&amp; di);</div>
+<div class="line"><a name="l01180"></a><span class="lineno"> 1180</span>&#160; </div>
+<div class="line"><a name="l01181"></a><span class="lineno"> 1181</span>&#160;    <span class="comment">// Marks an item for removal.</span></div>
+<div class="line"><a name="l01182"></a><span class="lineno"> 1182</span>&#160;    <span class="keywordtype">void</span> removeDroppedItem(int64_t eid);</div>
 <div class="line"><a name="l01183"></a><span class="lineno"> 1183</span>&#160; </div>
-<div class="line"><a name="l01184"></a><span class="lineno"> 1184</span>&#160;    <span class="comment">// Returns all tile entities in a chunk for client synchronization.</span></div>
-<div class="line"><a name="l01185"></a><span class="lineno"> 1185</span>&#160;    std::vector&lt;std::shared_ptr&lt;cursestone::tile::Tile&gt;&gt; getTilesInChunk(int32_t cx, int32_t cz);</div>
+<div class="line"><a name="l01184"></a><span class="lineno"> 1184</span>&#160;    <span class="comment">// Atomically claims an item to prevent duplicate pickups.</span></div>
+<div class="line"><a name="l01185"></a><span class="lineno"> 1185</span>&#160;    <span class="keywordtype">bool</span> tryClaimDroppedItem(int64_t eid);</div>
 <div class="line"><a name="l01186"></a><span class="lineno"> 1186</span>&#160; </div>
-<div class="line"><a name="l01187"></a><span class="lineno"> 1187</span>&#160;    <span class="comment">// Drops the &quot;tiles hydrated&quot; marker of a chunk so its blocks are</span></div>
-<div class="line"><a name="l01188"></a><span class="lineno"> 1188</span>&#160;    <span class="comment">// rescanned on the next tile access. The chunk stream must carry the</span></div>
-<div class="line"><a name="l01189"></a><span class="lineno"> 1189</span>&#160;    <span class="comment">// CURRENT tile set every time it goes out (chunk data, then tile NBTs):</span></div>
-<div class="line"><a name="l01190"></a><span class="lineno"> 1190</span>&#160;    <span class="comment">// a client can drop and re-request a chunk at any moment (render-radius</span></div>
-<div class="line"><a name="l01191"></a><span class="lineno"> 1191</span>&#160;    <span class="comment">// changes, leaving and coming back), and blocks that became tile blocks</span></div>
-<div class="line"><a name="l01192"></a><span class="lineno"> 1192</span>&#160;    <span class="comment">// after the first hydration — structure population writing into a</span></div>
-<div class="line"><a name="l01193"></a><span class="lineno"> 1193</span>&#160;    <span class="comment">// resident chunk, plugin setBlock, a furnace placed before a round</span></div>
-<div class="line"><a name="l01194"></a><span class="lineno"> 1194</span>&#160;    <span class="comment">// trip — would otherwise reach that client WITHOUT their block actor.</span></div>
-<div class="line"><a name="l01195"></a><span class="lineno"> 1195</span>&#160;    <span class="comment">// The 0.15.10 client only binds a container UI to an actor it already</span></div>
-<div class="line"><a name="l01196"></a><span class="lineno"> 1196</span>&#160;    <span class="comment">// holds; a furnace screen opened against a missing actor takes the</span></div>
-<div class="line"><a name="l01197"></a><span class="lineno"> 1197</span>&#160;    <span class="comment">// game down.</span></div>
-<div class="line"><a name="l01198"></a><span class="lineno"> 1198</span>&#160;    <span class="keywordtype">void</span> invalidateTileHydration(int32_t cx, int32_t cz);</div>
-<div class="line"><a name="l01199"></a><span class="lineno"> 1199</span>&#160; </div>
-<div class="line"><a name="l01200"></a><span class="lineno"> 1200</span>&#160;    <span class="comment">// ----- Chunk memory eviction -----</span></div>
-<div class="line"><a name="l01201"></a><span class="lineno"> 1201</span>&#160;    <span class="comment">// Stores a viewer&#39;s current chunk, configured view radius and world. A</span></div>
-<div class="line"><a name="l01202"></a><span class="lineno"> 1202</span>&#160;    <span class="comment">// viewer only protects chunks of its OWN world: coordinates overlap</span></div>
-<div class="line"><a name="l01203"></a><span class="lineno"> 1203</span>&#160;    <span class="comment">// between worlds (overworld spawn vs the 1:8-scaled nether) used to</span></div>
-<div class="line"><a name="l01204"></a><span class="lineno"> 1204</span>&#160;    <span class="comment">// pin chunks that nobody ever visited.</span></div>
-<div class="line"><a name="l01205"></a><span class="lineno"><a class="line" href="structcursestone_1_1world_1_1World_1_1ChunkViewer.html"> 1205</a></span>&#160;    <span class="keyword">struct </span><a class="code" href="structcursestone_1_1world_1_1World_1_1ChunkViewer.html">ChunkViewer</a> {</div>
-<div class="line"><a name="l01206"></a><span class="lineno"> 1206</span>&#160;        int32_t cx, cz, view_radius;</div>
-<div class="line"><a name="l01207"></a><span class="lineno"> 1207</span>&#160;        <span class="keyword">const</span> <a class="code" href="classcursestone_1_1world_1_1World.html">World</a>* world = <span class="keyword">nullptr</span>;</div>
-<div class="line"><a name="l01208"></a><span class="lineno"> 1208</span>&#160;    };</div>
-<div class="line"><a name="l01209"></a><span class="lineno"> 1209</span>&#160; </div>
-<div class="line"><a name="l01210"></a><span class="lineno"> 1210</span>&#160;    <span class="comment">// Unloads chunks outside every own-world viewer radius, saving dirty</span></div>
-<div class="line"><a name="l01211"></a><span class="lineno"> 1211</span>&#160;    <span class="comment">// chunks first. At most @p max_chunks chunks per call (0 = unlimited);</span></div>
-<div class="line"><a name="l01212"></a><span class="lineno"> 1212</span>&#160;    <span class="comment">// MemoryManager passes a budget so an idle world drains over several</span></div>
-<div class="line"><a name="l01213"></a><span class="lineno"> 1213</span>&#160;    <span class="comment">// GC passes instead of stalling one tick.</span></div>
-<div class="line"><a name="l01214"></a><span class="lineno"> 1214</span>&#160;    <span class="keywordtype">int</span> unloadDistantChunks(<span class="keyword">const</span> std::vector&lt;ChunkViewer&gt;&amp; viewers, int32_t margin = 4,</div>
-<div class="line"><a name="l01215"></a><span class="lineno"> 1215</span>&#160;                            <span class="keywordtype">size_t</span> max_chunks = 0);</div>
-<div class="line"><a name="l01216"></a><span class="lineno"> 1216</span>&#160; </div>
-<div class="line"><a name="l01217"></a><span class="lineno"> 1217</span>&#160;    <span class="comment">// Chunks currently resident in memory (the chunk cache size).</span></div>
-<div class="line"><a name="l01218"></a><span class="lineno"> 1218</span>&#160;    <span class="keywordtype">size_t</span> chunkCount()<span class="keyword"> const </span>{</div>
-<div class="line"><a name="l01219"></a><span class="lineno"> 1219</span>&#160;        <span class="keywordflow">return</span> chunks_.count();</div>
-<div class="line"><a name="l01220"></a><span class="lineno"> 1220</span>&#160;    }</div>
-<div class="line"><a name="l01221"></a><span class="lineno"> 1221</span>&#160; </div>
-<div class="line"><a name="l01222"></a><span class="lineno"> 1222</span>&#160;  <span class="keyword">private</span>:</div>
-<div class="line"><a name="l01223"></a><span class="lineno"> 1223</span>&#160;    <span class="keywordtype">double</span> lastTickMs_ = 0.0;</div>
-<div class="line"><a name="l01224"></a><span class="lineno"> 1224</span>&#160;    <span class="keywordtype">double</span> avgTickMs_ = 0.0;</div>
-<div class="line"><a name="l01225"></a><span class="lineno"> 1225</span>&#160;    <span class="keywordtype">double</span> avgLightMs_ = 0.0;</div>
-<div class="line"><a name="l01226"></a><span class="lineno"> 1226</span>&#160; </div>
-<div class="line"><a name="l01227"></a><span class="lineno"> 1227</span>&#160;    <span class="comment">// Serializes one LevelEventPacket and delivers it to every player that</span></div>
-<div class="line"><a name="l01228"></a><span class="lineno"> 1228</span>&#160;    <span class="comment">// sees the chunk (cx, cz). Every particle world-event broadcast funnels</span></div>
-<div class="line"><a name="l01229"></a><span class="lineno"> 1229</span>&#160;    <span class="comment">// through here: the packet is built once per event (never re-encoded per</span></div>
-<div class="line"><a name="l01230"></a><span class="lineno"> 1230</span>&#160;    <span class="comment">// player) and the viewer filter (spawned, in this world, not pending</span></div>
-<div class="line"><a name="l01231"></a><span class="lineno"> 1231</span>&#160;    <span class="comment">// removal, chunk in view) stays identical across all callers.</span></div>
-<div class="line"><a name="l01232"></a><span class="lineno"> 1232</span>&#160;    <span class="keywordtype">void</span> broadcastLevelEvent(int16_t evid, <span class="keywordtype">float</span> x, <span class="keywordtype">float</span> y, <span class="keywordtype">float</span> z,</div>
-<div class="line"><a name="l01233"></a><span class="lineno"> 1233</span>&#160;                             int32_t data, int32_t cx, int32_t cz);</div>
-<div class="line"><a name="l01234"></a><span class="lineno"> 1234</span>&#160; </div>
-<div class="line"><a name="l01235"></a><span class="lineno"> 1235</span>&#160;    <span class="comment">// Flushes a chunk&#39;s tiles and removes their in-memory registry entries.</span></div>
-<div class="line"><a name="l01236"></a><span class="lineno"> 1236</span>&#160;    <span class="keywordtype">void</span> evictTilesForChunk(int32_t cx, int32_t cz);</div>
-<div class="line"><a name="l01237"></a><span class="lineno"> 1237</span>&#160; </div>
-<div class="line"><a name="l01238"></a><span class="lineno"> 1238</span>&#160;    <span class="comment">// Loads tile entities from a chunk&#39;s stored NBT data. When</span></div>
-<div class="line"><a name="l01239"></a><span class="lineno"> 1239</span>&#160;    <span class="comment">// @p notifyViewers is true (every caller except the chunk-stream tile</span></div>
-<div class="line"><a name="l01240"></a><span class="lineno"> 1240</span>&#160;    <span class="comment">// pass, which sends its tiles itself), tiles born during this pass are</span></div>
-<div class="line"><a name="l01241"></a><span class="lineno"> 1241</span>&#160;    <span class="comment">// announced to the viewers that already hold the chunk — a tile created</span></div>
-<div class="line"><a name="l01242"></a><span class="lineno"> 1242</span>&#160;    <span class="comment">// outside a stream would otherwise stay silent until the next re-stream,</span></div>
-<div class="line"><a name="l01243"></a><span class="lineno"> 1243</span>&#160;    <span class="comment">// which for a normal 0.15 session never comes.</span></div>
-<div class="line"><a name="l01244"></a><span class="lineno"> 1244</span>&#160;    <span class="keywordtype">void</span> ensureTilesLoaded(int32_t cx, int32_t cz, <span class="keywordtype">bool</span> notifyViewers = <span class="keyword">true</span>);</div>
+<div class="line"><a name="l01187"></a><span class="lineno"> 1187</span>&#160;    <span class="comment">// ----- Tile-entity registry -----</span></div>
+<div class="line"><a name="l01188"></a><span class="lineno"> 1188</span>&#160;    <span class="comment">// Maintains persistent tile instances for chests, furnaces, signs, and other blocks.</span></div>
+<div class="line"><a name="l01189"></a><span class="lineno"> 1189</span>&#160;    std::shared_ptr&lt;cursestone::tile::Tile&gt; getTile(int32_t x, int32_t y, int32_t z);</div>
+<div class="line"><a name="l01190"></a><span class="lineno"> 1190</span>&#160;    <span class="keywordtype">void</span> setTile(int32_t x, int32_t y, int32_t z, std::shared_ptr&lt;cursestone::tile::Tile&gt; t);</div>
+<div class="line"><a name="l01191"></a><span class="lineno"> 1191</span>&#160;    <span class="keywordtype">void</span> removeTile(int32_t x, int32_t y, int32_t z);</div>
+<div class="line"><a name="l01192"></a><span class="lineno"> 1192</span>&#160; </div>
+<div class="line"><a name="l01193"></a><span class="lineno"> 1193</span>&#160;    <span class="comment">// Drops the resident chunk&#39;s stored tile blob for @p pos, if any.</span></div>
+<div class="line"><a name="l01194"></a><span class="lineno"> 1194</span>&#160;    <span class="comment">// MAIN THREAD ONLY (it walks the live chunk&#39;s blob list that the tick</span></div>
+<div class="line"><a name="l01195"></a><span class="lineno"> 1195</span>&#160;    <span class="comment">// thread owns and the generation workers never touch). The companion</span></div>
+<div class="line"><a name="l01196"></a><span class="lineno"> 1196</span>&#160;    <span class="comment">// of removeTile() on the player-edit paths: the blob is what the next</span></div>
+<div class="line"><a name="l01197"></a><span class="lineno"> 1197</span>&#160;    <span class="comment">// hydration pass would re-register — and then heal the block back for</span></div>
+<div class="line"><a name="l01198"></a><span class="lineno"> 1198</span>&#160;    <span class="comment">// — resurrecting a chest the player just broke (the phantom chest that</span></div>
+<div class="line"><a name="l01199"></a><span class="lineno"> 1199</span>&#160;    <span class="comment">// survives breaks and reappears after a relog). The generation-spill</span></div>
+<div class="line"><a name="l01200"></a><span class="lineno"> 1200</span>&#160;    <span class="comment">// path does NOT call this: its blobs are reconciled at install time.</span></div>
+<div class="line"><a name="l01201"></a><span class="lineno"> 1201</span>&#160;    <span class="keywordtype">void</span> dropResidentTileBlob(int32_t x, int32_t y, int32_t z);</div>
+<div class="line"><a name="l01202"></a><span class="lineno"> 1202</span>&#160; </div>
+<div class="line"><a name="l01203"></a><span class="lineno"> 1203</span>&#160;    <span class="comment">// Materializes the tile a structure-chest NBT blob describes (id/x/y/z</span></div>
+<div class="line"><a name="l01204"></a><span class="lineno"> 1204</span>&#160;    <span class="comment">// + payload) into the registry — only if the position is free. Wired</span></div>
+<div class="line"><a name="l01205"></a><span class="lineno"> 1205</span>&#160;    <span class="comment">// as ChunkManager&#39;s tile-blob sink: when a chest blob generated by a</span></div>
+<div class="line"><a name="l01206"></a><span class="lineno"> 1206</span>&#160;    <span class="comment">// neighbor population lands in a live chunk, the tile exists beside</span></div>
+<div class="line"><a name="l01207"></a><span class="lineno"> 1207</span>&#160;    <span class="comment">// its block immediately instead of waiting for the next hydration</span></div>
+<div class="line"><a name="l01208"></a><span class="lineno"> 1208</span>&#160;    <span class="comment">// pass (which a tile_entities rebuild from the registry between the</span></div>
+<div class="line"><a name="l01209"></a><span class="lineno"> 1209</span>&#160;    <span class="comment">// two moments would otherwise wipe). Never overwrites: a live tile —</span></div>
+<div class="line"><a name="l01210"></a><span class="lineno"> 1210</span>&#160;    <span class="comment">// hydration-made or player-made — is always newer than the blob.</span></div>
+<div class="line"><a name="l01211"></a><span class="lineno"> 1211</span>&#160;    <span class="keywordtype">void</span> applyTileBlob(<span class="keyword">const</span> uint8_t* data, <span class="keywordtype">size_t</span> len);</div>
+<div class="line"><a name="l01212"></a><span class="lineno"> 1212</span>&#160; </div>
+<div class="line"><a name="l01213"></a><span class="lineno"> 1213</span>&#160;    <span class="comment">// Returns all tile entities in a chunk for client synchronization.</span></div>
+<div class="line"><a name="l01214"></a><span class="lineno"> 1214</span>&#160;    std::vector&lt;std::shared_ptr&lt;cursestone::tile::Tile&gt;&gt; getTilesInChunk(int32_t cx, int32_t cz);</div>
+<div class="line"><a name="l01215"></a><span class="lineno"> 1215</span>&#160; </div>
+<div class="line"><a name="l01216"></a><span class="lineno"> 1216</span>&#160;    <span class="comment">// Drops the &quot;tiles hydrated&quot; marker of a chunk so its blocks are</span></div>
+<div class="line"><a name="l01217"></a><span class="lineno"> 1217</span>&#160;    <span class="comment">// rescanned on the next tile access. The chunk stream must carry the</span></div>
+<div class="line"><a name="l01218"></a><span class="lineno"> 1218</span>&#160;    <span class="comment">// CURRENT tile set every time it goes out (chunk data, then tile NBTs):</span></div>
+<div class="line"><a name="l01219"></a><span class="lineno"> 1219</span>&#160;    <span class="comment">// a client can drop and re-request a chunk at any moment (render-radius</span></div>
+<div class="line"><a name="l01220"></a><span class="lineno"> 1220</span>&#160;    <span class="comment">// changes, leaving and coming back), and blocks that became tile blocks</span></div>
+<div class="line"><a name="l01221"></a><span class="lineno"> 1221</span>&#160;    <span class="comment">// after the first hydration — structure population writing into a</span></div>
+<div class="line"><a name="l01222"></a><span class="lineno"> 1222</span>&#160;    <span class="comment">// resident chunk, plugin setBlock, a furnace placed before a round</span></div>
+<div class="line"><a name="l01223"></a><span class="lineno"> 1223</span>&#160;    <span class="comment">// trip — would otherwise reach that client WITHOUT their block actor.</span></div>
+<div class="line"><a name="l01224"></a><span class="lineno"> 1224</span>&#160;    <span class="comment">// The 0.15.10 client only binds a container UI to an actor it already</span></div>
+<div class="line"><a name="l01225"></a><span class="lineno"> 1225</span>&#160;    <span class="comment">// holds; a furnace screen opened against a missing actor takes the</span></div>
+<div class="line"><a name="l01226"></a><span class="lineno"> 1226</span>&#160;    <span class="comment">// game down.</span></div>
+<div class="line"><a name="l01227"></a><span class="lineno"> 1227</span>&#160;    <span class="keywordtype">void</span> invalidateTileHydration(int32_t cx, int32_t cz);</div>
+<div class="line"><a name="l01228"></a><span class="lineno"> 1228</span>&#160; </div>
+<div class="line"><a name="l01229"></a><span class="lineno"> 1229</span>&#160;    <span class="comment">// ----- Chunk memory eviction -----</span></div>
+<div class="line"><a name="l01230"></a><span class="lineno"> 1230</span>&#160;    <span class="comment">// Stores a viewer&#39;s current chunk, configured view radius and world. A</span></div>
+<div class="line"><a name="l01231"></a><span class="lineno"> 1231</span>&#160;    <span class="comment">// viewer only protects chunks of its OWN world: coordinates overlap</span></div>
+<div class="line"><a name="l01232"></a><span class="lineno"> 1232</span>&#160;    <span class="comment">// between worlds (overworld spawn vs the 1:8-scaled nether) used to</span></div>
+<div class="line"><a name="l01233"></a><span class="lineno"> 1233</span>&#160;    <span class="comment">// pin chunks that nobody ever visited.</span></div>
+<div class="line"><a name="l01234"></a><span class="lineno"><a class="line" href="structcursestone_1_1world_1_1World_1_1ChunkViewer.html"> 1234</a></span>&#160;    <span class="keyword">struct </span><a class="code" href="structcursestone_1_1world_1_1World_1_1ChunkViewer.html">ChunkViewer</a> {</div>
+<div class="line"><a name="l01235"></a><span class="lineno"> 1235</span>&#160;        int32_t cx, cz, view_radius;</div>
+<div class="line"><a name="l01236"></a><span class="lineno"> 1236</span>&#160;        <span class="keyword">const</span> <a class="code" href="classcursestone_1_1world_1_1World.html">World</a>* world = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a name="l01237"></a><span class="lineno"> 1237</span>&#160;    };</div>
+<div class="line"><a name="l01238"></a><span class="lineno"> 1238</span>&#160; </div>
+<div class="line"><a name="l01239"></a><span class="lineno"> 1239</span>&#160;    <span class="comment">// Unloads chunks outside every own-world viewer radius, saving dirty</span></div>
+<div class="line"><a name="l01240"></a><span class="lineno"> 1240</span>&#160;    <span class="comment">// chunks first. At most @p max_chunks chunks per call (0 = unlimited);</span></div>
+<div class="line"><a name="l01241"></a><span class="lineno"> 1241</span>&#160;    <span class="comment">// MemoryManager passes a budget so an idle world drains over several</span></div>
+<div class="line"><a name="l01242"></a><span class="lineno"> 1242</span>&#160;    <span class="comment">// GC passes instead of stalling one tick.</span></div>
+<div class="line"><a name="l01243"></a><span class="lineno"> 1243</span>&#160;    <span class="keywordtype">int</span> unloadDistantChunks(<span class="keyword">const</span> std::vector&lt;ChunkViewer&gt;&amp; viewers, int32_t margin = 4,</div>
+<div class="line"><a name="l01244"></a><span class="lineno"> 1244</span>&#160;                            <span class="keywordtype">size_t</span> max_chunks = 0);</div>
 <div class="line"><a name="l01245"></a><span class="lineno"> 1245</span>&#160; </div>
-<div class="line"><a name="l01246"></a><span class="lineno"> 1246</span>&#160;    <span class="comment">// Creates missing tile entities for blocks that require them. Tiles it</span></div>
-<div class="line"><a name="l01247"></a><span class="lineno"> 1247</span>&#160;    <span class="comment">// registers are appended to @p freshOut when that is non-null.</span></div>
-<div class="line"><a name="l01248"></a><span class="lineno"> 1248</span>&#160;    <span class="keywordtype">void</span> hydrateTilesFromBlocks(</div>
-<div class="line"><a name="l01249"></a><span class="lineno"> 1249</span>&#160;        int32_t cx, int32_t cz, <a class="code" href="structmcp__chunk.html">mcp_chunk_t</a>* chunk,</div>
-<div class="line"><a name="l01250"></a><span class="lineno"> 1250</span>&#160;        std::vector&lt;std::shared_ptr&lt;cursestone::tile::Tile&gt;&gt;* freshOut = <span class="keyword">nullptr</span>);</div>
-<div class="line"><a name="l01251"></a><span class="lineno"> 1251</span>&#160; </div>
-<div class="line"><a name="l01252"></a><span class="lineno"> 1252</span>&#160;    <span class="comment">// Announces one tile&#39;s spawn NBT (BlockEntityData 0x32) to every spawned</span></div>
-<div class="line"><a name="l01253"></a><span class="lineno"> 1253</span>&#160;    <span class="comment">// viewer that tracks the tile&#39;s chunk — the world-side twin of</span></div>
-<div class="line"><a name="l01254"></a><span class="lineno"> 1254</span>&#160;    <span class="comment">// Player::sendChunkTiles, used wherever a tile is born outside a chunk</span></div>
-<div class="line"><a name="l01255"></a><span class="lineno"> 1255</span>&#160;    <span class="comment">// stream (hydration on a getTile/save pass, legacy heals).</span></div>
-<div class="line"><a name="l01256"></a><span class="lineno"> 1256</span>&#160;    <span class="keywordtype">void</span> spawnTileToViewers(<a class="code" href="classcursestone_1_1tile_1_1Tile.html">cursestone::tile::Tile</a>&amp; t);</div>
-<div class="line"><a name="l01257"></a><span class="lineno"> 1257</span>&#160; </div>
-<div class="line"><a name="l01258"></a><span class="lineno"> 1258</span>&#160;    <span class="comment">// Writes dirty tile entities back into their owning chunks before saving.</span></div>
-<div class="line"><a name="l01259"></a><span class="lineno"> 1259</span>&#160;    <span class="keywordtype">void</span> syncTilesToChunks();</div>
-<div class="line"><a name="l01260"></a><span class="lineno"> 1260</span>&#160; </div>
-<div class="line"><a name="l01261"></a><span class="lineno"> 1261</span>&#160;    <a class="code" href="structcursestone_1_1world_1_1WorldConfig.html">WorldConfig</a> cfg_;</div>
-<div class="line"><a name="l01262"></a><span class="lineno"> 1262</span>&#160;    <a class="code" href="classcursestone_1_1world_1_1ChunkManager.html">ChunkManager</a> chunks_;</div>
-<div class="line"><a name="l01263"></a><span class="lineno"> 1263</span>&#160;    std::shared_ptr&lt;format::WorldProvider&gt; provider_;</div>
-<div class="line"><a name="l01264"></a><span class="lineno"> 1264</span>&#160;    std::shared_ptr&lt;generator::Generator&gt; generator_;</div>
-<div class="line"><a name="l01265"></a><span class="lineno"> 1265</span>&#160;    <a class="code" href="classcursestone_1_1world_1_1PortalRegistry.html">PortalRegistry</a> portals_;   <span class="comment">// Persistent Nether portal registry.</span></div>
-<div class="line"><a name="l01266"></a><span class="lineno"> 1266</span>&#160;    std::string portals_path_; <span class="comment">// Path to the portal registry file.</span></div>
-<div class="line"><a name="l01267"></a><span class="lineno"> 1267</span>&#160;    std::string legacy_mobs_path_; <span class="comment">// Pre-region mob file, read once for migration.</span></div>
-<div class="line"><a name="l01268"></a><span class="lineno"> 1268</span>&#160;    <a class="code" href="structmcp__vector3.html">mcp_vector3_t</a> spawn_;</div>
-<div class="line"><a name="l01269"></a><span class="lineno"> 1269</span>&#160;    std::unordered_map&lt;uint64_t, class ChunkLoader*&gt; loaders_;</div>
-<div class="line"><a name="l01270"></a><span class="lineno"> 1270</span>&#160; </div>
-<div class="line"><a name="l01271"></a><span class="lineno"> 1271</span>&#160;    <span class="comment">// ----- Weather state -----</span></div>
-<div class="line"><a name="l01272"></a><span class="lineno"> 1272</span>&#160;    <span class="keywordtype">int</span> weather_state_ = WEATHER_CLEAR;</div>
-<div class="line"><a name="l01273"></a><span class="lineno"> 1273</span>&#160;    int32_t weather_ticks_left_ = -1;       <span class="comment">// -1 means unlimited duration.</span></div>
-<div class="line"><a name="l01274"></a><span class="lineno"> 1274</span>&#160;    uint32_t rain_strength_ = 100000;       <span class="comment">// Rain event strength.</span></div>
-<div class="line"><a name="l01275"></a><span class="lineno"> 1275</span>&#160;    uint32_t thunder_strength_ = 35000;     <span class="comment">// Thunder event strength.</span></div>
-<div class="line"><a name="l01276"></a><span class="lineno"> 1276</span>&#160;    uint64_t rain_scan_offset_ = 0;         <span class="comment">// Round-robin chunk scan cursor.</span></div>
-<div class="line"><a name="l01277"></a><span class="lineno"> 1277</span>&#160;    uint64_t last_fire_extinguish_log_ = 0; <span class="comment">// Fire log rate limit.</span></div>
-<div class="line"><a name="l01278"></a><span class="lineno"> 1278</span>&#160;    uint64_t next_lightning_tick_ = 0;      <span class="comment">// Next permitted lightning tick.</span></div>
-<div class="line"><a name="l01279"></a><span class="lineno"> 1279</span>&#160; </div>
-<div class="line"><a name="l01280"></a><span class="lineno"> 1280</span>&#160;    <span class="comment">// Skip-night countdown; 0 means inactive.</span></div>
-<div class="line"><a name="l01281"></a><span class="lineno"> 1281</span>&#160;    int32_t sleep_ticks_ = 0;</div>
-<div class="line"><a name="l01282"></a><span class="lineno"> 1282</span>&#160; </div>
-<div class="line"><a name="l01283"></a><span class="lineno"> 1283</span>&#160;    <span class="comment">// Countdown to the next periodic time re-anchor broadcast.</span></div>
-<div class="line"><a name="l01284"></a><span class="lineno"> 1284</span>&#160;    uint32_t time_resync_countdown_ = TIME_RESYNC_INTERVAL;</div>
-<div class="line"><a name="l01285"></a><span class="lineno"> 1285</span>&#160; </div>
-<div class="line"><a name="l01286"></a><span class="lineno"> 1286</span>&#160;    <span class="comment">// Selects a random online player for a lightning strike during thunderstorms.</span></div>
-<div class="line"><a name="l01287"></a><span class="lineno"> 1287</span>&#160;    <span class="keywordtype">void</span> strikeRandomPlayerLightning();</div>
-<div class="line"><a name="l01288"></a><span class="lineno"> 1288</span>&#160; </div>
-<div class="line"><a name="l01289"></a><span class="lineno"> 1289</span>&#160;    <span class="comment">// Dropped items indexed by runtime entity ID.</span></div>
-<div class="line"><a name="l01290"></a><span class="lineno"> 1290</span>&#160;    std::unordered_map&lt;int64_t, std::unique_ptr&lt;DroppedItem&gt;&gt; dropped_items_;</div>
-<div class="line"><a name="l01291"></a><span class="lineno"> 1291</span>&#160;    <span class="keyword">mutable</span> std::mutex dropped_items_mtx_;</div>
-<div class="line"><a name="l01292"></a><span class="lineno"> 1292</span>&#160;    std::unordered_map&lt;int64_t, std::unique_ptr&lt;ArrowEntity&gt;&gt; arrows_;</div>
-<div class="line"><a name="l01293"></a><span class="lineno"> 1293</span>&#160;    <span class="keyword">mutable</span> std::mutex arrows_mtx_;</div>
-<div class="line"><a name="l01294"></a><span class="lineno"> 1294</span>&#160; </div>
-<div class="line"><a name="l01295"></a><span class="lineno"> 1295</span>&#160;    <span class="comment">// Thrown splash potions indexed by runtime entity ID.</span></div>
-<div class="line"><a name="l01296"></a><span class="lineno"> 1296</span>&#160;    std::unordered_map&lt;int64_t, std::unique_ptr&lt;SplashPotionEntity&gt;&gt; splash_potions_;</div>
-<div class="line"><a name="l01297"></a><span class="lineno"> 1297</span>&#160;    <span class="keyword">mutable</span> std::mutex splash_potions_mtx_;</div>
-<div class="line"><a name="l01298"></a><span class="lineno"> 1298</span>&#160; </div>
-<div class="line"><a name="l01299"></a><span class="lineno"> 1299</span>&#160;    <span class="comment">// Thrown experience bottles indexed by runtime entity ID.</span></div>
-<div class="line"><a name="l01300"></a><span class="lineno"> 1300</span>&#160;    std::unordered_map&lt;int64_t, std::unique_ptr&lt;ExperienceBottleEntity&gt;&gt;</div>
-<div class="line"><a name="l01301"></a><span class="lineno"> 1301</span>&#160;        xp_bottles_;</div>
-<div class="line"><a name="l01302"></a><span class="lineno"> 1302</span>&#160;    <span class="keyword">mutable</span> std::mutex xp_bottles_mtx_;</div>
-<div class="line"><a name="l01303"></a><span class="lineno"> 1303</span>&#160; </div>
-<div class="line"><a name="l01304"></a><span class="lineno"> 1304</span>&#160;    <span class="comment">// Experience orbs indexed by runtime entity ID. The pickup takes the</span></div>
-<div class="line"><a name="l01305"></a><span class="lineno"> 1305</span>&#160;    <span class="comment">// orb record while only holding xp_orbs_mtx_, never the player lock.</span></div>
-<div class="line"><a name="l01306"></a><span class="lineno"> 1306</span>&#160;    std::unordered_map&lt;int64_t, std::unique_ptr&lt;ExperienceOrbEntity&gt;&gt; xp_orbs_;</div>
-<div class="line"><a name="l01307"></a><span class="lineno"> 1307</span>&#160;    <span class="keyword">mutable</span> std::mutex xp_orbs_mtx_;</div>
+<div class="line"><a name="l01246"></a><span class="lineno"> 1246</span>&#160;    <span class="comment">// Chunks currently resident in memory (the chunk cache size).</span></div>
+<div class="line"><a name="l01247"></a><span class="lineno"> 1247</span>&#160;    <span class="keywordtype">size_t</span> chunkCount()<span class="keyword"> const </span>{</div>
+<div class="line"><a name="l01248"></a><span class="lineno"> 1248</span>&#160;        <span class="keywordflow">return</span> chunks_.count();</div>
+<div class="line"><a name="l01249"></a><span class="lineno"> 1249</span>&#160;    }</div>
+<div class="line"><a name="l01250"></a><span class="lineno"> 1250</span>&#160; </div>
+<div class="line"><a name="l01251"></a><span class="lineno"> 1251</span>&#160;  <span class="keyword">private</span>:</div>
+<div class="line"><a name="l01252"></a><span class="lineno"> 1252</span>&#160;    <span class="keywordtype">double</span> lastTickMs_ = 0.0;</div>
+<div class="line"><a name="l01253"></a><span class="lineno"> 1253</span>&#160;    <span class="keywordtype">double</span> avgTickMs_ = 0.0;</div>
+<div class="line"><a name="l01254"></a><span class="lineno"> 1254</span>&#160;    <span class="keywordtype">double</span> avgLightMs_ = 0.0;</div>
+<div class="line"><a name="l01255"></a><span class="lineno"> 1255</span>&#160; </div>
+<div class="line"><a name="l01256"></a><span class="lineno"> 1256</span>&#160;    <span class="comment">// Serializes one LevelEventPacket and delivers it to every player that</span></div>
+<div class="line"><a name="l01257"></a><span class="lineno"> 1257</span>&#160;    <span class="comment">// sees the chunk (cx, cz). Every particle world-event broadcast funnels</span></div>
+<div class="line"><a name="l01258"></a><span class="lineno"> 1258</span>&#160;    <span class="comment">// through here: the packet is built once per event (never re-encoded per</span></div>
+<div class="line"><a name="l01259"></a><span class="lineno"> 1259</span>&#160;    <span class="comment">// player) and the viewer filter (spawned, in this world, not pending</span></div>
+<div class="line"><a name="l01260"></a><span class="lineno"> 1260</span>&#160;    <span class="comment">// removal, chunk in view) stays identical across all callers.</span></div>
+<div class="line"><a name="l01261"></a><span class="lineno"> 1261</span>&#160;    <span class="keywordtype">void</span> broadcastLevelEvent(int16_t evid, <span class="keywordtype">float</span> x, <span class="keywordtype">float</span> y, <span class="keywordtype">float</span> z,</div>
+<div class="line"><a name="l01262"></a><span class="lineno"> 1262</span>&#160;                             int32_t data, int32_t cx, int32_t cz);</div>
+<div class="line"><a name="l01263"></a><span class="lineno"> 1263</span>&#160; </div>
+<div class="line"><a name="l01264"></a><span class="lineno"> 1264</span>&#160;    <span class="comment">// Flushes a chunk&#39;s tiles and removes their in-memory registry entries.</span></div>
+<div class="line"><a name="l01265"></a><span class="lineno"> 1265</span>&#160;    <span class="keywordtype">void</span> evictTilesForChunk(int32_t cx, int32_t cz);</div>
+<div class="line"><a name="l01266"></a><span class="lineno"> 1266</span>&#160; </div>
+<div class="line"><a name="l01267"></a><span class="lineno"> 1267</span>&#160;    <span class="comment">// Loads tile entities from a chunk&#39;s stored NBT data. When</span></div>
+<div class="line"><a name="l01268"></a><span class="lineno"> 1268</span>&#160;    <span class="comment">// @p notifyViewers is true (every caller except the chunk-stream tile</span></div>
+<div class="line"><a name="l01269"></a><span class="lineno"> 1269</span>&#160;    <span class="comment">// pass, which sends its tiles itself), tiles born during this pass are</span></div>
+<div class="line"><a name="l01270"></a><span class="lineno"> 1270</span>&#160;    <span class="comment">// announced to the viewers that already hold the chunk — a tile created</span></div>
+<div class="line"><a name="l01271"></a><span class="lineno"> 1271</span>&#160;    <span class="comment">// outside a stream would otherwise stay silent until the next re-stream,</span></div>
+<div class="line"><a name="l01272"></a><span class="lineno"> 1272</span>&#160;    <span class="comment">// which for a normal 0.15 session never comes.</span></div>
+<div class="line"><a name="l01273"></a><span class="lineno"> 1273</span>&#160;    <span class="keywordtype">void</span> ensureTilesLoaded(int32_t cx, int32_t cz, <span class="keywordtype">bool</span> notifyViewers = <span class="keyword">true</span>);</div>
+<div class="line"><a name="l01274"></a><span class="lineno"> 1274</span>&#160; </div>
+<div class="line"><a name="l01275"></a><span class="lineno"> 1275</span>&#160;    <span class="comment">// Creates missing tile entities for blocks that require them. Tiles it</span></div>
+<div class="line"><a name="l01276"></a><span class="lineno"> 1276</span>&#160;    <span class="comment">// registers are appended to @p freshOut when that is non-null.</span></div>
+<div class="line"><a name="l01277"></a><span class="lineno"> 1277</span>&#160;    <span class="keywordtype">void</span> hydrateTilesFromBlocks(</div>
+<div class="line"><a name="l01278"></a><span class="lineno"> 1278</span>&#160;        int32_t cx, int32_t cz, <a class="code" href="structmcp__chunk.html">mcp_chunk_t</a>* chunk,</div>
+<div class="line"><a name="l01279"></a><span class="lineno"> 1279</span>&#160;        std::vector&lt;std::shared_ptr&lt;cursestone::tile::Tile&gt;&gt;* freshOut = <span class="keyword">nullptr</span>);</div>
+<div class="line"><a name="l01280"></a><span class="lineno"> 1280</span>&#160; </div>
+<div class="line"><a name="l01281"></a><span class="lineno"> 1281</span>&#160;    <span class="comment">// Announces one tile&#39;s spawn NBT (BlockEntityData 0x32) to every spawned</span></div>
+<div class="line"><a name="l01282"></a><span class="lineno"> 1282</span>&#160;    <span class="comment">// viewer that tracks the tile&#39;s chunk — the world-side twin of</span></div>
+<div class="line"><a name="l01283"></a><span class="lineno"> 1283</span>&#160;    <span class="comment">// Player::sendChunkTiles, used wherever a tile is born outside a chunk</span></div>
+<div class="line"><a name="l01284"></a><span class="lineno"> 1284</span>&#160;    <span class="comment">// stream (hydration on a getTile/save pass, legacy heals).</span></div>
+<div class="line"><a name="l01285"></a><span class="lineno"> 1285</span>&#160;    <span class="keywordtype">void</span> spawnTileToViewers(<a class="code" href="classcursestone_1_1tile_1_1Tile.html">cursestone::tile::Tile</a>&amp; t);</div>
+<div class="line"><a name="l01286"></a><span class="lineno"> 1286</span>&#160; </div>
+<div class="line"><a name="l01287"></a><span class="lineno"> 1287</span>&#160;    <span class="comment">// Writes dirty tile entities back into their owning chunks before saving.</span></div>
+<div class="line"><a name="l01288"></a><span class="lineno"> 1288</span>&#160;    <span class="keywordtype">void</span> syncTilesToChunks();</div>
+<div class="line"><a name="l01289"></a><span class="lineno"> 1289</span>&#160; </div>
+<div class="line"><a name="l01290"></a><span class="lineno"> 1290</span>&#160;    <a class="code" href="structcursestone_1_1world_1_1WorldConfig.html">WorldConfig</a> cfg_;</div>
+<div class="line"><a name="l01291"></a><span class="lineno"> 1291</span>&#160;    <a class="code" href="classcursestone_1_1world_1_1ChunkManager.html">ChunkManager</a> chunks_;</div>
+<div class="line"><a name="l01292"></a><span class="lineno"> 1292</span>&#160;    std::shared_ptr&lt;format::WorldProvider&gt; provider_;</div>
+<div class="line"><a name="l01293"></a><span class="lineno"> 1293</span>&#160;    std::shared_ptr&lt;generator::Generator&gt; generator_;</div>
+<div class="line"><a name="l01294"></a><span class="lineno"> 1294</span>&#160;    <a class="code" href="classcursestone_1_1world_1_1PortalRegistry.html">PortalRegistry</a> portals_;   <span class="comment">// Persistent Nether portal registry.</span></div>
+<div class="line"><a name="l01295"></a><span class="lineno"> 1295</span>&#160;    std::string portals_path_; <span class="comment">// Path to the portal registry file.</span></div>
+<div class="line"><a name="l01296"></a><span class="lineno"> 1296</span>&#160;    std::string legacy_mobs_path_; <span class="comment">// Pre-region mob file, read once for migration.</span></div>
+<div class="line"><a name="l01297"></a><span class="lineno"> 1297</span>&#160;    <a class="code" href="structmcp__vector3.html">mcp_vector3_t</a> spawn_;</div>
+<div class="line"><a name="l01298"></a><span class="lineno"> 1298</span>&#160;    std::unordered_map&lt;uint64_t, class ChunkLoader*&gt; loaders_;</div>
+<div class="line"><a name="l01299"></a><span class="lineno"> 1299</span>&#160; </div>
+<div class="line"><a name="l01300"></a><span class="lineno"> 1300</span>&#160;    <span class="comment">// ----- Weather state -----</span></div>
+<div class="line"><a name="l01301"></a><span class="lineno"> 1301</span>&#160;    <span class="keywordtype">int</span> weather_state_ = WEATHER_CLEAR;</div>
+<div class="line"><a name="l01302"></a><span class="lineno"> 1302</span>&#160;    int32_t weather_ticks_left_ = -1;       <span class="comment">// -1 means unlimited duration.</span></div>
+<div class="line"><a name="l01303"></a><span class="lineno"> 1303</span>&#160;    uint32_t rain_strength_ = 100000;       <span class="comment">// Rain event strength.</span></div>
+<div class="line"><a name="l01304"></a><span class="lineno"> 1304</span>&#160;    uint32_t thunder_strength_ = 35000;     <span class="comment">// Thunder event strength.</span></div>
+<div class="line"><a name="l01305"></a><span class="lineno"> 1305</span>&#160;    uint64_t rain_scan_offset_ = 0;         <span class="comment">// Round-robin chunk scan cursor.</span></div>
+<div class="line"><a name="l01306"></a><span class="lineno"> 1306</span>&#160;    uint64_t last_fire_extinguish_log_ = 0; <span class="comment">// Fire log rate limit.</span></div>
+<div class="line"><a name="l01307"></a><span class="lineno"> 1307</span>&#160;    uint64_t next_lightning_tick_ = 0;      <span class="comment">// Next permitted lightning tick.</span></div>
 <div class="line"><a name="l01308"></a><span class="lineno"> 1308</span>&#160; </div>
-<div class="line"><a name="l01309"></a><span class="lineno"> 1309</span>&#160;    <span class="comment">// Active effects per mob eid (see addMobEffect). Guarded by its own</span></div>
-<div class="line"><a name="l01310"></a><span class="lineno"> 1310</span>&#160;    <span class="comment">// mutex; lock order is always mobs_mtx_ then mob_effects_mtx_.</span></div>
-<div class="line"><a name="l01311"></a><span class="lineno"> 1311</span>&#160;    std::unordered_map&lt;int64_t, std::vector&lt;std::shared_ptr&lt;entity::Effect&gt;&gt;&gt;</div>
-<div class="line"><a name="l01312"></a><span class="lineno"> 1312</span>&#160;        mob_effects_;</div>
-<div class="line"><a name="l01313"></a><span class="lineno"> 1313</span>&#160;    <span class="keyword">mutable</span> std::mutex mob_effects_mtx_;</div>
+<div class="line"><a name="l01309"></a><span class="lineno"> 1309</span>&#160;    <span class="comment">// Skip-night countdown; 0 means inactive.</span></div>
+<div class="line"><a name="l01310"></a><span class="lineno"> 1310</span>&#160;    int32_t sleep_ticks_ = 0;</div>
+<div class="line"><a name="l01311"></a><span class="lineno"> 1311</span>&#160; </div>
+<div class="line"><a name="l01312"></a><span class="lineno"> 1312</span>&#160;    <span class="comment">// Countdown to the next periodic time re-anchor broadcast.</span></div>
+<div class="line"><a name="l01313"></a><span class="lineno"> 1313</span>&#160;    uint32_t time_resync_countdown_ = TIME_RESYNC_INTERVAL;</div>
 <div class="line"><a name="l01314"></a><span class="lineno"> 1314</span>&#160; </div>
-<div class="line"><a name="l01315"></a><span class="lineno"> 1315</span>&#160;    <span class="comment">// --- Mob effect helpers (splash potions, /effect) ---</span></div>
-<div class="line"><a name="l01316"></a><span class="lineno"> 1316</span>&#160;    <span class="comment">// Vanilla ThrownPotion::onHit candidate box: hit point grown by (4, 2, 4).</span></div>
-<div class="line"><a name="l01317"></a><span class="lineno"> 1317</span>&#160;    <span class="keyword">static</span> <span class="keywordtype">bool</span> withinSplashVolume(<span class="keywordtype">double</span> px, <span class="keywordtype">double</span> py, <span class="keywordtype">double</span> pz, <span class="keywordtype">double</span> ex,</div>
-<div class="line"><a name="l01318"></a><span class="lineno"> 1318</span>&#160;                                   <span class="keywordtype">double</span> ey, <span class="keywordtype">double</span> ez);</div>
-<div class="line"><a name="l01319"></a><span class="lineno"> 1319</span>&#160;    <span class="comment">// Vanilla ThrownPotion::_dowseFire: water splash clears fire blocks at the</span></div>
-<div class="line"><a name="l01320"></a><span class="lineno"> 1320</span>&#160;    <span class="comment">// hit cell, its four horizontal neighbours and the cell above.</span></div>
-<div class="line"><a name="l01321"></a><span class="lineno"> 1321</span>&#160;    <span class="keywordtype">void</span> dowseFireAround(<span class="keywordtype">float</span> x, <span class="keywordtype">float</span> y, <span class="keywordtype">float</span> z);</div>
-<div class="line"><a name="l01322"></a><span class="lineno"> 1322</span>&#160;    <span class="comment">// MobEffectPacket (0x19) with vanilla REMOVE zeroing, to the mob&#39;s</span></div>
-<div class="line"><a name="l01323"></a><span class="lineno"> 1323</span>&#160;    <span class="comment">// chunk viewers.</span></div>
-<div class="line"><a name="l01324"></a><span class="lineno"> 1324</span>&#160;    <span class="keywordtype">void</span> sendMobEffectToViewers(int64_t eid, int32_t cx, int32_t cz,</div>
-<div class="line"><a name="l01325"></a><span class="lineno"> 1325</span>&#160;                                <span class="keyword">const</span> <a class="code" href="classcursestone_1_1entity_1_1Effect.html">entity::Effect</a>&amp; e, uint8_t event_id);</div>
-<div class="line"><a name="l01326"></a><span class="lineno"> 1326</span>&#160;    <span class="comment">// DATA_POTION_COLOR / DATA_POTION_AMBIENT for a mob to its viewers.</span></div>
-<div class="line"><a name="l01327"></a><span class="lineno"> 1327</span>&#160;    <span class="keywordtype">void</span> broadcastMobPotionColor(</div>
-<div class="line"><a name="l01328"></a><span class="lineno"> 1328</span>&#160;        int64_t eid, int32_t cx, int32_t cz,</div>
-<div class="line"><a name="l01329"></a><span class="lineno"> 1329</span>&#160;        <span class="keyword">const</span> std::vector&lt;std::shared_ptr&lt;entity::Effect&gt;&gt;&amp; vec);</div>
-<div class="line"><a name="l01330"></a><span class="lineno"> 1330</span>&#160;    <span class="keywordtype">float</span> mobHealth(int64_t eid);</div>
-<div class="line"><a name="l01331"></a><span class="lineno"> 1331</span>&#160;    <span class="keywordtype">float</span> mobMaxHealthOf(int64_t eid);</div>
-<div class="line"><a name="l01332"></a><span class="lineno"> 1332</span>&#160;    <span class="keywordtype">void</span> healMob(int64_t eid, <span class="keywordtype">float</span> amount);</div>
-<div class="line"><a name="l01333"></a><span class="lineno"> 1333</span>&#160; </div>
-<div class="line"><a name="l01334"></a><span class="lineno"> 1334</span>&#160;    <span class="comment">// Falling blocks indexed by runtime entity ID.</span></div>
-<div class="line"><a name="l01335"></a><span class="lineno"> 1335</span>&#160;    std::unordered_map&lt;int64_t, std::unique_ptr&lt;FallingBlockEntity&gt;&gt; falling_blocks_;</div>
-<div class="line"><a name="l01336"></a><span class="lineno"> 1336</span>&#160;    <span class="keyword">mutable</span> std::mutex falling_blocks_mtx_;</div>
+<div class="line"><a name="l01315"></a><span class="lineno"> 1315</span>&#160;    <span class="comment">// Selects a random online player for a lightning strike during thunderstorms.</span></div>
+<div class="line"><a name="l01316"></a><span class="lineno"> 1316</span>&#160;    <span class="keywordtype">void</span> strikeRandomPlayerLightning();</div>
+<div class="line"><a name="l01317"></a><span class="lineno"> 1317</span>&#160; </div>
+<div class="line"><a name="l01318"></a><span class="lineno"> 1318</span>&#160;    <span class="comment">// Dropped items indexed by runtime entity ID.</span></div>
+<div class="line"><a name="l01319"></a><span class="lineno"> 1319</span>&#160;    std::unordered_map&lt;int64_t, std::unique_ptr&lt;DroppedItem&gt;&gt; dropped_items_;</div>
+<div class="line"><a name="l01320"></a><span class="lineno"> 1320</span>&#160;    <span class="keyword">mutable</span> std::mutex dropped_items_mtx_;</div>
+<div class="line"><a name="l01321"></a><span class="lineno"> 1321</span>&#160;    std::unordered_map&lt;int64_t, std::unique_ptr&lt;ArrowEntity&gt;&gt; arrows_;</div>
+<div class="line"><a name="l01322"></a><span class="lineno"> 1322</span>&#160;    <span class="keyword">mutable</span> std::mutex arrows_mtx_;</div>
+<div class="line"><a name="l01323"></a><span class="lineno"> 1323</span>&#160; </div>
+<div class="line"><a name="l01324"></a><span class="lineno"> 1324</span>&#160;    <span class="comment">// Thrown splash potions indexed by runtime entity ID.</span></div>
+<div class="line"><a name="l01325"></a><span class="lineno"> 1325</span>&#160;    std::unordered_map&lt;int64_t, std::unique_ptr&lt;SplashPotionEntity&gt;&gt; splash_potions_;</div>
+<div class="line"><a name="l01326"></a><span class="lineno"> 1326</span>&#160;    <span class="keyword">mutable</span> std::mutex splash_potions_mtx_;</div>
+<div class="line"><a name="l01327"></a><span class="lineno"> 1327</span>&#160; </div>
+<div class="line"><a name="l01328"></a><span class="lineno"> 1328</span>&#160;    <span class="comment">// Thrown experience bottles indexed by runtime entity ID.</span></div>
+<div class="line"><a name="l01329"></a><span class="lineno"> 1329</span>&#160;    std::unordered_map&lt;int64_t, std::unique_ptr&lt;ExperienceBottleEntity&gt;&gt;</div>
+<div class="line"><a name="l01330"></a><span class="lineno"> 1330</span>&#160;        xp_bottles_;</div>
+<div class="line"><a name="l01331"></a><span class="lineno"> 1331</span>&#160;    <span class="keyword">mutable</span> std::mutex xp_bottles_mtx_;</div>
+<div class="line"><a name="l01332"></a><span class="lineno"> 1332</span>&#160; </div>
+<div class="line"><a name="l01333"></a><span class="lineno"> 1333</span>&#160;    <span class="comment">// Experience orbs indexed by runtime entity ID. The pickup takes the</span></div>
+<div class="line"><a name="l01334"></a><span class="lineno"> 1334</span>&#160;    <span class="comment">// orb record while only holding xp_orbs_mtx_, never the player lock.</span></div>
+<div class="line"><a name="l01335"></a><span class="lineno"> 1335</span>&#160;    std::unordered_map&lt;int64_t, std::unique_ptr&lt;ExperienceOrbEntity&gt;&gt; xp_orbs_;</div>
+<div class="line"><a name="l01336"></a><span class="lineno"> 1336</span>&#160;    <span class="keyword">mutable</span> std::mutex xp_orbs_mtx_;</div>
 <div class="line"><a name="l01337"></a><span class="lineno"> 1337</span>&#160; </div>
-<div class="line"><a name="l01338"></a><span class="lineno"> 1338</span>&#160;    <span class="comment">// Primed TNT bodies indexed by runtime entity ID.</span></div>
-<div class="line"><a name="l01339"></a><span class="lineno"> 1339</span>&#160;    std::unordered_map&lt;int64_t, std::unique_ptr&lt;PrimedTntEntity&gt;&gt; primed_tnts_;</div>
-<div class="line"><a name="l01340"></a><span class="lineno"> 1340</span>&#160;    <span class="keyword">mutable</span> std::mutex primed_tnts_mtx_;</div>
-<div class="line"><a name="l01341"></a><span class="lineno"> 1341</span>&#160; </div>
-<div class="line"><a name="l01342"></a><span class="lineno"> 1342</span>&#160;    <span class="comment">// Floating texts indexed by runtime entity ID (the carrier&#39;s id).</span></div>
-<div class="line"><a name="l01343"></a><span class="lineno"> 1343</span>&#160;    <span class="comment">// particle::FloatingTextParticle owns the wire state and the viewer</span></div>
-<div class="line"><a name="l01344"></a><span class="lineno"> 1344</span>&#160;    <span class="comment">// set; the map only ties ids to instances. follow_texts_ indexes the</span></div>
-<div class="line"><a name="l01345"></a><span class="lineno"> 1345</span>&#160;    <span class="comment">// follow-mode subset so the per-tick follow pass touches only those.</span></div>
-<div class="line"><a name="l01346"></a><span class="lineno"> 1346</span>&#160;    <span class="keyword">static</span> constexpr <span class="keywordtype">size_t</span> kMaxFloatingTexts = 128;</div>
-<div class="line"><a name="l01347"></a><span class="lineno"> 1347</span>&#160;    std::unordered_map&lt;int64_t, std::unique_ptr&lt;particle::FloatingTextParticle&gt;&gt;</div>
-<div class="line"><a name="l01348"></a><span class="lineno"> 1348</span>&#160;        floating_texts_;</div>
-<div class="line"><a name="l01349"></a><span class="lineno"> 1349</span>&#160;    std::unordered_set&lt;int64_t&gt; follow_texts_;</div>
-<div class="line"><a name="l01350"></a><span class="lineno"> 1350</span>&#160;    <span class="keyword">mutable</span> std::mutex floating_texts_mtx_;</div>
-<div class="line"><a name="l01351"></a><span class="lineno"> 1351</span>&#160; </div>
-<div class="line"><a name="l01352"></a><span class="lineno"> 1352</span>&#160;    <span class="comment">// Standing mobs indexed by runtime entity ID. Static records (the</span></div>
-<div class="line"><a name="l01353"></a><span class="lineno"> 1353</span>&#160;    <span class="comment">// AI layer in entity/ai/ owns all per-mob dynamic state and drives</span></div>
-<div class="line"><a name="l01354"></a><span class="lineno"> 1354</span>&#160;    <span class="comment">// them through moveMob) — the per-viewer AddEntityPacket resend</span></div>
-<div class="line"><a name="l01355"></a><span class="lineno"> 1355</span>&#160;    <span class="comment">// rides on chunk streaming through the chunk index below. The</span></div>
-<div class="line"><a name="l01356"></a><span class="lineno"> 1356</span>&#160;    <span class="comment">// record ceiling is the per-world config (WorldConfig::max_mobs,</span></div>
-<div class="line"><a name="l01357"></a><span class="lineno"> 1357</span>&#160;    <span class="comment">// the max-mobs property), not a compile-time constant.</span></div>
-<div class="line"><a name="l01358"></a><span class="lineno"> 1358</span>&#160;    std::unordered_map&lt;int64_t, std::unique_ptr&lt;MobEntity&gt;&gt; mobs_;</div>
-<div class="line"><a name="l01359"></a><span class="lineno"> 1359</span>&#160;    <span class="keyword">mutable</span> std::mutex mobs_mtx_;</div>
-<div class="line"><a name="l01360"></a><span class="lineno"> 1360</span>&#160; </div>
-<div class="line"><a name="l01361"></a><span class="lineno"> 1361</span>&#160;    <span class="comment">// F10 plugin entity objects: the registry factories&#39; live bodies,</span></div>
-<div class="line"><a name="l01362"></a><span class="lineno"> 1362</span>&#160;    <span class="comment">// keyed by the same runtime eid the record uses. Snapshot-ticked;</span></div>
-<div class="line"><a name="l01363"></a><span class="lineno"> 1363</span>&#160;    <span class="comment">// the map mutex never overlaps mobs_mtx_ in a nested hold (spawn</span></div>
-<div class="line"><a name="l01364"></a><span class="lineno"> 1364</span>&#160;    <span class="comment">// and remove fill/drain both sides under mobs_mtx_ first, then</span></div>
-<div class="line"><a name="l01365"></a><span class="lineno"> 1365</span>&#160;    <span class="comment">// mirror into this one — lock order mobs_mtx_ &gt; objs).</span></div>
-<div class="line"><a name="l01366"></a><span class="lineno"> 1366</span>&#160;    std::unordered_map&lt;int64_t, std::shared_ptr&lt;entity::Entity&gt;&gt; plugin_objects_;</div>
-<div class="line"><a name="l01367"></a><span class="lineno"> 1367</span>&#160;    <span class="keyword">mutable</span> std::mutex plugin_objs_mtx_;</div>
-<div class="line"><a name="l01368"></a><span class="lineno"> 1368</span>&#160; </div>
-<div class="line"><a name="l01369"></a><span class="lineno"> 1369</span>&#160;    <span class="comment">// Mobs inside the death-animation window (death_tick != 0). Kept</span></div>
-<div class="line"><a name="l01370"></a><span class="lineno"> 1370</span>&#160;    <span class="comment">// under mobs_mtx_ so tickMobDeaths early-outs on the common empty</span></div>
-<div class="line"><a name="l01371"></a><span class="lineno"> 1371</span>&#160;    <span class="comment">// case without touching the map.</span></div>
-<div class="line"><a name="l01372"></a><span class="lineno"> 1372</span>&#160;    <span class="keywordtype">size_t</span> dying_mobs_ = 0;</div>
-<div class="line"><a name="l01373"></a><span class="lineno"> 1373</span>&#160; </div>
-<div class="line"><a name="l01374"></a><span class="lineno"> 1374</span>&#160;    <span class="comment">// Per-chunk mob index: chunk key -&gt; eids. Mirrors mobs_ under the</span></div>
-<div class="line"><a name="l01375"></a><span class="lineno"> 1375</span>&#160;    <span class="comment">// same mutex (mobs_ stays the authority) so a chunk stream touches</span></div>
-<div class="line"><a name="l01376"></a><span class="lineno"> 1376</span>&#160;    <span class="comment">// O(mobs of the chunk) instead of scanning the whole world map —</span></div>
-<div class="line"><a name="l01377"></a><span class="lineno"> 1377</span>&#160;    <span class="comment">// the same pattern the tile registry uses with tiles_by_chunk_.</span></div>
-<div class="line"><a name="l01378"></a><span class="lineno"> 1378</span>&#160;    std::unordered_map&lt;uint64_t, std::vector&lt;int64_t&gt;&gt; mobs_by_chunk_;</div>
-<div class="line"><a name="l01379"></a><span class="lineno"> 1379</span>&#160; </div>
-<div class="line"><a name="l01380"></a><span class="lineno"> 1380</span>&#160;    <span class="comment">// Chunk keys whose mob roster changed since the last save pass</span></div>
-<div class="line"><a name="l01381"></a><span class="lineno"> 1381</span>&#160;    <span class="comment">// (spawn, move, damage, death). Drained by syncMobsToChunks at every</span></div>
-<div class="line"><a name="l01382"></a><span class="lineno"> 1382</span>&#160;    <span class="comment">// save point; only chunks that actually changed pay for an entity</span></div>
-<div class="line"><a name="l01383"></a><span class="lineno"> 1383</span>&#160;    <span class="comment">// list rebuild. Lives under mobs_mtx_ beside the state it mirrors.</span></div>
-<div class="line"><a name="l01384"></a><span class="lineno"> 1384</span>&#160;    std::unordered_set&lt;uint64_t&gt; mobs_dirty_chunks_;</div>
-<div class="line"><a name="l01385"></a><span class="lineno"> 1385</span>&#160; </div>
-<div class="line"><a name="l01386"></a><span class="lineno"> 1386</span>&#160;    <span class="comment">// Marks a chunk&#39;s mob roster changed. Caller holds mobs_mtx_ (every</span></div>
-<div class="line"><a name="l01387"></a><span class="lineno"> 1387</span>&#160;    <span class="comment">// mutation point already runs under it, so this stays an insert).</span></div>
-<div class="line"><a name="l01388"></a><span class="lineno"> 1388</span>&#160;    <span class="keywordtype">void</span> markMobsDirtyLocked(int32_t cx, int32_t cz) {</div>
-<div class="line"><a name="l01389"></a><span class="lineno"> 1389</span>&#160;        mobs_dirty_chunks_.insert(packChunkPos(cx, cz));</div>
-<div class="line"><a name="l01390"></a><span class="lineno"> 1390</span>&#160;    }</div>
-<div class="line"><a name="l01391"></a><span class="lineno"> 1391</span>&#160; </div>
-<div class="line"><a name="l01392"></a><span class="lineno"> 1392</span>&#160;    <span class="comment">// Rebuilds one resident chunk&#39;s entity list from its live records</span></div>
-<div class="line"><a name="l01393"></a><span class="lineno"> 1393</span>&#160;    <span class="comment">// (MobChunkCodec::writeChunkEntities) and dirties the chunk only when</span></div>
-<div class="line"><a name="l01394"></a><span class="lineno"> 1394</span>&#160;    <span class="comment">// the bytes actually changed. Snapshot runs under mobs_mtx_, the</span></div>
-<div class="line"><a name="l01395"></a><span class="lineno"> 1395</span>&#160;    <span class="comment">// chunk write happens outside it.</span></div>
-<div class="line"><a name="l01396"></a><span class="lineno"> 1396</span>&#160;    <span class="keywordtype">void</span> rebuildMobBlobs(int32_t cx, int32_t cz, <a class="code" href="structmcp__chunk.html">mcp_chunk_t</a>* chunk);</div>
+<div class="line"><a name="l01338"></a><span class="lineno"> 1338</span>&#160;    <span class="comment">// Active effects per mob eid (see addMobEffect). Guarded by its own</span></div>
+<div class="line"><a name="l01339"></a><span class="lineno"> 1339</span>&#160;    <span class="comment">// mutex; lock order is always mobs_mtx_ then mob_effects_mtx_.</span></div>
+<div class="line"><a name="l01340"></a><span class="lineno"> 1340</span>&#160;    std::unordered_map&lt;int64_t, std::vector&lt;std::shared_ptr&lt;entity::Effect&gt;&gt;&gt;</div>
+<div class="line"><a name="l01341"></a><span class="lineno"> 1341</span>&#160;        mob_effects_;</div>
+<div class="line"><a name="l01342"></a><span class="lineno"> 1342</span>&#160;    <span class="keyword">mutable</span> std::mutex mob_effects_mtx_;</div>
+<div class="line"><a name="l01343"></a><span class="lineno"> 1343</span>&#160; </div>
+<div class="line"><a name="l01344"></a><span class="lineno"> 1344</span>&#160;    <span class="comment">// --- Mob effect helpers (splash potions, /effect) ---</span></div>
+<div class="line"><a name="l01345"></a><span class="lineno"> 1345</span>&#160;    <span class="comment">// Vanilla ThrownPotion::onHit candidate box: hit point grown by (4, 2, 4).</span></div>
+<div class="line"><a name="l01346"></a><span class="lineno"> 1346</span>&#160;    <span class="keyword">static</span> <span class="keywordtype">bool</span> withinSplashVolume(<span class="keywordtype">double</span> px, <span class="keywordtype">double</span> py, <span class="keywordtype">double</span> pz, <span class="keywordtype">double</span> ex,</div>
+<div class="line"><a name="l01347"></a><span class="lineno"> 1347</span>&#160;                                   <span class="keywordtype">double</span> ey, <span class="keywordtype">double</span> ez);</div>
+<div class="line"><a name="l01348"></a><span class="lineno"> 1348</span>&#160;    <span class="comment">// Vanilla ThrownPotion::_dowseFire: water splash clears fire blocks at the</span></div>
+<div class="line"><a name="l01349"></a><span class="lineno"> 1349</span>&#160;    <span class="comment">// hit cell, its four horizontal neighbours and the cell above.</span></div>
+<div class="line"><a name="l01350"></a><span class="lineno"> 1350</span>&#160;    <span class="keywordtype">void</span> dowseFireAround(<span class="keywordtype">float</span> x, <span class="keywordtype">float</span> y, <span class="keywordtype">float</span> z);</div>
+<div class="line"><a name="l01351"></a><span class="lineno"> 1351</span>&#160;    <span class="comment">// MobEffectPacket (0x19) with vanilla REMOVE zeroing, to the mob&#39;s</span></div>
+<div class="line"><a name="l01352"></a><span class="lineno"> 1352</span>&#160;    <span class="comment">// chunk viewers.</span></div>
+<div class="line"><a name="l01353"></a><span class="lineno"> 1353</span>&#160;    <span class="keywordtype">void</span> sendMobEffectToViewers(int64_t eid, int32_t cx, int32_t cz,</div>
+<div class="line"><a name="l01354"></a><span class="lineno"> 1354</span>&#160;                                <span class="keyword">const</span> <a class="code" href="classcursestone_1_1entity_1_1Effect.html">entity::Effect</a>&amp; e, uint8_t event_id);</div>
+<div class="line"><a name="l01355"></a><span class="lineno"> 1355</span>&#160;    <span class="comment">// DATA_POTION_COLOR / DATA_POTION_AMBIENT for a mob to its viewers.</span></div>
+<div class="line"><a name="l01356"></a><span class="lineno"> 1356</span>&#160;    <span class="keywordtype">void</span> broadcastMobPotionColor(</div>
+<div class="line"><a name="l01357"></a><span class="lineno"> 1357</span>&#160;        int64_t eid, int32_t cx, int32_t cz,</div>
+<div class="line"><a name="l01358"></a><span class="lineno"> 1358</span>&#160;        <span class="keyword">const</span> std::vector&lt;std::shared_ptr&lt;entity::Effect&gt;&gt;&amp; vec);</div>
+<div class="line"><a name="l01359"></a><span class="lineno"> 1359</span>&#160;    <span class="keywordtype">float</span> mobHealth(int64_t eid);</div>
+<div class="line"><a name="l01360"></a><span class="lineno"> 1360</span>&#160;    <span class="keywordtype">float</span> mobMaxHealthOf(int64_t eid);</div>
+<div class="line"><a name="l01361"></a><span class="lineno"> 1361</span>&#160;    <span class="keywordtype">void</span> healMob(int64_t eid, <span class="keywordtype">float</span> amount);</div>
+<div class="line"><a name="l01362"></a><span class="lineno"> 1362</span>&#160; </div>
+<div class="line"><a name="l01363"></a><span class="lineno"> 1363</span>&#160;    <span class="comment">// Falling blocks indexed by runtime entity ID.</span></div>
+<div class="line"><a name="l01364"></a><span class="lineno"> 1364</span>&#160;    std::unordered_map&lt;int64_t, std::unique_ptr&lt;FallingBlockEntity&gt;&gt; falling_blocks_;</div>
+<div class="line"><a name="l01365"></a><span class="lineno"> 1365</span>&#160;    <span class="keyword">mutable</span> std::mutex falling_blocks_mtx_;</div>
+<div class="line"><a name="l01366"></a><span class="lineno"> 1366</span>&#160; </div>
+<div class="line"><a name="l01367"></a><span class="lineno"> 1367</span>&#160;    <span class="comment">// Primed TNT bodies indexed by runtime entity ID.</span></div>
+<div class="line"><a name="l01368"></a><span class="lineno"> 1368</span>&#160;    std::unordered_map&lt;int64_t, std::unique_ptr&lt;PrimedTntEntity&gt;&gt; primed_tnts_;</div>
+<div class="line"><a name="l01369"></a><span class="lineno"> 1369</span>&#160;    <span class="keyword">mutable</span> std::mutex primed_tnts_mtx_;</div>
+<div class="line"><a name="l01370"></a><span class="lineno"> 1370</span>&#160; </div>
+<div class="line"><a name="l01371"></a><span class="lineno"> 1371</span>&#160;    <span class="comment">// Floating texts indexed by runtime entity ID (the carrier&#39;s id).</span></div>
+<div class="line"><a name="l01372"></a><span class="lineno"> 1372</span>&#160;    <span class="comment">// particle::FloatingTextParticle owns the wire state and the viewer</span></div>
+<div class="line"><a name="l01373"></a><span class="lineno"> 1373</span>&#160;    <span class="comment">// set; the map only ties ids to instances. follow_texts_ indexes the</span></div>
+<div class="line"><a name="l01374"></a><span class="lineno"> 1374</span>&#160;    <span class="comment">// follow-mode subset so the per-tick follow pass touches only those.</span></div>
+<div class="line"><a name="l01375"></a><span class="lineno"> 1375</span>&#160;    <span class="keyword">static</span> constexpr <span class="keywordtype">size_t</span> kMaxFloatingTexts = 128;</div>
+<div class="line"><a name="l01376"></a><span class="lineno"> 1376</span>&#160;    std::unordered_map&lt;int64_t, std::unique_ptr&lt;particle::FloatingTextParticle&gt;&gt;</div>
+<div class="line"><a name="l01377"></a><span class="lineno"> 1377</span>&#160;        floating_texts_;</div>
+<div class="line"><a name="l01378"></a><span class="lineno"> 1378</span>&#160;    std::unordered_set&lt;int64_t&gt; follow_texts_;</div>
+<div class="line"><a name="l01379"></a><span class="lineno"> 1379</span>&#160;    <span class="keyword">mutable</span> std::mutex floating_texts_mtx_;</div>
+<div class="line"><a name="l01380"></a><span class="lineno"> 1380</span>&#160; </div>
+<div class="line"><a name="l01381"></a><span class="lineno"> 1381</span>&#160;    <span class="comment">// Standing mobs indexed by runtime entity ID. Static records (the</span></div>
+<div class="line"><a name="l01382"></a><span class="lineno"> 1382</span>&#160;    <span class="comment">// AI layer in entity/ai/ owns all per-mob dynamic state and drives</span></div>
+<div class="line"><a name="l01383"></a><span class="lineno"> 1383</span>&#160;    <span class="comment">// them through moveMob) — the per-viewer AddEntityPacket resend</span></div>
+<div class="line"><a name="l01384"></a><span class="lineno"> 1384</span>&#160;    <span class="comment">// rides on chunk streaming through the chunk index below. The</span></div>
+<div class="line"><a name="l01385"></a><span class="lineno"> 1385</span>&#160;    <span class="comment">// record ceiling is the per-world config (WorldConfig::max_mobs,</span></div>
+<div class="line"><a name="l01386"></a><span class="lineno"> 1386</span>&#160;    <span class="comment">// the max-mobs property), not a compile-time constant.</span></div>
+<div class="line"><a name="l01387"></a><span class="lineno"> 1387</span>&#160;    std::unordered_map&lt;int64_t, std::unique_ptr&lt;MobEntity&gt;&gt; mobs_;</div>
+<div class="line"><a name="l01388"></a><span class="lineno"> 1388</span>&#160;    <span class="keyword">mutable</span> std::mutex mobs_mtx_;</div>
+<div class="line"><a name="l01389"></a><span class="lineno"> 1389</span>&#160; </div>
+<div class="line"><a name="l01390"></a><span class="lineno"> 1390</span>&#160;    <span class="comment">// F10 plugin entity objects: the registry factories&#39; live bodies,</span></div>
+<div class="line"><a name="l01391"></a><span class="lineno"> 1391</span>&#160;    <span class="comment">// keyed by the same runtime eid the record uses. Snapshot-ticked;</span></div>
+<div class="line"><a name="l01392"></a><span class="lineno"> 1392</span>&#160;    <span class="comment">// the map mutex never overlaps mobs_mtx_ in a nested hold (spawn</span></div>
+<div class="line"><a name="l01393"></a><span class="lineno"> 1393</span>&#160;    <span class="comment">// and remove fill/drain both sides under mobs_mtx_ first, then</span></div>
+<div class="line"><a name="l01394"></a><span class="lineno"> 1394</span>&#160;    <span class="comment">// mirror into this one — lock order mobs_mtx_ &gt; objs).</span></div>
+<div class="line"><a name="l01395"></a><span class="lineno"> 1395</span>&#160;    std::unordered_map&lt;int64_t, std::shared_ptr&lt;entity::Entity&gt;&gt; plugin_objects_;</div>
+<div class="line"><a name="l01396"></a><span class="lineno"> 1396</span>&#160;    <span class="keyword">mutable</span> std::mutex plugin_objs_mtx_;</div>
 <div class="line"><a name="l01397"></a><span class="lineno"> 1397</span>&#160; </div>
-<div class="line"><a name="l01398"></a><span class="lineno"> 1398</span>&#160;    <span class="comment">// Mob restore at the chunk boundary: called once per chunk that</span></div>
-<div class="line"><a name="l01399"></a><span class="lineno"> 1399</span>&#160;    <span class="comment">// enters the level (any install path). Parsable rows in the chunk&#39;s</span></div>
-<div class="line"><a name="l01400"></a><span class="lineno"> 1400</span>&#160;    <span class="comment">// entity list become MobEntity records with fresh eids (no packets —</span></div>
-<div class="line"><a name="l01401"></a><span class="lineno"> 1401</span>&#160;    <span class="comment">// viewers pick them up through sendMobsInChunk when they stream the</span></div>
-<div class="line"><a name="l01402"></a><span class="lineno"> 1402</span>&#160;    <span class="comment">// chunk); a roster already in memory for this chunk (a mob a plugin</span></div>
-<div class="line"><a name="l01403"></a><span class="lineno"> 1403</span>&#160;    <span class="comment">// moved into not-yet-resident terrain) is newer than the disk list</span></div>
-<div class="line"><a name="l01404"></a><span class="lineno"> 1404</span>&#160;    <span class="comment">// and wins instead. Runs on install threads, so it only locks</span></div>
-<div class="line"><a name="l01405"></a><span class="lineno"> 1405</span>&#160;    <span class="comment">// mobs_mtx_ and never touches the wire.</span></div>
-<div class="line"><a name="l01406"></a><span class="lineno"> 1406</span>&#160;    <span class="keywordtype">void</span> reconcileMobsForChunk(int32_t cx, int32_t cz);</div>
-<div class="line"><a name="l01407"></a><span class="lineno"> 1407</span>&#160; </div>
-<div class="line"><a name="l01408"></a><span class="lineno"> 1408</span>&#160;    <span class="comment">// One-time import: a world saved by a pre-region build still carries</span></div>
-<div class="line"><a name="l01409"></a><span class="lineno"> 1409</span>&#160;    <span class="comment">// mobs.dat beside level.dat. Its rows are written into the owning</span></div>
-<div class="line"><a name="l01410"></a><span class="lineno"> 1410</span>&#160;    <span class="comment">// chunks&#39; entity lists (chunks forced resident, flushed to disk),</span></div>
-<div class="line"><a name="l01411"></a><span class="lineno"> 1411</span>&#160;    <span class="comment">// then the legacy file is removed — from then on the region files</span></div>
-<div class="line"><a name="l01412"></a><span class="lineno"> 1412</span>&#160;    <span class="comment">// are the only mob storage.</span></div>
-<div class="line"><a name="l01413"></a><span class="lineno"> 1413</span>&#160;    <span class="keywordtype">void</span> migrateLegacyMobs();</div>
+<div class="line"><a name="l01398"></a><span class="lineno"> 1398</span>&#160;    <span class="comment">// Mobs inside the death-animation window (death_tick != 0). Kept</span></div>
+<div class="line"><a name="l01399"></a><span class="lineno"> 1399</span>&#160;    <span class="comment">// under mobs_mtx_ so tickMobDeaths early-outs on the common empty</span></div>
+<div class="line"><a name="l01400"></a><span class="lineno"> 1400</span>&#160;    <span class="comment">// case without touching the map.</span></div>
+<div class="line"><a name="l01401"></a><span class="lineno"> 1401</span>&#160;    <span class="keywordtype">size_t</span> dying_mobs_ = 0;</div>
+<div class="line"><a name="l01402"></a><span class="lineno"> 1402</span>&#160; </div>
+<div class="line"><a name="l01403"></a><span class="lineno"> 1403</span>&#160;    <span class="comment">// Per-chunk mob index: chunk key -&gt; eids. Mirrors mobs_ under the</span></div>
+<div class="line"><a name="l01404"></a><span class="lineno"> 1404</span>&#160;    <span class="comment">// same mutex (mobs_ stays the authority) so a chunk stream touches</span></div>
+<div class="line"><a name="l01405"></a><span class="lineno"> 1405</span>&#160;    <span class="comment">// O(mobs of the chunk) instead of scanning the whole world map —</span></div>
+<div class="line"><a name="l01406"></a><span class="lineno"> 1406</span>&#160;    <span class="comment">// the same pattern the tile registry uses with tiles_by_chunk_.</span></div>
+<div class="line"><a name="l01407"></a><span class="lineno"> 1407</span>&#160;    std::unordered_map&lt;uint64_t, std::vector&lt;int64_t&gt;&gt; mobs_by_chunk_;</div>
+<div class="line"><a name="l01408"></a><span class="lineno"> 1408</span>&#160; </div>
+<div class="line"><a name="l01409"></a><span class="lineno"> 1409</span>&#160;    <span class="comment">// Chunk keys whose mob roster changed since the last save pass</span></div>
+<div class="line"><a name="l01410"></a><span class="lineno"> 1410</span>&#160;    <span class="comment">// (spawn, move, damage, death). Drained by syncMobsToChunks at every</span></div>
+<div class="line"><a name="l01411"></a><span class="lineno"> 1411</span>&#160;    <span class="comment">// save point; only chunks that actually changed pay for an entity</span></div>
+<div class="line"><a name="l01412"></a><span class="lineno"> 1412</span>&#160;    <span class="comment">// list rebuild. Lives under mobs_mtx_ beside the state it mirrors.</span></div>
+<div class="line"><a name="l01413"></a><span class="lineno"> 1413</span>&#160;    std::unordered_set&lt;uint64_t&gt; mobs_dirty_chunks_;</div>
 <div class="line"><a name="l01414"></a><span class="lineno"> 1414</span>&#160; </div>
-<div class="line"><a name="l01415"></a><span class="lineno"> 1415</span>&#160;    <span class="comment">// Mob AI driver (entity/ai/): owned here so its lifetime is the</span></div>
-<div class="line"><a name="l01416"></a><span class="lineno"> 1416</span>&#160;    <span class="comment">// world&#39;s, drained from tick() after the falling blocks. The type</span></div>
-<div class="line"><a name="l01417"></a><span class="lineno"> 1417</span>&#160;    <span class="comment">// is forward-declared; the destructor lives in World.cpp where the</span></div>
-<div class="line"><a name="l01418"></a><span class="lineno"> 1418</span>&#160;    <span class="comment">// full header is visible.</span></div>
-<div class="line"><a name="l01419"></a><span class="lineno"> 1419</span>&#160;    std::unique_ptr&lt;entity::ai::MobAIManager&gt; mob_ai_;</div>
+<div class="line"><a name="l01415"></a><span class="lineno"> 1415</span>&#160;    <span class="comment">// Marks a chunk&#39;s mob roster changed. Caller holds mobs_mtx_ (every</span></div>
+<div class="line"><a name="l01416"></a><span class="lineno"> 1416</span>&#160;    <span class="comment">// mutation point already runs under it, so this stays an insert).</span></div>
+<div class="line"><a name="l01417"></a><span class="lineno"> 1417</span>&#160;    <span class="keywordtype">void</span> markMobsDirtyLocked(int32_t cx, int32_t cz) {</div>
+<div class="line"><a name="l01418"></a><span class="lineno"> 1418</span>&#160;        mobs_dirty_chunks_.insert(packChunkPos(cx, cz));</div>
+<div class="line"><a name="l01419"></a><span class="lineno"> 1419</span>&#160;    }</div>
 <div class="line"><a name="l01420"></a><span class="lineno"> 1420</span>&#160; </div>
-<div class="line"><a name="l01421"></a><span class="lineno"> 1421</span>&#160;    <span class="comment">// Tile entities indexed by packed block position.</span></div>
-<div class="line"><a name="l01422"></a><span class="lineno"> 1422</span>&#160;    std::unordered_map&lt;uint64_t, std::shared_ptr&lt;cursestone::tile::Tile&gt;&gt; tiles_;</div>
-<div class="line"><a name="l01423"></a><span class="lineno"> 1423</span>&#160;    <span class="keyword">mutable</span> std::mutex tiles_mtx_;</div>
-<div class="line"><a name="l01424"></a><span class="lineno"> 1424</span>&#160; </div>
-<div class="line"><a name="l01425"></a><span class="lineno"> 1425</span>&#160;    <span class="comment">// Per-chunk tile index: chunk key -&gt; slots of (packed tile pos, tile).</span></div>
-<div class="line"><a name="l01426"></a><span class="lineno"> 1426</span>&#160;    <span class="comment">// Mirrors tiles_ under the same mutex (tiles_ stays the authority for</span></div>
-<div class="line"><a name="l01427"></a><span class="lineno"> 1427</span>&#160;    <span class="comment">// position lookups) so chunk-send, save grouping and eviction touch</span></div>
-<div class="line"><a name="l01428"></a><span class="lineno"> 1428</span>&#160;    <span class="comment">// O(tiles of the chunk) instead of scanning the whole world map</span></div>
-<div class="line"><a name="l01429"></a><span class="lineno"> 1429</span>&#160;    <span class="comment">// (CURSESTONE_ARCHITECTURE_AUDIT #16). The packed position lives in</span></div>
-<div class="line"><a name="l01430"></a><span class="lineno"> 1430</span>&#160;    <span class="comment">// each slot so removal and eviction never re-derive keys from the</span></div>
-<div class="line"><a name="l01431"></a><span class="lineno"> 1431</span>&#160;    <span class="comment">// tile&#39;s float position. Chunks without tiles carry no bucket.</span></div>
-<div class="line"><a name="l01432"></a><span class="lineno"> 1432</span>&#160;    <span class="keyword">struct </span>TileSlot {</div>
-<div class="line"><a name="l01433"></a><span class="lineno"> 1433</span>&#160;        uint64_t key;</div>
-<div class="line"><a name="l01434"></a><span class="lineno"> 1434</span>&#160;        std::shared_ptr&lt;cursestone::tile::Tile&gt; tile;</div>
-<div class="line"><a name="l01435"></a><span class="lineno"> 1435</span>&#160;    };</div>
-<div class="line"><a name="l01436"></a><span class="lineno"> 1436</span>&#160;    std::unordered_map&lt;uint64_t, std::vector&lt;TileSlot&gt;&gt; tiles_by_chunk_;</div>
-<div class="line"><a name="l01437"></a><span class="lineno"> 1437</span>&#160; </div>
-<div class="line"><a name="l01438"></a><span class="lineno"> 1438</span>&#160;    <span class="comment">// Tracks chunks whose tile NBT has been loaded this session.</span></div>
-<div class="line"><a name="l01439"></a><span class="lineno"> 1439</span>&#160;    std::unordered_set&lt;uint64_t&gt; tiles_hydrated_chunks_;</div>
-<div class="line"><a name="l01440"></a><span class="lineno"> 1440</span>&#160; </div>
-<div class="line"><a name="l01441"></a><span class="lineno"> 1441</span>&#160;    <span class="comment">// Tile-hydration gate (PERF): per chunk, the block-edit serial the</span></div>
-<div class="line"><a name="l01442"></a><span class="lineno"> 1442</span>&#160;    <span class="comment">// last hydration scan saw. ensureTilesLoaded() re-scans a chunk&#39;s</span></div>
-<div class="line"><a name="l01443"></a><span class="lineno"> 1443</span>&#160;    <span class="comment">// 32768 cells only when the chunk&#39;s block_edit_serial moved since</span></div>
-<div class="line"><a name="l01444"></a><span class="lineno"> 1444</span>&#160;    <span class="comment">// that scan — every stream of an unchanged chunk pays a 32-bit</span></div>
-<div class="line"><a name="l01445"></a><span class="lineno"> 1445</span>&#160;    <span class="comment">// compare instead of a full block walk. Written under tiles_mtx_;</span></div>
-<div class="line"><a name="l01446"></a><span class="lineno"> 1446</span>&#160;    <span class="comment">// the serial itself lives in the chunk and is bumped O(1) by every</span></div>
-<div class="line"><a name="l01447"></a><span class="lineno"> 1447</span>&#160;    <span class="comment">// live block write.</span></div>
-<div class="line"><a name="l01448"></a><span class="lineno"> 1448</span>&#160;    std::unordered_map&lt;uint64_t, uint32_t&gt; tiles_hydrated_serial_;</div>
+<div class="line"><a name="l01421"></a><span class="lineno"> 1421</span>&#160;    <span class="comment">// Rebuilds one resident chunk&#39;s entity list from its live records</span></div>
+<div class="line"><a name="l01422"></a><span class="lineno"> 1422</span>&#160;    <span class="comment">// (MobChunkCodec::writeChunkEntities) and dirties the chunk only when</span></div>
+<div class="line"><a name="l01423"></a><span class="lineno"> 1423</span>&#160;    <span class="comment">// the bytes actually changed. Snapshot runs under mobs_mtx_, the</span></div>
+<div class="line"><a name="l01424"></a><span class="lineno"> 1424</span>&#160;    <span class="comment">// chunk write happens outside it.</span></div>
+<div class="line"><a name="l01425"></a><span class="lineno"> 1425</span>&#160;    <span class="keywordtype">void</span> rebuildMobBlobs(int32_t cx, int32_t cz, <a class="code" href="structmcp__chunk.html">mcp_chunk_t</a>* chunk);</div>
+<div class="line"><a name="l01426"></a><span class="lineno"> 1426</span>&#160; </div>
+<div class="line"><a name="l01427"></a><span class="lineno"> 1427</span>&#160;    <span class="comment">// Mob restore at the chunk boundary: called once per chunk that</span></div>
+<div class="line"><a name="l01428"></a><span class="lineno"> 1428</span>&#160;    <span class="comment">// enters the level (any install path). Parsable rows in the chunk&#39;s</span></div>
+<div class="line"><a name="l01429"></a><span class="lineno"> 1429</span>&#160;    <span class="comment">// entity list become MobEntity records with fresh eids (no packets —</span></div>
+<div class="line"><a name="l01430"></a><span class="lineno"> 1430</span>&#160;    <span class="comment">// viewers pick them up through sendMobsInChunk when they stream the</span></div>
+<div class="line"><a name="l01431"></a><span class="lineno"> 1431</span>&#160;    <span class="comment">// chunk); a roster already in memory for this chunk (a mob a plugin</span></div>
+<div class="line"><a name="l01432"></a><span class="lineno"> 1432</span>&#160;    <span class="comment">// moved into not-yet-resident terrain) is newer than the disk list</span></div>
+<div class="line"><a name="l01433"></a><span class="lineno"> 1433</span>&#160;    <span class="comment">// and wins instead. Runs on install threads, so it only locks</span></div>
+<div class="line"><a name="l01434"></a><span class="lineno"> 1434</span>&#160;    <span class="comment">// mobs_mtx_ and never touches the wire.</span></div>
+<div class="line"><a name="l01435"></a><span class="lineno"> 1435</span>&#160;    <span class="keywordtype">void</span> reconcileMobsForChunk(int32_t cx, int32_t cz);</div>
+<div class="line"><a name="l01436"></a><span class="lineno"> 1436</span>&#160; </div>
+<div class="line"><a name="l01437"></a><span class="lineno"> 1437</span>&#160;    <span class="comment">// One-time import: a world saved by a pre-region build still carries</span></div>
+<div class="line"><a name="l01438"></a><span class="lineno"> 1438</span>&#160;    <span class="comment">// mobs.dat beside level.dat. Its rows are written into the owning</span></div>
+<div class="line"><a name="l01439"></a><span class="lineno"> 1439</span>&#160;    <span class="comment">// chunks&#39; entity lists (chunks forced resident, flushed to disk),</span></div>
+<div class="line"><a name="l01440"></a><span class="lineno"> 1440</span>&#160;    <span class="comment">// then the legacy file is removed — from then on the region files</span></div>
+<div class="line"><a name="l01441"></a><span class="lineno"> 1441</span>&#160;    <span class="comment">// are the only mob storage.</span></div>
+<div class="line"><a name="l01442"></a><span class="lineno"> 1442</span>&#160;    <span class="keywordtype">void</span> migrateLegacyMobs();</div>
+<div class="line"><a name="l01443"></a><span class="lineno"> 1443</span>&#160; </div>
+<div class="line"><a name="l01444"></a><span class="lineno"> 1444</span>&#160;    <span class="comment">// Mob AI driver (entity/ai/): owned here so its lifetime is the</span></div>
+<div class="line"><a name="l01445"></a><span class="lineno"> 1445</span>&#160;    <span class="comment">// world&#39;s, drained from tick() after the falling blocks. The type</span></div>
+<div class="line"><a name="l01446"></a><span class="lineno"> 1446</span>&#160;    <span class="comment">// is forward-declared; the destructor lives in World.cpp where the</span></div>
+<div class="line"><a name="l01447"></a><span class="lineno"> 1447</span>&#160;    <span class="comment">// full header is visible.</span></div>
+<div class="line"><a name="l01448"></a><span class="lineno"> 1448</span>&#160;    std::unique_ptr&lt;entity::ai::MobAIManager&gt; mob_ai_;</div>
 <div class="line"><a name="l01449"></a><span class="lineno"> 1449</span>&#160; </div>
-<div class="line"><a name="l01450"></a><span class="lineno"> 1450</span>&#160;    <span class="comment">// Tracks chunks whose stored tile NBT must be rebuilt after removals.</span></div>
-<div class="line"><a name="l01451"></a><span class="lineno"> 1451</span>&#160;    std::unordered_set&lt;uint64_t&gt; tiles_dirty_chunks_;</div>
-<div class="line"><a name="l01452"></a><span class="lineno"> 1452</span>&#160; </div>
-<div class="line"><a name="l01453"></a><span class="lineno"> 1453</span>&#160;    <span class="comment">// Manages sky and block light propagation.</span></div>
-<div class="line"><a name="l01454"></a><span class="lineno"> 1454</span>&#160;    LightEngine light_;</div>
-<div class="line"><a name="l01455"></a><span class="lineno"> 1455</span>&#160; </div>
-<div class="line"><a name="l01456"></a><span class="lineno"> 1456</span>&#160;    <span class="comment">// Dynamic-liquid wake queue (see queueLiquidWake). Chunks are queued</span></div>
-<div class="line"><a name="l01457"></a><span class="lineno"> 1457</span>&#160;    <span class="comment">// from the generation worker thread and drained on the main thread;</span></div>
-<div class="line"><a name="l01458"></a><span class="lineno"> 1458</span>&#160;    <span class="comment">// next_cell_ is the scan cursor so a chunk whose dynamic cells exceed</span></div>
-<div class="line"><a name="l01459"></a><span class="lineno"> 1459</span>&#160;    <span class="comment">// one tick&#39;s submission budget resumes where it stopped.</span></div>
-<div class="line"><a name="l01460"></a><span class="lineno"> 1460</span>&#160;    <span class="keyword">struct </span>LiquidWake {</div>
-<div class="line"><a name="l01461"></a><span class="lineno"> 1461</span>&#160;        int32_t cx;</div>
-<div class="line"><a name="l01462"></a><span class="lineno"> 1462</span>&#160;        int32_t cz;</div>
-<div class="line"><a name="l01463"></a><span class="lineno"> 1463</span>&#160;        uint32_t next_cell;</div>
+<div class="line"><a name="l01450"></a><span class="lineno"> 1450</span>&#160;    <span class="comment">// Tile entities indexed by packed block position.</span></div>
+<div class="line"><a name="l01451"></a><span class="lineno"> 1451</span>&#160;    std::unordered_map&lt;uint64_t, std::shared_ptr&lt;cursestone::tile::Tile&gt;&gt; tiles_;</div>
+<div class="line"><a name="l01452"></a><span class="lineno"> 1452</span>&#160;    <span class="keyword">mutable</span> std::mutex tiles_mtx_;</div>
+<div class="line"><a name="l01453"></a><span class="lineno"> 1453</span>&#160; </div>
+<div class="line"><a name="l01454"></a><span class="lineno"> 1454</span>&#160;    <span class="comment">// Per-chunk tile index: chunk key -&gt; slots of (packed tile pos, tile).</span></div>
+<div class="line"><a name="l01455"></a><span class="lineno"> 1455</span>&#160;    <span class="comment">// Mirrors tiles_ under the same mutex (tiles_ stays the authority for</span></div>
+<div class="line"><a name="l01456"></a><span class="lineno"> 1456</span>&#160;    <span class="comment">// position lookups) so chunk-send, save grouping and eviction touch</span></div>
+<div class="line"><a name="l01457"></a><span class="lineno"> 1457</span>&#160;    <span class="comment">// O(tiles of the chunk) instead of scanning the whole world map</span></div>
+<div class="line"><a name="l01458"></a><span class="lineno"> 1458</span>&#160;    <span class="comment">// (CURSESTONE_ARCHITECTURE_AUDIT #16). The packed position lives in</span></div>
+<div class="line"><a name="l01459"></a><span class="lineno"> 1459</span>&#160;    <span class="comment">// each slot so removal and eviction never re-derive keys from the</span></div>
+<div class="line"><a name="l01460"></a><span class="lineno"> 1460</span>&#160;    <span class="comment">// tile&#39;s float position. Chunks without tiles carry no bucket.</span></div>
+<div class="line"><a name="l01461"></a><span class="lineno"> 1461</span>&#160;    <span class="keyword">struct </span>TileSlot {</div>
+<div class="line"><a name="l01462"></a><span class="lineno"> 1462</span>&#160;        uint64_t key;</div>
+<div class="line"><a name="l01463"></a><span class="lineno"> 1463</span>&#160;        std::shared_ptr&lt;cursestone::tile::Tile&gt; tile;</div>
 <div class="line"><a name="l01464"></a><span class="lineno"> 1464</span>&#160;    };</div>
-<div class="line"><a name="l01465"></a><span class="lineno"> 1465</span>&#160;    std::deque&lt;LiquidWake&gt; liquid_wake_;</div>
-<div class="line"><a name="l01466"></a><span class="lineno"> 1466</span>&#160;    std::unordered_set&lt;uint64_t&gt; liquid_wake_keys_;</div>
-<div class="line"><a name="l01467"></a><span class="lineno"> 1467</span>&#160;    <span class="keyword">mutable</span> std::mutex liquid_wake_mtx_;</div>
-<div class="line"><a name="l01468"></a><span class="lineno"> 1468</span>&#160; </div>
-<div class="line"><a name="l01469"></a><span class="lineno"> 1469</span>&#160;    <span class="keyword">static</span> uint64_t packChunkPos(int32_t cx, int32_t cz) {</div>
-<div class="line"><a name="l01470"></a><span class="lineno"> 1470</span>&#160;        uint64_t ux = <span class="keyword">static_cast&lt;</span>uint64_t<span class="keyword">&gt;</span>(<span class="keyword">static_cast&lt;</span>uint32_t<span class="keyword">&gt;</span>(cx));</div>
-<div class="line"><a name="l01471"></a><span class="lineno"> 1471</span>&#160;        uint64_t uz = <span class="keyword">static_cast&lt;</span>uint64_t<span class="keyword">&gt;</span>(<span class="keyword">static_cast&lt;</span>uint32_t<span class="keyword">&gt;</span>(cz));</div>
-<div class="line"><a name="l01472"></a><span class="lineno"> 1472</span>&#160;        <span class="keywordflow">return</span> (ux &lt;&lt; 32) | uz;</div>
-<div class="line"><a name="l01473"></a><span class="lineno"> 1473</span>&#160;    }</div>
-<div class="line"><a name="l01474"></a><span class="lineno"> 1474</span>&#160; </div>
-<div class="line"><a name="l01475"></a><span class="lineno"> 1475</span>&#160;    <span class="comment">// Packs 28-bit X/Z coordinates and an 8-bit Y coordinate into one key.</span></div>
-<div class="line"><a name="l01476"></a><span class="lineno"> 1476</span>&#160;    <span class="keyword">static</span> uint64_t packTilePos(int32_t x, int32_t y, int32_t z) {</div>
-<div class="line"><a name="l01477"></a><span class="lineno"> 1477</span>&#160;        uint64_t ux = <span class="keyword">static_cast&lt;</span>uint64_t<span class="keyword">&gt;</span>(<span class="keyword">static_cast&lt;</span>uint32_t<span class="keyword">&gt;</span>(x)) &amp; 0xFFFFFFFULL;</div>
-<div class="line"><a name="l01478"></a><span class="lineno"> 1478</span>&#160;        uint64_t uz = <span class="keyword">static_cast&lt;</span>uint64_t<span class="keyword">&gt;</span>(<span class="keyword">static_cast&lt;</span>uint32_t<span class="keyword">&gt;</span>(z)) &amp; 0xFFFFFFFULL;</div>
-<div class="line"><a name="l01479"></a><span class="lineno"> 1479</span>&#160;        uint64_t uy = <span class="keyword">static_cast&lt;</span>uint64_t<span class="keyword">&gt;</span>(<span class="keyword">static_cast&lt;</span>uint8_t<span class="keyword">&gt;</span>(y));</div>
-<div class="line"><a name="l01480"></a><span class="lineno"> 1480</span>&#160;        <span class="keywordflow">return</span> (ux &lt;&lt; 36) | (uz &lt;&lt; 8) | uy;</div>
-<div class="line"><a name="l01481"></a><span class="lineno"> 1481</span>&#160;    }</div>
-<div class="line"><a name="l01482"></a><span class="lineno"> 1482</span>&#160;};</div>
-<div class="line"><a name="l01483"></a><span class="lineno"> 1483</span>&#160; </div>
-<div class="line"><a name="l01484"></a><span class="lineno"> 1484</span>&#160;<span class="comment">// Broadcasts a single block update to every viewer of the chunk.</span></div>
-<div class="line"><a name="l01485"></a><span class="lineno"> 1485</span>&#160;<span class="keywordtype">void</span> sendUpdateBlock(World* w, int32_t x, int32_t y, int32_t z, uint8_t <span class="keywordtype">id</span>, uint8_t data);</div>
-<div class="line"><a name="l01486"></a><span class="lineno"> 1486</span>&#160;} <span class="comment">// namespace</span></div>
+<div class="line"><a name="l01465"></a><span class="lineno"> 1465</span>&#160;    std::unordered_map&lt;uint64_t, std::vector&lt;TileSlot&gt;&gt; tiles_by_chunk_;</div>
+<div class="line"><a name="l01466"></a><span class="lineno"> 1466</span>&#160; </div>
+<div class="line"><a name="l01467"></a><span class="lineno"> 1467</span>&#160;    <span class="comment">// Tracks chunks whose tile NBT has been loaded this session.</span></div>
+<div class="line"><a name="l01468"></a><span class="lineno"> 1468</span>&#160;    std::unordered_set&lt;uint64_t&gt; tiles_hydrated_chunks_;</div>
+<div class="line"><a name="l01469"></a><span class="lineno"> 1469</span>&#160; </div>
+<div class="line"><a name="l01470"></a><span class="lineno"> 1470</span>&#160;    <span class="comment">// Tile-hydration gate (PERF): per chunk, the block-edit serial the</span></div>
+<div class="line"><a name="l01471"></a><span class="lineno"> 1471</span>&#160;    <span class="comment">// last hydration scan saw. ensureTilesLoaded() re-scans a chunk&#39;s</span></div>
+<div class="line"><a name="l01472"></a><span class="lineno"> 1472</span>&#160;    <span class="comment">// 32768 cells only when the chunk&#39;s block_edit_serial moved since</span></div>
+<div class="line"><a name="l01473"></a><span class="lineno"> 1473</span>&#160;    <span class="comment">// that scan — every stream of an unchanged chunk pays a 32-bit</span></div>
+<div class="line"><a name="l01474"></a><span class="lineno"> 1474</span>&#160;    <span class="comment">// compare instead of a full block walk. Written under tiles_mtx_;</span></div>
+<div class="line"><a name="l01475"></a><span class="lineno"> 1475</span>&#160;    <span class="comment">// the serial itself lives in the chunk and is bumped O(1) by every</span></div>
+<div class="line"><a name="l01476"></a><span class="lineno"> 1476</span>&#160;    <span class="comment">// live block write.</span></div>
+<div class="line"><a name="l01477"></a><span class="lineno"> 1477</span>&#160;    std::unordered_map&lt;uint64_t, uint32_t&gt; tiles_hydrated_serial_;</div>
+<div class="line"><a name="l01478"></a><span class="lineno"> 1478</span>&#160; </div>
+<div class="line"><a name="l01479"></a><span class="lineno"> 1479</span>&#160;    <span class="comment">// Tracks chunks whose stored tile NBT must be rebuilt after removals.</span></div>
+<div class="line"><a name="l01480"></a><span class="lineno"> 1480</span>&#160;    std::unordered_set&lt;uint64_t&gt; tiles_dirty_chunks_;</div>
+<div class="line"><a name="l01481"></a><span class="lineno"> 1481</span>&#160; </div>
+<div class="line"><a name="l01482"></a><span class="lineno"> 1482</span>&#160;    <span class="comment">// Manages sky and block light propagation.</span></div>
+<div class="line"><a name="l01483"></a><span class="lineno"> 1483</span>&#160;    LightEngine light_;</div>
+<div class="line"><a name="l01484"></a><span class="lineno"> 1484</span>&#160; </div>
+<div class="line"><a name="l01485"></a><span class="lineno"> 1485</span>&#160;    <span class="comment">// Dynamic-liquid wake queue (see queueLiquidWake). Chunks are queued</span></div>
+<div class="line"><a name="l01486"></a><span class="lineno"> 1486</span>&#160;    <span class="comment">// from the generation worker thread and drained on the main thread;</span></div>
+<div class="line"><a name="l01487"></a><span class="lineno"> 1487</span>&#160;    <span class="comment">// next_cell_ is the scan cursor so a chunk whose dynamic cells exceed</span></div>
+<div class="line"><a name="l01488"></a><span class="lineno"> 1488</span>&#160;    <span class="comment">// one tick&#39;s submission budget resumes where it stopped.</span></div>
+<div class="line"><a name="l01489"></a><span class="lineno"> 1489</span>&#160;    <span class="keyword">struct </span>LiquidWake {</div>
+<div class="line"><a name="l01490"></a><span class="lineno"> 1490</span>&#160;        int32_t cx;</div>
+<div class="line"><a name="l01491"></a><span class="lineno"> 1491</span>&#160;        int32_t cz;</div>
+<div class="line"><a name="l01492"></a><span class="lineno"> 1492</span>&#160;        uint32_t next_cell;</div>
+<div class="line"><a name="l01493"></a><span class="lineno"> 1493</span>&#160;    };</div>
+<div class="line"><a name="l01494"></a><span class="lineno"> 1494</span>&#160;    std::deque&lt;LiquidWake&gt; liquid_wake_;</div>
+<div class="line"><a name="l01495"></a><span class="lineno"> 1495</span>&#160;    std::unordered_set&lt;uint64_t&gt; liquid_wake_keys_;</div>
+<div class="line"><a name="l01496"></a><span class="lineno"> 1496</span>&#160;    <span class="keyword">mutable</span> std::mutex liquid_wake_mtx_;</div>
+<div class="line"><a name="l01497"></a><span class="lineno"> 1497</span>&#160; </div>
+<div class="line"><a name="l01498"></a><span class="lineno"> 1498</span>&#160;    <span class="keyword">static</span> uint64_t packChunkPos(int32_t cx, int32_t cz) {</div>
+<div class="line"><a name="l01499"></a><span class="lineno"> 1499</span>&#160;        uint64_t ux = <span class="keyword">static_cast&lt;</span>uint64_t<span class="keyword">&gt;</span>(<span class="keyword">static_cast&lt;</span>uint32_t<span class="keyword">&gt;</span>(cx));</div>
+<div class="line"><a name="l01500"></a><span class="lineno"> 1500</span>&#160;        uint64_t uz = <span class="keyword">static_cast&lt;</span>uint64_t<span class="keyword">&gt;</span>(<span class="keyword">static_cast&lt;</span>uint32_t<span class="keyword">&gt;</span>(cz));</div>
+<div class="line"><a name="l01501"></a><span class="lineno"> 1501</span>&#160;        <span class="keywordflow">return</span> (ux &lt;&lt; 32) | uz;</div>
+<div class="line"><a name="l01502"></a><span class="lineno"> 1502</span>&#160;    }</div>
+<div class="line"><a name="l01503"></a><span class="lineno"> 1503</span>&#160; </div>
+<div class="line"><a name="l01504"></a><span class="lineno"> 1504</span>&#160;    <span class="comment">// Packs 28-bit X/Z coordinates and an 8-bit Y coordinate into one key.</span></div>
+<div class="line"><a name="l01505"></a><span class="lineno"> 1505</span>&#160;    <span class="keyword">static</span> uint64_t packTilePos(int32_t x, int32_t y, int32_t z) {</div>
+<div class="line"><a name="l01506"></a><span class="lineno"> 1506</span>&#160;        uint64_t ux = <span class="keyword">static_cast&lt;</span>uint64_t<span class="keyword">&gt;</span>(<span class="keyword">static_cast&lt;</span>uint32_t<span class="keyword">&gt;</span>(x)) &amp; 0xFFFFFFFULL;</div>
+<div class="line"><a name="l01507"></a><span class="lineno"> 1507</span>&#160;        uint64_t uz = <span class="keyword">static_cast&lt;</span>uint64_t<span class="keyword">&gt;</span>(<span class="keyword">static_cast&lt;</span>uint32_t<span class="keyword">&gt;</span>(z)) &amp; 0xFFFFFFFULL;</div>
+<div class="line"><a name="l01508"></a><span class="lineno"> 1508</span>&#160;        uint64_t uy = <span class="keyword">static_cast&lt;</span>uint64_t<span class="keyword">&gt;</span>(<span class="keyword">static_cast&lt;</span>uint8_t<span class="keyword">&gt;</span>(y));</div>
+<div class="line"><a name="l01509"></a><span class="lineno"> 1509</span>&#160;        <span class="keywordflow">return</span> (ux &lt;&lt; 36) | (uz &lt;&lt; 8) | uy;</div>
+<div class="line"><a name="l01510"></a><span class="lineno"> 1510</span>&#160;    }</div>
+<div class="line"><a name="l01511"></a><span class="lineno"> 1511</span>&#160;};</div>
+<div class="line"><a name="l01512"></a><span class="lineno"> 1512</span>&#160; </div>
+<div class="line"><a name="l01513"></a><span class="lineno"> 1513</span>&#160;<span class="comment">// Broadcasts a single block update to every viewer of the chunk.</span></div>
+<div class="line"><a name="l01514"></a><span class="lineno"> 1514</span>&#160;<span class="keywordtype">void</span> sendUpdateBlock(World* w, int32_t x, int32_t y, int32_t z, uint8_t <span class="keywordtype">id</span>, uint8_t data);</div>
+<div class="line"><a name="l01515"></a><span class="lineno"> 1515</span>&#160;} <span class="comment">// namespace</span></div>
 <div class="ttc" id="aclasscursestone_1_1Player_html"><div class="ttname"><a href="classcursestone_1_1Player.html">cursestone::Player</a></div><div class="ttdef"><b>Definition:</b> Player.h:130</div></div>
 <div class="ttc" id="aclasscursestone_1_1entity_1_1Effect_html"><div class="ttname"><a href="classcursestone_1_1entity_1_1Effect.html">cursestone::entity::Effect</a></div><div class="ttdef"><b>Definition:</b> Effect.h:55</div></div>
 <div class="ttc" id="aclasscursestone_1_1entity_1_1Entity_html"><div class="ttname"><a href="classcursestone_1_1entity_1_1Entity.html">cursestone::entity::Entity</a></div><div class="ttdef"><b>Definition:</b> Entity.h:37</div></div>
@@ -1482,7 +1501,9 @@ $(document).ready(function(){initNavTree('World_8h_source.html',''); initResizab
 <div class="ttc" id="astructcursestone_1_1world_1_1SplashPotionEntity_html"><div class="ttname"><a href="structcursestone_1_1world_1_1SplashPotionEntity.html">cursestone::world::SplashPotionEntity</a></div><div class="ttdef"><b>Definition:</b> World.h:119</div></div>
 <div class="ttc" id="astructcursestone_1_1world_1_1WorldConfig_html"><div class="ttname"><a href="structcursestone_1_1world_1_1WorldConfig.html">cursestone::world::WorldConfig</a></div><div class="ttdef"><b>Definition:</b> World.h:325</div></div>
 <div class="ttc" id="astructcursestone_1_1world_1_1World_1_1BlockWrite_html"><div class="ttname"><a href="structcursestone_1_1world_1_1World_1_1BlockWrite.html">cursestone::world::World::BlockWrite</a></div><div class="ttdef"><b>Definition:</b> World.h:528</div></div>
-<div class="ttc" id="astructcursestone_1_1world_1_1World_1_1ChunkViewer_html"><div class="ttname"><a href="structcursestone_1_1world_1_1World_1_1ChunkViewer.html">cursestone::world::World::ChunkViewer</a></div><div class="ttdef"><b>Definition:</b> World.h:1205</div></div>
+<div class="ttc" id="astructcursestone_1_1world_1_1World_1_1ChunkViewer_html"><div class="ttname"><a href="structcursestone_1_1world_1_1World_1_1ChunkViewer.html">cursestone::world::World::ChunkViewer</a></div><div class="ttdef"><b>Definition:</b> World.h:1234</div></div>
+<div class="ttc" id="astructcursestone_1_1world_1_1World_1_1EntityCounts_html"><div class="ttname"><a href="structcursestone_1_1world_1_1World_1_1EntityCounts.html">cursestone::world::World::EntityCounts</a></div><div class="ttdoc">Live entity counts by storage family.</div><div class="ttdef"><b>Definition:</b> World.h:1038</div></div>
+<div class="ttc" id="astructcursestone_1_1world_1_1World_1_1EntityCounts_html_ac12970cc29560964d7f814a3e3bf4cff"><div class="ttname"><a href="structcursestone_1_1world_1_1World_1_1EntityCounts.html#ac12970cc29560964d7f814a3e3bf4cff">cursestone::world::World::EntityCounts::total</a></div><div class="ttdeci">size_t total() const</div><div class="ttdoc">Sum of every family: the world's live entity population.</div><div class="ttdef"><b>Definition:</b> World.h:1048</div></div>
 <div class="ttc" id="astructcursestone_1_1world_1_1World_1_1FloatingTextSnapshot_html"><div class="ttname"><a href="structcursestone_1_1world_1_1World_1_1FloatingTextSnapshot.html">cursestone::world::World::FloatingTextSnapshot</a></div><div class="ttdef"><b>Definition:</b> World.h:815</div></div>
 <div class="ttc" id="astructmcp__aabb_html"><div class="ttname"><a href="structmcp__aabb.html">mcp_aabb</a></div><div class="ttdef"><b>Definition:</b> AxisAlignedBB.h:32</div></div>
 <div class="ttc" id="astructmcp__chunk_html"><div class="ttname"><a href="structmcp__chunk.html">mcp_chunk</a></div><div class="ttdef"><b>Definition:</b> Chunk.h:51</div></div>

@@ -26,7 +26,7 @@
  <tr style="height: 56px;">
   <td id="projectalign" style="padding-left: 0.5em;">
    <div id="projectname">CurseStone
-   &#160;<span id="projectnumber">1.0.4</span>
+   &#160;<span id="projectnumber">2.0.0</span>
    </div>
    <div id="projectbrief">Open source Minecraft: Pocket Edition server software</div>
   </td>
@@ -102,6 +102,9 @@ Classes</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structcursestone_1_1world_1_1World_1_1BlockWrite.html">BlockWrite</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structcursestone_1_1world_1_1World_1_1ChunkViewer.html">ChunkViewer</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structcursestone_1_1world_1_1World_1_1EntityCounts.html">EntityCounts</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Live entity counts by storage family.  <a href="structcursestone_1_1world_1_1World_1_1EntityCounts.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structcursestone_1_1world_1_1World_1_1FloatingTextSnapshot.html">FloatingTextSnapshot</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -462,6 +465,12 @@ std::vector&lt; <a class="el" href="structcursestone_1_1world_1_1MobEntity.html"
 <tr class="memitem:a16e7ab963a5b78d82f5d823157a794a6"><td class="memItemLeft" align="right" valign="top"><a id="a16e7ab963a5b78d82f5d823157a794a6"></a>
 size_t&#160;</td><td class="memItemRight" valign="bottom"><b>mobCount</b> ()</td></tr>
 <tr class="separator:a16e7ab963a5b78d82f5d823157a794a6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a510214fea707ecf1c2bf6db708e76955"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structcursestone_1_1world_1_1World_1_1EntityCounts.html">EntityCounts</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcursestone_1_1world_1_1World.html#a510214fea707ecf1c2bf6db708e76955">entityCounts</a> ()</td></tr>
+<tr class="memdesc:a510214fea707ecf1c2bf6db708e76955"><td class="mdescLeft">&#160;</td><td class="mdescRight">Snapshot of the live entity counts of this world.  <a href="classcursestone_1_1world_1_1World.html#a510214fea707ecf1c2bf6db708e76955">More...</a><br /></td></tr>
+<tr class="separator:a510214fea707ecf1c2bf6db708e76955"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab59fda3f86198cc165f321bb47a7412f"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcursestone_1_1world_1_1World.html#ab59fda3f86198cc165f321bb47a7412f">tileCount</a> ()</td></tr>
+<tr class="memdesc:ab59fda3f86198cc165f321bb47a7412f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of tile entities (block entities such as chests, furnaces and signs) currently registered in this world.  <a href="classcursestone_1_1world_1_1World.html#ab59fda3f86198cc165f321bb47a7412f">More...</a><br /></td></tr>
+<tr class="separator:ab59fda3f86198cc165f321bb47a7412f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3352eefc9984ae4dd905c6ed596df796"><td class="memItemLeft" align="right" valign="top"><a id="a3352eefc9984ae4dd905c6ed596df796"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>sendMobsInChunk</b> (int32_t cx, int32_t cz, <a class="el" href="classcursestone_1_1Player.html">Player</a> *viewer)</td></tr>
 <tr class="separator:a3352eefc9984ae4dd905c6ed596df796"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -769,6 +778,26 @@ static constexpr uint64_t&#160;</td><td class="memItemRight" valign="bottom"><b>
 
 </div>
 </div>
+<a id="a510214fea707ecf1c2bf6db708e76955"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a510214fea707ecf1c2bf6db708e76955">&#9670;&nbsp;</a></span>entityCounts()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structcursestone_1_1world_1_1World_1_1EntityCounts.html">World::EntityCounts</a> cursestone::world::World::entityCounts </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Snapshot of the live entity counts of this world. </p>
+<dl class="section return"><dt>Returns</dt><dd>Per-family counts over every entity registry. </dd></dl>
+
+</div>
+</div>
 <a id="aaf18ede39b0833e2e4f4c9dc50dc3629"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aaf18ede39b0833e2e4f4c9dc50dc3629">&#9670;&nbsp;</a></span>entityObject()</h2>
 
@@ -1018,6 +1047,26 @@ static constexpr uint64_t&#160;</td><td class="memItemRight" valign="bottom"><b>
 
 <p>Ticks the primed TNT bodies: fuse countdown, physics, move broadcast and detonation. </p>
 <p>Driven from tick(). </p>
+
+</div>
+</div>
+<a id="ab59fda3f86198cc165f321bb47a7412f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab59fda3f86198cc165f321bb47a7412f">&#9670;&nbsp;</a></span>tileCount()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t cursestone::world::World::tileCount </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Number of tile entities (block entities such as chests, furnaces and signs) currently registered in this world. </p>
+<dl class="section return"><dt>Returns</dt><dd>The tile registry size. </dd></dl>
 
 </div>
 </div>

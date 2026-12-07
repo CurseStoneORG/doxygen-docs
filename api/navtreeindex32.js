@@ -1,5 +1,7 @@
 var NAVTREEINDEX32 =
 {
+"classvgen_1_1SandStoneBlock.html#a10fdd0480222706f27ecacb664404b1f":[3,0,3,40,0],
+"classvgen_1_1SandStoneBlock.html#a10fdd0480222706f27ecacb664404b1fa6b013483d3fac03c1df99e374a683f68":[3,0,3,40,0,2],
 "classvgen_1_1SandStoneBlock.html#a10fdd0480222706f27ecacb664404b1fa7a1920d61156abc05a60135aefe8bc67":[3,0,3,40,0,0],
 "classvgen_1_1SandStoneBlock.html#a10fdd0480222706f27ecacb664404b1fa7d0042b8e05628a27ca35132ab812bba":[3,0,3,40,0,1],
 "classvgen_1_1SavannaBiome.html":[3,0,3,19],
@@ -247,7 +249,5 @@ var NAVTREEINDEX32 =
 "classvgen_1_1TreeFeature.html#a052fd86be0eda9697532c8cf262cf5c1":[3,0,3,83,6],
 "classvgen_1_1TreeFeature.html#a339468013c9c96c20d98f30fda15b7cc":[3,0,3,83,9],
 "classvgen_1_1TreeFeature.html#a4bdcf8e286fdf3c9f9a2eee5a06bfa3f":[3,0,3,83,7],
-"classvgen_1_1TreeFeature.html#a539d2ab8016ceecdc32af83c9f80e7b3":[3,0,3,83,5],
-"classvgen_1_1TreeFeature.html#a56ec0e8bffbf970ec7d5549237720ef2":[3,0,3,83,8],
-"classvgen_1_1TreeFeature.html#a82dea04d3f59dd9cbdecacbc33e5516c":[3,0,3,83,4]
+"classvgen_1_1TreeFeature.html#a539d2ab8016ceecdc32af83c9f80e7b3":[3,0,3,83,5]
 };
