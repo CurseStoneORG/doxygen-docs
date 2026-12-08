@@ -213,52 +213,53 @@ $(document).ready(function(){initNavTree('PluginRegistries_8h_source.html',''); 
 <div class="line"><a name="l00138"></a><span class="lineno">  138</span>&#160;<span class="comment"></span>    <span class="keywordtype">bool</span> registerEffect(<span class="keywordtype">void</span>* owner, int32_t <span class="keywordtype">id</span>, std::string name);</div>
 <div class="line"><a name="l00140"></a><span class="lineno">  140</span>&#160;    <span class="keywordtype">bool</span> isValidEffectId(int32_t <span class="keywordtype">id</span>) <span class="keyword">const</span>;</div>
 <div class="line"><a name="l00142"></a><span class="lineno">  142</span>&#160;    <span class="keyword">const</span> <span class="keywordtype">char</span>* effectName(int32_t <span class="keywordtype">id</span>) <span class="keyword">const</span>;</div>
-<div class="line"><a name="l00143"></a><span class="lineno">  143</span>&#160; </div>
-<div class="line"><a name="l00144"></a><span class="lineno">  144</span>&#160;    <span class="comment">// ---- inter-plugin services (F7) ----</span></div>
-<div class="line"><a name="l00146"></a><span class="lineno">  146</span>&#160;<span class="comment"></span>    <span class="keywordtype">bool</span> registerService(<span class="keywordtype">void</span>* owner, std::string name, std::shared_ptr&lt;void&gt; service);</div>
-<div class="line"><a name="l00148"></a><span class="lineno">  148</span>&#160;    std::shared_ptr&lt;void&gt; findService(<span class="keyword">const</span> std::string&amp; name) <span class="keyword">const</span>;</div>
-<div class="line"><a name="l00149"></a><span class="lineno">  149</span>&#160; </div>
-<div class="line"><a name="l00150"></a><span class="lineno">  150</span>&#160;    <span class="comment">// ---- packet hooks capability (F6) ----</span></div>
-<div class="line"><a name="l00153"></a><span class="lineno">  153</span>&#160;<span class="comment"></span>    <span class="keywordtype">bool</span> enablePacketHooks(<span class="keywordtype">void</span>* owner);</div>
-<div class="line"><a name="l00156"></a><span class="lineno"><a class="line" href="classcursestone_1_1registry_1_1PluginRegistries.html#a04079863e3845d182c257617424ff2ff">  156</a></span>&#160;    <span class="keywordtype">bool</span> <a class="code" href="classcursestone_1_1registry_1_1PluginRegistries.html#a04079863e3845d182c257617424ff2ff">packetHooksArmed</a>()<span class="keyword"> const </span>{</div>
-<div class="line"><a name="l00157"></a><span class="lineno">  157</span>&#160;        <span class="keywordflow">return</span> armed_hooks_.load(std::memory_order_relaxed) &gt; 0;</div>
-<div class="line"><a name="l00158"></a><span class="lineno">  158</span>&#160;    }</div>
-<div class="line"><a name="l00159"></a><span class="lineno">  159</span>&#160; </div>
-<div class="line"><a name="l00160"></a><span class="lineno">  160</span>&#160;    <span class="comment">// ---- cleanup ----</span></div>
-<div class="line"><a name="l00162"></a><span class="lineno">  162</span>&#160;<span class="comment"></span>    <span class="keywordtype">size_t</span> removeOwner(<span class="keywordtype">void</span>* owner);</div>
-<div class="line"><a name="l00163"></a><span class="lineno">  163</span>&#160; </div>
-<div class="line"><a name="l00164"></a><span class="lineno">  164</span>&#160;  <span class="keyword">private</span>:</div>
-<div class="line"><a name="l00165"></a><span class="lineno">  165</span>&#160;    <a class="code" href="classcursestone_1_1registry_1_1PluginRegistries.html">PluginRegistries</a>() = <span class="keywordflow">default</span>;</div>
-<div class="line"><a name="l00166"></a><span class="lineno">  166</span>&#160; </div>
-<div class="line"><a name="l00167"></a><span class="lineno">  167</span>&#160;    <span class="keyword">mutable</span> std::mutex mtx_;</div>
-<div class="line"><a name="l00168"></a><span class="lineno">  168</span>&#160;    std::vector&lt;EntityTypeInfo&gt; entityTypes_;</div>
-<div class="line"><a name="l00169"></a><span class="lineno">  169</span>&#160;    <span class="keyword">struct </span>GeneratorInfo {</div>
-<div class="line"><a name="l00170"></a><span class="lineno">  170</span>&#160;        std::string name;</div>
-<div class="line"><a name="l00171"></a><span class="lineno">  171</span>&#160;        GeneratorFactory factory;</div>
-<div class="line"><a name="l00172"></a><span class="lineno">  172</span>&#160;        <span class="keywordtype">void</span>* owner = <span class="keyword">nullptr</span>;</div>
-<div class="line"><a name="l00173"></a><span class="lineno">  173</span>&#160;    };</div>
-<div class="line"><a name="l00174"></a><span class="lineno">  174</span>&#160;    std::vector&lt;GeneratorInfo&gt; generators_;</div>
-<div class="line"><a name="l00175"></a><span class="lineno">  175</span>&#160;    <span class="keyword">struct </span>EffectInfo {</div>
-<div class="line"><a name="l00176"></a><span class="lineno">  176</span>&#160;        int32_t <span class="keywordtype">id</span> = 0;</div>
-<div class="line"><a name="l00177"></a><span class="lineno">  177</span>&#160;        std::string name;</div>
-<div class="line"><a name="l00178"></a><span class="lineno">  178</span>&#160;        <span class="keywordtype">void</span>* owner = <span class="keyword">nullptr</span>;</div>
-<div class="line"><a name="l00179"></a><span class="lineno">  179</span>&#160;    };</div>
-<div class="line"><a name="l00180"></a><span class="lineno">  180</span>&#160;    std::vector&lt;EffectInfo&gt; effects_;</div>
-<div class="line"><a name="l00181"></a><span class="lineno">  181</span>&#160;    std::vector&lt;void*&gt; hookOwners_;</div>
-<div class="line"><a name="l00182"></a><span class="lineno">  182</span>&#160;    std::atomic&lt;size_t&gt; armed_hooks_{0};</div>
-<div class="line"><a name="l00183"></a><span class="lineno">  183</span>&#160;    <span class="keyword">struct </span>ServiceEntry {</div>
-<div class="line"><a name="l00184"></a><span class="lineno">  184</span>&#160;        std::string name;</div>
-<div class="line"><a name="l00185"></a><span class="lineno">  185</span>&#160;        std::shared_ptr&lt;void&gt; service;</div>
-<div class="line"><a name="l00186"></a><span class="lineno">  186</span>&#160;        <span class="keywordtype">void</span>* owner = <span class="keyword">nullptr</span>;</div>
-<div class="line"><a name="l00187"></a><span class="lineno">  187</span>&#160;    };</div>
-<div class="line"><a name="l00188"></a><span class="lineno">  188</span>&#160;    std::vector&lt;ServiceEntry&gt; services_;</div>
-<div class="line"><a name="l00189"></a><span class="lineno">  189</span>&#160;};</div>
-<div class="line"><a name="l00190"></a><span class="lineno">  190</span>&#160; </div>
-<div class="line"><a name="l00191"></a><span class="lineno">  191</span>&#160;} <span class="comment">// namespace cursestone::registry</span></div>
+<div class="line"><a name="l00144"></a><span class="lineno">  144</span>&#160;    std::vector&lt;std::pair&lt;int32_t, std::string&gt;&gt; customEffects() <span class="keyword">const</span>;</div>
+<div class="line"><a name="l00145"></a><span class="lineno">  145</span>&#160; </div>
+<div class="line"><a name="l00146"></a><span class="lineno">  146</span>&#160;    <span class="comment">// ---- inter-plugin services (F7) ----</span></div>
+<div class="line"><a name="l00148"></a><span class="lineno">  148</span>&#160;<span class="comment"></span>    <span class="keywordtype">bool</span> registerService(<span class="keywordtype">void</span>* owner, std::string name, std::shared_ptr&lt;void&gt; service);</div>
+<div class="line"><a name="l00150"></a><span class="lineno">  150</span>&#160;    std::shared_ptr&lt;void&gt; findService(<span class="keyword">const</span> std::string&amp; name) <span class="keyword">const</span>;</div>
+<div class="line"><a name="l00151"></a><span class="lineno">  151</span>&#160; </div>
+<div class="line"><a name="l00152"></a><span class="lineno">  152</span>&#160;    <span class="comment">// ---- packet hooks capability (F6) ----</span></div>
+<div class="line"><a name="l00155"></a><span class="lineno">  155</span>&#160;<span class="comment"></span>    <span class="keywordtype">bool</span> enablePacketHooks(<span class="keywordtype">void</span>* owner);</div>
+<div class="line"><a name="l00158"></a><span class="lineno"><a class="line" href="classcursestone_1_1registry_1_1PluginRegistries.html#a04079863e3845d182c257617424ff2ff">  158</a></span>&#160;    <span class="keywordtype">bool</span> <a class="code" href="classcursestone_1_1registry_1_1PluginRegistries.html#a04079863e3845d182c257617424ff2ff">packetHooksArmed</a>()<span class="keyword"> const </span>{</div>
+<div class="line"><a name="l00159"></a><span class="lineno">  159</span>&#160;        <span class="keywordflow">return</span> armed_hooks_.load(std::memory_order_relaxed) &gt; 0;</div>
+<div class="line"><a name="l00160"></a><span class="lineno">  160</span>&#160;    }</div>
+<div class="line"><a name="l00161"></a><span class="lineno">  161</span>&#160; </div>
+<div class="line"><a name="l00162"></a><span class="lineno">  162</span>&#160;    <span class="comment">// ---- cleanup ----</span></div>
+<div class="line"><a name="l00164"></a><span class="lineno">  164</span>&#160;<span class="comment"></span>    <span class="keywordtype">size_t</span> removeOwner(<span class="keywordtype">void</span>* owner);</div>
+<div class="line"><a name="l00165"></a><span class="lineno">  165</span>&#160; </div>
+<div class="line"><a name="l00166"></a><span class="lineno">  166</span>&#160;  <span class="keyword">private</span>:</div>
+<div class="line"><a name="l00167"></a><span class="lineno">  167</span>&#160;    <a class="code" href="classcursestone_1_1registry_1_1PluginRegistries.html">PluginRegistries</a>() = <span class="keywordflow">default</span>;</div>
+<div class="line"><a name="l00168"></a><span class="lineno">  168</span>&#160; </div>
+<div class="line"><a name="l00169"></a><span class="lineno">  169</span>&#160;    <span class="keyword">mutable</span> std::mutex mtx_;</div>
+<div class="line"><a name="l00170"></a><span class="lineno">  170</span>&#160;    std::vector&lt;EntityTypeInfo&gt; entityTypes_;</div>
+<div class="line"><a name="l00171"></a><span class="lineno">  171</span>&#160;    <span class="keyword">struct </span>GeneratorInfo {</div>
+<div class="line"><a name="l00172"></a><span class="lineno">  172</span>&#160;        std::string name;</div>
+<div class="line"><a name="l00173"></a><span class="lineno">  173</span>&#160;        GeneratorFactory factory;</div>
+<div class="line"><a name="l00174"></a><span class="lineno">  174</span>&#160;        <span class="keywordtype">void</span>* owner = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a name="l00175"></a><span class="lineno">  175</span>&#160;    };</div>
+<div class="line"><a name="l00176"></a><span class="lineno">  176</span>&#160;    std::vector&lt;GeneratorInfo&gt; generators_;</div>
+<div class="line"><a name="l00177"></a><span class="lineno">  177</span>&#160;    <span class="keyword">struct </span>EffectInfo {</div>
+<div class="line"><a name="l00178"></a><span class="lineno">  178</span>&#160;        int32_t <span class="keywordtype">id</span> = 0;</div>
+<div class="line"><a name="l00179"></a><span class="lineno">  179</span>&#160;        std::string name;</div>
+<div class="line"><a name="l00180"></a><span class="lineno">  180</span>&#160;        <span class="keywordtype">void</span>* owner = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a name="l00181"></a><span class="lineno">  181</span>&#160;    };</div>
+<div class="line"><a name="l00182"></a><span class="lineno">  182</span>&#160;    std::vector&lt;EffectInfo&gt; effects_;</div>
+<div class="line"><a name="l00183"></a><span class="lineno">  183</span>&#160;    std::vector&lt;void*&gt; hookOwners_;</div>
+<div class="line"><a name="l00184"></a><span class="lineno">  184</span>&#160;    std::atomic&lt;size_t&gt; armed_hooks_{0};</div>
+<div class="line"><a name="l00185"></a><span class="lineno">  185</span>&#160;    <span class="keyword">struct </span>ServiceEntry {</div>
+<div class="line"><a name="l00186"></a><span class="lineno">  186</span>&#160;        std::string name;</div>
+<div class="line"><a name="l00187"></a><span class="lineno">  187</span>&#160;        std::shared_ptr&lt;void&gt; service;</div>
+<div class="line"><a name="l00188"></a><span class="lineno">  188</span>&#160;        <span class="keywordtype">void</span>* owner = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a name="l00189"></a><span class="lineno">  189</span>&#160;    };</div>
+<div class="line"><a name="l00190"></a><span class="lineno">  190</span>&#160;    std::vector&lt;ServiceEntry&gt; services_;</div>
+<div class="line"><a name="l00191"></a><span class="lineno">  191</span>&#160;};</div>
+<div class="line"><a name="l00192"></a><span class="lineno">  192</span>&#160; </div>
+<div class="line"><a name="l00193"></a><span class="lineno">  193</span>&#160;} <span class="comment">// namespace cursestone::registry</span></div>
 <div class="ttc" id="aclasscursestone_1_1registry_1_1PluginRegistries_html"><div class="ttname"><a href="classcursestone_1_1registry_1_1PluginRegistries.html">cursestone::registry::PluginRegistries</a></div><div class="ttdef"><b>Definition:</b> PluginRegistries.h:97</div></div>
-<div class="ttc" id="aclasscursestone_1_1registry_1_1PluginRegistries_html_a04079863e3845d182c257617424ff2ff"><div class="ttname"><a href="classcursestone_1_1registry_1_1PluginRegistries.html#a04079863e3845d182c257617424ff2ff">cursestone::registry::PluginRegistries::packetHooksArmed</a></div><div class="ttdeci">bool packetHooksArmed() const</div><div class="ttdoc">True when at least one armed plugin exists (the fire points' cheap gate).</div><div class="ttdef"><b>Definition:</b> PluginRegistries.h:156</div></div>
+<div class="ttc" id="aclasscursestone_1_1registry_1_1PluginRegistries_html_a04079863e3845d182c257617424ff2ff"><div class="ttname"><a href="classcursestone_1_1registry_1_1PluginRegistries.html#a04079863e3845d182c257617424ff2ff">cursestone::registry::PluginRegistries::packetHooksArmed</a></div><div class="ttdeci">bool packetHooksArmed() const</div><div class="ttdoc">True when at least one armed plugin exists (the fire points' cheap gate).</div><div class="ttdef"><b>Definition:</b> PluginRegistries.h:158</div></div>
 <div class="ttc" id="aclasscursestone_1_1registry_1_1PluginRegistries_html_aa9a380a9a085ea615d6d68a36d1ce4ff"><div class="ttname"><a href="classcursestone_1_1registry_1_1PluginRegistries.html#aa9a380a9a085ea615d6d68a36d1ce4ff">cursestone::registry::PluginRegistries::GeneratorFactory</a></div><div class="ttdeci">std::function&lt; std::shared_ptr&lt; world::generator::Generator &gt;()&gt; GeneratorFactory</div><div class="ttdoc">Generator factory: builds a fresh generator instance.</div><div class="ttdef"><b>Definition:</b> PluginRegistries.h:100</div></div>
-<div class="ttc" id="anamespacecursestone_html"><div class="ttname"><a href="namespacecursestone.html">cursestone</a></div><div class="ttdoc">Writes a crash dump when the server hits a fatal error.</div><div class="ttdef"><b>Definition:</b> Forward.h:31</div></div>
+<div class="ttc" id="anamespacecursestone_html"><div class="ttname"><a href="namespacecursestone.html">cursestone</a></div><div class="ttdoc">Writes a crash dump when the server hits a fatal error.</div><div class="ttdef"><b>Definition:</b> Effects.h:45</div></div>
 <div class="ttc" id="astructcursestone_1_1registry_1_1EntityTypeInfo_html"><div class="ttname"><a href="structcursestone_1_1registry_1_1EntityTypeInfo.html">cursestone::registry::EntityTypeInfo</a></div><div class="ttdef"><b>Definition:</b> PluginRegistries.h:84</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->

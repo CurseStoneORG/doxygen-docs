@@ -1,6 +1,9 @@
 var annotated_dup =
 [
     [ "cs", null, [
+      [ "effects", null, [
+        [ "EffectInfo", "structcs_1_1effects_1_1EffectInfo.html", "structcs_1_1effects_1_1EffectInfo" ]
+      ] ],
       [ "Config", "classcs_1_1Config.html", "classcs_1_1Config" ],
       [ "Logger", "classcs_1_1Logger.html", "classcs_1_1Logger" ],
       [ "Plugin", "classcs_1_1Plugin.html", "classcs_1_1Plugin" ],
@@ -194,6 +197,7 @@ var annotated_dup =
           [ "EntityDeathEvent", "classcursestone_1_1event_1_1entity_1_1EntityDeathEvent.html", "classcursestone_1_1event_1_1entity_1_1EntityDeathEvent" ],
           [ "EntityDespawnEvent", "classcursestone_1_1event_1_1entity_1_1EntityDespawnEvent.html", "classcursestone_1_1event_1_1entity_1_1EntityDespawnEvent" ],
           [ "EntityEffectEvent", "classcursestone_1_1event_1_1entity_1_1EntityEffectEvent.html", "classcursestone_1_1event_1_1entity_1_1EntityEffectEvent" ],
+          [ "EntityEffectRemoveEvent", "classcursestone_1_1event_1_1entity_1_1EntityEffectRemoveEvent.html", "classcursestone_1_1event_1_1entity_1_1EntityEffectRemoveEvent" ],
           [ "EntityEvent", "classcursestone_1_1event_1_1entity_1_1EntityEvent.html", "classcursestone_1_1event_1_1entity_1_1EntityEvent" ],
           [ "EntityExplosionEvent", "classcursestone_1_1event_1_1entity_1_1EntityExplosionEvent.html", "classcursestone_1_1event_1_1entity_1_1EntityExplosionEvent" ],
           [ "EntityPortalEnterEvent", "classcursestone_1_1event_1_1entity_1_1EntityPortalEnterEvent.html", "classcursestone_1_1event_1_1entity_1_1EntityPortalEnterEvent" ],

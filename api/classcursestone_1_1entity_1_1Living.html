@@ -132,14 +132,15 @@ virtual void&#160;</td><td class="memItemRight" valign="bottom"><b>heal</b> (flo
 <tr class="memitem:a5f3b0f7a781c7779334da5206e3cf6d6"><td class="memItemLeft" align="right" valign="top"><a id="a5f3b0f7a781c7779334da5206e3cf6d6"></a>
 bool&#160;</td><td class="memItemRight" valign="bottom"><b>isDead</b> () const</td></tr>
 <tr class="separator:a5f3b0f7a781c7779334da5206e3cf6d6"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae7222436a4b7792fb045e813e42dc178"><td class="memItemLeft" align="right" valign="top"><a id="ae7222436a4b7792fb045e813e42dc178"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>addEffect</b> (std::shared_ptr&lt; <a class="el" href="classcursestone_1_1entity_1_1Effect.html">Effect</a> &gt; e)</td></tr>
-<tr class="separator:ae7222436a4b7792fb045e813e42dc178"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a980c4d9a74b0b77c2d165cdef8ca0f6c"><td class="memItemLeft" align="right" valign="top"><a id="a980c4d9a74b0b77c2d165cdef8ca0f6c"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>removeEffect</b> (uint8_t id)</td></tr>
+<tr class="memitem:a57653b5ebaf9dd8b6a1fe8ab9bd12f8a"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcursestone_1_1entity_1_1Living.html#a57653b5ebaf9dd8b6a1fe8ab9bd12f8a">addEffect</a> (std::shared_ptr&lt; <a class="el" href="classcursestone_1_1entity_1_1Effect.html">Effect</a> &gt; e)</td></tr>
+<tr class="memdesc:a57653b5ebaf9dd8b6a1fe8ab9bd12f8a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds or upgrades an effect, replacing weaker effects with stronger ones.  <a href="classcursestone_1_1entity_1_1Living.html#a57653b5ebaf9dd8b6a1fe8ab9bd12f8a">More...</a><br /></td></tr>
+<tr class="separator:a57653b5ebaf9dd8b6a1fe8ab9bd12f8a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a980c4d9a74b0b77c2d165cdef8ca0f6c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcursestone_1_1entity_1_1Living.html#a980c4d9a74b0b77c2d165cdef8ca0f6c">removeEffect</a> (uint8_t id)</td></tr>
+<tr class="memdesc:a980c4d9a74b0b77c2d165cdef8ca0f6c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Removes the effect with the specified ID, if present, and fires EntityEffectRemoveEvent.  <a href="classcursestone_1_1entity_1_1Living.html#a980c4d9a74b0b77c2d165cdef8ca0f6c">More...</a><br /></td></tr>
 <tr class="separator:a980c4d9a74b0b77c2d165cdef8ca0f6c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a0b043f70f6476649ed9fe42fcb0542a5"><td class="memItemLeft" align="right" valign="top"><a id="a0b043f70f6476649ed9fe42fcb0542a5"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>removeAllEffects</b> ()</td></tr>
+void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcursestone_1_1entity_1_1Living.html#a0b043f70f6476649ed9fe42fcb0542a5">removeAllEffects</a> ()</td></tr>
+<tr class="memdesc:a0b043f70f6476649ed9fe42fcb0542a5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Removes all active effects, firing EntityEffectRemoveEvent for each one. <br /></td></tr>
 <tr class="separator:a0b043f70f6476649ed9fe42fcb0542a5"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a69938b83bc708f871f5e08421f3cab60"><td class="memItemLeft" align="right" valign="top"><a id="a69938b83bc708f871f5e08421f3cab60"></a>
 bool&#160;</td><td class="memItemRight" valign="bottom"><b>hasEffect</b> (uint8_t id) const</td></tr>
@@ -292,6 +293,9 @@ virtual void&#160;</td><td class="memItemRight" valign="bottom"><b>onSaturationE
 <tr class="memitem:ab7efd2c533105571e7d1ea147f0ca990"><td class="memItemLeft" align="right" valign="top"><a id="ab7efd2c533105571e7d1ea147f0ca990"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>applyEffectBehavior</b> (const <a class="el" href="classcursestone_1_1entity_1_1Effect.html">Effect</a> &amp;e)</td></tr>
 <tr class="separator:ab7efd2c533105571e7d1ea147f0ca990"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af55251fd7ed03a5360eb8386ca849866"><td class="memItemLeft" align="right" valign="top"><a id="af55251fd7ed03a5360eb8386ca849866"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>removeEffectInternal</b> (uint8_t id, bool expired)</td></tr>
+<tr class="separator:af55251fd7ed03a5360eb8386ca849866"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="pro-attribs"></a>
 Protected Attributes</h2></td></tr>
@@ -355,6 +359,34 @@ std::shared_ptr&lt; <a class="el" href="classcursestone_1_1world_1_1World.html">
 <tr class="separator:ac2622abbd99f6e6906a465521cffaeac inherit pro_attribs_classcursestone_1_1entity_1_1Entity"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <h2 class="groupheader">Member Function Documentation</h2>
+<a id="a57653b5ebaf9dd8b6a1fe8ab9bd12f8a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a57653b5ebaf9dd8b6a1fe8ab9bd12f8a">&#9670;&nbsp;</a></span>addEffect()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool cursestone::entity::Living::addEffect </td>
+          <td>(</td>
+          <td class="paramtype">std::shared_ptr&lt; <a class="el" href="classcursestone_1_1entity_1_1Effect.html">Effect</a> &gt;&#160;</td>
+          <td class="paramname"><em>e</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Adds or upgrades an effect, replacing weaker effects with stronger ones. </p>
+<p>Fires a cancellable EntityEffectEvent first. Weaker effects are ignored and instant effects apply immediately. <a class="el" href="classcursestone_1_1entity_1_1Effect.html">Effect</a> lifecycle hooks let subclasses synchronize client state.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">e</td><td>The effect to apply. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>True when the effect was stored or replaced a running one; false when it was null, expired, cancelled by a listener, or not stronger than the running effect. </dd></dl>
+
+</div>
+</div>
 <a id="ae0658be385df9fc1de7572ceb22e5dd9"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ae0658be385df9fc1de7572ceb22e5dd9">&#9670;&nbsp;</a></span>applyKnockbackFrom()</h2>
 
@@ -456,6 +488,32 @@ std::shared_ptr&lt; <a class="el" href="classcursestone_1_1world_1_1World.html">
 <dl class="section return"><dt>Returns</dt><dd>CANCELLED when the event was cancelled, otherwise HURT/KILLED. </dd></dl>
 
 <p>Reimplemented in <a class="el" href="classcursestone_1_1Player.html#a4719a41bbf5d5c5c27ac79508c771069">cursestone::Player</a>.</p>
+
+</div>
+</div>
+<a id="a980c4d9a74b0b77c2d165cdef8ca0f6c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a980c4d9a74b0b77c2d165cdef8ca0f6c">&#9670;&nbsp;</a></span>removeEffect()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void cursestone::entity::Living::removeEffect </td>
+          <td>(</td>
+          <td class="paramtype">uint8_t&#160;</td>
+          <td class="paramname"><em>id</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Removes the effect with the specified ID, if present, and fires EntityEffectRemoveEvent. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">id</td><td>The effect id to remove. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>

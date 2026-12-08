@@ -316,12 +316,21 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>tickExperienceOrbs</b
 <tr class="memitem:abbaea4975d7acb697f74029250533f26"><td class="memItemLeft" align="right" valign="top"><a id="abbaea4975d7acb697f74029250533f26"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>addExperienceOrb</b> (<a class="el" href="structcursestone_1_1world_1_1ExperienceOrbEntity.html">ExperienceOrbEntity</a> p)</td></tr>
 <tr class="separator:abbaea4975d7acb697f74029250533f26"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a4e7fcf195bd587ec6d29994803aaebc9"><td class="memItemLeft" align="right" valign="top"><a id="a4e7fcf195bd587ec6d29994803aaebc9"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>addMobEffect</b> (int64_t eid, std::shared_ptr&lt; <a class="el" href="classcursestone_1_1entity_1_1Effect.html">entity::Effect</a> &gt; e)</td></tr>
-<tr class="separator:a4e7fcf195bd587ec6d29994803aaebc9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ade7d46391eb95e0863a17a8322e12530"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcursestone_1_1world_1_1World.html#ade7d46391eb95e0863a17a8322e12530">addMobEffect</a> (int64_t eid, std::shared_ptr&lt; <a class="el" href="classcursestone_1_1entity_1_1Effect.html">entity::Effect</a> &gt; e)</td></tr>
+<tr class="memdesc:ade7d46391eb95e0863a17a8322e12530"><td class="mdescLeft">&#160;</td><td class="mdescRight">Applies an effect to a mob with the vanilla replacement rule.  <a href="classcursestone_1_1world_1_1World.html#ade7d46391eb95e0863a17a8322e12530">More...</a><br /></td></tr>
+<tr class="separator:ade7d46391eb95e0863a17a8322e12530"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa1c97f09d6f42b92d181459a7958416f"><td class="memItemLeft" align="right" valign="top"><a id="aa1c97f09d6f42b92d181459a7958416f"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>tickMobEffects</b> (uint64_t current_tick)</td></tr>
 <tr class="separator:aa1c97f09d6f42b92d181459a7958416f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab2fd8c8b147022d24c6a738d9da78204"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcursestone_1_1world_1_1World.html#ab2fd8c8b147022d24c6a738d9da78204">removeMobEffect</a> (int64_t eid, uint8_t id)</td></tr>
+<tr class="memdesc:ab2fd8c8b147022d24c6a738d9da78204"><td class="mdescLeft">&#160;</td><td class="mdescRight">Removes one active effect from a mob, tells its viewers and fires EntityEffectRemoveEvent.  <a href="classcursestone_1_1world_1_1World.html#ab2fd8c8b147022d24c6a738d9da78204">More...</a><br /></td></tr>
+<tr class="separator:ab2fd8c8b147022d24c6a738d9da78204"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a619077dcb72160fdde6741792072eb8e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcursestone_1_1world_1_1World.html#a619077dcb72160fdde6741792072eb8e">clearMobEffects</a> (int64_t eid)</td></tr>
+<tr class="memdesc:a619077dcb72160fdde6741792072eb8e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Removes every active effect from a mob, tells its viewers and fires EntityEffectRemoveEvent for each one.  <a href="classcursestone_1_1world_1_1World.html#a619077dcb72160fdde6741792072eb8e">More...</a><br /></td></tr>
+<tr class="separator:a619077dcb72160fdde6741792072eb8e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3ef37708730549eb3be61ffae820c4b1"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="classcursestone_1_1entity_1_1Effect.html">entity::Effect</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcursestone_1_1world_1_1World.html#a3ef37708730549eb3be61ffae820c4b1">mobEffects</a> (int64_t eid)</td></tr>
+<tr class="memdesc:a3ef37708730549eb3be61ffae820c4b1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Snapshots the active effects of a mob.  <a href="classcursestone_1_1world_1_1World.html#a3ef37708730549eb3be61ffae820c4b1">More...</a><br /></td></tr>
+<tr class="separator:a3ef37708730549eb3be61ffae820c4b1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a13ba821de98c20a30ff41c1c6f0e6179"><td class="memItemLeft" align="right" valign="top"><a id="a13ba821de98c20a30ff41c1c6f0e6179"></a>
 float&#160;</td><td class="memItemRight" valign="bottom"><b>mobSpeedMultiplier</b> (int64_t eid)</td></tr>
 <tr class="separator:a13ba821de98c20a30ff41c1c6f0e6179"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -614,6 +623,45 @@ static constexpr uint64_t&#160;</td><td class="memItemRight" valign="bottom"><b>
 <tr class="separator:acb836d37034a6161b7b1d7aac1912c79"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <h2 class="groupheader">Member Function Documentation</h2>
+<a id="ade7d46391eb95e0863a17a8322e12530"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ade7d46391eb95e0863a17a8322e12530">&#9670;&nbsp;</a></span>addMobEffect()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool cursestone::world::World::addMobEffect </td>
+          <td>(</td>
+          <td class="paramtype">int64_t&#160;</td>
+          <td class="paramname"><em>eid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::shared_ptr&lt; <a class="el" href="classcursestone_1_1entity_1_1Effect.html">entity::Effect</a> &gt;&#160;</td>
+          <td class="paramname"><em>e</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Applies an effect to a mob with the vanilla replacement rule. </p>
+<p>Fires a cancellable EntityEffectEvent first. Instant effects land immediately; the rest tick through tickMobEffects.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">eid</td><td>The mob runtime id. </td></tr>
+    <tr><td class="paramname">e</td><td>The effect to apply. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>True when the effect was stored or replaced a running one; false for an unknown or dying mob, a cancelled event, or an effect that is not stronger than the running one. </dd></dl>
+
+</div>
+</div>
 <a id="a44926cccb7ee40bdda14aae6bc179e67"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a44926cccb7ee40bdda14aae6bc179e67">&#9670;&nbsp;</a></span>addTickSample()</h2>
 
@@ -721,6 +769,32 @@ static constexpr uint64_t&#160;</td><td class="memItemRight" valign="bottom"><b>
 
 </div>
 </div>
+<a id="a619077dcb72160fdde6741792072eb8e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a619077dcb72160fdde6741792072eb8e">&#9670;&nbsp;</a></span>clearMobEffects()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void cursestone::world::World::clearMobEffects </td>
+          <td>(</td>
+          <td class="paramtype">int64_t&#160;</td>
+          <td class="paramname"><em>eid</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Removes every active effect from a mob, tells its viewers and fires EntityEffectRemoveEvent for each one. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">eid</td><td>The mob runtime id. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="a558f0ca9689f31a0d553002bd7915c28"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a558f0ca9689f31a0d553002bd7915c28">&#9670;&nbsp;</a></span>createExplosion()</h2>
 
@@ -819,6 +893,33 @@ static constexpr uint64_t&#160;</td><td class="memItemRight" valign="bottom"><b>
 
 </div>
 </div>
+<a id="a3ef37708730549eb3be61ffae820c4b1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3ef37708730549eb3be61ffae820c4b1">&#9670;&nbsp;</a></span>mobEffects()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; <a class="el" href="classcursestone_1_1entity_1_1Effect.html">entity::Effect</a> &gt; cursestone::world::World::mobEffects </td>
+          <td>(</td>
+          <td class="paramtype">int64_t&#160;</td>
+          <td class="paramname"><em>eid</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Snapshots the active effects of a mob. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">eid</td><td>The mob runtime id. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>A copy of each non-expired effect; empty for unknown mobs. </dd></dl>
+
+</div>
+</div>
 <a id="a1b828cd8030c8a3338db569f46d600c2"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a1b828cd8030c8a3338db569f46d600c2">&#9670;&nbsp;</a></span>primeTntBlock()</h2>
 
@@ -876,6 +977,44 @@ static constexpr uint64_t&#160;</td><td class="memItemRight" valign="bottom"><b>
 <p>Re-sends the held item + armor of a plugin human body to its current viewers (MobEquipmentPacket / MobArmorEquipmentPacket). </p>
 <p>The hot half of the equipment API: Human::setHeldItem and Human::setArmorAt call it on every change so a spawned NPC picks up the new stack without a respawn; plugins that mutate stacks through their own path can call it directly. A persisted HumanNpc row is marked dirty, so the change also reaches the disk roster at the next save sweep.</p>
 <dl class="section return"><dt>Returns</dt><dd>false when the eid is not a live plugin entity carrying an <a class="el" href="classcursestone_1_1entity_1_1Human.html">entity::Human</a> body (vanilla records, players, unknown ids). </dd></dl>
+
+</div>
+</div>
+<a id="ab2fd8c8b147022d24c6a738d9da78204"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab2fd8c8b147022d24c6a738d9da78204">&#9670;&nbsp;</a></span>removeMobEffect()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool cursestone::world::World::removeMobEffect </td>
+          <td>(</td>
+          <td class="paramtype">int64_t&#160;</td>
+          <td class="paramname"><em>eid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t&#160;</td>
+          <td class="paramname"><em>id</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Removes one active effect from a mob, tells its viewers and fires EntityEffectRemoveEvent. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">eid</td><td>The mob runtime id. </td></tr>
+    <tr><td class="paramname">id</td><td>The effect id to remove. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>True when the mob had that effect. </dd></dl>
 
 </div>
 </div>

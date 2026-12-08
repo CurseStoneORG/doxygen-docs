@@ -310,6 +310,7 @@ var hierarchy =
     [ "cursestone::DisconnectDump", "structcursestone_1_1DisconnectDump.html", null ],
     [ "cursestone::world::DroppedItem", "structcursestone_1_1world_1_1DroppedItem.html", null ],
     [ "cursestone::entity::Effect", "classcursestone_1_1entity_1_1Effect.html", null ],
+    [ "cs::effects::EffectInfo", "structcs_1_1effects_1_1EffectInfo.html", null ],
     [ "std::enable_shared_from_this", null, [
       [ "cursestone::Player", "classcursestone_1_1Player.html", null ],
       [ "cursestone::world::World", "classcursestone_1_1world_1_1World.html", null ],
@@ -386,6 +387,7 @@ var hierarchy =
       [ "cursestone::event::entity::EntityDeathEvent", "classcursestone_1_1event_1_1entity_1_1EntityDeathEvent.html", null ],
       [ "cursestone::event::entity::EntityDespawnEvent", "classcursestone_1_1event_1_1entity_1_1EntityDespawnEvent.html", null ],
       [ "cursestone::event::entity::EntityEffectEvent", "classcursestone_1_1event_1_1entity_1_1EntityEffectEvent.html", null ],
+      [ "cursestone::event::entity::EntityEffectRemoveEvent", "classcursestone_1_1event_1_1entity_1_1EntityEffectRemoveEvent.html", null ],
       [ "cursestone::event::entity::EntityEvent", "classcursestone_1_1event_1_1entity_1_1EntityEvent.html", [
         [ "cursestone::event::entity::EntityPortalEnterEvent", "classcursestone_1_1event_1_1entity_1_1EntityPortalEnterEvent.html", null ]
       ] ],

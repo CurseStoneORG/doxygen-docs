@@ -2,6 +2,7 @@ var classcursestone_1_1registry_1_1PluginRegistries =
 [
     [ "GeneratorFactory", "classcursestone_1_1registry_1_1PluginRegistries.html#aa9a380a9a085ea615d6d68a36d1ce4ff", null ],
     [ "createGenerator", "classcursestone_1_1registry_1_1PluginRegistries.html#af37b88fb1ff5e795c7102d98307ba145", null ],
+    [ "customEffects", "classcursestone_1_1registry_1_1PluginRegistries.html#a8b85f9bac00d3542602b77341f263216", null ],
     [ "effectName", "classcursestone_1_1registry_1_1PluginRegistries.html#a03d26028adf5ac30a71626f1dff2b25c", null ],
     [ "enablePacketHooks", "classcursestone_1_1registry_1_1PluginRegistries.html#a85bcafc54178bc37072aad8913fa7b90", null ],
     [ "findEntityType", "classcursestone_1_1registry_1_1PluginRegistries.html#a9fc7c0cfc0b1b04d17b8904bbd8bd134", null ],

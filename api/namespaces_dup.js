@@ -1,6 +1,14 @@
 var namespaces_dup =
 [
     [ "cs", null, [
+      [ "effects", null, [
+        [ "EffectInfo", "structcs_1_1effects_1_1EffectInfo.html", "structcs_1_1effects_1_1EffectInfo" ],
+        [ "create", "Effects_8h.html#ab6ecf24a4b457acdb396d24ec94900dc", null ],
+        [ "info", "Effects_8h.html#a1f9f3df6e61011b3068d5a90a9c6e429", null ],
+        [ "list", "Effects_8h.html#a224477d6784d6b6a8f055ce4fce9b86f", null ],
+        [ "kMaxAmplifier", "Effects_8h.html#a805b1ae77238c54ba485e5338f5fe795", null ],
+        [ "kMaxDurationTicks", "Effects_8h.html#a8eb4c18172f88fd1a38a9e8774330b76", null ]
+      ] ],
       [ "registries", null, [
         [ "EntityFactory", "Registries_8h.html#a17dd8f817b169a970867f24b96ca94ca", null ],
         [ "GeneratorFactory", "Registries_8h.html#a346c1fe8cf348d64ea432bf149e122f0", null ],

@@ -1,7 +1,7 @@
 var classcursestone_1_1entity_1_1Living =
 [
     [ "absorption", "classcursestone_1_1entity_1_1Living.html#a319cd2578b48a393cd92fa77a42fa3fc", null ],
-    [ "addEffect", "classcursestone_1_1entity_1_1Living.html#ae7222436a4b7792fb045e813e42dc178", null ],
+    [ "addEffect", "classcursestone_1_1entity_1_1Living.html#a57653b5ebaf9dd8b6a1fe8ab9bd12f8a", null ],
     [ "applyDamage", "classcursestone_1_1entity_1_1Living.html#a7347bb149aad5a171a74e0b94642db2d", null ],
     [ "applyEffectBehavior", "classcursestone_1_1entity_1_1Living.html#ab7efd2c533105571e7d1ea147f0ca990", null ],
     [ "applyKnockbackFrom", "classcursestone_1_1entity_1_1Living.html#ae0658be385df9fc1de7572ceb22e5dd9", null ],
@@ -29,6 +29,7 @@ var classcursestone_1_1entity_1_1Living =
     [ "onSaturationEffectTick", "classcursestone_1_1entity_1_1Living.html#ab801cb8ea3b5c654dbf050c1739f4a11", null ],
     [ "removeAllEffects", "classcursestone_1_1entity_1_1Living.html#a0b043f70f6476649ed9fe42fcb0542a5", null ],
     [ "removeEffect", "classcursestone_1_1entity_1_1Living.html#a980c4d9a74b0b77c2d165cdef8ca0f6c", null ],
+    [ "removeEffectInternal", "classcursestone_1_1entity_1_1Living.html#af55251fd7ed03a5360eb8386ca849866", null ],
     [ "setAbsorption", "classcursestone_1_1entity_1_1Living.html#a55094ce768e9618ae32ce62ed8e400a4", null ],
     [ "setHealth", "classcursestone_1_1entity_1_1Living.html#a14576e696fe6b8bb2e948585b7e7f8ab", null ],
     [ "setMaxHealth", "classcursestone_1_1entity_1_1Living.html#a172320fd23291c5968281d91dccf8f19", null ],
