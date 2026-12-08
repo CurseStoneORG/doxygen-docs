@@ -6,6 +6,7 @@ var annotated_dup =
       [ "Plugin", "classcs_1_1Plugin.html", "classcs_1_1Plugin" ],
       [ "PluginStringList", "structcs_1_1PluginStringList.html", "structcs_1_1PluginStringList" ],
       [ "PluginDescriptor", "structcs_1_1PluginDescriptor.html", "structcs_1_1PluginDescriptor" ],
+      [ "PlayerSkin", "structcs_1_1PlayerSkin.html", "structcs_1_1PlayerSkin" ],
       [ "Server", "classcs_1_1Server.html", "classcs_1_1Server" ]
     ] ],
     [ "cursestone", "namespacecursestone.html", [

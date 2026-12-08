@@ -1719,6 +1719,7 @@ var namespacecursestone =
         [ "player_getNameTag", "Bridges_8h.html#a7d670ff5ee887632ceabae3fcf5521c5", null ],
         [ "player_getPosition", "Bridges_8h.html#a5a4d7470ec49a892bb16b8329ff9d8bc", null ],
         [ "player_getRotation", "Bridges_8h.html#a378465245faf0988101051a866fdff95", null ],
+        [ "player_getSkin", "Bridges_8h.html#a7ccc2b0e9a2f37cd264bed98b1324bb0", null ],
         [ "player_getWorld", "Bridges_8h.html#a656693c21d4fb66767ac4df570495771", null ],
         [ "player_giveItem", "Bridges_8h.html#a08e389bcfaabbc4695efc63b5a457a94", null ],
         [ "player_hasPermission", "Bridges_8h.html#a84b1ce31994b32afcb7119c3cb6885ed", null ],

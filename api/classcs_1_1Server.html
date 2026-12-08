@@ -140,6 +140,9 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="clas
 std::vector&lt; <a class="el" href="classcursestone_1_1Player.html">cursestone::Player</a> * &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcs_1_1Server.html#a434a93b12afc414c8a65794260d4944a">getOnlinePlayers</a> () const</td></tr>
 <tr class="memdesc:a434a93b12afc414c8a65794260d4944a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Snapshot of every online player (safe across ticks). <br /></td></tr>
 <tr class="separator:a434a93b12afc414c8a65794260d4944a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0dce977ad8899cab3a96c0404ba94c31"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structcs_1_1PlayerSkin.html">PlayerSkin</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcs_1_1Server.html#a0dce977ad8899cab3a96c0404ba94c31">getSkin</a> (const std::string &amp;name) const</td></tr>
+<tr class="memdesc:a0dce977ad8899cab3a96c0404ba94c31"><td class="mdescLeft">&#160;</td><td class="mdescRight">The online player's skin pair, copied out of the player's own storage so it stays valid after the call.  <a href="classcs_1_1Server.html#a0dce977ad8899cab3a96c0404ba94c31">More...</a><br /></td></tr>
+<tr class="separator:a0dce977ad8899cab3a96c0404ba94c31"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:acd9feff6a66c6a343d45b756b90d1b85"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classcs_1_1Plugin.html">Plugin</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcs_1_1Server.html#acd9feff6a66c6a343d45b756b90d1b85">getPlugin</a> (const std::string &amp;name) const</td></tr>
 <tr class="memdesc:acd9feff6a66c6a343d45b756b90d1b85"><td class="mdescLeft">&#160;</td><td class="mdescRight">The LIVE class-based plugin with that name (case-sensitive, the descriptor name), or nullptr.  <a href="classcs_1_1Server.html#acd9feff6a66c6a343d45b756b90d1b85">More...</a><br /></td></tr>
 <tr class="separator:acd9feff6a66c6a343d45b756b90d1b85"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -190,6 +193,33 @@ unsigned long long&#160;</td><td class="memItemRight" valign="bottom"><a class="
 
 <p>The LIVE class-based plugin with that name (case-sensitive, the descriptor name), or nullptr. </p>
 <p>Lua and legacy C ABI plugins are not <a class="el" href="classcs_1_1Plugin.html">cs::Plugin</a> objects — they are reachable through <a class="el" href="classcs_1_1Server.html#a2c4935071053f9eed442d347c7a3dc14" title="The live plugin manager (find/list plugins, reload).">getPluginManager()</a>-&gt;find(name) instead. </p>
+
+</div>
+</div>
+<a id="a0dce977ad8899cab3a96c0404ba94c31"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0dce977ad8899cab3a96c0404ba94c31">&#9670;&nbsp;</a></span>getSkin()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structcs_1_1PlayerSkin.html">PlayerSkin</a> cs::Server::getSkin </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The online player's skin pair, copied out of the player's own storage so it stays valid after the call. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">name</td><td>Player name, matched case-insensitively like the Lua player surface. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The skin pair; both strings empty when no online player answers to that name. </dd></dl>
 
 </div>
 </div>

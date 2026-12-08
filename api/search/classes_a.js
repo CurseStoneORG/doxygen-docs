@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['kickcommand_1765',['KickCommand',['../classcursestone_1_1KickCommand.html',1,'cursestone']]],
-  ['killcommand_1766',['KillCommand',['../classcursestone_1_1KillCommand.html',1,'cursestone']]]
+  ['kickcommand_1767',['KickCommand',['../classcursestone_1_1KickCommand.html',1,'cursestone']]],
+  ['killcommand_1768',['KillCommand',['../classcursestone_1_1KillCommand.html',1,'cursestone']]]
 ];

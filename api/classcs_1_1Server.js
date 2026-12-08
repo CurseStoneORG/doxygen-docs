@@ -15,6 +15,7 @@ var classcs_1_1Server =
     [ "getPlugin", "classcs_1_1Server.html#acd9feff6a66c6a343d45b756b90d1b85", null ],
     [ "getPluginManager", "classcs_1_1Server.html#a2c4935071053f9eed442d347c7a3dc14", null ],
     [ "getScheduler", "classcs_1_1Server.html#ae340884904a982408906018fcc6010e6", null ],
+    [ "getSkin", "classcs_1_1Server.html#a0dce977ad8899cab3a96c0404ba94c31", null ],
     [ "getTps", "classcs_1_1Server.html#a42d7eaebdc4ad22a14e9118863ee2259", null ],
     [ "getWorld", "classcs_1_1Server.html#a473d39819d4ae885d0bce51b66ce0de3", null ],
     [ "getWorlds", "classcs_1_1Server.html#a6fab9559c2de6f4a7b44734ff61c1339", null ],

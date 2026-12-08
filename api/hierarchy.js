@@ -872,6 +872,7 @@ var hierarchy =
     [ "vgen::Facing::Plane", "classvgen_1_1Facing_1_1Plane.html", null ],
     [ "cursestone::PlayerConfig", "structcursestone_1_1PlayerConfig.html", null ],
     [ "cursestone::entity::ai::MobAIManager::PlayerContext", "structcursestone_1_1entity_1_1ai_1_1MobAIManager_1_1PlayerContext.html", null ],
+    [ "cs::PlayerSkin", "structcs_1_1PlayerSkin.html", null ],
     [ "cursestone::PlayerSkinView", "structcursestone_1_1PlayerSkinView.html", null ],
     [ "cursestone::diagnostics::PlayerSnapshot", "structcursestone_1_1diagnostics_1_1PlayerSnapshot.html", null ],
     [ "cs::Plugin", "classcs_1_1Plugin.html", null ],
