@@ -450,6 +450,12 @@ const std::string &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>ge
 <tr class="memitem:a3fbe1199b25187756b01f71879938d74"><td class="memItemLeft" align="right" valign="top"><a id="a3fbe1199b25187756b01f71879938d74"></a>
 std::string&#160;</td><td class="memItemRight" valign="bottom"><b>getAddress</b> () const</td></tr>
 <tr class="separator:a3fbe1199b25187756b01f71879938d74"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3445fc1cd669bb4c2963e266a49fde89"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcursestone_1_1Player.html#a3445fc1cd669bb4c2963e266a49fde89">getPing</a> () const</td></tr>
+<tr class="memdesc:a3445fc1cd669bb4c2963e266a49fde89"><td class="mdescLeft">&#160;</td><td class="mdescRight">Last measured keepalive round-trip time of this player's session.  <a href="classcursestone_1_1Player.html#a3445fc1cd669bb4c2963e266a49fde89">More...</a><br /></td></tr>
+<tr class="separator:a3445fc1cd669bb4c2963e266a49fde89"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af03cf30dbbfa9e78185a5d296b80d5d5"><td class="memItemLeft" align="right" valign="top">const std::string &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcursestone_1_1Player.html#af03cf30dbbfa9e78185a5d296b80d5d5">getUniqueId</a> () const</td></tr>
+<tr class="memdesc:af03cf30dbbfa9e78185a5d296b80d5d5"><td class="mdescLeft">&#160;</td><td class="mdescRight">The client UUID string the login packet carried.  <a href="classcursestone_1_1Player.html#af03cf30dbbfa9e78185a5d296b80d5d5">More...</a><br /></td></tr>
+<tr class="separator:af03cf30dbbfa9e78185a5d296b80d5d5"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2bb22faf6835fb91a83d61d5ee35ae95"><td class="memItemLeft" align="right" valign="top"><a id="a2bb22faf6835fb91a83d61d5ee35ae95"></a>
 int64_t&#160;</td><td class="memItemRight" valign="bottom"><b>getClientId</b> () const</td></tr>
 <tr class="separator:a2bb22faf6835fb91a83d61d5ee35ae95"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -1249,6 +1255,34 @@ std::shared_ptr&lt; <a class="el" href="classcursestone_1_1world_1_1World.html">
 
 </div>
 </div>
+<a id="a3445fc1cd669bb4c2963e266a49fde89"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3445fc1cd669bb4c2963e266a49fde89">&#9670;&nbsp;</a></span>getPing()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t cursestone::Player::getPing </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Last measured keepalive round-trip time of this player's session. </p>
+<dl class="section return"><dt>Returns</dt><dd>The RTT in milliseconds; 0 while no keepalive pong has arrived for the session yet. </dd></dl>
+
+</div>
+</div>
 <a id="a1bd6f67adb45b57b230d02f559216cb3"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a1bd6f67adb45b57b230d02f559216cb3">&#9670;&nbsp;</a></span>getPlayerSkin()</h2>
 
@@ -1275,6 +1309,34 @@ std::shared_ptr&lt; <a class="el" href="classcursestone_1_1world_1_1World.html">
 <p>The player's skin pair in one call, without copying either string. </p>
 <dl class="section return"><dt>Returns</dt><dd>A <a class="el" href="structcursestone_1_1PlayerSkinView.html" title="A non-owning view of one player&#39;s skin pair (the id string plus the raw RGBA blob the login packet de...">PlayerSkinView</a> referencing cfg_'s own storage (see <a class="el" href="structcursestone_1_1PlayerSkinView.html" title="A non-owning view of one player&#39;s skin pair (the id string plus the raw RGBA blob the login packet de...">PlayerSkinView</a> for the exact lifetime contract). Plugins reusing a player's skin for their own human entities copy the fields out of the view.</dd></dl>
 <dl class="section note"><dt>Note</dt><dd>The views are valid while this <a class="el" href="classcursestone_1_1Player.html">Player</a> is alive and its skin fields stay untouched; copy the strings to retain the data. </dd></dl>
+
+</div>
+</div>
+<a id="af03cf30dbbfa9e78185a5d296b80d5d5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af03cf30dbbfa9e78185a5d296b80d5d5">&#9670;&nbsp;</a></span>getUniqueId()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::string&amp; cursestone::Player::getUniqueId </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The client UUID string the login packet carried. </p>
+<dl class="section return"><dt>Returns</dt><dd>The UUID exactly as the client sent it; empty before the login packet is processed. </dd></dl>
 
 </div>
 </div>

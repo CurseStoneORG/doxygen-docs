@@ -223,6 +223,9 @@ int&#160;</td><td class="memItemRight" valign="bottom"><b>gamemode</b> () const<
 <tr class="memitem:a992ced3e82d33e3d48470d38a0038257"><td class="memItemLeft" align="right" valign="top"><a id="a992ced3e82d33e3d48470d38a0038257"></a>
 int&#160;</td><td class="memItemRight" valign="bottom"><b>difficulty</b> () const</td></tr>
 <tr class="separator:a992ced3e82d33e3d48470d38a0038257"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab9ac763ccb1ece9fc5f00fc0db5f12a2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcursestone_1_1Server.html#ab9ac763ccb1ece9fc5f00fc0db5f12a2">setDifficulty</a> (int difficulty)</td></tr>
+<tr class="memdesc:ab9ac763ccb1ece9fc5f00fc0db5f12a2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Changes the world difficulty and re-syncs every connected client.  <a href="classcursestone_1_1Server.html#ab9ac763ccb1ece9fc5f00fc0db5f12a2">More...</a><br /></td></tr>
+<tr class="separator:ab9ac763ccb1ece9fc5f00fc0db5f12a2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab707ccd6de55c743197c23ebb1e3e46e"><td class="memItemLeft" align="right" valign="top"><a id="ab707ccd6de55c743197c23ebb1e3e46e"></a>
 bool&#160;</td><td class="memItemRight" valign="bottom"><b>whitelistEnabled</b> () const</td></tr>
 <tr class="separator:ab707ccd6de55c743197c23ebb1e3e46e"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -449,6 +452,32 @@ std::atomic&lt; uint64_t &gt;&#160;</td><td class="memItemRight" valign="bottom"
 
 <p>Main-thread fast path: returns the cached player list, rebuilt only when the player set changed (join, tick-start reap). </p>
 <p>Zero allocations and zero locks in steady state. Broadcast and iteration call sites use this instead of copying <a class="el" href="classcursestone_1_1Server.html#ae2c7def5cd17b59ef4a26b4906c5aa3b" title="Returns a thread-safe snapshot of the online player list.">playersSnapshot()</a> per call. Must be called on the main thread only: the cache is not synchronized, cross-thread callers keep <a class="el" href="classcursestone_1_1Server.html#ae2c7def5cd17b59ef4a26b4906c5aa3b" title="Returns a thread-safe snapshot of the online player list.">playersSnapshot()</a>. </p>
+
+</div>
+</div>
+<a id="ab9ac763ccb1ece9fc5f00fc0db5f12a2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab9ac763ccb1ece9fc5f00fc0db5f12a2">&#9670;&nbsp;</a></span>setDifficulty()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void cursestone::Server::setDifficulty </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>difficulty</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Changes the world difficulty and re-syncs every connected client. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">difficulty</td><td>Target difficulty, clamped to 0 (peaceful) .. 3 (hard). </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>

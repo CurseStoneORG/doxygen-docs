@@ -116,6 +116,9 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>sendRawPacket</b> (co
 <tr class="memitem:aa4dbf494b8538fb4ab3910980d1ef838"><td class="memItemLeft" align="right" valign="top"><a id="aa4dbf494b8538fb4ab3910980d1ef838"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>closeSession</b> (const std::string &amp;ip, uint16_t port, const std::string &amp;reason) override</td></tr>
 <tr class="separator:aa4dbf494b8538fb4ab3910980d1ef838"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1712239a35ca777c7c9a3d9bc70d3cdf"><td class="memItemLeft" align="right" valign="top"><a id="a1712239a35ca777c7c9a3d9bc70d3cdf"></a>
+uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>sessionPing</b> (const std::string &amp;ip, uint16_t port) override</td></tr>
+<tr class="separator:a1712239a35ca777c7c9a3d9bc70d3cdf"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a13e5aee6d1ee8a7f274ba5a409e2edd1"><td class="memItemLeft" align="right" valign="top"><a id="a13e5aee6d1ee8a7f274ba5a409e2edd1"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>setServerName</b> (const std::string &amp;motd)</td></tr>
 <tr class="separator:a13e5aee6d1ee8a7f274ba5a409e2edd1"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -134,6 +137,9 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>onRawPacket</b> (cons
 <tr class="memitem:a49738fc5a96744f1df6906f8a8da9330"><td class="memItemLeft" align="right" valign="top"><a id="a49738fc5a96744f1df6906f8a8da9330"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>onTick</b> ()</td></tr>
 <tr class="separator:a49738fc5a96744f1df6906f8a8da9330"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af4a10ba4e71437870027a6f10582c77f"><td class="memItemLeft" align="right" valign="top"><a id="af4a10ba4e71437870027a6f10582c77f"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>onPingUpdate</b> (const std::string &amp;ip, uint16_t port, uint32_t rtt_ms)</td></tr>
+<tr class="separator:af4a10ba4e71437870027a6f10582c77f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3729d2f218f0ef5ed55861b3643514ed"><td class="memItemLeft" align="right" valign="top"><a id="a3729d2f218f0ef5ed55861b3643514ed"></a>
 int64_t&#160;</td><td class="memItemRight" valign="bottom"><b>getServerId</b> () const</td></tr>
 <tr class="separator:a3729d2f218f0ef5ed55861b3643514ed"><td class="memSeparator" colspan="2">&#160;</td></tr>

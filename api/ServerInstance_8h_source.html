@@ -133,8 +133,10 @@ $(document).ready(function(){initNavTree('ServerInstance_8h_source.html',''); in
 <div class="line"><a name="l00044"></a><span class="lineno">   44</span>&#160;                          <span class="keywordtype">size_t</span> len);</div>
 <div class="line"><a name="l00045"></a><span class="lineno">   45</span>&#160;    <span class="comment">// Called periodically so the main thread can tick.</span></div>
 <div class="line"><a name="l00046"></a><span class="lineno">   46</span>&#160;    void (*on_tick)(<span class="keywordtype">void</span>* impl);</div>
-<div class="line"><a name="l00047"></a><span class="lineno">   47</span>&#160;} <a class="code" href="structmcp__server__instance.html">mcp_server_instance_t</a>;</div>
-<div class="line"><a name="l00048"></a><span class="lineno">   48</span>&#160; </div>
+<div class="line"><a name="l00047"></a><span class="lineno">   47</span>&#160;    <span class="comment">// Called when a keepalive PONG refreshes a session&#39;s RTT estimate.</span></div>
+<div class="line"><a name="l00048"></a><span class="lineno">   48</span>&#160;    void (*on_ping_update)(<span class="keywordtype">void</span>* impl, <span class="keyword">const</span> <span class="keywordtype">char</span>* ip, uint16_t port, uint32_t rtt_ms);</div>
+<div class="line"><a name="l00049"></a><span class="lineno">   49</span>&#160;} <a class="code" href="structmcp__server__instance.html">mcp_server_instance_t</a>;</div>
+<div class="line"><a name="l00050"></a><span class="lineno">   50</span>&#160; </div>
 <div class="ttc" id="astructmcp__server__instance_html"><div class="ttname"><a href="structmcp__server__instance.html">mcp_server_instance</a></div><div class="ttdef"><b>Definition:</b> ServerInstance.h:33</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->

@@ -150,6 +150,14 @@ std::vector&lt; <a class="el" href="classcursestone_1_1Player.html">cursestone::
 void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcs_1_1Server.html#a45b36fd9e2bc6742f96a45e55fd2a63b">broadcast</a> (const std::string &amp;msg) const</td></tr>
 <tr class="memdesc:a45b36fd9e2bc6742f96a45e55fd2a63b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Chat line to every connected player. <br /></td></tr>
 <tr class="separator:a45b36fd9e2bc6742f96a45e55fd2a63b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab11cff94726ca82d8ef8335a80c2ed45"><td class="memItemLeft" align="right" valign="top"><a id="ab11cff94726ca82d8ef8335a80c2ed45"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcs_1_1Server.html#ab11cff94726ca82d8ef8335a80c2ed45">broadcastTip</a> (const std::string &amp;msg) const</td></tr>
+<tr class="memdesc:ab11cff94726ca82d8ef8335a80c2ed45"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tip line to every connected player. <br /></td></tr>
+<tr class="separator:ab11cff94726ca82d8ef8335a80c2ed45"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4137a7ad5ab57421572b8427f65a4644"><td class="memItemLeft" align="right" valign="top"><a id="a4137a7ad5ab57421572b8427f65a4644"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcs_1_1Server.html#a4137a7ad5ab57421572b8427f65a4644">broadcastPopup</a> (const std::string &amp;msg) const</td></tr>
+<tr class="memdesc:a4137a7ad5ab57421572b8427f65a4644"><td class="mdescLeft">&#160;</td><td class="mdescRight">Popup line to every connected player. <br /></td></tr>
+<tr class="separator:a4137a7ad5ab57421572b8427f65a4644"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a64e02ab3dec7185e3b909b45766aaaf8"><td class="memItemLeft" align="right" valign="top"><a id="a64e02ab3dec7185e3b909b45766aaaf8"></a>
 bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcs_1_1Server.html#a64e02ab3dec7185e3b909b45766aaaf8">dispatchCommand</a> (const std::string &amp;line) const</td></tr>
 <tr class="memdesc:a64e02ab3dec7185e3b909b45766aaaf8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Runs "/line" as the console; false when the command failed. <br /></td></tr>
@@ -158,6 +166,14 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="clas
 std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcs_1_1Server.html#ac7b37217b43add11b4011eb8425920ed">getMotd</a> () const</td></tr>
 <tr class="memdesc:ac7b37217b43add11b4011eb8425920ed"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configured MOTD. <br /></td></tr>
 <tr class="separator:ac7b37217b43add11b4011eb8425920ed"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abf80a3ed05d444ada22a46569a4c40d1"><td class="memItemLeft" align="right" valign="top"><a id="abf80a3ed05d444ada22a46569a4c40d1"></a>
+std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcs_1_1Server.html#abf80a3ed05d444ada22a46569a4c40d1">getIp</a> () const</td></tr>
+<tr class="memdesc:abf80a3ed05d444ada22a46569a4c40d1"><td class="mdescLeft">&#160;</td><td class="mdescRight">The bind address the RakNet listener accepts on. <br /></td></tr>
+<tr class="separator:abf80a3ed05d444ada22a46569a4c40d1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9e5cfd78b5ae24262f466cd7dd250a62"><td class="memItemLeft" align="right" valign="top"><a id="a9e5cfd78b5ae24262f466cd7dd250a62"></a>
+int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcs_1_1Server.html#a9e5cfd78b5ae24262f466cd7dd250a62">getPort</a> () const</td></tr>
+<tr class="memdesc:a9e5cfd78b5ae24262f466cd7dd250a62"><td class="mdescLeft">&#160;</td><td class="mdescRight">The UDP port the RakNet listener accepts on. <br /></td></tr>
+<tr class="separator:a9e5cfd78b5ae24262f466cd7dd250a62"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad0938475886953b2aa13d47c18827752"><td class="memItemLeft" align="right" valign="top"><a id="ad0938475886953b2aa13d47c18827752"></a>
 int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcs_1_1Server.html#ad0938475886953b2aa13d47c18827752">getMaxPlayers</a> () const</td></tr>
 <tr class="memdesc:ad0938475886953b2aa13d47c18827752"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configured maximum player count. <br /></td></tr>
@@ -173,8 +189,62 @@ double&#160;</td><td class="memItemRight" valign="bottom"><b>getMspt</b> () cons
 unsigned long long&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcs_1_1Server.html#ad6add51d692d7c543516317ecde1046c">getCurrentTick</a> () const</td></tr>
 <tr class="memdesc:ad6add51d692d7c543516317ecde1046c"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classcs_1_1Server.html">Server</a> uptime in ticks (20 per second of running time). <br /></td></tr>
 <tr class="separator:ad6add51d692d7c543516317ecde1046c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a148cd96348b07d6770b3f174b21891d0"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcs_1_1Server.html#a148cd96348b07d6770b3f174b21891d0">getDifficulty</a> () const</td></tr>
+<tr class="memdesc:a148cd96348b07d6770b3f174b21891d0"><td class="mdescLeft">&#160;</td><td class="mdescRight">The world difficulty (0 peaceful .  <a href="classcs_1_1Server.html#a148cd96348b07d6770b3f174b21891d0">More...</a><br /></td></tr>
+<tr class="separator:a148cd96348b07d6770b3f174b21891d0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aad7d555864c4fb8adc16c9f70734f0fa"><td class="memItemLeft" align="right" valign="top"><a id="aad7d555864c4fb8adc16c9f70734f0fa"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcs_1_1Server.html#aad7d555864c4fb8adc16c9f70734f0fa">setDifficulty</a> (int difficulty) const</td></tr>
+<tr class="memdesc:aad7d555864c4fb8adc16c9f70734f0fa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the world difficulty and re-syncs every connected client. <br /></td></tr>
+<tr class="separator:aad7d555864c4fb8adc16c9f70734f0fa"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0fc28f670a50391410cc324994d19964"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcs_1_1Server.html#a0fc28f670a50391410cc324994d19964">getDefaultGamemode</a> () const</td></tr>
+<tr class="memdesc:a0fc28f670a50391410cc324994d19964"><td class="mdescLeft">&#160;</td><td class="mdescRight">The gamemode new players spawn into (0 survival .  <a href="classcs_1_1Server.html#a0fc28f670a50391410cc324994d19964">More...</a><br /></td></tr>
+<tr class="separator:a0fc28f670a50391410cc324994d19964"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8a2a3460a64cf5b1bd11b9520c8bbb72"><td class="memItemLeft" align="right" valign="top"><a id="a8a2a3460a64cf5b1bd11b9520c8bbb72"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcs_1_1Server.html#a8a2a3460a64cf5b1bd11b9520c8bbb72">shutdown</a> () const</td></tr>
+<tr class="memdesc:a8a2a3460a64cf5b1bd11b9520c8bbb72"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stops the server: players are disconnected and worlds saved. <br /></td></tr>
+<tr class="separator:a8a2a3460a64cf5b1bd11b9520c8bbb72"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <h2 class="groupheader">Member Function Documentation</h2>
+<a id="a0fc28f670a50391410cc324994d19964"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0fc28f670a50391410cc324994d19964">&#9670;&nbsp;</a></span>getDefaultGamemode()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int cs::Server::getDefaultGamemode </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The gamemode new players spawn into (0 survival . </p>
+<p>. 3 spectator). </p>
+
+</div>
+</div>
+<a id="a148cd96348b07d6770b3f174b21891d0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a148cd96348b07d6770b3f174b21891d0">&#9670;&nbsp;</a></span>getDifficulty()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int cs::Server::getDifficulty </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The world difficulty (0 peaceful . </p>
+<p>. 3 hard). </p>
+
+</div>
+</div>
 <a id="acd9feff6a66c6a343d45b756b90d1b85"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#acd9feff6a66c6a343d45b756b90d1b85">&#9670;&nbsp;</a></span>getPlugin()</h2>
 

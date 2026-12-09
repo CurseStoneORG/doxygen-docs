@@ -71,6 +71,7 @@ var classcursestone_1_1Server =
     [ "sendRecipeList", "classcursestone_1_1Server.html#a2795f440110adef0be95b3207e3169ab", null ],
     [ "setAutoSave", "classcursestone_1_1Server.html#a564c43ec753f88e351c89c8db52bbfaa", null ],
     [ "setDefaultWorld", "classcursestone_1_1Server.html#aa6079c2a90f5ec85b1f75abf234885f0", null ],
+    [ "setDifficulty", "classcursestone_1_1Server.html#ab9ac763ccb1ece9fc5f00fc0db5f12a2", null ],
     [ "setExternalStopFlag", "classcursestone_1_1Server.html#aa9dd0c36ea68bb26e14f341cc9375807", null ],
     [ "setOp", "classcursestone_1_1Server.html#a601255495757249fb41e9a048570323a", null ],
     [ "setPropertyBoolean", "classcursestone_1_1Server.html#ac707cd06ac0b667c80fcfc8efe353f0c", null ],
