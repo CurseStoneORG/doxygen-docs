@@ -1,6 +1,5 @@
 var NAVTREEINDEX22 =
 {
-"classcursestone_1_1network_1_1protocol_1_1LoginPacket.html#a388671626bce707fc480fb239e57e0e6":[3,0,1,9,0,29,1],
 "classcursestone_1_1network_1_1protocol_1_1LoginPacket.html#a43b9fac3bb8803643ebefc948d089cee":[3,0,1,9,0,29,4],
 "classcursestone_1_1network_1_1protocol_1_1LoginPacket.html#a44b032977c8350bdfc1899ca43d1a129":[3,0,1,9,0,29,16],
 "classcursestone_1_1network_1_1protocol_1_1LoginPacket.html#a666d81cf3a73d19f5c901f4d3397f813":[3,0,1,9,0,29,0],
@@ -249,5 +248,6 @@ var NAVTREEINDEX22 =
 "classcursestone_1_1network_1_1protocol_1_1UpdateAttributesPacket.html":[3,0,1,9,0,54],
 "classcursestone_1_1network_1_1protocol_1_1UpdateAttributesPacket.html#a4e121f9bd0369003287c5d5b075212a6":[3,0,1,9,0,54,5],
 "classcursestone_1_1network_1_1protocol_1_1UpdateAttributesPacket.html#a6825e9ca02aecebd491268decbd6a493":[3,0,1,9,0,54,4],
-"classcursestone_1_1network_1_1protocol_1_1UpdateAttributesPacket.html#a8cdaf068e9f8a70cf273d96df04d501d":[3,0,1,9,0,54,3]
+"classcursestone_1_1network_1_1protocol_1_1UpdateAttributesPacket.html#a8cdaf068e9f8a70cf273d96df04d501d":[3,0,1,9,0,54,3],
+"classcursestone_1_1network_1_1protocol_1_1UpdateAttributesPacket.html#ad4004d58e423e7be1d495702751ccc9b":[3,0,1,9,0,54,1]
 };

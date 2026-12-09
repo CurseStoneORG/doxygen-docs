@@ -1,6 +1,5 @@
 var NAVTREEINDEX21 =
 {
-"classcursestone_1_1network_1_1RakLibInterface.html#a5e1b1e874e3663e3a33f4d0cbc08eb46":[3,0,1,9,7,9],
 "classcursestone_1_1network_1_1RakLibInterface.html#a61f260d4f762b6f73f1afab7345b0134":[3,0,1,9,7,10],
 "classcursestone_1_1network_1_1RakLibInterface.html#a730a702754f428ca52d4df8a31489b97":[3,0,1,9,7,3],
 "classcursestone_1_1network_1_1RakLibInterface.html#a8cee1f3e3dab8483deb2bf244da62788":[3,0,1,9,7,5],
@@ -249,5 +248,6 @@ var NAVTREEINDEX21 =
 "classcursestone_1_1network_1_1protocol_1_1LoginPacket.html#a00b4b48f9103c9efb0baa06d36640eb8":[3,0,1,9,0,29,14],
 "classcursestone_1_1network_1_1protocol_1_1LoginPacket.html#a0bd6694d8eb126951ca71685f45a20bb":[3,0,1,9,0,29,8],
 "classcursestone_1_1network_1_1protocol_1_1LoginPacket.html#a2cb0a097beec5ac653754098770b0941":[3,0,1,9,0,29,11],
-"classcursestone_1_1network_1_1protocol_1_1LoginPacket.html#a379f897fc443616038706946225b05be":[3,0,1,9,0,29,5]
+"classcursestone_1_1network_1_1protocol_1_1LoginPacket.html#a379f897fc443616038706946225b05be":[3,0,1,9,0,29,5],
+"classcursestone_1_1network_1_1protocol_1_1LoginPacket.html#a388671626bce707fc480fb239e57e0e6":[3,0,1,9,0,29,1]
 };

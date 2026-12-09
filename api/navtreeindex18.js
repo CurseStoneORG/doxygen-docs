@@ -1,6 +1,5 @@
 var NAVTREEINDEX18 =
 {
-"classcursestone_1_1event_1_1player_1_1PlayerTeleportEvent.html#a36663f74303acc68c7338f761c80b7ea":[3,0,1,3,4,22,4],
 "classcursestone_1_1event_1_1player_1_1PlayerTeleportEvent.html#a51024efed2f999602fdf70f8e37adc58":[3,0,1,3,4,22,6],
 "classcursestone_1_1event_1_1player_1_1PlayerTeleportEvent.html#a88b92214ca0e91d25b11733132cf30b4":[3,0,1,3,4,22,5],
 "classcursestone_1_1event_1_1player_1_1PlayerTeleportEvent.html#aa001542d981e8a476fdc2822d1dbaf1b":[3,0,1,3,4,22,1],
@@ -249,5 +248,6 @@ var NAVTREEINDEX18 =
 "classcursestone_1_1item_1_1Item.html#a64ed7eb38f3fe99a956d7e56ee516331":[3,0,1,5,1,12],
 "classcursestone_1_1item_1_1Item.html#a83483d44991d534da20755ff50fc22af":[3,0,1,5,1,19],
 "classcursestone_1_1item_1_1Item.html#a8a5985129d20a1b116c29b49f5289a60":[3,0,1,5,1,1],
-"classcursestone_1_1item_1_1Item.html#a8aa2b9e1306211f74db6ef63169c0a5c":[3,0,1,5,1,9]
+"classcursestone_1_1item_1_1Item.html#a8aa2b9e1306211f74db6ef63169c0a5c":[3,0,1,5,1,9],
+"classcursestone_1_1item_1_1Item.html#aa6ca71e268818ca1d3b265e35ebcc17f":[3,0,1,5,1,5]
 };

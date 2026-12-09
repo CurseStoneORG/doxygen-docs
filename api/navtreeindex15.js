@@ -1,6 +1,5 @@
 var NAVTREEINDEX15 =
 {
-"classcursestone_1_1entity_1_1ai_1_1BreakDoorGoal.html#a7e9f48b38db0b5dd98591e2937306550":[3,0,1,2,0,6,0],
 "classcursestone_1_1entity_1_1ai_1_1BreakDoorGoal.html#a998923f24edab892952de830638d12e7":[3,0,1,2,0,6,2],
 "classcursestone_1_1entity_1_1ai_1_1BreakDoorGoal.html#ac1b1c1aee4da11488f650cac28ecedf9":[3,0,1,2,0,6,4],
 "classcursestone_1_1entity_1_1ai_1_1DoorInteractGoal.html":[3,0,1,2,0,5],
@@ -249,5 +248,6 @@ var NAVTREEINDEX15 =
 "classcursestone_1_1entity_1_1ai_1_1PathNavigation.html#a6bcab3fd9bc0802df7f97557ef87d62f":[3,0,1,2,0,35,14],
 "classcursestone_1_1entity_1_1ai_1_1PathNavigation.html#a7898ffa087d64623b733f1671c77534b":[3,0,1,2,0,35,10],
 "classcursestone_1_1entity_1_1ai_1_1PathNavigation.html#a935b099e278cf65219481075df839c27":[3,0,1,2,0,35,5],
-"classcursestone_1_1entity_1_1ai_1_1PathNavigation.html#aac6fdc3a72d56d8e8e090624896f6f62":[3,0,1,2,0,35,15]
+"classcursestone_1_1entity_1_1ai_1_1PathNavigation.html#aac6fdc3a72d56d8e8e090624896f6f62":[3,0,1,2,0,35,15],
+"classcursestone_1_1entity_1_1ai_1_1PathNavigation.html#ab89bd236eb36999c9d3f8cb90c7a3079":[3,0,1,2,0,35,2]
 };

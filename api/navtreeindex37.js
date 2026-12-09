@@ -1,6 +1,5 @@
 var NAVTREEINDEX37 =
 {
-"structcursestone_1_1world_1_1PrimedTntEntity.html#a6f7dcc2cb1d72ed4875b13a456f00fc1":[3,0,1,19,20,14],
 "structcursestone_1_1world_1_1PrimedTntEntity.html#a80c8a5e720d1fd8651c03d5d10632dba":[3,0,1,19,20,12],
 "structcursestone_1_1world_1_1PrimedTntEntity.html#a84870174a38e75098462d504a6656663":[3,0,1,19,20,11],
 "structcursestone_1_1world_1_1PrimedTntEntity.html#a989064f74a30701dbd253be05d992669":[3,0,1,19,20,8],
@@ -249,5 +248,6 @@ var NAVTREEINDEX37 =
 "structmcp__rak__session.html#a0eef5445cbbd119d9810086f44fd58c6":[3,0,24,13],
 "structmcp__rak__session.html#a16032bddcfe7a9a92103c391f81bbc45":[3,0,24,0],
 "structmcp__rak__session.html#a1790b94837cee0949ae040d80fe14dd6":[3,0,24,62],
-"structmcp__rak__session.html#a1cbba52a5b37cb5ef9dc86beae40bbcc":[3,0,24,87]
+"structmcp__rak__session.html#a1cbba52a5b37cb5ef9dc86beae40bbcc":[3,0,24,87],
+"structmcp__rak__session.html#a1d73b5b2eb7ea363ce80b305238814a2":[3,0,24,19]
 };

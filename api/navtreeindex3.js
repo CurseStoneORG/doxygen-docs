@@ -1,6 +1,5 @@
 var NAVTREEINDEX3 =
 {
-"CompoundTag_8cpp.html#ae5ee817cbcde3cbdc9a20e336578faca":[2,0,1,9,25],
 "CompoundTag_8cpp.html#af72789d81c4094fb696e722134ded692":[2,0,1,9,37],
 "CompoundTag_8h_source.html":[4,0,1,9,0,2],
 "CompressBatchedTask_8h_source.html":[4,0,1,10,5],
@@ -249,5 +248,6 @@ var NAVTREEINDEX3 =
 "EntityRegainHealthEvent_8h_source.html":[4,0,1,4,1,10],
 "EntitySpawnEvent_8h_source.html":[4,0,1,4,1,11],
 "EntityTeleportEvent_8h_source.html":[4,0,1,4,1,12],
-"EntityTypes_8cpp.html#a317f82b88ec2d8c675903057de5e6352":[2,0,1,3,26]
+"EntityTypes_8cpp.html#a317f82b88ec2d8c675903057de5e6352":[2,0,1,3,26],
+"EntityTypes_8cpp.html#a3617ee8572f85fa9b57ed76f6dbc6313":[2,0,1,3,17]
 };

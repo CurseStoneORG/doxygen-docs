@@ -1,6 +1,5 @@
 var NAVTREEINDEX7 =
 {
-"ItemIds_8h.html#a3e000ec119790a8d8275720ada569223a7184a881d5121dc187c93e938505fc07":[2,0,1,6,106,90],
 "ItemIds_8h.html#a3e000ec119790a8d8275720ada569223a72493c13338628beb76ba1313e016a1c":[2,0,1,6,106,10],
 "ItemIds_8h.html#a3e000ec119790a8d8275720ada569223a73bb7f40253027ad8818c7e714fce4af":[2,0,1,6,106,66],
 "ItemIds_8h.html#a3e000ec119790a8d8275720ada569223a75fd5ed2b091c4a04fe961be5361455e":[2,0,1,6,106,92],
@@ -249,5 +248,6 @@ var NAVTREEINDEX7 =
 "MiniYaml_8cpp.html#a8927f1950374682f3d9e12c35c336f2a":[2,0,1,14,3,1],
 "MiniYaml_8cpp.html#ab358fb71ba60049ca366f3f86dd11505":[2,0,1,14,3,0],
 "MiniYaml_8h_source.html":[4,0,1,14,3,1],
-"MobAIEvent_8h_source.html":[4,0,1,4,1,13]
+"MobAIEvent_8h_source.html":[4,0,1,4,1,13],
+"MobAIManager_8h.html#aba378d3b08bdef6a6452c2db0657035f":[2,0,1,13,4]
 };

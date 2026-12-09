@@ -1,6 +1,5 @@
 var NAVTREEINDEX28 =
 {
-"classvgen_1_1BiomeDecorator.html#aa410d12f661a1ee914c5ef7456c8e119":[3,0,3,2,29],
 "classvgen_1_1BiomeDecorator.html#aa7815344d57b82137a5fad640820df68":[3,0,3,2,30],
 "classvgen_1_1BiomeDecorator.html#aa8192b056a7d4137d1549e30b1babcd8":[3,0,3,2,10],
 "classvgen_1_1BiomeDecorator.html#aa8ba4796c756bc04dfff609c38a45d62":[3,0,3,2,2],
@@ -249,5 +248,6 @@ var NAVTREEINDEX28 =
 "classvgen_1_1Direction.html#afc24e02ae1f7110f3f9f4f2b8fb08968a5331a1736831e045583c860252fde1b3":[3,0,3,45,0,1],
 "classvgen_1_1DirtBlock.html":[3,0,3,36],
 "classvgen_1_1DirtBlock.html#ad513e287b32dc5df6acf02e9848a3270":[3,0,3,36,0],
-"classvgen_1_1DirtBlock.html#ad513e287b32dc5df6acf02e9848a3270abef0152d4f0d66e65a94d22eb3e73c52":[3,0,3,36,0,1]
+"classvgen_1_1DirtBlock.html#ad513e287b32dc5df6acf02e9848a3270abef0152d4f0d66e65a94d22eb3e73c52":[3,0,3,36,0,1],
+"classvgen_1_1DirtBlock.html#ad513e287b32dc5df6acf02e9848a3270ae8062ebd51dbd8c311bfb758f7ecad8e":[3,0,3,36,0,0]
 };

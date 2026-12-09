@@ -1,6 +1,5 @@
 var NAVTREEINDEX38 =
 {
-"structmcp__rak__session.html#a1d73b5b2eb7ea363ce80b305238814a2":[3,0,24,19],
 "structmcp__rak__session.html#a24b4c6f6f8233a9a7f433c41614620b8":[3,0,24,83],
 "structmcp__rak__session.html#a2c034bec70f36acc048d84c0f34cd233":[3,0,24,81],
 "structmcp__rak__session.html#a31706cd9bf1b520e301be421fe40c0bd":[3,0,24,65],
@@ -249,5 +248,6 @@ var NAVTREEINDEX38 =
 "structvgen_1_1BlockPos.html#a6b1a2579309e04e1e4a13c65e69867be":[3,0,3,193,21],
 "structvgen_1_1BlockPos.html#a73c4eae761c055fe02a67ee2b1953006":[3,0,3,193,24],
 "structvgen_1_1BlockPos.html#a73f49448e4f3621d3a492b5c1447a5cb":[3,0,3,193,26],
-"structvgen_1_1BlockPos.html#a8219a892720a3518080ff7f6f456ab01":[3,0,3,193,5]
+"structvgen_1_1BlockPos.html#a8219a892720a3518080ff7f6f456ab01":[3,0,3,193,5],
+"structvgen_1_1BlockPos.html#a8452e3a21d15980587aab2c7311f4a38":[3,0,3,193,13]
 };

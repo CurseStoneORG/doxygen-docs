@@ -1,6 +1,5 @@
 var NAVTREEINDEX31 =
 {
-"classvgen_1_1NBCastleSmallCorridorRightTurnPiece.html#a5064a48ea7d233c05b72d48d0d2b6d5c":[3,0,3,139,6],
 "classvgen_1_1NBCastleSmallCorridorRightTurnPiece.html#a80538fd3ef79d4d1c34b39f8a403fba7":[3,0,3,139,1],
 "classvgen_1_1NBCastleSmallCorridorRightTurnPiece.html#aa878a82bf6040e39502eefe51a721eb3":[3,0,3,139,2],
 "classvgen_1_1NBCastleSmallCorridorRightTurnPiece.html#ab557545f888a07e51938f5d2f55b9396":[3,0,3,139,5],
@@ -249,5 +248,6 @@ var NAVTREEINDEX31 =
 "classvgen_1_1SavannaTreeFeature.html":[3,0,3,78],
 "classvgen_1_1SavannaTreeFeature.html#a61d011f5c689460e65cec8e447f9fb82":[3,0,3,78,1],
 "classvgen_1_1SavannaTreeFeature.html#a849cb1f208fcc7d39e88e85f5fecc557":[3,0,3,78,0],
-"classvgen_1_1ScatteredFeaturePiece.html":[3,0,3,145]
+"classvgen_1_1ScatteredFeaturePiece.html":[3,0,3,145],
+"classvgen_1_1ScatteredFeaturePiece.html#a00b341b773316d4a80b5c7d7de350569":[3,0,3,145,7]
 };

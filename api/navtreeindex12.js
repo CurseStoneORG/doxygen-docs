@@ -1,6 +1,5 @@
 var NAVTREEINDEX12 =
 {
-"classcursestone_1_1Player.html#a49fa87b7d7b18dfddf88e430567bc104":[3,0,1,51,159],
 "classcursestone_1_1Player.html#a4aada16801cea447de7e6ed9ec4e9f5a":[3,0,1,51,132],
 "classcursestone_1_1Player.html#a4bb647650803d85e1b49ac7227898b38":[3,0,1,51,222],
 "classcursestone_1_1Player.html#a4c8ad71fa8a3782b5490f9f16901bc06":[3,0,1,51,162],
@@ -249,5 +248,6 @@ var NAVTREEINDEX12 =
 "classcursestone_1_1Server.html#ae00b2f8b44ebbf38cd4c3615dbdcb71c":[3,0,1,52,60],
 "classcursestone_1_1Server.html#ae078d33c067de10777850e01328493d7":[3,0,1,52,50],
 "classcursestone_1_1Server.html#ae1ca18918fabb7f3dbff59feae50af75":[3,0,1,52,48],
-"classcursestone_1_1Server.html#ae2c7def5cd17b59ef4a26b4906c5aa3b":[3,0,1,52,55]
+"classcursestone_1_1Server.html#ae2c7def5cd17b59ef4a26b4906c5aa3b":[3,0,1,52,55],
+"classcursestone_1_1Server.html#ae494121ba6503d753feef574aa266b41":[3,0,1,52,47]
 };

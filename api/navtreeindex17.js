@@ -1,6 +1,5 @@
 var NAVTREEINDEX17 =
 {
-"classcursestone_1_1event_1_1entity_1_1EntityTeleportEvent.html#a661918d40fbc659d1e45ce04021c09a9":[3,0,1,3,1,12,1],
 "classcursestone_1_1event_1_1entity_1_1EntityTeleportEvent.html#a98647667c32889668058a1b98d19410f":[3,0,1,3,1,12,8],
 "classcursestone_1_1event_1_1entity_1_1EntityTeleportEvent.html#a9c016b04f39ccfc1aa4953ff6b0ffeca":[3,0,1,3,1,12,7],
 "classcursestone_1_1event_1_1entity_1_1EntityTeleportEvent.html#ab9f1a34a96cc8634659eafd0c4c9d34b":[3,0,1,3,1,12,6],
@@ -249,5 +248,6 @@ var NAVTREEINDEX17 =
 "classcursestone_1_1event_1_1player_1_1PlayerRespawnEvent.html#a69e2ec80f0efaf5ea1db7241ece8e9c0":[3,0,1,3,4,21,4],
 "classcursestone_1_1event_1_1player_1_1PlayerRespawnEvent.html#a7233c7d6f78e41e2d9780264eb984257":[3,0,1,3,4,21,3],
 "classcursestone_1_1event_1_1player_1_1PlayerRespawnEvent.html#acab4ae199c6677fe3c4e3fc37802e366":[3,0,1,3,4,21,1],
-"classcursestone_1_1event_1_1player_1_1PlayerTeleportEvent.html":[3,0,1,3,4,22]
+"classcursestone_1_1event_1_1player_1_1PlayerTeleportEvent.html":[3,0,1,3,4,22],
+"classcursestone_1_1event_1_1player_1_1PlayerTeleportEvent.html#a36663f74303acc68c7338f761c80b7ea":[3,0,1,3,4,22,4]
 };

@@ -1,6 +1,5 @@
 var NAVTREEINDEX36 =
 {
-"structcursestone_1_1performance_1_1noise_1_1Params.html#a3c00c61b7140555cb1069de4f1bf1bc8":[3,0,1,10,0,0,11],
 "structcursestone_1_1performance_1_1noise_1_1Params.html#a5074c81e1d386cdcaaf48aa2eb22550c":[3,0,1,10,0,0,15],
 "structcursestone_1_1performance_1_1noise_1_1Params.html#a573f3dbcad09e357440f005b9e8ab068":[3,0,1,10,0,0,8],
 "structcursestone_1_1performance_1_1noise_1_1Params.html#a676d5257c827d848ae7fc6b5a81ef025":[3,0,1,10,0,0,3],
@@ -249,5 +248,6 @@ var NAVTREEINDEX36 =
 "structcursestone_1_1world_1_1PrimedTntEntity.html#a342b202b773e3dfe513cc9fba4a40a1a":[3,0,1,19,20,6],
 "structcursestone_1_1world_1_1PrimedTntEntity.html#a383288bf3c9eb4ba2d95775b75d4afeb":[3,0,1,19,20,2],
 "structcursestone_1_1world_1_1PrimedTntEntity.html#a41ad9aa84be9e5c460d8d868f1e518ff":[3,0,1,19,20,0],
-"structcursestone_1_1world_1_1PrimedTntEntity.html#a658f84430f76927c55f7774939f6c2c1":[3,0,1,19,20,5]
+"structcursestone_1_1world_1_1PrimedTntEntity.html#a658f84430f76927c55f7774939f6c2c1":[3,0,1,19,20,5],
+"structcursestone_1_1world_1_1PrimedTntEntity.html#a6f7dcc2cb1d72ed4875b13a456f00fc1":[3,0,1,19,20,14]
 };

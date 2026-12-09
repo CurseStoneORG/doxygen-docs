@@ -1,6 +1,5 @@
 var NAVTREEINDEX19 =
 {
-"classcursestone_1_1item_1_1Item.html#aa6ca71e268818ca1d3b265e35ebcc17f":[3,0,1,5,1,5],
 "classcursestone_1_1item_1_1Item.html#aac42d245627be377d17d804f7b7cfac6":[3,0,1,5,1,7],
 "classcursestone_1_1item_1_1Item.html#ab5529396f9aa3a70f7fe8b326a975265":[3,0,1,5,1,23],
 "classcursestone_1_1item_1_1Item.html#ac92ed749bb61be73fbf6fb0e3c210ab6":[3,0,1,5,1,14],
@@ -249,5 +248,6 @@ var NAVTREEINDEX19 =
 "classcursestone_1_1item_1_1ItemPotion.html":[3,0,1,5,70],
 "classcursestone_1_1item_1_1ItemPotion.html#a35d85d2df2cc9491a6b59c0cfcd63c00":[3,0,1,5,70,3],
 "classcursestone_1_1item_1_1ItemPotion.html#a3bccaabcc417e115d5a431b5fdfe01f3":[3,0,1,5,70,4],
-"classcursestone_1_1item_1_1ItemPotion.html#a50188e0a62d53bf87961fa93cdf82d54":[3,0,1,5,70,2]
+"classcursestone_1_1item_1_1ItemPotion.html#a50188e0a62d53bf87961fa93cdf82d54":[3,0,1,5,70,2],
+"classcursestone_1_1item_1_1ItemPotion.html#a9fbf44d0097af999a587387986d2c883":[3,0,1,5,70,1]
 };

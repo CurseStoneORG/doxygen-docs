@@ -1693,7 +1693,6 @@ var namespacecursestone =
         [ "kWorldGenMeta", "TypeTraits_8h.html#a2de4a4edd21c08e62abad29fa40b217b", null ]
       ] ],
       [ "csbridge", null, [
-        [ "bridgeWorld", "BindingsEffects_8cpp.html#a6c179ae89049d95c57868ef29a8c75a6", null ],
         [ "commands_register", "Bridges_8h.html#ab40ebd8a17865831b667ddcf2ce9db46", null ],
         [ "commands_register_alias", "Bridges_8h.html#a9bd8586cca9fa1842a5c07fb329be271", null ],
         [ "commands_reply", "Bridges_8h.html#af2e3031145ef698dc11e1347dfc94a2a", null ],
@@ -1874,7 +1873,7 @@ var namespacecursestone =
       [ "bindPluginFields", "BindingsCore_8cpp.html#ac5b26dc1e0cfb33acf09defc022c331a", null ],
       [ "bindRegistries", "BindingsRegistries_8cpp.html#a4f55bfa1a349e53df7f4222c872d95de", null ],
       [ "bindWorld", "BindingsWorld_8cpp.html#ab5b899f5098fc6972a6761d8bca15ec2", null ],
-      [ "bridgeWorld", "BindingsWorld_8cpp.html#aefcd730c1fa9f9dc94cfba650b65812f", null ],
+      [ "bridgeWorld", "BindingsEffects_8cpp.html#a8d9c1a2e5715f695895ddf2b166c3025", null ],
       [ "cApiServerTable", "CApiServer_8cpp.html#ab2f8681f354c8a905dae1e2ac89610f7", null ],
       [ "checkHandle", "BindRuntime_8h.html#a3d86c47c86658bc84342b968fed51b9f", null ],
       [ "clearCallbacks", "BindRuntime_8cpp.html#a0ef7aebcdbeb0217754a236865a72db8", null ],

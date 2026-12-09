@@ -1,6 +1,5 @@
 var NAVTREEINDEX8 =
 {
-"MobAIManager_8h.html#aba378d3b08bdef6a6452c2db0657035f":[2,0,1,13,4],
 "MobAIManager_8h_source.html":[4,0,1,3,0,9],
 "MobArmorEquipmentPacket_8h_source.html":[4,0,1,10,0,28],
 "MobBrain_8cpp.html#a42377f067beb67ad35a897337ab1ba53":[2,0,1,3,0,40],
@@ -249,5 +248,6 @@ var NAVTREEINDEX8 =
 "PluginRegistries_8h.html#a942ba48ad8a7eb312b3ae116bba7dce5":[2,0,1,16,3],
 "PluginRegistries_8h.html#a942ba48ad8a7eb312b3ae116bba7dce5a072edae8b7af3e1ce01aa91a5ac3d1b0":[2,0,1,16,3,1],
 "PluginRegistries_8h.html#a942ba48ad8a7eb312b3ae116bba7dce5a3acbc0615d8073a495640e96b329971e":[2,0,1,16,3,0],
-"PluginRegistries_8h.html#a942ba48ad8a7eb312b3ae116bba7dce5a7d74f3b92b19da5e606d737d339a9679":[2,0,1,16,3,2]
+"PluginRegistries_8h.html#a942ba48ad8a7eb312b3ae116bba7dce5a7d74f3b92b19da5e606d737d339a9679":[2,0,1,16,3,2],
+"PluginRegistries_8h.html#abfea24062b7375594dd19a6ae1d5611d":[2,0,1,22,1,21]
 };

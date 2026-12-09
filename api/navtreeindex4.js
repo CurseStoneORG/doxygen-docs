@@ -1,6 +1,5 @@
 var NAVTREEINDEX4 =
 {
-"EntityTypes_8cpp.html#a3617ee8572f85fa9b57ed76f6dbc6313":[2,0,1,3,17],
 "EntityTypes_8cpp.html#a4535583e8a3e08e6c781c377a40e7e03":[2,0,1,3,23],
 "EntityTypes_8cpp.html#a584f794dce0b374397dbba1e757e1904":[2,0,1,3,20],
 "EntityTypes_8cpp.html#a6459b3ffa28d10db0bb14e60a0ea17af":[2,0,1,3,24],
@@ -249,5 +248,6 @@ var NAVTREEINDEX4 =
 "ItemAxeGolden_8h_source.html":[4,0,1,6,6],
 "ItemAxeIron_8h_source.html":[4,0,1,6,7],
 "ItemAxeStone_8h_source.html":[4,0,1,6,8],
-"ItemAxeWooden_8h_source.html":[4,0,1,6,9]
+"ItemAxeWooden_8h_source.html":[4,0,1,6,9],
+"ItemBakedPotato_8h_source.html":[4,0,1,6,10]
 };

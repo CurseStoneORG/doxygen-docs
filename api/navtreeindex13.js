@@ -1,6 +1,5 @@
 var NAVTREEINDEX13 =
 {
-"classcursestone_1_1Server.html#ae494121ba6503d753feef574aa266b41":[3,0,1,52,47],
 "classcursestone_1_1Server.html#ae7ff7d1be1c9430239ca4f654972b163":[3,0,1,52,61],
 "classcursestone_1_1Server.html#ae825cca89ef104967a2630c71fd2cd4b":[3,0,1,52,58],
 "classcursestone_1_1Server.html#aeec85379ed82b8ff1d6440308a36a954":[3,0,1,52,6],
@@ -249,5 +248,6 @@ var NAVTREEINDEX13 =
 "classcursestone_1_1block_1_1BlockSolid.html#ac942a6a79da18d069a4cf921770b456a":[3,0,1,0,51,0],
 "classcursestone_1_1block_1_1BlockSolid.html#aef2ab2d031982edab80b1dd7223f7934":[3,0,1,0,51,1],
 "classcursestone_1_1block_1_1BlockSolidLike.html":[3,0,1,0,42],
-"classcursestone_1_1block_1_1BlockSolidLike.html#a7809a704b8347ec5120ebde90cd2ed41":[3,0,1,0,42,0]
+"classcursestone_1_1block_1_1BlockSolidLike.html#a7809a704b8347ec5120ebde90cd2ed41":[3,0,1,0,42,0],
+"classcursestone_1_1block_1_1BlockSolidLike.html#aadf8560b2a817b4b4eed25ab65fa15d1":[3,0,1,0,42,1]
 };

@@ -1,6 +1,5 @@
 var NAVTREEINDEX16 =
 {
-"classcursestone_1_1entity_1_1ai_1_1PathNavigation.html#ab89bd236eb36999c9d3f8cb90c7a3079":[3,0,1,2,0,35,2],
 "classcursestone_1_1entity_1_1ai_1_1PathNavigation.html#abde70afcfc93bca5319bb29d7ca5acef":[3,0,1,2,0,35,8],
 "classcursestone_1_1entity_1_1ai_1_1PathNavigation.html#ad82895edb6ef0a3385c381813669cd65":[3,0,1,2,0,35,6],
 "classcursestone_1_1entity_1_1ai_1_1PathNavigation.html#af2da63a92478a707df77f851219dcb9d":[3,0,1,2,0,35,1],
@@ -249,5 +248,6 @@ var NAVTREEINDEX16 =
 "classcursestone_1_1event_1_1entity_1_1EntityTeleportEvent.html#a219887073ebfc69f9f84607504c79544":[3,0,1,3,1,12,3],
 "classcursestone_1_1event_1_1entity_1_1EntityTeleportEvent.html#a31c554c3011fc6d9375718eac1943761":[3,0,1,3,1,12,0],
 "classcursestone_1_1event_1_1entity_1_1EntityTeleportEvent.html#a49918fa1c9d57a311fc0bf5dddd39994":[3,0,1,3,1,12,9],
-"classcursestone_1_1event_1_1entity_1_1EntityTeleportEvent.html#a651d648daa4d319f98d546214c794424":[3,0,1,3,1,12,2]
+"classcursestone_1_1event_1_1entity_1_1EntityTeleportEvent.html#a651d648daa4d319f98d546214c794424":[3,0,1,3,1,12,2],
+"classcursestone_1_1event_1_1entity_1_1EntityTeleportEvent.html#a661918d40fbc659d1e45ce04021c09a9":[3,0,1,3,1,12,1]
 };

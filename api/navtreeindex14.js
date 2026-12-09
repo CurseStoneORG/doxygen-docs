@@ -1,6 +1,5 @@
 var NAVTREEINDEX14 =
 {
-"classcursestone_1_1block_1_1BlockSolidLike.html#aadf8560b2a817b4b4eed25ab65fa15d1":[3,0,1,0,42,1],
 "classcursestone_1_1block_1_1BlockSolidLike.html#abc2d5b2e84907f72368f1783dcf1d7ad":[3,0,1,0,42,2],
 "classcursestone_1_1block_1_1BlockSoulSand.html":[3,0,1,0,52],
 "classcursestone_1_1block_1_1BlockSoulSand.html#a83fd9f0ee86cead3edc0a0e201bdbf5f":[3,0,1,0,52,0],
@@ -249,5 +248,6 @@ var NAVTREEINDEX14 =
 "classcursestone_1_1entity_1_1ai_1_1BodyControl.html#a5b59236bc591166694e3064c7d7bd4b4":[3,0,1,2,0,0,0],
 "classcursestone_1_1entity_1_1ai_1_1BreakDoorGoal.html":[3,0,1,2,0,6],
 "classcursestone_1_1entity_1_1ai_1_1BreakDoorGoal.html#a08c044ba9c9118ee13ff3a7402b75bed":[3,0,1,2,0,6,1],
-"classcursestone_1_1entity_1_1ai_1_1BreakDoorGoal.html#a5a3c8b875b6a931c92eb23734df241fe":[3,0,1,2,0,6,3]
+"classcursestone_1_1entity_1_1ai_1_1BreakDoorGoal.html#a5a3c8b875b6a931c92eb23734df241fe":[3,0,1,2,0,6,3],
+"classcursestone_1_1entity_1_1ai_1_1BreakDoorGoal.html#a7e9f48b38db0b5dd98591e2937306550":[3,0,1,2,0,6,0]
 };

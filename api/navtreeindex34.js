@@ -1,6 +1,5 @@
 var NAVTREEINDEX34 =
 {
-"namespacecursestone.html#a28f0df4cd33a396341780f69e76423ce":[2,0,1,67],
 "namespacecursestone.html#a40dc5e3e01491dcf58d19b6077a91d97":[2,0,1,68],
 "namespacecursestone.html#a4b8e8de047adec42030b5cc9710bedad":[2,0,1,71],
 "namespacecursestone.html#a4e8b2b2930b6d8ccdf74d307617e4002":[2,0,1,69],
@@ -249,5 +248,6 @@ var NAVTREEINDEX34 =
 "structcursestone_1_1entity_1_1MobProfile.html#ae5dfbfc913580c2e8fd8544872d0232b":[3,0,1,2,9,2],
 "structcursestone_1_1entity_1_1ai_1_1MobAIManager_1_1PlayerContext.html":[3,0,1,2,0,24,0],
 "structcursestone_1_1entity_1_1ai_1_1MobAIManager_1_1PlayerContext.html#a14b529ea4125693df19bcafc1fa5e882":[3,0,1,2,0,24,0,3],
-"structcursestone_1_1entity_1_1ai_1_1MobAIManager_1_1PlayerContext.html#a191c42c23aaf99a92e3bdaec6618eace":[3,0,1,2,0,24,0,1]
+"structcursestone_1_1entity_1_1ai_1_1MobAIManager_1_1PlayerContext.html#a191c42c23aaf99a92e3bdaec6618eace":[3,0,1,2,0,24,0,1],
+"structcursestone_1_1entity_1_1ai_1_1MobAIManager_1_1PlayerContext.html#a71a679d730002ff7024161db3405ecb1":[3,0,1,2,0,24,0,0]
 };
