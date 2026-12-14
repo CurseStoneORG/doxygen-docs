@@ -132,12 +132,12 @@ $(document).ready(function(){initNavTree('ItemStack_8h_source.html',''); initRes
 <div class="line"><a name="l00043"></a><span class="lineno">   43</span>&#160;    <span class="comment">// MobEquipment / AddItemEntity), which is what makes named items</span></div>
 <div class="line"><a name="l00044"></a><span class="lineno">   44</span>&#160;    <span class="comment">// survive inventory moves, being dropped and being picked up.</span></div>
 <div class="line"><a name="l00045"></a><span class="lineno">   45</span>&#160;    std::string nbt;</div>
-<div class="line"><a name="l00046"></a><span class="lineno">   46</span>&#160;    <span class="comment">// Encantamientos del stack (el tag &quot;ench&quot; del NBT del item). la referencia de la era los</span></div>
-<div class="line"><a name="l00047"></a><span class="lineno">   47</span>&#160;    <span class="comment">// lee del NBT; CurseStone todavia no carga ese tag, asi que la lista</span></div>
-<div class="line"><a name="l00048"></a><span class="lineno">   48</span>&#160;    <span class="comment">// arranca vacia — pero el sistema de dano YA la consulta (EPF de la</span></div>
-<div class="line"><a name="l00049"></a><span class="lineno">   49</span>&#160;    <span class="comment">// armadura, Knockback / Fire Aspect / Sharpness del arma), asi que en</span></div>
-<div class="line"><a name="l00050"></a><span class="lineno">   50</span>&#160;    <span class="comment">// cuanto el NBT de items se lea, los encantamientos empiezan a contar</span></div>
-<div class="line"><a name="l00051"></a><span class="lineno">   51</span>&#160;    <span class="comment">// sin tocar el pipeline.</span></div>
+<div class="line"><a name="l00046"></a><span class="lineno">   46</span>&#160;    <span class="comment">// The stack&#39;s enchantments (the item NBT&#39;s &quot;ench&quot; tag). The era reference reads</span></div>
+<div class="line"><a name="l00047"></a><span class="lineno">   47</span>&#160;    <span class="comment">// them from the NBT; CurseStone does not load that tag yet, so the list</span></div>
+<div class="line"><a name="l00048"></a><span class="lineno">   48</span>&#160;    <span class="comment">// starts empty — but the damage system ALREADY consults it (armor EPF,</span></div>
+<div class="line"><a name="l00049"></a><span class="lineno">   49</span>&#160;    <span class="comment">// the weapon&#39;s Knockback / Fire Aspect / Sharpness), so as soon</span></div>
+<div class="line"><a name="l00050"></a><span class="lineno">   50</span>&#160;    <span class="comment">// as item NBT is read, the enchantments start counting</span></div>
+<div class="line"><a name="l00051"></a><span class="lineno">   51</span>&#160;    <span class="comment">// without touching the pipeline.</span></div>
 <div class="line"><a name="l00052"></a><span class="lineno">   52</span>&#160;    <a class="code" href="classcursestone_1_1item_1_1enchantment_1_1EnchantmentList.html">enchantment::EnchantmentList</a> ench;</div>
 <div class="line"><a name="l00053"></a><span class="lineno">   53</span>&#160;    <span class="keywordtype">bool</span> isEmpty()<span class="keyword"> const </span>{</div>
 <div class="line"><a name="l00054"></a><span class="lineno">   54</span>&#160;        <span class="keywordflow">return</span> count &lt;= 0 || <span class="keywordtype">id</span> == 0;</div>
@@ -145,7 +145,7 @@ $(document).ready(function(){initNavTree('ItemStack_8h_source.html',''); initRes
 <div class="line"><a name="l00056"></a><span class="lineno">   56</span>&#160;    <span class="keyword">static</span> <a class="code" href="structcursestone_1_1item_1_1ItemStack.html">ItemStack</a> EMPTY() {</div>
 <div class="line"><a name="l00057"></a><span class="lineno">   57</span>&#160;        <span class="keywordflow">return</span> {0, 0, 0, {}, {}};</div>
 <div class="line"><a name="l00058"></a><span class="lineno">   58</span>&#160;    }</div>
-<div class="line"><a name="l00059"></a><span class="lineno">   59</span>&#160;    <span class="comment">// Nivel del encantamiento en este stack (0 = no lo tiene).</span></div>
+<div class="line"><a name="l00059"></a><span class="lineno">   59</span>&#160;    <span class="comment">// Enchantment level on this stack (0 = not present).</span></div>
 <div class="line"><a name="l00060"></a><span class="lineno">   60</span>&#160;    <span class="keywordtype">int</span> enchantmentLevel(enchantment::EnchantmentId e)<span class="keyword"> const </span>{</div>
 <div class="line"><a name="l00061"></a><span class="lineno">   61</span>&#160;        <span class="keywordflow">return</span> (<span class="keywordtype">int</span>)ench.level(e);</div>
 <div class="line"><a name="l00062"></a><span class="lineno">   62</span>&#160;    }</div>

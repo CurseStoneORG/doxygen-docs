@@ -135,8 +135,18 @@ $(document).ready(function(){initNavTree('NBT_8h_source.html',''); initResizable
 <div class="line"><a name="l00046"></a><span class="lineno">   46</span>&#160;<span class="comment">// Serialize a root tag (type byte, name and payload) into `out`,</span></div>
 <div class="line"><a name="l00047"></a><span class="lineno">   47</span>&#160;<span class="comment">// replacing whatever the vector held.</span></div>
 <div class="line"><a name="l00048"></a><span class="lineno">   48</span>&#160;CS_API <span class="keywordtype">void</span> write(<span class="keyword">const</span> Tag* root, <span class="keywordtype">bool</span> little_endian, std::vector&lt;uint8_t&gt;&amp; out);</div>
-<div class="line"><a name="l00049"></a><span class="lineno">   49</span>&#160; </div>
-<div class="line"><a name="l00050"></a><span class="lineno">   50</span>&#160;} <span class="comment">// namespace cursestone::nbt</span></div>
+<div class="line"><a name="l00049"></a><span class="lineno">   49</span>&#160;<span class="comment">// Parse a named root tag in the 1.1.x network flavor: unsigned-varint</span></div>
+<div class="line"><a name="l00050"></a><span class="lineno">   50</span>&#160;<span class="comment">// name/string lengths, signed zigzag varint TAG_Int scalars and</span></div>
+<div class="line"><a name="l00051"></a><span class="lineno">   51</span>&#160;<span class="comment">// TAG_ByteArray / TAG_IntArray element counts, fixed-width little-endian</span></div>
+<div class="line"><a name="l00052"></a><span class="lineno">   52</span>&#160;<span class="comment">// list counts and Long/Short/Float/Double payloads — the encoding block</span></div>
+<div class="line"><a name="l00053"></a><span class="lineno">   53</span>&#160;<span class="comment">// entities and tile spawn compounds use on the 113 wire. Returns nullptr</span></div>
+<div class="line"><a name="l00054"></a><span class="lineno">   54</span>&#160;<span class="comment">// on EOF or parse error.</span></div>
+<div class="line"><a name="l00055"></a><span class="lineno">   55</span>&#160;CS_API Tag* read_network(<span class="keyword">const</span> uint8_t* data, <span class="keywordtype">size_t</span> len);</div>
+<div class="line"><a name="l00056"></a><span class="lineno">   56</span>&#160;<span class="comment">// Serialize a root tag in the 1.1.x network flavor (see read_network for</span></div>
+<div class="line"><a name="l00057"></a><span class="lineno">   57</span>&#160;<span class="comment">// the per-type encodings).</span></div>
+<div class="line"><a name="l00058"></a><span class="lineno">   58</span>&#160;CS_API <span class="keywordtype">void</span> write_network(<span class="keyword">const</span> Tag* root, std::vector&lt;uint8_t&gt;&amp; out);</div>
+<div class="line"><a name="l00059"></a><span class="lineno">   59</span>&#160; </div>
+<div class="line"><a name="l00060"></a><span class="lineno">   60</span>&#160;} <span class="comment">// namespace cursestone::nbt</span></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->

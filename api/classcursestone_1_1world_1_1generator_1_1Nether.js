@@ -6,6 +6,7 @@ var classcursestone_1_1world_1_1generator_1_1Nether =
     [ "applySpill", "classcursestone_1_1world_1_1generator_1_1Nether.html#a54cd3ea34b35773accd790dbba187e73", null ],
     [ "commitNeighborTile", "classcursestone_1_1world_1_1generator_1_1Nether.html#ac001a2abb116daebfa7f5fde31da83d7", null ],
     [ "commitNeighborWrite", "classcursestone_1_1world_1_1generator_1_1Nether.html#a567982e330aad44c2f4c50c7f5fa4706", null ],
+    [ "discardPopulateState", "classcursestone_1_1world_1_1generator_1_1Nether.html#a7db59b82a870c61968c76257c35a9174", null ],
     [ "drainSpills", "classcursestone_1_1world_1_1generator_1_1Nether.html#ad71789a5fac7cd01b1d25b9680fc95fa", null ],
     [ "generate", "classcursestone_1_1world_1_1generator_1_1Nether.html#a0ade4b5a0b271ffc691bc6c390311192", null ],
     [ "getDimension", "classcursestone_1_1world_1_1generator_1_1Nether.html#ac843e3703d88d04b4800298eef3072f7", null ],

@@ -135,15 +135,15 @@ std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" hre
 <tr class="memdesc:ad8e615c7f160fea346baea9530f7158c"><td class="mdescLeft">&#160;</td><td class="mdescRight">The full wire nametag: title on top, body below. <br /></td></tr>
 <tr class="separator:ad8e615c7f160fea346baea9530f7158c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad033c0eb2f8ba116f60143ea5c4bc433"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcursestone_1_1world_1_1particle_1_1FloatingTextParticle.html#ad033c0eb2f8ba116f60143ea5c4bc433">setContent</a> (std::string <a class="el" href="classcursestone_1_1world_1_1particle_1_1FloatingTextParticle.html#a78689eb8f537d7e45ef1b12afe18a047">title</a>, std::string body)</td></tr>
-<tr class="memdesc:ad033c0eb2f8ba116f60143ea5c4bc433"><td class="mdescLeft">&#160;</td><td class="mdescRight">The Genisys title/text pair in one wire write: rebuilds the cached face and resyncs the viewers with one SetEntityDataPacket.  <a href="classcursestone_1_1world_1_1particle_1_1FloatingTextParticle.html#ad033c0eb2f8ba116f60143ea5c4bc433">More...</a><br /></td></tr>
+<tr class="memdesc:ad033c0eb2f8ba116f60143ea5c4bc433"><td class="mdescLeft">&#160;</td><td class="mdescRight">The era title/text pair in one wire write: rebuilds the cached face and resyncs the viewers with one SetEntityDataPacket.  <a href="classcursestone_1_1world_1_1particle_1_1FloatingTextParticle.html#ad033c0eb2f8ba116f60143ea5c4bc433">More...</a><br /></td></tr>
 <tr class="separator:ad033c0eb2f8ba116f60143ea5c4bc433"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a052c6d13445185a6713f11b8b9fa9dcb"><td class="memItemLeft" align="right" valign="top"><a id="a052c6d13445185a6713f11b8b9fa9dcb"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcursestone_1_1world_1_1particle_1_1FloatingTextParticle.html#a052c6d13445185a6713f11b8b9fa9dcb">setText</a> (std::string body)</td></tr>
-<tr class="memdesc:a052c6d13445185a6713f11b8b9fa9dcb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replaces the body lines only (the Genisys setText). <br /></td></tr>
+<tr class="memdesc:a052c6d13445185a6713f11b8b9fa9dcb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replaces the body lines only (the era setText). <br /></td></tr>
 <tr class="separator:a052c6d13445185a6713f11b8b9fa9dcb"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a17939fa7dde22b6629df04316ef1342e"><td class="memItemLeft" align="right" valign="top"><a id="a17939fa7dde22b6629df04316ef1342e"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcursestone_1_1world_1_1particle_1_1FloatingTextParticle.html#a17939fa7dde22b6629df04316ef1342e">setTitle</a> (std::string <a class="el" href="classcursestone_1_1world_1_1particle_1_1FloatingTextParticle.html#a78689eb8f537d7e45ef1b12afe18a047">title</a>)</td></tr>
-<tr class="memdesc:a17939fa7dde22b6629df04316ef1342e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replaces the title line only (the Genisys setTitle). <br /></td></tr>
+<tr class="memdesc:a17939fa7dde22b6629df04316ef1342e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replaces the title line only (the era setTitle). <br /></td></tr>
 <tr class="separator:a17939fa7dde22b6629df04316ef1342e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aafe4cd6a713a4ef0c5e98a4c9b0e664d"><td class="memItemLeft" align="right" valign="top"><a id="aafe4cd6a713a4ef0c5e98a4c9b0e664d"></a>
 bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcursestone_1_1world_1_1particle_1_1FloatingTextParticle.html#aafe4cd6a713a4ef0c5e98a4c9b0e664d">visible</a> () const</td></tr>
@@ -217,7 +217,7 @@ static constexpr size_t&#160;</td><td class="memItemRight" valign="bottom"><b>kM
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>A persistent floating text rendered through one invisible client-side fake player, owned by the world like every other particle. </p>
-<p>The text model is the Genisys tag pair: <code>title</code> is the top line (the carrier username on the wire) and <code>text</code> is the body, whose '<br  />
+<p>The text model is the era tag pair: <code>title</code> is the top line (the carrier username on the wire) and <code>text</code> is the body, whose '<br  />
 ' lines the client stacks below the title. The class tracks which players currently render the text and reconciles that set with the chunk-based audience every second, so a player that joins, walks into range or returns from another world receives the text exactly like a player that was in range at spawn time. </p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="abdaffa66b93785867033eb6e7b4e943e"></a>
@@ -347,7 +347,7 @@ static constexpr size_t&#160;</td><td class="memItemRight" valign="bottom"><b>kM
       </table>
 </div><div class="memdoc">
 
-<p>The Genisys title/text pair in one wire write: rebuilds the cached face and resyncs the viewers with one SetEntityDataPacket. </p>
+<p>The era title/text pair in one wire write: rebuilds the cached face and resyncs the viewers with one SetEntityDataPacket. </p>
 <p>Zero packets when nothing changed. </p>
 
 </div>

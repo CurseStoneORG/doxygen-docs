@@ -112,11 +112,11 @@ $(document).ready(function(){initNavTree('CraftItemEvent_8h_source.html',''); in
 <div class="line"><a name="l00023"></a><span class="lineno">   23</span>&#160;<span class="comment">// SPDX-License-Identifier: LGPL-3.0-or-later</span></div>
 <div class="line"><a name="l00024"></a><span class="lineno">   24</span>&#160;<span class="comment">// CraftItemEvent.h — ported from the reference server API</span></div>
 <div class="line"><a name="l00025"></a><span class="lineno">   25</span>&#160;<span class="comment">//</span></div>
-<div class="line"><a name="l00026"></a><span class="lineno">   26</span>&#160;<span class="comment">// Se dispara cuando un jugador completa un crafteo (CraftingEventPacket</span></div>
-<div class="line"><a name="l00027"></a><span class="lineno">   27</span>&#160;<span class="comment">// validado, o fallback del close del inventario). Un listener puede</span></div>
+<div class="line"><a name="l00026"></a><span class="lineno">   26</span>&#160;<span class="comment">// Fired when a player completes a craft (validated CraftingEventPacket,</span></div>
+<div class="line"><a name="l00027"></a><span class="lineno">   27</span>&#160;<span class="comment">// or the inventory-close fallback). A listener can</span></div>
 <div class="line"><a name="l00028"></a><span class="lineno">   28</span>&#160;<span class="comment">// cancel it to block the craft (e.g. protected region); the server</span></div>
-<div class="line"><a name="l00029"></a><span class="lineno">   29</span>&#160;<span class="comment">// entonces NO consume ingredientes NI da resultado, y re-sincroniza el</span></div>
-<div class="line"><a name="l00030"></a><span class="lineno">   30</span>&#160;<span class="comment">// inventario del jugador.</span></div>
+<div class="line"><a name="l00029"></a><span class="lineno">   29</span>&#160;<span class="comment">// then does NOT consume ingredients NOR gives the result, and re-syncs the</span></div>
+<div class="line"><a name="l00030"></a><span class="lineno">   30</span>&#160;<span class="comment">// player&#39;s inventory.</span></div>
 <div class="line"><a name="l00031"></a><span class="lineno">   31</span>&#160;<span class="preprocessor">#pragma once</span></div>
 <div class="line"><a name="l00032"></a><span class="lineno">   32</span>&#160;<span class="preprocessor">#include &quot;cursestone/CsExport.h&quot;</span></div>
 <div class="line"><a name="l00033"></a><span class="lineno">   33</span>&#160;<span class="preprocessor">#include &quot;InventoryEvent.h&quot;</span></div>
@@ -148,7 +148,7 @@ $(document).ready(function(){initNavTree('CraftItemEvent_8h_source.html',''); in
 <div class="line"><a name="l00059"></a><span class="lineno">   59</span>&#160;};</div>
 <div class="line"><a name="l00060"></a><span class="lineno">   60</span>&#160; </div>
 <div class="line"><a name="l00061"></a><span class="lineno">   61</span>&#160;} <span class="comment">// namespace cursestone::event::inventory</span></div>
-<div class="ttc" id="aclasscursestone_1_1Player_html"><div class="ttname"><a href="classcursestone_1_1Player.html">cursestone::Player</a></div><div class="ttdef"><b>Definition:</b> Player.h:130</div></div>
+<div class="ttc" id="aclasscursestone_1_1Player_html"><div class="ttname"><a href="classcursestone_1_1Player.html">cursestone::Player</a></div><div class="ttdef"><b>Definition:</b> Player.h:135</div></div>
 <div class="ttc" id="aclasscursestone_1_1event_1_1Cancellable_html"><div class="ttname"><a href="classcursestone_1_1event_1_1Cancellable.html">cursestone::event::Cancellable</a></div><div class="ttdef"><b>Definition:</b> Cancellable.h:27</div></div>
 <div class="ttc" id="aclasscursestone_1_1event_1_1inventory_1_1CraftItemEvent_html"><div class="ttname"><a href="classcursestone_1_1event_1_1inventory_1_1CraftItemEvent.html">cursestone::event::inventory::CraftItemEvent</a></div><div class="ttdef"><b>Definition:</b> CraftItemEvent.h:38</div></div>
 <div class="ttc" id="aclasscursestone_1_1event_1_1inventory_1_1InventoryEvent_html"><div class="ttname"><a href="classcursestone_1_1event_1_1inventory_1_1InventoryEvent.html">cursestone::event::inventory::InventoryEvent</a></div><div class="ttdef"><b>Definition:</b> InventoryEvent.h:40</div></div>

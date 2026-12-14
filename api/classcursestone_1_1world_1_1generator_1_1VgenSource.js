@@ -7,6 +7,7 @@ var classcursestone_1_1world_1_1generator_1_1VgenSource =
     [ "commitNeighborTile", "classcursestone_1_1world_1_1generator_1_1VgenSource.html#acb83482178491ad7be451039d3ad205f", null ],
     [ "commitNeighborWrite", "classcursestone_1_1world_1_1generator_1_1VgenSource.html#a84cea9c23d9bb87781694746c8267d0c", null ],
     [ "commitNeighborWriteBatch", "classcursestone_1_1world_1_1generator_1_1VgenSource.html#abe7eabd27fdf03233059e81dc356d6f0", null ],
+    [ "discardPopulateState", "classcursestone_1_1world_1_1generator_1_1VgenSource.html#a8075cc76e070a17982217df5403d619b", null ],
     [ "drainSpills", "classcursestone_1_1world_1_1generator_1_1VgenSource.html#ab2c64c33aa59589465c743d29a476435", null ],
     [ "generate", "classcursestone_1_1world_1_1generator_1_1VgenSource.html#a5094952cc8448628a391ddcd25525ae7", null ],
     [ "getDimension", "classcursestone_1_1world_1_1generator_1_1VgenSource.html#aecfb4fca13ee0f3c36fbfb0ba26a86f4", null ],

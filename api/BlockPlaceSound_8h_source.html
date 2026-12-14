@@ -113,27 +113,28 @@ $(document).ready(function(){initNavTree('BlockPlaceSound_8h_source.html',''); i
 <div class="line"><a name="l00024"></a><span class="lineno">   24</span>&#160;<span class="preprocessor">#include &quot;Sound.h&quot;</span></div>
 <div class="line"><a name="l00025"></a><span class="lineno">   25</span>&#160;<span class="keyword">namespace </span>cursestone::world::sound {</div>
 <div class="line"><a name="l00026"></a><span class="lineno">   26</span>&#160; </div>
-<div class="line"><a name="l00027"></a><span class="lineno">   27</span>&#160;<span class="comment">// BlockPlaceSound — the dig sound of the block that was just placed</span></div>
-<div class="line"><a name="l00028"></a><span class="lineno">   28</span>&#160;<span class="comment">// (event 1052). The wire data is the BLOCK ID (no pitch packing), the</span></div>
-<div class="line"><a name="l00029"></a><span class="lineno">   29</span>&#160;<span class="comment">// same packing the reference server&#39;s block-place path uses, so the</span></div>
-<div class="line"><a name="l00030"></a><span class="lineno">   30</span>&#160;<span class="comment">// client resolves the sound from the block itself.</span></div>
-<div class="line"><a name="l00031"></a><span class="lineno"><a class="line" href="classcursestone_1_1world_1_1sound_1_1BlockPlaceSound.html">   31</a></span>&#160;<span class="keyword">class </span>CS_API <a class="code" href="classcursestone_1_1world_1_1sound_1_1BlockPlaceSound.html">BlockPlaceSound</a> : <span class="keyword">public</span> <a class="code" href="classcursestone_1_1world_1_1sound_1_1Sound.html">Sound</a> {</div>
-<div class="line"><a name="l00032"></a><span class="lineno">   32</span>&#160;  <span class="keyword">public</span>:</div>
-<div class="line"><a name="l00033"></a><span class="lineno">   33</span>&#160;    <span class="comment">// @p blockId: the placed block&#39;s runtime id (0..255).</span></div>
-<div class="line"><a name="l00034"></a><span class="lineno">   34</span>&#160;    <span class="keyword">explicit</span> <a class="code" href="classcursestone_1_1world_1_1sound_1_1BlockPlaceSound.html">BlockPlaceSound</a>(<a class="code" href="classcursestone_1_1world_1_1Position.html">Position</a> pos, int32_t blockId)</div>
-<div class="line"><a name="l00035"></a><span class="lineno">   35</span>&#160;        : <a class="code" href="classcursestone_1_1world_1_1sound_1_1Sound.html">Sound</a>(SoundId::SOUND_BLOCK_PLACE, pos), blockId_(blockId) {</div>
-<div class="line"><a name="l00036"></a><span class="lineno">   36</span>&#160;    }</div>
-<div class="line"><a name="l00037"></a><span class="lineno">   37</span>&#160;    int32_t wireData()<span class="keyword"> const override </span>{</div>
-<div class="line"><a name="l00038"></a><span class="lineno">   38</span>&#160;        <span class="keywordflow">return</span> blockId_;</div>
-<div class="line"><a name="l00039"></a><span class="lineno">   39</span>&#160;    }</div>
-<div class="line"><a name="l00040"></a><span class="lineno">   40</span>&#160; </div>
-<div class="line"><a name="l00041"></a><span class="lineno">   41</span>&#160;  <span class="keyword">private</span>:</div>
-<div class="line"><a name="l00042"></a><span class="lineno">   42</span>&#160;    int32_t blockId_;</div>
-<div class="line"><a name="l00043"></a><span class="lineno">   43</span>&#160;};</div>
-<div class="line"><a name="l00044"></a><span class="lineno">   44</span>&#160;} <span class="comment">// namespace</span></div>
+<div class="line"><a name="l00027"></a><span class="lineno">   27</span>&#160;<span class="comment">// BlockPlaceSound — the placement sound of the block that was just</span></div>
+<div class="line"><a name="l00028"></a><span class="lineno">   28</span>&#160;<span class="comment">// placed. It rides the 1.1.x sound event channel (SOUND_PLACE): the wire</span></div>
+<div class="line"><a name="l00029"></a><span class="lineno">   29</span>&#160;<span class="comment">// extraData is the BLOCK ID (no pitch packing), the same packing the</span></div>
+<div class="line"><a name="l00030"></a><span class="lineno">   30</span>&#160;<span class="comment">// reference server&#39;s block-place path uses, so the client resolves the</span></div>
+<div class="line"><a name="l00031"></a><span class="lineno">   31</span>&#160;<span class="comment">// sound from the block itself.</span></div>
+<div class="line"><a name="l00032"></a><span class="lineno"><a class="line" href="classcursestone_1_1world_1_1sound_1_1BlockPlaceSound.html">   32</a></span>&#160;<span class="keyword">class </span>CS_API <a class="code" href="classcursestone_1_1world_1_1sound_1_1BlockPlaceSound.html">BlockPlaceSound</a> : <span class="keyword">public</span> <a class="code" href="classcursestone_1_1world_1_1sound_1_1Sound.html">Sound</a> {</div>
+<div class="line"><a name="l00033"></a><span class="lineno">   33</span>&#160;  <span class="keyword">public</span>:</div>
+<div class="line"><a name="l00034"></a><span class="lineno">   34</span>&#160;    <span class="comment">// @p blockId: the placed block&#39;s runtime id (0..255).</span></div>
+<div class="line"><a name="l00035"></a><span class="lineno">   35</span>&#160;    <span class="keyword">explicit</span> <a class="code" href="classcursestone_1_1world_1_1sound_1_1BlockPlaceSound.html">BlockPlaceSound</a>(<a class="code" href="classcursestone_1_1world_1_1Position.html">Position</a> pos, int32_t blockId)</div>
+<div class="line"><a name="l00036"></a><span class="lineno">   36</span>&#160;        : <a class="code" href="classcursestone_1_1world_1_1sound_1_1Sound.html">Sound</a>(SoundId::SOUND_PLACE, pos), blockId_(blockId) {</div>
+<div class="line"><a name="l00037"></a><span class="lineno">   37</span>&#160;    }</div>
+<div class="line"><a name="l00038"></a><span class="lineno">   38</span>&#160;    int32_t wireData()<span class="keyword"> const override </span>{</div>
+<div class="line"><a name="l00039"></a><span class="lineno">   39</span>&#160;        <span class="keywordflow">return</span> blockId_;</div>
+<div class="line"><a name="l00040"></a><span class="lineno">   40</span>&#160;    }</div>
+<div class="line"><a name="l00041"></a><span class="lineno">   41</span>&#160; </div>
+<div class="line"><a name="l00042"></a><span class="lineno">   42</span>&#160;  <span class="keyword">private</span>:</div>
+<div class="line"><a name="l00043"></a><span class="lineno">   43</span>&#160;    int32_t blockId_;</div>
+<div class="line"><a name="l00044"></a><span class="lineno">   44</span>&#160;};</div>
+<div class="line"><a name="l00045"></a><span class="lineno">   45</span>&#160;} <span class="comment">// namespace</span></div>
 <div class="ttc" id="aclasscursestone_1_1world_1_1Position_html"><div class="ttname"><a href="classcursestone_1_1world_1_1Position.html">cursestone::world::Position</a></div><div class="ttdef"><b>Definition:</b> Position.h:36</div></div>
-<div class="ttc" id="aclasscursestone_1_1world_1_1sound_1_1BlockPlaceSound_html"><div class="ttname"><a href="classcursestone_1_1world_1_1sound_1_1BlockPlaceSound.html">cursestone::world::sound::BlockPlaceSound</a></div><div class="ttdef"><b>Definition:</b> BlockPlaceSound.h:31</div></div>
-<div class="ttc" id="aclasscursestone_1_1world_1_1sound_1_1Sound_html"><div class="ttname"><a href="classcursestone_1_1world_1_1sound_1_1Sound.html">cursestone::world::sound::Sound</a></div><div class="ttdef"><b>Definition:</b> Sound.h:75</div></div>
+<div class="ttc" id="aclasscursestone_1_1world_1_1sound_1_1BlockPlaceSound_html"><div class="ttname"><a href="classcursestone_1_1world_1_1sound_1_1BlockPlaceSound.html">cursestone::world::sound::BlockPlaceSound</a></div><div class="ttdef"><b>Definition:</b> BlockPlaceSound.h:32</div></div>
+<div class="ttc" id="aclasscursestone_1_1world_1_1sound_1_1Sound_html"><div class="ttname"><a href="classcursestone_1_1world_1_1sound_1_1Sound.html">cursestone::world::sound::Sound</a></div><div class="ttdef"><b>Definition:</b> Sound.h:79</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->

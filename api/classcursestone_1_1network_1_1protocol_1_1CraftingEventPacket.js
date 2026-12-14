@@ -7,5 +7,6 @@ var classcursestone_1_1network_1_1protocol_1_1CraftingEventPacket =
     [ "input", "classcursestone_1_1network_1_1protocol_1_1CraftingEventPacket.html#a9a90a04fb9f03695199ea5cb2ae55bc0", null ],
     [ "output", "classcursestone_1_1network_1_1protocol_1_1CraftingEventPacket.html#afbdd094ee2783462cd1ef06bd06a94af", null ],
     [ "type", "classcursestone_1_1network_1_1protocol_1_1CraftingEventPacket.html#a5bc35c1cce31cbefe4e9a1b1cc456c58", null ],
+    [ "uuid", "classcursestone_1_1network_1_1protocol_1_1CraftingEventPacket.html#ac9d3464640904b6f191f64b3e61996e5", null ],
     [ "windowId", "classcursestone_1_1network_1_1protocol_1_1CraftingEventPacket.html#a25753159b15b4e7c0a4dd6f3ebe3ef79", null ]
 ];

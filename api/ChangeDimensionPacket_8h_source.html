@@ -125,18 +125,22 @@ $(document).ready(function(){initNavTree('ChangeDimensionPacket_8h_source.html',
 <div class="line"><a name="l00048"></a><span class="lineno">   48</span>&#160;        <span class="keywordflow">return</span> CHANGE_DIMENSION_PACKET;</div>
 <div class="line"><a name="l00049"></a><span class="lineno">   49</span>&#160;    }</div>
 <div class="line"><a name="l00050"></a><span class="lineno">   50</span>&#160; </div>
-<div class="line"><a name="l00051"></a><span class="lineno"><a class="line" href="classcursestone_1_1network_1_1protocol_1_1ChangeDimensionPacket.html#af0a15c1f9993b742f4294f53b6297db3">   51</a></span>&#160;    int32_t dimension = 0; </div>
-<div class="line"><a name="l00052"></a><span class="lineno"><a class="line" href="classcursestone_1_1network_1_1protocol_1_1ChangeDimensionPacket.html#a804bab03d83e35b2062ca875f1200335">   52</a></span>&#160;    <span class="keywordtype">float</span> x = 0.0f;        </div>
-<div class="line"><a name="l00053"></a><span class="lineno"><a class="line" href="classcursestone_1_1network_1_1protocol_1_1ChangeDimensionPacket.html#abfe1dba2855937555b3df165751d0507">   53</a></span>&#160;    <span class="keywordtype">float</span> y = 0.0f;        </div>
-<div class="line"><a name="l00054"></a><span class="lineno"><a class="line" href="classcursestone_1_1network_1_1protocol_1_1ChangeDimensionPacket.html#a4c4efa102599ded750fbb5083b80867d">   54</a></span>&#160;    <span class="keywordtype">float</span> z = 0.0f;        </div>
-<div class="line"><a name="l00055"></a><span class="lineno"><a class="line" href="classcursestone_1_1network_1_1protocol_1_1ChangeDimensionPacket.html#ad290920f3248153574791558bf032da2">   55</a></span>&#160;    uint8_t unknown = 0;   </div>
-<div class="line"><a name="l00056"></a><span class="lineno">   56</span>&#160; </div>
-<div class="line"><a name="l00057"></a><span class="lineno">   57</span>&#160;    <span class="keywordtype">void</span> encode(std::vector&lt;uint8_t&gt;&amp; out) <span class="keyword">const override</span>;</div>
-<div class="line"><a name="l00058"></a><span class="lineno">   58</span>&#160;    <span class="keywordtype">bool</span> decode(<span class="keyword">const</span> uint8_t* data, <span class="keywordtype">size_t</span> len) <span class="keyword">override</span>;</div>
-<div class="line"><a name="l00059"></a><span class="lineno">   59</span>&#160;};</div>
+<div class="line"><a name="l00051"></a><span class="lineno">   51</span>&#160;    <span class="keyword">static</span> constexpr <span class="keywordtype">int</span> DIMENSION_OVERWORLD = 0;</div>
+<div class="line"><a name="l00052"></a><span class="lineno">   52</span>&#160;    <span class="keyword">static</span> constexpr <span class="keywordtype">int</span> DIMENSION_NETHER = 1;</div>
+<div class="line"><a name="l00053"></a><span class="lineno">   53</span>&#160;    <span class="keyword">static</span> constexpr <span class="keywordtype">int</span> DIMENSION_END = 2;</div>
+<div class="line"><a name="l00054"></a><span class="lineno">   54</span>&#160; </div>
+<div class="line"><a name="l00055"></a><span class="lineno"><a class="line" href="classcursestone_1_1network_1_1protocol_1_1ChangeDimensionPacket.html#af0a15c1f9993b742f4294f53b6297db3">   55</a></span>&#160;    int32_t dimension = 0; </div>
+<div class="line"><a name="l00056"></a><span class="lineno"><a class="line" href="classcursestone_1_1network_1_1protocol_1_1ChangeDimensionPacket.html#a804bab03d83e35b2062ca875f1200335">   56</a></span>&#160;    <span class="keywordtype">float</span> x = 0.0f;        </div>
+<div class="line"><a name="l00057"></a><span class="lineno"><a class="line" href="classcursestone_1_1network_1_1protocol_1_1ChangeDimensionPacket.html#abfe1dba2855937555b3df165751d0507">   57</a></span>&#160;    <span class="keywordtype">float</span> y = 0.0f;        </div>
+<div class="line"><a name="l00058"></a><span class="lineno"><a class="line" href="classcursestone_1_1network_1_1protocol_1_1ChangeDimensionPacket.html#a4c4efa102599ded750fbb5083b80867d">   58</a></span>&#160;    <span class="keywordtype">float</span> z = 0.0f;        </div>
+<div class="line"><a name="l00059"></a><span class="lineno"><a class="line" href="classcursestone_1_1network_1_1protocol_1_1ChangeDimensionPacket.html#aab77651074ea7f01ccab125ca1d34f9d">   59</a></span>&#160;    <span class="keywordtype">bool</span> respawn = <span class="keyword">false</span>;  </div>
 <div class="line"><a name="l00060"></a><span class="lineno">   60</span>&#160; </div>
-<div class="line"><a name="l00061"></a><span class="lineno">   61</span>&#160;} <span class="comment">// namespace cursestone::network::protocol</span></div>
-<div class="ttc" id="aclasscursestone_1_1network_1_1protocol_1_1ChangeDimensionPacket_html"><div class="ttname"><a href="classcursestone_1_1network_1_1protocol_1_1ChangeDimensionPacket.html">cursestone::network::protocol::ChangeDimensionPacket</a></div><div class="ttdoc">Dimension change (protocol 84).</div><div class="ttdef"><b>Definition:</b> ChangeDimensionPacket.h:45</div></div>
+<div class="line"><a name="l00061"></a><span class="lineno">   61</span>&#160;    <span class="keywordtype">void</span> encode(std::vector&lt;uint8_t&gt;&amp; out) <span class="keyword">const override</span>;</div>
+<div class="line"><a name="l00062"></a><span class="lineno">   62</span>&#160;    <span class="keywordtype">bool</span> decode(<span class="keyword">const</span> uint8_t* data, <span class="keywordtype">size_t</span> len) <span class="keyword">override</span>;</div>
+<div class="line"><a name="l00063"></a><span class="lineno">   63</span>&#160;};</div>
+<div class="line"><a name="l00064"></a><span class="lineno">   64</span>&#160; </div>
+<div class="line"><a name="l00065"></a><span class="lineno">   65</span>&#160;} <span class="comment">// namespace cursestone::network::protocol</span></div>
+<div class="ttc" id="aclasscursestone_1_1network_1_1protocol_1_1ChangeDimensionPacket_html"><div class="ttname"><a href="classcursestone_1_1network_1_1protocol_1_1ChangeDimensionPacket.html">cursestone::network::protocol::ChangeDimensionPacket</a></div><div class="ttdoc">Dimension change (MCPE 1.1.x).</div><div class="ttdef"><b>Definition:</b> ChangeDimensionPacket.h:45</div></div>
 <div class="ttc" id="aclasscursestone_1_1network_1_1protocol_1_1DataPacket_html"><div class="ttname"><a href="classcursestone_1_1network_1_1protocol_1_1DataPacket.html">cursestone::network::protocol::DataPacket</a></div><div class="ttdef"><b>Definition:</b> DataPacket.h:45</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->

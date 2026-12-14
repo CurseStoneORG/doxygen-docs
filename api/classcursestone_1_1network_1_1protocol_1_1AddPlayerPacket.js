@@ -4,6 +4,7 @@ var classcursestone_1_1network_1_1protocol_1_1AddPlayerPacket =
     [ "encode", "classcursestone_1_1network_1_1protocol_1_1AddPlayerPacket.html#a9bd22a7f926a466b1ce0031ec2697cd2", null ],
     [ "pid", "classcursestone_1_1network_1_1protocol_1_1AddPlayerPacket.html#a4078a163640481d1102df589ebbfce93", null ],
     [ "eid", "classcursestone_1_1network_1_1protocol_1_1AddPlayerPacket.html#a64718a992d159a082a770fafd2c1083f", null ],
+    [ "entries", "classcursestone_1_1network_1_1protocol_1_1AddPlayerPacket.html#a5cab0e3e345d9bd20378c0ab5465563d", null ],
     [ "headYaw", "classcursestone_1_1network_1_1protocol_1_1AddPlayerPacket.html#a0f46d391e34b1c61a1abdd4804a4f132", null ],
     [ "itemCount", "classcursestone_1_1network_1_1protocol_1_1AddPlayerPacket.html#a1d801f353be40ec13ed2ba1192e21cdf", null ],
     [ "itemDamage", "classcursestone_1_1network_1_1protocol_1_1AddPlayerPacket.html#a629b7fdf660232e04b85c2647bf91dee", null ],

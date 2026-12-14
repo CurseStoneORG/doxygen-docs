@@ -139,6 +139,8 @@ Classes</h2></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcursestone_1_1SayCommand.html">SayCommand</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcursestone_1_1SeedCommand.html">SeedCommand</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcursestone_1_1StatusCommand.html">StatusCommand</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Prints a server health summary.  <a href="classcursestone_1_1StatusCommand.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -147,6 +149,8 @@ Classes</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcursestone_1_1TeleportCommand.html">TeleportCommand</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcursestone_1_1TimeCommand.html">TimeCommand</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcursestone_1_1TitleCommand.html">TitleCommand</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcursestone_1_1VersionCommand.html">VersionCommand</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -198,12 +202,12 @@ Functions</h2></td></tr>
 <tr class="memitem:ad95da57fc03b5aca9e60e25013fd7223"><td class="memItemLeft" align="right" valign="top"><a id="ad95da57fc03b5aca9e60e25013fd7223"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>registerDefaultCommands</b> (<a class="el" href="classcursestone_1_1CommandMap.html">CommandMap</a> &amp;map)</td></tr>
 <tr class="separator:ad95da57fc03b5aca9e60e25013fd7223"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:adec485e08dd2b6fe4a06b0549e970f1a"><td class="memItemLeft" align="right" valign="top"><a id="adec485e08dd2b6fe4a06b0549e970f1a"></a>
-uint8_t&#160;</td><td class="memItemRight" valign="bottom"><b>poseFlagByte</b> (bool sneaking, bool sprinting, bool action=false, bool onFire=false, bool invisible=false)</td></tr>
-<tr class="separator:adec485e08dd2b6fe4a06b0549e970f1a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a754f903e8c9fc1e27eb09492df12a5fa"><td class="memItemLeft" align="right" valign="top"><a id="a754f903e8c9fc1e27eb09492df12a5fa"></a>
-<a class="el" href="structcursestone_1_1network_1_1protocol_1_1SetEntityDataPacket_1_1Entry.html">network::protocol::SetEntityDataPacket::Entry</a>&#160;</td><td class="memItemRight" valign="bottom"><b>makePoseFlagEntry</b> (bool sneaking, bool sprinting, bool action=false, bool onFire=false, bool invisible=false)</td></tr>
-<tr class="separator:a754f903e8c9fc1e27eb09492df12a5fa"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8d914b0117d7efe1d2d14246c47eaf82"><td class="memItemLeft" align="right" valign="top"><a id="a8d914b0117d7efe1d2d14246c47eaf82"></a>
+int64_t&#160;</td><td class="memItemRight" valign="bottom"><b>poseFlagByte</b> (bool sneaking, bool sprinting, bool action=false, bool onFire=false, bool invisible=false, bool breathing=true)</td></tr>
+<tr class="separator:a8d914b0117d7efe1d2d14246c47eaf82"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a074d5a60ba3604cfd1e40beb36627ade"><td class="memItemLeft" align="right" valign="top"><a id="a074d5a60ba3604cfd1e40beb36627ade"></a>
+<a class="el" href="structcursestone_1_1network_1_1protocol_1_1EntityMetadataEntry.html">network::protocol::SetEntityDataPacket::Entry</a>&#160;</td><td class="memItemRight" valign="bottom"><b>makePoseFlagEntry</b> (bool sneaking, bool sprinting, bool action=false, bool onFire=false, bool invisible=false, bool breathing=true, int64_t extraFlagBits=0)</td></tr>
+<tr class="separator:a074d5a60ba3604cfd1e40beb36627ade"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a864bb58cd8e42e8b76e77793e019a233"><td class="memItemLeft" align="right" valign="top"><a id="a864bb58cd8e42e8b76e77793e019a233"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>applyMeleeToolWear</b> (<a class="el" href="classcursestone_1_1Player.html">Player</a> &amp;attacker, const <a class="el" href="structcursestone_1_1item_1_1ItemStack.html">item::ItemStack</a> &amp;held, <a class="el" href="classcursestone_1_1item_1_1Item.html">item::Item</a> *heldDef)</td></tr>
 <tr class="separator:a864bb58cd8e42e8b76e77793e019a233"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -268,7 +272,7 @@ class CS_API&#160;</td><td class="memItemRight" valign="bottom"><b>CommandReader
 <p>Coordinates every memory-reclamation sweep in the server.</p>
 <p>Produces a JSON file in the crash dumps directory plus a human-readable .log companion containing the backtrace, system info, server version, loaded plugins, and recent diagnostics context.</p>
 <p>THE single global GarbageCollector for the whole server. There must be exactly ONE instance (Meyers singleton) and it is the only place that decides when memory is reclaimed.</p>
-<p>Why one global GC: the codebase used to have several scattered reclaimers (<a class="el" href="classcursestone_1_1Server.html#a6bb3120c95644d6bbf29a583f6e433a1" title="Advances one tick across the scheduler, network, world, and players.">Server::tick</a>'s chunk-unload sweep, World::tick's dropped-item sweep, Player::onUpdate's used_chunks_ cleanup, tile eviction) running on their own schedules. Independent schedules mean the world state players interact with (dropped items, open chests, loaded chunks) can disappear in the middle of a player action - the classic cause of pickup/inventory desyncs. Everything now funnels through collect(): the per-subsystem sweeps keep their cheap local bookkeeping, but any SWEEP THAT TOUCHES SHARED WORLD STATE only runs when the global GC authorizes it, on a single coordinated schedule.</p>
+<p>Why one global GC: the codebase used to have several scattered reclaimers (<a class="el" href="classcursestone_1_1Server.html#a6bb3120c95644d6bbf29a583f6e433a1" title="Advances one tick across the scheduler, network, world, and players.">Server::tick</a>'s chunk-unload sweep, World::tick's dropped-item sweep, Player::onUpdate's used_chunks_ cleanup, tile eviction) running on their own schedules. Independent schedules mean the world state players interact with (dropped items, open chests, loaded chunks) can disappear in the middle of a player action - the classic cause of pickup/inventory desyncs. Everything now funnels through this manager: the per-subsystem sweeps keep their cheap local bookkeeping, but any SWEEP THAT TOUCHES SHARED WORLD STATE only runs when this manager authorizes it - chunk eviction on its own per-tick step (collectChunks), the remaining sweeps on the single interval schedule (collect).</p>
 <p>Mirrors the reference server TextFormat + Terminal in a single C++ header. </p>
 </div></div><!-- contents -->
 </div><!-- doc-content -->

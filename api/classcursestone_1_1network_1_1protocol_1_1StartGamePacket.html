@@ -118,30 +118,15 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>writePacket</b> (std:
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
-<tr class="memitem:afe07a9750c9a5bcf513adc7c2aee8fe2"><td class="memItemLeft" align="right" valign="top"><a id="afe07a9750c9a5bcf513adc7c2aee8fe2"></a>
-int32_t&#160;</td><td class="memItemRight" valign="bottom"><b>seed</b> = 0</td></tr>
-<tr class="separator:afe07a9750c9a5bcf513adc7c2aee8fe2"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:accad061de8bcfe1de003b7ffb7e860a8"><td class="memItemLeft" align="right" valign="top"><a id="accad061de8bcfe1de003b7ffb7e860a8"></a>
-uint8_t&#160;</td><td class="memItemRight" valign="bottom"><b>dimension</b> = 0</td></tr>
-<tr class="separator:accad061de8bcfe1de003b7ffb7e860a8"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a355e32de27e7d17daddca2ac03a05737"><td class="memItemLeft" align="right" valign="top"><a id="a355e32de27e7d17daddca2ac03a05737"></a>
-int32_t&#160;</td><td class="memItemRight" valign="bottom"><b>generator</b> = 1</td></tr>
-<tr class="separator:a355e32de27e7d17daddca2ac03a05737"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a9403dbd90442cee182de8dd28227b8a5"><td class="memItemLeft" align="right" valign="top"><a id="a9403dbd90442cee182de8dd28227b8a5"></a>
-int32_t&#160;</td><td class="memItemRight" valign="bottom"><b>gamemode</b> = 0</td></tr>
-<tr class="separator:a9403dbd90442cee182de8dd28227b8a5"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a0479749e6c24307a9d4bbc1da8699393"><td class="memItemLeft" align="right" valign="top"><a id="a0479749e6c24307a9d4bbc1da8699393"></a>
-int64_t&#160;</td><td class="memItemRight" valign="bottom"><b>eid</b> = 0</td></tr>
-<tr class="separator:a0479749e6c24307a9d4bbc1da8699393"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a3373fe6f98ef0edff148b3d9cdd240ba"><td class="memItemLeft" align="right" valign="top"><a id="a3373fe6f98ef0edff148b3d9cdd240ba"></a>
-int32_t&#160;</td><td class="memItemRight" valign="bottom"><b>spawnX</b> = 0</td></tr>
-<tr class="separator:a3373fe6f98ef0edff148b3d9cdd240ba"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a7d069526741b46b0c7fcdc2256e2becd"><td class="memItemLeft" align="right" valign="top"><a id="a7d069526741b46b0c7fcdc2256e2becd"></a>
-int32_t&#160;</td><td class="memItemRight" valign="bottom"><b>spawnY</b> = 64</td></tr>
-<tr class="separator:a7d069526741b46b0c7fcdc2256e2becd"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a4cd4b888f47e4b408a9dba19c7d317e0"><td class="memItemLeft" align="right" valign="top"><a id="a4cd4b888f47e4b408a9dba19c7d317e0"></a>
-int32_t&#160;</td><td class="memItemRight" valign="bottom"><b>spawnZ</b> = 0</td></tr>
-<tr class="separator:a4cd4b888f47e4b408a9dba19c7d317e0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a306bd3db6d3ed0d25c0845267753ef34"><td class="memItemLeft" align="right" valign="top"><a id="a306bd3db6d3ed0d25c0845267753ef34"></a>
+int64_t&#160;</td><td class="memItemRight" valign="bottom"><b>entityUniqueId</b> = 0</td></tr>
+<tr class="separator:a306bd3db6d3ed0d25c0845267753ef34"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a670e5261d630258677cce4ab8b5cce4e"><td class="memItemLeft" align="right" valign="top"><a id="a670e5261d630258677cce4ab8b5cce4e"></a>
+int64_t&#160;</td><td class="memItemRight" valign="bottom"><b>entityRuntimeId</b> = 0</td></tr>
+<tr class="separator:a670e5261d630258677cce4ab8b5cce4e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0e8829c2077202b4f5807fe88f90d6df"><td class="memItemLeft" align="right" valign="top"><a id="a0e8829c2077202b4f5807fe88f90d6df"></a>
+int&#160;</td><td class="memItemRight" valign="bottom"><b>playerGamemode</b> = 0</td></tr>
+<tr class="separator:a0e8829c2077202b4f5807fe88f90d6df"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2287bbbba957bbafe7e707fac64dede6"><td class="memItemLeft" align="right" valign="top"><a id="a2287bbbba957bbafe7e707fac64dede6"></a>
 float&#160;</td><td class="memItemRight" valign="bottom"><b>x</b> = 0.0f</td></tr>
 <tr class="separator:a2287bbbba957bbafe7e707fac64dede6"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -151,9 +136,66 @@ float&#160;</td><td class="memItemRight" valign="bottom"><b>y</b> = 64.0f</td></
 <tr class="memitem:a9b874063e878b47116a3e30cfc26cbff"><td class="memItemLeft" align="right" valign="top"><a id="a9b874063e878b47116a3e30cfc26cbff"></a>
 float&#160;</td><td class="memItemRight" valign="bottom"><b>z</b> = 0.0f</td></tr>
 <tr class="separator:a9b874063e878b47116a3e30cfc26cbff"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a2cbf9ca4b33b5c9380931ad85fdad8df"><td class="memItemLeft" align="right" valign="top"><a id="a2cbf9ca4b33b5c9380931ad85fdad8df"></a>
-std::string&#160;</td><td class="memItemRight" valign="bottom"><b>unknown</b></td></tr>
-<tr class="separator:a2cbf9ca4b33b5c9380931ad85fdad8df"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9b900c0cf2609c7bd27be2cc874047f9"><td class="memItemLeft" align="right" valign="top"><a id="a9b900c0cf2609c7bd27be2cc874047f9"></a>
+float&#160;</td><td class="memItemRight" valign="bottom"><b>pitch</b> = 0.0f</td></tr>
+<tr class="separator:a9b900c0cf2609c7bd27be2cc874047f9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6e0714e076a840e9a8f8817d13c2c112"><td class="memItemLeft" align="right" valign="top"><a id="a6e0714e076a840e9a8f8817d13c2c112"></a>
+float&#160;</td><td class="memItemRight" valign="bottom"><b>yaw</b> = 0.0f</td></tr>
+<tr class="separator:a6e0714e076a840e9a8f8817d13c2c112"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afe07a9750c9a5bcf513adc7c2aee8fe2"><td class="memItemLeft" align="right" valign="top"><a id="afe07a9750c9a5bcf513adc7c2aee8fe2"></a>
+int32_t&#160;</td><td class="memItemRight" valign="bottom"><b>seed</b> = 0</td></tr>
+<tr class="separator:afe07a9750c9a5bcf513adc7c2aee8fe2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6bc633fd291fff0a571b9a1c43b00a27"><td class="memItemLeft" align="right" valign="top"><a id="a6bc633fd291fff0a571b9a1c43b00a27"></a>
+int&#160;</td><td class="memItemRight" valign="bottom"><b>dimension</b> = 0</td></tr>
+<tr class="separator:a6bc633fd291fff0a571b9a1c43b00a27"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9751e8b0b457e7d1ef7380f00da0ffd7"><td class="memItemLeft" align="right" valign="top"><a id="a9751e8b0b457e7d1ef7380f00da0ffd7"></a>
+int&#160;</td><td class="memItemRight" valign="bottom"><b>generator</b> = 1</td></tr>
+<tr class="separator:a9751e8b0b457e7d1ef7380f00da0ffd7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad1780de01a1b3e87d657edfbeeffc4c1"><td class="memItemLeft" align="right" valign="top"><a id="ad1780de01a1b3e87d657edfbeeffc4c1"></a>
+int&#160;</td><td class="memItemRight" valign="bottom"><b>worldGamemode</b> = 0</td></tr>
+<tr class="separator:ad1780de01a1b3e87d657edfbeeffc4c1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae572c1972ca85897014903f53f5643e5"><td class="memItemLeft" align="right" valign="top"><a id="ae572c1972ca85897014903f53f5643e5"></a>
+int&#160;</td><td class="memItemRight" valign="bottom"><b>difficulty</b> = 1</td></tr>
+<tr class="separator:ae572c1972ca85897014903f53f5643e5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3373fe6f98ef0edff148b3d9cdd240ba"><td class="memItemLeft" align="right" valign="top"><a id="a3373fe6f98ef0edff148b3d9cdd240ba"></a>
+int32_t&#160;</td><td class="memItemRight" valign="bottom"><b>spawnX</b> = 0</td></tr>
+<tr class="separator:a3373fe6f98ef0edff148b3d9cdd240ba"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7d069526741b46b0c7fcdc2256e2becd"><td class="memItemLeft" align="right" valign="top"><a id="a7d069526741b46b0c7fcdc2256e2becd"></a>
+int32_t&#160;</td><td class="memItemRight" valign="bottom"><b>spawnY</b> = 64</td></tr>
+<tr class="separator:a7d069526741b46b0c7fcdc2256e2becd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4cd4b888f47e4b408a9dba19c7d317e0"><td class="memItemLeft" align="right" valign="top"><a id="a4cd4b888f47e4b408a9dba19c7d317e0"></a>
+int32_t&#160;</td><td class="memItemRight" valign="bottom"><b>spawnZ</b> = 0</td></tr>
+<tr class="separator:a4cd4b888f47e4b408a9dba19c7d317e0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1fbaa4f488b484df2951cc13e958efaf"><td class="memItemLeft" align="right" valign="top"><a id="a1fbaa4f488b484df2951cc13e958efaf"></a>
+bool&#160;</td><td class="memItemRight" valign="bottom"><b>hasAchievementsDisabled</b> = true</td></tr>
+<tr class="separator:a1fbaa4f488b484df2951cc13e958efaf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a909d922253a7b4fec0cbe25b637fb38d"><td class="memItemLeft" align="right" valign="top"><a id="a909d922253a7b4fec0cbe25b637fb38d"></a>
+int32_t&#160;</td><td class="memItemRight" valign="bottom"><b>dayCycleStopTime</b> = -1</td></tr>
+<tr class="separator:a909d922253a7b4fec0cbe25b637fb38d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac76eaa8d3b9019fc3532b430429251aa"><td class="memItemLeft" align="right" valign="top"><a id="ac76eaa8d3b9019fc3532b430429251aa"></a>
+bool&#160;</td><td class="memItemRight" valign="bottom"><b>eduMode</b> = false</td></tr>
+<tr class="separator:ac76eaa8d3b9019fc3532b430429251aa"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2fcbe1f715c79297d88ce14feb77afb3"><td class="memItemLeft" align="right" valign="top"><a id="a2fcbe1f715c79297d88ce14feb77afb3"></a>
+float&#160;</td><td class="memItemRight" valign="bottom"><b>rainLevel</b> = 0.0f</td></tr>
+<tr class="separator:a2fcbe1f715c79297d88ce14feb77afb3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa7a6930942b56cf8c39eeb61d1d0b0f1"><td class="memItemLeft" align="right" valign="top"><a id="aa7a6930942b56cf8c39eeb61d1d0b0f1"></a>
+float&#160;</td><td class="memItemRight" valign="bottom"><b>lightningLevel</b> = 0.0f</td></tr>
+<tr class="separator:aa7a6930942b56cf8c39eeb61d1d0b0f1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acb34f5a0a659e662f29297ff6e45a836"><td class="memItemLeft" align="right" valign="top"><a id="acb34f5a0a659e662f29297ff6e45a836"></a>
+bool&#160;</td><td class="memItemRight" valign="bottom"><b>commandsEnabled</b> = true</td></tr>
+<tr class="separator:acb34f5a0a659e662f29297ff6e45a836"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ace4059afc102c4445d725f162dc0b47e"><td class="memItemLeft" align="right" valign="top"><a id="ace4059afc102c4445d725f162dc0b47e"></a>
+bool&#160;</td><td class="memItemRight" valign="bottom"><b>isTexturePacksRequired</b> = true</td></tr>
+<tr class="separator:ace4059afc102c4445d725f162dc0b47e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2e17df421280546937135a6d81d753ab"><td class="memItemLeft" align="right" valign="top"><a id="a2e17df421280546937135a6d81d753ab"></a>
+std::string&#160;</td><td class="memItemRight" valign="bottom"><b>levelId</b></td></tr>
+<tr class="separator:a2e17df421280546937135a6d81d753ab"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae772f333ece6d5c37aad4b8da9b8a5a0"><td class="memItemLeft" align="right" valign="top"><a id="ae772f333ece6d5c37aad4b8da9b8a5a0"></a>
+std::string&#160;</td><td class="memItemRight" valign="bottom"><b>worldName</b></td></tr>
+<tr class="separator:ae772f333ece6d5c37aad4b8da9b8a5a0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a78dcc404ace814aee9fac1b00f1e6df1"><td class="memItemLeft" align="right" valign="top"><a id="a78dcc404ace814aee9fac1b00f1e6df1"></a>
+std::string&#160;</td><td class="memItemRight" valign="bottom"><b>premiumWorldTemplateId</b></td></tr>
+<tr class="separator:a78dcc404ace814aee9fac1b00f1e6df1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <hr/>The documentation for this class was generated from the following files:<ul>
 <li>src/network/protocol/<a class="el" href="StartGamePacket_8h_source.html">StartGamePacket.h</a></li>

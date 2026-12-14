@@ -3,6 +3,7 @@ var classcursestone_1_1network_1_1protocol_1_1UseItemPacket =
     [ "decode", "classcursestone_1_1network_1_1protocol_1_1UseItemPacket.html#a0df101804c3c27f126b5746eca3cdb4c", null ],
     [ "encode", "classcursestone_1_1network_1_1protocol_1_1UseItemPacket.html#a948f13496ddd34a6f4780e2faf2c808a", null ],
     [ "pid", "classcursestone_1_1network_1_1protocol_1_1UseItemPacket.html#a9bb2e2dcf37b2d013ad1e3626b5ea065", null ],
+    [ "blockId", "classcursestone_1_1network_1_1protocol_1_1UseItemPacket.html#a89685d8ff8406dff8bb6bf1c5c7c7874", null ],
     [ "face", "classcursestone_1_1network_1_1protocol_1_1UseItemPacket.html#a98a3396becf960fecbf778d0bbeaf1ad", null ],
     [ "fx", "classcursestone_1_1network_1_1protocol_1_1UseItemPacket.html#af70cedc35b0e40212b5f606c55df0e56", null ],
     [ "fy", "classcursestone_1_1network_1_1protocol_1_1UseItemPacket.html#a7fd93865874a35364be5c6e361787883", null ],

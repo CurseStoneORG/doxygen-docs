@@ -128,11 +128,11 @@ $(document).ready(function(){initNavTree('Generator_8h_source.html',''); initRes
 <div class="line"><a name="l00039"></a><span class="lineno">   39</span>&#160; </div>
 <div class="line"><a name="l00040"></a><span class="lineno">   40</span>&#160;<span class="keyword">namespace </span>cursestone::world::generator {</div>
 <div class="line"><a name="l00041"></a><span class="lineno">   41</span>&#160; </div>
-<div class="line"><a name="l00042"></a><span class="lineno">   42</span>&#160;<span class="keyword">class </span>CS_API TerrainNoise; <span class="comment">// definido en TerrainShape.h</span></div>
+<div class="line"><a name="l00042"></a><span class="lineno">   42</span>&#160;<span class="keyword">class </span>CS_API TerrainNoise; <span class="comment">// defined in TerrainShape.h</span></div>
 <div class="line"><a name="l00043"></a><span class="lineno">   43</span>&#160; </div>
-<div class="line"><a name="l00044"></a><span class="lineno">   44</span>&#160;<span class="comment">// NOTE: la generacion corre 1 chunk por tarea en el worker del AsyncPool,</span></div>
-<div class="line"><a name="l00045"></a><span class="lineno">   45</span>&#160;<span class="comment">// asi que el ctx vive y muere en un solo hilo: un puntero plano sin</span></div>
-<div class="line"><a name="l00046"></a><span class="lineno">   46</span>&#160;<span class="comment">// ownership es seguro.</span></div>
+<div class="line"><a name="l00044"></a><span class="lineno">   44</span>&#160;<span class="comment">// NOTE: generation runs one chunk per task on an AsyncPool worker, so</span></div>
+<div class="line"><a name="l00045"></a><span class="lineno">   45</span>&#160;<span class="comment">// ctx lives and dies on a single thread: a plain non-owning pointer is</span></div>
+<div class="line"><a name="l00046"></a><span class="lineno">   46</span>&#160;<span class="comment">// safe.</span></div>
 <div class="line"><a name="l00047"></a><span class="lineno"><a class="line" href="structcursestone_1_1world_1_1generator_1_1GenerationContext.html">   47</a></span>&#160;<span class="keyword">struct </span>CS_API <a class="code" href="structcursestone_1_1world_1_1generator_1_1GenerationContext.html">GenerationContext</a> {</div>
 <div class="line"><a name="l00048"></a><span class="lineno">   48</span>&#160;    int64_t seed; <span class="comment">// world seed</span></div>
 <div class="line"><a name="l00049"></a><span class="lineno">   49</span>&#160;    int32_t chunk_x;</div>
@@ -140,18 +140,18 @@ $(document).ready(function(){initNavTree('Generator_8h_source.html',''); initRes
 <div class="line"><a name="l00051"></a><span class="lineno">   51</span>&#160;    <span class="keyword">const</span> uint8_t* biomes_in; <span class="comment">// optional input biome map (256 bytes), NULL = generate</span></div>
 <div class="line"><a name="l00052"></a><span class="lineno">   52</span>&#160;    <a class="code" href="structmcp__chunk.html">mcp_chunk_t</a>* chunk;       <span class="comment">// target chunk — generator fills sections + biomes + heightmap</span></div>
 <div class="line"><a name="l00053"></a><span class="lineno">   53</span>&#160; </div>
-<div class="line"><a name="l00054"></a><span class="lineno">   54</span>&#160;    <span class="comment">// OPT (generacion lenta): ruido compartido entre Normal::generate y</span></div>
-<div class="line"><a name="l00055"></a><span class="lineno">   55</span>&#160;    <span class="comment">// los populators del MISMO chunk. Es un TerrainNoise construido con</span></div>
-<div class="line"><a name="l00056"></a><span class="lineno">   56</span>&#160;    <span class="comment">// ctx.seed y poseido por el que lo crea (Normal::generate, en el</span></div>
-<div class="line"><a name="l00057"></a><span class="lineno">   57</span>&#160;    <span class="comment">// mismo scope que ctx). NULL = el populator construye el suyo</span></div>
-<div class="line"><a name="l00058"></a><span class="lineno">   58</span>&#160;    <span class="comment">// (comportamiento por defecto; los tools viejos con ctx{} ni se</span></div>
-<div class="line"><a name="l00059"></a><span class="lineno">   59</span>&#160;    <span class="comment">// enteran).</span></div>
+<div class="line"><a name="l00054"></a><span class="lineno">   54</span>&#160;    <span class="comment">// OPT (slow generation): noise shared between Normal::generate and</span></div>
+<div class="line"><a name="l00055"></a><span class="lineno">   55</span>&#160;    <span class="comment">// the populators of the SAME chunk. A TerrainNoise built with</span></div>
+<div class="line"><a name="l00056"></a><span class="lineno">   56</span>&#160;    <span class="comment">// ctx.seed and owned by whoever creates it (Normal::generate, in</span></div>
+<div class="line"><a name="l00057"></a><span class="lineno">   57</span>&#160;    <span class="comment">// the same scope as ctx). NULL = the populator builds its own</span></div>
+<div class="line"><a name="l00058"></a><span class="lineno">   58</span>&#160;    <span class="comment">// (default behavior; code that value-initializes ctx{} is</span></div>
+<div class="line"><a name="l00059"></a><span class="lineno">   59</span>&#160;    <span class="comment">// unaffected).</span></div>
 <div class="line"><a name="l00060"></a><span class="lineno">   60</span>&#160;    <span class="comment">//</span></div>
-<div class="line"><a name="l00061"></a><span class="lineno">   61</span>&#160;    <span class="comment">// Por que IMPORTA: construir TerrainNoise cuesta ~17 ms (8 capas de</span></div>
-<div class="line"><a name="l00062"></a><span class="lineno">   62</span>&#160;    <span class="comment">// PerlinNoise + la calibracion de 5 campos, 5 x 4096 muestras) y</span></div>
-<div class="line"><a name="l00063"></a><span class="lineno">   63</span>&#160;    <span class="comment">// antes CINCO populators lo construian cada uno por chunk: ~85 ms de</span></div>
-<div class="line"><a name="l00064"></a><span class="lineno">   64</span>&#160;    <span class="comment">// trabajo identico tirado por chunk.</span></div>
-<div class="line"><a name="l00065"></a><span class="lineno">   65</span>&#160;    <span class="keywordtype">void</span>* noise_cache = <span class="keyword">nullptr</span>; <span class="comment">// TerrainNoise* opaco, evita depender del header</span></div>
+<div class="line"><a name="l00061"></a><span class="lineno">   61</span>&#160;    <span class="comment">// Why it MATTERS: building TerrainNoise costs ~17 ms (8 layers of</span></div>
+<div class="line"><a name="l00062"></a><span class="lineno">   62</span>&#160;    <span class="comment">// PerlinNoise + the 5-field calibration, 5 x 4096 samples) — each</span></div>
+<div class="line"><a name="l00063"></a><span class="lineno">   63</span>&#160;    <span class="comment">// populator building its own per chunk would waste ~85 ms of</span></div>
+<div class="line"><a name="l00064"></a><span class="lineno">   64</span>&#160;    <span class="comment">// identical work per chunk.</span></div>
+<div class="line"><a name="l00065"></a><span class="lineno">   65</span>&#160;    <span class="keywordtype">void</span>* noise_cache = <span class="keyword">nullptr</span>; <span class="comment">// opaque TerrainNoise*, avoids depending on the header</span></div>
 <div class="line"><a name="l00066"></a><span class="lineno">   66</span>&#160;};</div>
 <div class="line"><a name="l00067"></a><span class="lineno">   67</span>&#160; </div>
 <div class="line"><a name="l00068"></a><span class="lineno"><a class="line" href="classcursestone_1_1world_1_1generator_1_1Generator.html">   68</a></span>&#160;<span class="keyword">class </span>CS_API <a class="code" href="classcursestone_1_1world_1_1generator_1_1Generator.html">Generator</a> {</div>
@@ -191,9 +191,16 @@ $(document).ready(function(){initNavTree('Generator_8h_source.html',''); initRes
 <div class="line"><a name="l00102"></a><span class="lineno">  102</span>&#160;    <span class="keyword">virtual</span> <span class="keywordtype">void</span> populateRegister(int32_t x, int32_t z) {}</div>
 <div class="line"><a name="l00103"></a><span class="lineno">  103</span>&#160;    <span class="keyword">virtual</span> <span class="keywordtype">bool</span> populateTryEnter(int32_t x, int32_t z) { <span class="keywordflow">return</span> <span class="keyword">true</span>; }</div>
 <div class="line"><a name="l00104"></a><span class="lineno">  104</span>&#160;    <span class="keyword">virtual</span> <span class="keywordtype">void</span> populateMarkDone(int32_t x, int32_t z) {}</div>
-<div class="line"><a name="l00105"></a><span class="lineno">  105</span>&#160;};</div>
-<div class="line"><a name="l00106"></a><span class="lineno">  106</span>&#160; </div>
-<div class="line"><a name="l00107"></a><span class="lineno">  107</span>&#160;} <span class="comment">// namespace</span></div>
+<div class="line"><a name="l00105"></a><span class="lineno">  105</span>&#160; </div>
+<div class="line"><a name="l00106"></a><span class="lineno">  106</span>&#160;    <span class="comment">// Drops the per-chunk populate state a canceled or discarded</span></div>
+<div class="line"><a name="l00107"></a><span class="lineno">  107</span>&#160;    <span class="comment">// generation leaves behind: cross-chunk feature spills parked for a</span></div>
+<div class="line"><a name="l00108"></a><span class="lineno">  108</span>&#160;    <span class="comment">// chunk that will never populate would otherwise sit in the</span></div>
+<div class="line"><a name="l00109"></a><span class="lineno">  109</span>&#160;    <span class="comment">// generator&#39;s maps forever (each storm-discard adds entries; the</span></div>
+<div class="line"><a name="l00110"></a><span class="lineno">  110</span>&#160;    <span class="comment">// state is pure cache — a re-request rebuilds it).</span></div>
+<div class="line"><a name="l00111"></a><span class="lineno">  111</span>&#160;    <span class="keyword">virtual</span> <span class="keywordtype">void</span> discardPopulateState(int32_t x, int32_t z) {}</div>
+<div class="line"><a name="l00112"></a><span class="lineno">  112</span>&#160;};</div>
+<div class="line"><a name="l00113"></a><span class="lineno">  113</span>&#160; </div>
+<div class="line"><a name="l00114"></a><span class="lineno">  114</span>&#160;} <span class="comment">// namespace</span></div>
 <div class="ttc" id="aclasscursestone_1_1world_1_1generator_1_1Generator_html"><div class="ttname"><a href="classcursestone_1_1world_1_1generator_1_1Generator.html">cursestone::world::generator::Generator</a></div><div class="ttdef"><b>Definition:</b> Generator.h:68</div></div>
 <div class="ttc" id="astructcursestone_1_1world_1_1generator_1_1GenerationContext_html"><div class="ttname"><a href="structcursestone_1_1world_1_1generator_1_1GenerationContext.html">cursestone::world::generator::GenerationContext</a></div><div class="ttdef"><b>Definition:</b> Generator.h:47</div></div>
 <div class="ttc" id="astructmcp__chunk_html"><div class="ttname"><a href="structmcp__chunk.html">mcp_chunk</a></div><div class="ttdef"><b>Definition:</b> Chunk.h:51</div></div>

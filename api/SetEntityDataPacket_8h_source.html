@@ -112,148 +112,132 @@ $(document).ready(function(){initNavTree('SetEntityDataPacket_8h_source.html',''
 <div class="line"><a name="l00023"></a><span class="lineno">   23</span>&#160;<span class="comment">// SPDX-License-Identifier: LGPL-3.0-or-later</span></div>
 <div class="line"><a name="l00024"></a><span class="lineno">   24</span>&#160;<span class="comment">// SetEntityDataPacket.h — server→client entity metadata (pose flags).</span></div>
 <div class="line"><a name="l00025"></a><span class="lineno">   25</span>&#160;<span class="comment">//</span></div>
-<div class="line"><a name="l00026"></a><span class="lineno">   26</span>&#160;<span class="comment">// Wire format (protocol 84) — the 0.15.0 reference server</span></div>
-<div class="line"><a name="l00027"></a><span class="lineno">   27</span>&#160;<span class="comment">// SetEntityDataPacket::encode + Binary::writeMetadata():</span></div>
-<div class="line"><a name="l00028"></a><span class="lineno">   28</span>&#160;<span class="comment">//</span></div>
-<div class="line"><a name="l00029"></a><span class="lineno">   29</span>&#160;<span class="comment">//     [Int64 BE] eid</span></div>
-<div class="line"><a name="l00030"></a><span class="lineno">   30</span>&#160;<span class="comment">//     [metadata] entries (see below)</span></div>
-<div class="line"><a name="l00031"></a><span class="lineno">   31</span>&#160;<span class="comment">//</span></div>
-<div class="line"><a name="l00032"></a><span class="lineno">   32</span>&#160;<span class="comment">// and the metadata block serialises each entry as</span></div>
+<div class="line"><a name="l00026"></a><span class="lineno">   26</span>&#160;<span class="comment">// Wire format (protocol 113):</span></div>
+<div class="line"><a name="l00027"></a><span class="lineno">   27</span>&#160;<span class="comment">//</span></div>
+<div class="line"><a name="l00028"></a><span class="lineno">   28</span>&#160;<span class="comment">//     [zigzag varint] eid</span></div>
+<div class="line"><a name="l00029"></a><span class="lineno">   29</span>&#160;<span class="comment">//     [metadata]      unsigned varint entry count, then per entry</span></div>
+<div class="line"><a name="l00030"></a><span class="lineno">   30</span>&#160;<span class="comment">//                     (unsigned varint key, unsigned varint type, typed value)</span></div>
+<div class="line"><a name="l00031"></a><span class="lineno">   31</span>&#160;<span class="comment">//     — shared per-type value encodings live in writeEntityMetadata()</span></div>
+<div class="line"><a name="l00032"></a><span class="lineno">   32</span>&#160;<span class="comment">//       (DataPacket.cpp).</span></div>
 <div class="line"><a name="l00033"></a><span class="lineno">   33</span>&#160;<span class="comment">//</span></div>
-<div class="line"><a name="l00034"></a><span class="lineno">   34</span>&#160;<span class="comment">//     [Byte] key = (type &lt;&lt; 5) | (index &amp; 0x1F)   // type in top 3 bits</span></div>
-<div class="line"><a name="l00035"></a><span class="lineno">   35</span>&#160;<span class="comment">//     [..]   value bytes, per type</span></div>
-<div class="line"><a name="l00036"></a><span class="lineno">   36</span>&#160;<span class="comment">//     ...</span></div>
-<div class="line"><a name="l00037"></a><span class="lineno">   37</span>&#160;<span class="comment">//     [Byte] 0x7f                                 // terminator</span></div>
-<div class="line"><a name="l00038"></a><span class="lineno">   38</span>&#160;<span class="comment">//</span></div>
-<div class="line"><a name="l00039"></a><span class="lineno">   39</span>&#160;<span class="comment">// This packet is how the SERVER tells other clients about a pose change.</span></div>
-<div class="line"><a name="l00040"></a><span class="lineno">   40</span>&#160;<span class="comment">// the 0.15 reference server itself never sends it for sneaking (its Player::setSneaking()</span></div>
-<div class="line"><a name="l00041"></a><span class="lineno">   41</span>&#160;<span class="comment">// is local-only — see Player, which only flips the local</span></div>
-<div class="line"><a name="l00042"></a><span class="lineno">   42</span>&#160;<span class="comment">// property), which is exactly why this server&#39;s players were invisible to</span></div>
-<div class="line"><a name="l00043"></a><span class="lineno">   43</span>&#160;<span class="comment">// each other while crouching. The reference here is the era reference&#39;s *metadata</span></div>
-<div class="line"><a name="l00044"></a><span class="lineno">   44</span>&#160;<span class="comment">// encoding* plus the vanilla semantic of Entity::DATA_FLAGS.</span></div>
-<div class="line"><a name="l00045"></a><span class="lineno">   45</span>&#160;<span class="comment">//</span></div>
-<div class="line"><a name="l00046"></a><span class="lineno">   46</span>&#160;<span class="comment">// The pose bits we care about (the era reference Entity):</span></div>
-<div class="line"><a name="l00047"></a><span class="lineno">   47</span>&#160;<span class="comment">//     DATA_FLAGS    = 0   (byte)   -- bit 1 = SNEAKING, bit 3 = SPRINTING</span></div>
-<div class="line"><a name="l00048"></a><span class="lineno">   48</span>&#160;<span class="comment">//</span></div>
-<div class="line"><a name="l00049"></a><span class="lineno">   49</span>&#160;<span class="comment">// They all live in the SAME property, so every update has to send the full</span></div>
-<div class="line"><a name="l00050"></a><span class="lineno">   50</span>&#160;<span class="comment">// byte (sneak bit + sprint bit), never just one of the bits — otherwise we</span></div>
-<div class="line"><a name="l00051"></a><span class="lineno">   51</span>&#160;<span class="comment">// would clobber the other bit on the receiving client.</span></div>
-<div class="line"><a name="l00052"></a><span class="lineno">   52</span>&#160;<span class="preprocessor">#pragma once</span></div>
-<div class="line"><a name="l00053"></a><span class="lineno">   53</span>&#160;<span class="preprocessor">#include &quot;cursestone/CsExport.h&quot;</span></div>
-<div class="line"><a name="l00054"></a><span class="lineno">   54</span>&#160; </div>
-<div class="line"><a name="l00055"></a><span class="lineno">   55</span>&#160;<span class="preprocessor">#include &quot;DataPacket.h&quot;</span></div>
-<div class="line"><a name="l00056"></a><span class="lineno">   56</span>&#160;<span class="preprocessor">#include &lt;vector&gt;</span></div>
-<div class="line"><a name="l00057"></a><span class="lineno">   57</span>&#160;<span class="preprocessor">#include &lt;cstdint&gt;</span></div>
-<div class="line"><a name="l00058"></a><span class="lineno">   58</span>&#160;<span class="preprocessor">#include &lt;string&gt;</span></div>
-<div class="line"><a name="l00059"></a><span class="lineno">   59</span>&#160; </div>
-<div class="line"><a name="l00060"></a><span class="lineno">   60</span>&#160;<span class="keyword">namespace </span>cursestone::network::protocol {</div>
-<div class="line"><a name="l00061"></a><span class="lineno">   61</span>&#160; </div>
-<div class="line"><a name="l00062"></a><span class="lineno"><a class="line" href="classcursestone_1_1network_1_1protocol_1_1SetEntityDataPacket.html">   62</a></span>&#160;<span class="keyword">class </span>CS_API <a class="code" href="classcursestone_1_1network_1_1protocol_1_1SetEntityDataPacket.html">SetEntityDataPacket</a> : <span class="keyword">public</span> <a class="code" href="classcursestone_1_1network_1_1protocol_1_1DataPacket.html">DataPacket</a> {</div>
-<div class="line"><a name="l00063"></a><span class="lineno">   63</span>&#160;  <span class="keyword">public</span>:</div>
-<div class="line"><a name="l00064"></a><span class="lineno">   64</span>&#160;    uint8_t pid()<span class="keyword"> const override </span>{</div>
-<div class="line"><a name="l00065"></a><span class="lineno">   65</span>&#160;        <span class="keywordflow">return</span> SET_ENTITY_DATA_PACKET;</div>
-<div class="line"><a name="l00066"></a><span class="lineno">   66</span>&#160;    }</div>
+<div class="line"><a name="l00034"></a><span class="lineno">   34</span>&#160;<span class="comment">// This packet is how the SERVER tells other clients about a pose change.</span></div>
+<div class="line"><a name="l00035"></a><span class="lineno">   35</span>&#160;<span class="comment">// All pose bits live in ONE property, PROP_FLAGS (a LONG-typed flag word</span></div>
+<div class="line"><a name="l00036"></a><span class="lineno">   36</span>&#160;<span class="comment">// at key 0), so every update has to send the full flag word (sneak bit +</span></div>
+<div class="line"><a name="l00037"></a><span class="lineno">   37</span>&#160;<span class="comment">// sprint bit + ...), never a single bit — otherwise the receiving client</span></div>
+<div class="line"><a name="l00038"></a><span class="lineno">   38</span>&#160;<span class="comment">// clobbers the sibling bits it already holds. The nametag-show bits (14/15)</span></div>
+<div class="line"><a name="l00039"></a><span class="lineno">   39</span>&#160;<span class="comment">// share that word, so a pose broadcast that omits them hides the nametag</span></div>
+<div class="line"><a name="l00040"></a><span class="lineno">   40</span>&#160;<span class="comment">// of every body the spawn metadata named.</span></div>
+<div class="line"><a name="l00041"></a><span class="lineno">   41</span>&#160;<span class="preprocessor">#pragma once</span></div>
+<div class="line"><a name="l00042"></a><span class="lineno">   42</span>&#160;<span class="preprocessor">#include &quot;cursestone/CsExport.h&quot;</span></div>
+<div class="line"><a name="l00043"></a><span class="lineno">   43</span>&#160; </div>
+<div class="line"><a name="l00044"></a><span class="lineno">   44</span>&#160;<span class="preprocessor">#include &quot;DataPacket.h&quot;</span></div>
+<div class="line"><a name="l00045"></a><span class="lineno">   45</span>&#160;<span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"><a name="l00046"></a><span class="lineno">   46</span>&#160;<span class="preprocessor">#include &lt;cstdint&gt;</span></div>
+<div class="line"><a name="l00047"></a><span class="lineno">   47</span>&#160;<span class="preprocessor">#include &lt;string&gt;</span></div>
+<div class="line"><a name="l00048"></a><span class="lineno">   48</span>&#160; </div>
+<div class="line"><a name="l00049"></a><span class="lineno">   49</span>&#160;<span class="keyword">namespace </span>cursestone::network::protocol {</div>
+<div class="line"><a name="l00050"></a><span class="lineno">   50</span>&#160; </div>
+<div class="line"><a name="l00051"></a><span class="lineno"><a class="line" href="classcursestone_1_1network_1_1protocol_1_1SetEntityDataPacket.html">   51</a></span>&#160;<span class="keyword">class </span>CS_API <a class="code" href="classcursestone_1_1network_1_1protocol_1_1SetEntityDataPacket.html">SetEntityDataPacket</a> : <span class="keyword">public</span> <a class="code" href="classcursestone_1_1network_1_1protocol_1_1DataPacket.html">DataPacket</a> {</div>
+<div class="line"><a name="l00052"></a><span class="lineno">   52</span>&#160;  <span class="keyword">public</span>:</div>
+<div class="line"><a name="l00053"></a><span class="lineno">   53</span>&#160;    uint8_t pid()<span class="keyword"> const override </span>{</div>
+<div class="line"><a name="l00054"></a><span class="lineno">   54</span>&#160;        <span class="keywordflow">return</span> SET_ENTITY_DATA_PACKET;</div>
+<div class="line"><a name="l00055"></a><span class="lineno">   55</span>&#160;    }</div>
+<div class="line"><a name="l00056"></a><span class="lineno">   56</span>&#160; </div>
+<div class="line"><a name="l00057"></a><span class="lineno">   57</span>&#160;    <span class="comment">// Value types (the 1.1.x Entity::DATA_TYPE_*).</span></div>
+<div class="line"><a name="l00058"></a><span class="lineno">   58</span>&#160;    <span class="keyword">static</span> constexpr uint8_t TYPE_BYTE = metadata::TYPE_BYTE;</div>
+<div class="line"><a name="l00059"></a><span class="lineno">   59</span>&#160;    <span class="keyword">static</span> constexpr uint8_t TYPE_SHORT = metadata::TYPE_SHORT;</div>
+<div class="line"><a name="l00060"></a><span class="lineno">   60</span>&#160;    <span class="keyword">static</span> constexpr uint8_t TYPE_INT = metadata::TYPE_INT;</div>
+<div class="line"><a name="l00061"></a><span class="lineno">   61</span>&#160;    <span class="keyword">static</span> constexpr uint8_t TYPE_FLOAT = metadata::TYPE_FLOAT;</div>
+<div class="line"><a name="l00062"></a><span class="lineno">   62</span>&#160;    <span class="keyword">static</span> constexpr uint8_t TYPE_STRING = metadata::TYPE_STRING;</div>
+<div class="line"><a name="l00063"></a><span class="lineno">   63</span>&#160;    <span class="keyword">static</span> constexpr uint8_t TYPE_SLOT = metadata::TYPE_SLOT;</div>
+<div class="line"><a name="l00064"></a><span class="lineno">   64</span>&#160;    <span class="keyword">static</span> constexpr uint8_t TYPE_POS = metadata::TYPE_POS;</div>
+<div class="line"><a name="l00065"></a><span class="lineno">   65</span>&#160;    <span class="keyword">static</span> constexpr uint8_t TYPE_LONG = metadata::TYPE_LONG;</div>
+<div class="line"><a name="l00066"></a><span class="lineno">   66</span>&#160;    <span class="keyword">static</span> constexpr uint8_t TYPE_VECTOR3F = metadata::TYPE_VECTOR3F;</div>
 <div class="line"><a name="l00067"></a><span class="lineno">   67</span>&#160; </div>
-<div class="line"><a name="l00068"></a><span class="lineno">   68</span>&#160;    <span class="comment">// Value types (the era reference Entity::DATA_TYPE_*).</span></div>
-<div class="line"><a name="l00069"></a><span class="lineno">   69</span>&#160;    <span class="keyword">static</span> constexpr uint8_t TYPE_BYTE = 0;</div>
-<div class="line"><a name="l00070"></a><span class="lineno">   70</span>&#160;    <span class="keyword">static</span> constexpr uint8_t TYPE_SHORT = 1;</div>
-<div class="line"><a name="l00071"></a><span class="lineno">   71</span>&#160;    <span class="keyword">static</span> constexpr uint8_t TYPE_INT = 2;</div>
-<div class="line"><a name="l00072"></a><span class="lineno">   72</span>&#160;    <span class="keyword">static</span> constexpr uint8_t TYPE_FLOAT = 3;</div>
-<div class="line"><a name="l00073"></a><span class="lineno">   73</span>&#160;    <span class="keyword">static</span> constexpr uint8_t TYPE_STRING = 4;</div>
-<div class="line"><a name="l00074"></a><span class="lineno">   74</span>&#160;    <span class="keyword">static</span> constexpr uint8_t TYPE_SLOT = 5;</div>
-<div class="line"><a name="l00075"></a><span class="lineno">   75</span>&#160;    <span class="keyword">static</span> constexpr uint8_t TYPE_POS = 6;</div>
-<div class="line"><a name="l00076"></a><span class="lineno">   76</span>&#160;    <span class="keyword">static</span> constexpr uint8_t TYPE_LONG = 7;</div>
-<div class="line"><a name="l00077"></a><span class="lineno">   77</span>&#160; </div>
-<div class="line"><a name="l00078"></a><span class="lineno">   78</span>&#160;    <span class="comment">// Metadata terminator byte (the era reference Binary::writeMetadata).</span></div>
-<div class="line"><a name="l00079"></a><span class="lineno">   79</span>&#160;    <span class="keyword">static</span> constexpr uint8_t TERMINATOR = 0x7F;</div>
-<div class="line"><a name="l00080"></a><span class="lineno">   80</span>&#160; </div>
-<div class="line"><a name="l00081"></a><span class="lineno">   81</span>&#160;    <span class="comment">// Well-known property indices / flag bits (the era reference Entity).</span></div>
-<div class="line"><a name="l00082"></a><span class="lineno">   82</span>&#160;    <span class="keyword">static</span> constexpr uint8_t PROP_FLAGS = 0; <span class="comment">// byte</span></div>
-<div class="line"><a name="l00083"></a><span class="lineno">   83</span>&#160;    <span class="keyword">static</span> constexpr uint8_t FLAG_BIT_ONFIRE = 0;</div>
-<div class="line"><a name="l00084"></a><span class="lineno">   84</span>&#160;    <span class="keyword">static</span> constexpr uint8_t FLAG_BIT_SNEAKING = 1;</div>
-<div class="line"><a name="l00085"></a><span class="lineno">   85</span>&#160;    <span class="keyword">static</span> constexpr uint8_t FLAG_BIT_RIDING = 2;</div>
-<div class="line"><a name="l00086"></a><span class="lineno">   86</span>&#160;    <span class="keyword">static</span> constexpr uint8_t FLAG_BIT_SPRINTING = 3;</div>
-<div class="line"><a name="l00087"></a><span class="lineno">   87</span>&#160;    <span class="keyword">static</span> constexpr uint8_t FLAG_BIT_ACTION = 4;</div>
-<div class="line"><a name="l00088"></a><span class="lineno">   88</span>&#160;    <span class="keyword">static</span> constexpr uint8_t FLAG_BIT_INVISIBLE = 5;</div>
-<div class="line"><a name="l00089"></a><span class="lineno">   89</span>&#160; </div>
-<div class="line"><a name="l00090"></a><span class="lineno">   90</span>&#160;    <span class="comment">// Generic entity properties (the era reference Entity, protocol 84).</span></div>
-<div class="line"><a name="l00091"></a><span class="lineno">   91</span>&#160;    <span class="keyword">static</span> constexpr uint8_t PROP_AIR = 1;           <span class="comment">// short, 300 = full</span></div>
-<div class="line"><a name="l00092"></a><span class="lineno">   92</span>&#160;    <span class="keyword">static</span> constexpr uint8_t PROP_NAMETAG = 2;       <span class="comment">// string</span></div>
-<div class="line"><a name="l00093"></a><span class="lineno">   93</span>&#160;    <span class="keyword">static</span> constexpr uint8_t PROP_SHOW_NAMETAG = 3;  <span class="comment">// byte, 1 = visible</span></div>
-<div class="line"><a name="l00094"></a><span class="lineno">   94</span>&#160;    <span class="keyword">static</span> constexpr uint8_t PROP_SILENT = 4;        <span class="comment">// byte</span></div>
-<div class="line"><a name="l00095"></a><span class="lineno">   95</span>&#160;    <span class="keyword">static</span> constexpr uint8_t PROP_AGEABLE_FLAGS = 14; <span class="comment">// byte, bit 0 = baby</span></div>
-<div class="line"><a name="l00096"></a><span class="lineno">   96</span>&#160;    <span class="keyword">static</span> constexpr uint8_t PROP_NO_AI = 15;        <span class="comment">// byte</span></div>
-<div class="line"><a name="l00097"></a><span class="lineno">   97</span>&#160;    <span class="keyword">static</span> constexpr uint8_t PROP_LEAD_HOLDER = 23;  <span class="comment">// long, -1 = no leash</span></div>
-<div class="line"><a name="l00098"></a><span class="lineno">   98</span>&#160;    <span class="keyword">static</span> constexpr uint8_t PROP_LEAD = 24;         <span class="comment">// byte</span></div>
-<div class="line"><a name="l00099"></a><span class="lineno">   99</span>&#160; </div>
-<div class="line"><a name="l00100"></a><span class="lineno">  100</span>&#160;    <span class="comment">// Player-specific metadata (the reference server entity/Human,</span></div>
-<div class="line"><a name="l00101"></a><span class="lineno">  101</span>&#160;    <span class="comment">// protocol 84 — note these indices DIFFER from the newer era reference</span></div>
-<div class="line"><a name="l00102"></a><span class="lineno">  102</span>&#160;    <span class="comment">// multi-protocol tables: on protocol 84 the sleeping flags live at</span></div>
-<div class="line"><a name="l00103"></a><span class="lineno">  103</span>&#160;    <span class="comment">// 16/17, not 28/29).</span></div>
-<div class="line"><a name="l00104"></a><span class="lineno">  104</span>&#160;    <span class="keyword">static</span> constexpr uint8_t PROP_PLAYER_FLAGS = 16;        <span class="comment">// byte, bit 1 = SLEEP</span></div>
-<div class="line"><a name="l00105"></a><span class="lineno">  105</span>&#160;    <span class="keyword">static</span> constexpr uint8_t PROP_PLAYER_BED_POSITION = 17; <span class="comment">// pos (3 x int32 LE)</span></div>
-<div class="line"><a name="l00106"></a><span class="lineno">  106</span>&#160;    <span class="keyword">static</span> constexpr uint8_t PLAYER_FLAG_SLEEP = 1 &lt;&lt; 1;    <span class="comment">// mask inside PROP_PLAYER_FLAGS</span></div>
-<div class="line"><a name="l00107"></a><span class="lineno">  107</span>&#160; </div>
-<div class="line"><a name="l00108"></a><span class="lineno">  108</span>&#160;    <span class="comment">// Projectile shooter link (the reference server Projectile:</span></div>
-<div class="line"><a name="l00109"></a><span class="lineno">  109</span>&#160;    <span class="comment">// DATA_SHOOTER_ID = 17 — long shooter entity id; arrows and thrown</span></div>
-<div class="line"><a name="l00110"></a><span class="lineno">  110</span>&#160;    <span class="comment">// potions carry it inside their AddEntityPacket metadata).</span></div>
-<div class="line"><a name="l00111"></a><span class="lineno">  111</span>&#160;    <span class="comment">// NOTE: index 17 doubles as PROP_PLAYER_BED_POSITION for players —</span></div>
-<div class="line"><a name="l00112"></a><span class="lineno">  112</span>&#160;    <span class="comment">// the semantics are per entity type, exactly like index 16 above.</span></div>
-<div class="line"><a name="l00113"></a><span class="lineno">  113</span>&#160;    <span class="keyword">static</span> constexpr uint8_t PROP_SHOOTER_ID = 17; <span class="comment">// long</span></div>
-<div class="line"><a name="l00114"></a><span class="lineno">  114</span>&#160; </div>
-<div class="line"><a name="l00115"></a><span class="lineno">  115</span>&#160;    <span class="comment">// Falling-block render property (the reference server FallingSand:</span></div>
-<div class="line"><a name="l00116"></a><span class="lineno">  116</span>&#160;    <span class="comment">// `const DATA_BLOCK_INFO = 20` — int `blockId | (damage &lt;&lt; 8)`,</span></div>
-<div class="line"><a name="l00117"></a><span class="lineno">  117</span>&#160;    <span class="comment">// the property the 0.15.10 client reads to draw the falling block).</span></div>
-<div class="line"><a name="l00118"></a><span class="lineno">  118</span>&#160;    <span class="keyword">static</span> constexpr uint8_t PROP_BLOCK_INFO = 20; <span class="comment">// int</span></div>
-<div class="line"><a name="l00119"></a><span class="lineno">  119</span>&#160; </div>
-<div class="line"><a name="l00120"></a><span class="lineno">  120</span>&#160;    <span class="comment">// Thrown-potion render property (the reference server ThrownPotion:</span></div>
-<div class="line"><a name="l00121"></a><span class="lineno">  121</span>&#160;    <span class="comment">// `const DATA_POTION_ID = 16` — short potion meta, the property the</span></div>
-<div class="line"><a name="l00122"></a><span class="lineno">  122</span>&#160;    <span class="comment">// 0.15.10 client reads to draw the thrown bottle).</span></div>
-<div class="line"><a name="l00123"></a><span class="lineno">  123</span>&#160;    <span class="keyword">static</span> constexpr uint8_t PROP_POTION_ID = 16; <span class="comment">// short</span></div>
-<div class="line"><a name="l00124"></a><span class="lineno">  124</span>&#160;    <span class="comment">// XP orb carried value: the 0.15.10 client reads</span></div>
-<div class="line"><a name="l00125"></a><span class="lineno">  125</span>&#160;    <span class="comment">// SynchedEntityData::getInt(11) to size the orb sprite and</span></div>
-<div class="line"><a name="l00126"></a><span class="lineno">  126</span>&#160;    <span class="comment">// ExperienceOrb::playerTouch hands it to Player::addExperience.</span></div>
-<div class="line"><a name="l00127"></a><span class="lineno">  127</span>&#160;    <span class="keyword">static</span> constexpr uint8_t PROP_XP_ORB_VALUE = 11; <span class="comment">// int</span></div>
-<div class="line"><a name="l00128"></a><span class="lineno">  128</span>&#160; </div>
-<div class="line"><a name="l00129"></a><span class="lineno">  129</span>&#160;    <span class="comment">// Effect particle tint (the reference server Entity:</span></div>
-<div class="line"><a name="l00130"></a><span class="lineno">  130</span>&#160;    <span class="comment">// DATA_POTION_COLOR = 7 int packed RGB, DATA_POTION_AMBIENT = 8</span></div>
-<div class="line"><a name="l00131"></a><span class="lineno">  131</span>&#160;    <span class="comment">// byte — the properties the 0.15.10 client reads to draw the</span></div>
-<div class="line"><a name="l00132"></a><span class="lineno">  132</span>&#160;    <span class="comment">// swirling potion particles around an affected entity).</span></div>
-<div class="line"><a name="l00133"></a><span class="lineno">  133</span>&#160;    <span class="keyword">static</span> constexpr uint8_t PROP_POTION_COLOR = 7;   <span class="comment">// int</span></div>
-<div class="line"><a name="l00134"></a><span class="lineno">  134</span>&#160;    <span class="keyword">static</span> constexpr uint8_t PROP_POTION_AMBIENT = 8; <span class="comment">// byte</span></div>
-<div class="line"><a name="l00135"></a><span class="lineno">  135</span>&#160; </div>
-<div class="line"><a name="l00136"></a><span class="lineno">  136</span>&#160;    <span class="comment">// Mob pose properties (read back from the 0.15.10 client binary; the</span></div>
-<div class="line"><a name="l00137"></a><span class="lineno">  137</span>&#160;    <span class="comment">// per-mob-class data keys the client models render from):</span></div>
-<div class="line"><a name="l00138"></a><span class="lineno">  138</span>&#160;    <span class="comment">//   Skeleton/SkeletonModel::prepareMobModel reads getInt8(5) into the</span></div>
-<div class="line"><a name="l00139"></a><span class="lineno">  139</span>&#160;    <span class="comment">//   bow-draw bool — the era Skeleton::normalTick writes it SERVER-side</span></div>
-<div class="line"><a name="l00140"></a><span class="lineno">  140</span>&#160;    <span class="comment">//   (the Level::isClientSide == false half) as (getTarget() != null).</span></div>
-<div class="line"><a name="l00141"></a><span class="lineno">  141</span>&#160;    <span class="comment">//   Creeper/Creeper::tick keeps the swell progress in client-side</span></div>
-<div class="line"><a name="l00142"></a><span class="lineno">  142</span>&#160;    <span class="comment">//   fields and steps it by the single DATA_SWELL_DIR byte (16, defined</span></div>
-<div class="line"><a name="l00143"></a><span class="lineno">  143</span>&#160;    <span class="comment">//   at -1): the progress and the previous progress never ride the wire.</span></div>
-<div class="line"><a name="l00144"></a><span class="lineno">  144</span>&#160;    <span class="comment">// Semantics are per entity type, like indices 16/17 above.</span></div>
-<div class="line"><a name="l00145"></a><span class="lineno">  145</span>&#160;    <span class="keyword">static</span> constexpr uint8_t PROP_MOB_CHARGING = 5; <span class="comment">// byte (skeleton)</span></div>
-<div class="line"><a name="l00146"></a><span class="lineno">  146</span>&#160;    <span class="keyword">static</span> constexpr uint8_t PROP_SWELL_DIR = 16;   <span class="comment">// byte (-1/0/1, creeper)</span></div>
+<div class="line"><a name="l00068"></a><span class="lineno">   68</span>&#160;    <span class="comment">// Well-known property keys / flag bits (the 1.1.x Entity data table).</span></div>
+<div class="line"><a name="l00069"></a><span class="lineno">   69</span>&#160;    <span class="comment">// Entries marked &quot;flag bit&quot; no longer have their own property key: the</span></div>
+<div class="line"><a name="l00070"></a><span class="lineno">   70</span>&#160;    <span class="comment">// state rides the named bit inside the PROP_FLAGS long word, callers</span></div>
+<div class="line"><a name="l00071"></a><span class="lineno">   71</span>&#160;    <span class="comment">// migrate.</span></div>
+<div class="line"><a name="l00072"></a><span class="lineno">   72</span>&#160;    <span class="keyword">static</span> constexpr uint8_t PROP_FLAGS = 0; <span class="comment">// long flag word</span></div>
+<div class="line"><a name="l00073"></a><span class="lineno">   73</span>&#160;    <span class="keyword">static</span> constexpr uint8_t FLAG_BIT_ONFIRE = 0;</div>
+<div class="line"><a name="l00074"></a><span class="lineno">   74</span>&#160;    <span class="keyword">static</span> constexpr uint8_t FLAG_BIT_SNEAKING = 1;</div>
+<div class="line"><a name="l00075"></a><span class="lineno">   75</span>&#160;    <span class="keyword">static</span> constexpr uint8_t FLAG_BIT_RIDING = 2;</div>
+<div class="line"><a name="l00076"></a><span class="lineno">   76</span>&#160;    <span class="keyword">static</span> constexpr uint8_t FLAG_BIT_SPRINTING = 3;</div>
+<div class="line"><a name="l00077"></a><span class="lineno">   77</span>&#160;    <span class="keyword">static</span> constexpr uint8_t FLAG_BIT_ACTION = 4;</div>
+<div class="line"><a name="l00078"></a><span class="lineno">   78</span>&#160;    <span class="keyword">static</span> constexpr uint8_t FLAG_BIT_INVISIBLE = 5;</div>
+<div class="line"><a name="l00079"></a><span class="lineno">   79</span>&#160;    <span class="comment">// Cleared while the head is submerged without water breathing: on a</span></div>
+<div class="line"><a name="l00080"></a><span class="lineno">   80</span>&#160;    <span class="comment">// player body this is what makes the 1.1.x client draw the oxygen bar.</span></div>
+<div class="line"><a name="l00081"></a><span class="lineno">   81</span>&#160;    <span class="keyword">static</span> constexpr uint8_t FLAG_BIT_BREATHING = 33;</div>
+<div class="line"><a name="l00082"></a><span class="lineno">   82</span>&#160;    <span class="comment">// The lit render state of a primed explosive body (TNT): the 1.1.x</span></div>
+<div class="line"><a name="l00083"></a><span class="lineno">   83</span>&#160;    <span class="comment">// client pairs it with PROP_FUSE_LENGTH to pace the white flash.</span></div>
+<div class="line"><a name="l00084"></a><span class="lineno">   84</span>&#160;    <span class="keyword">static</span> constexpr uint8_t FLAG_BIT_IGNITED = 10;</div>
+<div class="line"><a name="l00085"></a><span class="lineno">   85</span>&#160; </div>
+<div class="line"><a name="l00086"></a><span class="lineno">   86</span>&#160;    <span class="comment">// Generic entity properties (the 1.1.x Entity data table).</span></div>
+<div class="line"><a name="l00087"></a><span class="lineno">   87</span>&#160;    <span class="keyword">static</span> constexpr uint8_t PROP_AIR = 7;    <span class="comment">// short, 300 = full</span></div>
+<div class="line"><a name="l00088"></a><span class="lineno">   88</span>&#160;    <span class="keyword">static</span> constexpr uint8_t PROP_NAMETAG = 4; <span class="comment">// string</span></div>
+<div class="line"><a name="l00089"></a><span class="lineno">   89</span>&#160;    <span class="comment">// Ticks left before the body detonates (int). The 1.1.x client reads</span></div>
+<div class="line"><a name="l00090"></a><span class="lineno">   90</span>&#160;    <span class="comment">// it off a primed TNT to time the fuse flash over the last seconds.</span></div>
+<div class="line"><a name="l00091"></a><span class="lineno">   91</span>&#160;    <span class="keyword">static</span> constexpr uint8_t PROP_FUSE_LENGTH = 56; <span class="comment">// int</span></div>
+<div class="line"><a name="l00092"></a><span class="lineno">   92</span>&#160;    <span class="comment">// Nametag visibility is now PROP_FLAGS flag bits 14/15 (always-show /</span></div>
+<div class="line"><a name="l00093"></a><span class="lineno">   93</span>&#160;    <span class="comment">// can-show); the old byte property is gone, callers migrate.</span></div>
+<div class="line"><a name="l00094"></a><span class="lineno">   94</span>&#160;    <span class="keyword">static</span> constexpr uint8_t PROP_SHOW_NAMETAG = 14;</div>
+<div class="line"><a name="l00095"></a><span class="lineno">   95</span>&#160;    <span class="keyword">static</span> constexpr uint8_t PROP_SILENT = 17;        <span class="comment">// PROP_FLAGS flag bit</span></div>
+<div class="line"><a name="l00096"></a><span class="lineno">   96</span>&#160;    <span class="keyword">static</span> constexpr uint8_t PROP_AGEABLE_FLAGS = 11; <span class="comment">// PROP_FLAGS flag bit (baby)</span></div>
+<div class="line"><a name="l00097"></a><span class="lineno">   97</span>&#160;    <span class="keyword">static</span> constexpr uint8_t PROP_NO_AI = 16;         <span class="comment">// PROP_FLAGS flag bit</span></div>
+<div class="line"><a name="l00098"></a><span class="lineno">   98</span>&#160;    <span class="keyword">static</span> constexpr uint8_t PROP_LEAD_HOLDER = 38;   <span class="comment">// long, -1 = no leash</span></div>
+<div class="line"><a name="l00099"></a><span class="lineno">   99</span>&#160;    <span class="keyword">static</span> constexpr uint8_t PROP_LEAD = 28;          <span class="comment">// PROP_FLAGS flag bit (leashed)</span></div>
+<div class="line"><a name="l00100"></a><span class="lineno">  100</span>&#160; </div>
+<div class="line"><a name="l00101"></a><span class="lineno">  101</span>&#160;    <span class="comment">// Player-specific metadata (the 1.1.x player data table).</span></div>
+<div class="line"><a name="l00102"></a><span class="lineno">  102</span>&#160;    <span class="keyword">static</span> constexpr uint8_t PROP_PLAYER_FLAGS = 27;        <span class="comment">// byte, bit 1 = SLEEP</span></div>
+<div class="line"><a name="l00103"></a><span class="lineno">  103</span>&#160;    <span class="keyword">static</span> constexpr uint8_t PROP_PLAYER_BED_POSITION = 29; <span class="comment">// pos (block coords)</span></div>
+<div class="line"><a name="l00104"></a><span class="lineno">  104</span>&#160;    <span class="keyword">static</span> constexpr uint8_t PLAYER_FLAG_SLEEP = 0x02;      <span class="comment">// bit 1 mask inside PROP_PLAYER_FLAGS</span></div>
+<div class="line"><a name="l00105"></a><span class="lineno">  105</span>&#160; </div>
+<div class="line"><a name="l00106"></a><span class="lineno">  106</span>&#160;    <span class="comment">// Projectile shooter link (DATA_OWNER_EID — long shooter entity id;</span></div>
+<div class="line"><a name="l00107"></a><span class="lineno">  107</span>&#160;    <span class="comment">// arrows and thrown potions carry it inside their AddEntityPacket</span></div>
+<div class="line"><a name="l00108"></a><span class="lineno">  108</span>&#160;    <span class="comment">// metadata).</span></div>
+<div class="line"><a name="l00109"></a><span class="lineno">  109</span>&#160;    <span class="keyword">static</span> constexpr uint8_t PROP_SHOOTER_ID = 5; <span class="comment">// long</span></div>
+<div class="line"><a name="l00110"></a><span class="lineno">  110</span>&#160; </div>
+<div class="line"><a name="l00111"></a><span class="lineno">  111</span>&#160;    <span class="comment">// Falling-block render property (DATA_VARIANT — int</span></div>
+<div class="line"><a name="l00112"></a><span class="lineno">  112</span>&#160;    <span class="comment">// `blockId | (damage &lt;&lt; 8)`, the property the 1.1.x client reads to</span></div>
+<div class="line"><a name="l00113"></a><span class="lineno">  113</span>&#160;    <span class="comment">// draw the falling block).</span></div>
+<div class="line"><a name="l00114"></a><span class="lineno">  114</span>&#160;    <span class="keyword">static</span> constexpr uint8_t PROP_BLOCK_INFO = 2; <span class="comment">// int</span></div>
+<div class="line"><a name="l00115"></a><span class="lineno">  115</span>&#160; </div>
+<div class="line"><a name="l00116"></a><span class="lineno">  116</span>&#160;    <span class="comment">// Thrown-potion render property (short potion meta, the property the</span></div>
+<div class="line"><a name="l00117"></a><span class="lineno">  117</span>&#160;    <span class="comment">// 1.1.x client reads to draw the thrown bottle).</span></div>
+<div class="line"><a name="l00118"></a><span class="lineno">  118</span>&#160;    <span class="keyword">static</span> constexpr uint8_t PROP_POTION_ID = 37; <span class="comment">// short</span></div>
+<div class="line"><a name="l00119"></a><span class="lineno">  119</span>&#160;    <span class="comment">// XP orb carried value (int — the client sizes the orb sprite from it).</span></div>
+<div class="line"><a name="l00120"></a><span class="lineno">  120</span>&#160;    <span class="keyword">static</span> constexpr uint8_t PROP_XP_ORB_VALUE = 15; <span class="comment">// int</span></div>
+<div class="line"><a name="l00121"></a><span class="lineno">  121</span>&#160; </div>
+<div class="line"><a name="l00122"></a><span class="lineno">  122</span>&#160;    <span class="comment">// Effect particle tint (int packed RGB) and ambient marker (byte) —</span></div>
+<div class="line"><a name="l00123"></a><span class="lineno">  123</span>&#160;    <span class="comment">// the properties the 1.1.x client reads to draw the swirling potion</span></div>
+<div class="line"><a name="l00124"></a><span class="lineno">  124</span>&#160;    <span class="comment">// particles around an affected entity.</span></div>
+<div class="line"><a name="l00125"></a><span class="lineno">  125</span>&#160;    <span class="keyword">static</span> constexpr uint8_t PROP_POTION_COLOR = 8;   <span class="comment">// int</span></div>
+<div class="line"><a name="l00126"></a><span class="lineno">  126</span>&#160;    <span class="keyword">static</span> constexpr uint8_t PROP_POTION_AMBIENT = 9; <span class="comment">// byte</span></div>
+<div class="line"><a name="l00127"></a><span class="lineno">  127</span>&#160; </div>
+<div class="line"><a name="l00128"></a><span class="lineno">  128</span>&#160;    <span class="comment">// Mob pose properties (per-mob-class keys the client models render</span></div>
+<div class="line"><a name="l00129"></a><span class="lineno">  129</span>&#160;    <span class="comment">// from): skeleton bow-draw charging and the creeper swell direction</span></div>
+<div class="line"><a name="l00130"></a><span class="lineno">  130</span>&#160;    <span class="comment">// (-1/0/1) — the swell progress itself never rides the wire. Semantics</span></div>
+<div class="line"><a name="l00131"></a><span class="lineno">  131</span>&#160;    <span class="comment">// are per entity type.</span></div>
+<div class="line"><a name="l00132"></a><span class="lineno">  132</span>&#160;    <span class="keyword">static</span> constexpr uint8_t PROP_MOB_CHARGING = 22; <span class="comment">// byte (skeleton)</span></div>
+<div class="line"><a name="l00133"></a><span class="lineno">  133</span>&#160;    <span class="keyword">static</span> constexpr uint8_t PROP_SWELL_DIR = 21;    <span class="comment">// byte (-1/0/1, creeper)</span></div>
+<div class="line"><a name="l00134"></a><span class="lineno">  134</span>&#160; </div>
+<div class="line"><a name="l00135"></a><span class="lineno">  135</span>&#160;    <span class="comment">// Body render scale (float, 1.0 = vanilla size).</span></div>
+<div class="line"><a name="l00136"></a><span class="lineno">  136</span>&#160;    <span class="keyword">static</span> constexpr uint8_t PROP_SCALE = 39; <span class="comment">// float</span></div>
+<div class="line"><a name="l00137"></a><span class="lineno">  137</span>&#160; </div>
+<div class="line"><a name="l00138"></a><span class="lineno">  138</span>&#160;    <span class="comment">// Shared 1.1.x metadata entry (DataPacket.h).</span></div>
+<div class="line"><a name="l00139"></a><span class="lineno">  139</span>&#160;    <span class="keyword">using</span> <a class="code" href="structcursestone_1_1network_1_1protocol_1_1EntityMetadataEntry.html">Entry</a> = <a class="code" href="structcursestone_1_1network_1_1protocol_1_1EntityMetadataEntry.html">EntityMetadataEntry</a>;</div>
+<div class="line"><a name="l00140"></a><span class="lineno">  140</span>&#160; </div>
+<div class="line"><a name="l00141"></a><span class="lineno">  141</span>&#160;    int64_t eid = 0;</div>
+<div class="line"><a name="l00142"></a><span class="lineno">  142</span>&#160;    std::vector&lt;Entry&gt; entries;</div>
+<div class="line"><a name="l00143"></a><span class="lineno">  143</span>&#160; </div>
+<div class="line"><a name="l00144"></a><span class="lineno">  144</span>&#160;    <span class="keywordtype">void</span> encode(std::vector&lt;uint8_t&gt;&amp; out) <span class="keyword">const override</span>;</div>
+<div class="line"><a name="l00145"></a><span class="lineno">  145</span>&#160;    <span class="keywordtype">bool</span> decode(<span class="keyword">const</span> uint8_t* data, <span class="keywordtype">size_t</span> len) <span class="keyword">override</span>;</div>
+<div class="line"><a name="l00146"></a><span class="lineno">  146</span>&#160;};</div>
 <div class="line"><a name="l00147"></a><span class="lineno">  147</span>&#160; </div>
-<div class="line"><a name="l00148"></a><span class="lineno"><a class="line" href="structcursestone_1_1network_1_1protocol_1_1SetEntityDataPacket_1_1Entry.html">  148</a></span>&#160;    <span class="keyword">struct </span><a class="code" href="structcursestone_1_1network_1_1protocol_1_1SetEntityDataPacket_1_1Entry.html">Entry</a> {</div>
-<div class="line"><a name="l00149"></a><span class="lineno">  149</span>&#160;        uint8_t index = 0;</div>
-<div class="line"><a name="l00150"></a><span class="lineno">  150</span>&#160;        uint8_t type = TYPE_BYTE;</div>
-<div class="line"><a name="l00151"></a><span class="lineno">  151</span>&#160;        int64_t ival = 0;               <span class="comment">// BYTE / SHORT / INT / LONG</span></div>
-<div class="line"><a name="l00152"></a><span class="lineno">  152</span>&#160;        <span class="keywordtype">float</span> fval = 0.0f;              <span class="comment">// FLOAT</span></div>
-<div class="line"><a name="l00153"></a><span class="lineno">  153</span>&#160;        std::string sval;               <span class="comment">// STRING</span></div>
-<div class="line"><a name="l00154"></a><span class="lineno">  154</span>&#160;        int32_t px = 0, py = 0, pz = 0; <span class="comment">// POS (block coordinates)</span></div>
-<div class="line"><a name="l00155"></a><span class="lineno">  155</span>&#160;    };</div>
-<div class="line"><a name="l00156"></a><span class="lineno">  156</span>&#160; </div>
-<div class="line"><a name="l00157"></a><span class="lineno">  157</span>&#160;    int64_t eid = 0;</div>
-<div class="line"><a name="l00158"></a><span class="lineno">  158</span>&#160;    std::vector&lt;Entry&gt; entries;</div>
-<div class="line"><a name="l00159"></a><span class="lineno">  159</span>&#160; </div>
-<div class="line"><a name="l00160"></a><span class="lineno">  160</span>&#160;    <span class="keywordtype">void</span> encode(std::vector&lt;uint8_t&gt;&amp; out) <span class="keyword">const override</span>;</div>
-<div class="line"><a name="l00161"></a><span class="lineno">  161</span>&#160;    <span class="keywordtype">bool</span> decode(<span class="keyword">const</span> uint8_t* data, <span class="keywordtype">size_t</span> len) <span class="keyword">override</span>;</div>
-<div class="line"><a name="l00162"></a><span class="lineno">  162</span>&#160;};</div>
-<div class="line"><a name="l00163"></a><span class="lineno">  163</span>&#160; </div>
-<div class="line"><a name="l00164"></a><span class="lineno">  164</span>&#160;} <span class="comment">// namespace cursestone::network::protocol</span></div>
+<div class="line"><a name="l00148"></a><span class="lineno">  148</span>&#160;} <span class="comment">// namespace cursestone::network::protocol</span></div>
 <div class="ttc" id="aclasscursestone_1_1network_1_1protocol_1_1DataPacket_html"><div class="ttname"><a href="classcursestone_1_1network_1_1protocol_1_1DataPacket.html">cursestone::network::protocol::DataPacket</a></div><div class="ttdef"><b>Definition:</b> DataPacket.h:45</div></div>
-<div class="ttc" id="aclasscursestone_1_1network_1_1protocol_1_1SetEntityDataPacket_html"><div class="ttname"><a href="classcursestone_1_1network_1_1protocol_1_1SetEntityDataPacket.html">cursestone::network::protocol::SetEntityDataPacket</a></div><div class="ttdef"><b>Definition:</b> SetEntityDataPacket.h:62</div></div>
-<div class="ttc" id="astructcursestone_1_1network_1_1protocol_1_1SetEntityDataPacket_1_1Entry_html"><div class="ttname"><a href="structcursestone_1_1network_1_1protocol_1_1SetEntityDataPacket_1_1Entry.html">cursestone::network::protocol::SetEntityDataPacket::Entry</a></div><div class="ttdef"><b>Definition:</b> SetEntityDataPacket.h:148</div></div>
+<div class="ttc" id="aclasscursestone_1_1network_1_1protocol_1_1SetEntityDataPacket_html"><div class="ttname"><a href="classcursestone_1_1network_1_1protocol_1_1SetEntityDataPacket.html">cursestone::network::protocol::SetEntityDataPacket</a></div><div class="ttdef"><b>Definition:</b> SetEntityDataPacket.h:51</div></div>
+<div class="ttc" id="astructcursestone_1_1network_1_1protocol_1_1EntityMetadataEntry_html"><div class="ttname"><a href="structcursestone_1_1network_1_1protocol_1_1EntityMetadataEntry.html">cursestone::network::protocol::EntityMetadataEntry</a></div><div class="ttdef"><b>Definition:</b> DataPacket.h:312</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->

@@ -146,6 +146,15 @@ uint8_t&#160;</td><td class="memItemRight" valign="bottom"><b>mode</b> = MODE_NO
 <tr class="memitem:ac3d2f5b00e3f5f2801b259054efc2126"><td class="memItemLeft" align="right" valign="top"><a id="ac3d2f5b00e3f5f2801b259054efc2126"></a>
 bool&#160;</td><td class="memItemRight" valign="bottom"><b>onGround</b> = false</td></tr>
 <tr class="separator:ac3d2f5b00e3f5f2801b259054efc2126"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a49767b0f98f43f2eca64949e0c4adc7b"><td class="memItemLeft" align="right" valign="top"><a id="a49767b0f98f43f2eca64949e0c4adc7b"></a>
+int64_t&#160;</td><td class="memItemRight" valign="bottom"><b>ridingEid</b> = 0</td></tr>
+<tr class="separator:a49767b0f98f43f2eca64949e0c4adc7b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad2e394065e47cb3f0ce6f5445899178e"><td class="memItemLeft" align="right" valign="top"><a id="ad2e394065e47cb3f0ce6f5445899178e"></a>
+int&#160;</td><td class="memItemRight" valign="bottom"><b>teleportCause</b> = 0</td></tr>
+<tr class="separator:ad2e394065e47cb3f0ce6f5445899178e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abce6f06992e1611bab7d5f60654f09b2"><td class="memItemLeft" align="right" valign="top"><a id="abce6f06992e1611bab7d5f60654f09b2"></a>
+int&#160;</td><td class="memItemRight" valign="bottom"><b>teleportItem</b> = 0</td></tr>
+<tr class="separator:abce6f06992e1611bab7d5f60654f09b2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="pub-static-attribs"></a>
 Static Public Attributes</h2></td></tr>
@@ -155,9 +164,12 @@ static constexpr uint8_t&#160;</td><td class="memItemRight" valign="bottom"><b>M
 <tr class="memitem:a56f4fc5cdab422f004e3b84ba170e102"><td class="memItemLeft" align="right" valign="top"><a id="a56f4fc5cdab422f004e3b84ba170e102"></a>
 static constexpr uint8_t&#160;</td><td class="memItemRight" valign="bottom"><b>MODE_RESET</b> = 1</td></tr>
 <tr class="separator:a56f4fc5cdab422f004e3b84ba170e102"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a0e76ee0723f103e22d6b8eb736cf8d2c"><td class="memItemLeft" align="right" valign="top"><a id="a0e76ee0723f103e22d6b8eb736cf8d2c"></a>
-static constexpr uint8_t&#160;</td><td class="memItemRight" valign="bottom"><b>MODE_ROTATION</b> = 2</td></tr>
-<tr class="separator:a0e76ee0723f103e22d6b8eb736cf8d2c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a420dcd64482a13e2920b30a06d265e3a"><td class="memItemLeft" align="right" valign="top"><a id="a420dcd64482a13e2920b30a06d265e3a"></a>
+static constexpr uint8_t&#160;</td><td class="memItemRight" valign="bottom"><b>MODE_TELEPORT</b> = 2</td></tr>
+<tr class="separator:a420dcd64482a13e2920b30a06d265e3a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7c7ca9049cae573a0abe761fa263a47b"><td class="memItemLeft" align="right" valign="top"><a id="a7c7ca9049cae573a0abe761fa263a47b"></a>
+static constexpr uint8_t&#160;</td><td class="memItemRight" valign="bottom"><b>MODE_PITCH</b> = 3</td></tr>
+<tr class="separator:a7c7ca9049cae573a0abe761fa263a47b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <hr/>The documentation for this class was generated from the following files:<ul>
 <li>src/network/protocol/<a class="el" href="MovePlayerPacket_8h_source.html">MovePlayerPacket.h</a></li>

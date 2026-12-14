@@ -128,7 +128,7 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>disableAll</b> ()</td
 std::vector&lt; <a class="el" href="structcursestone_1_1plugin_1_1PluginManager_1_1Info.html">Info</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>list</b> () const</td></tr>
 <tr class="separator:a7cfdfdf1a3f13bc362bcd3b25babfb0c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8a5fffb22b5ee36448b4ffe84980da21"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classcursestone_1_1plugin_1_1PluginBase.html">PluginBase</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcursestone_1_1plugin_1_1PluginManager.html#a8a5fffb22b5ee36448b4ffe84980da21">find</a> (const std::string &amp;name) const</td></tr>
-<tr class="memdesc:a8a5fffb22b5ee36448b4ffe84980da21"><td class="mdescLeft">&#160;</td><td class="mdescRight">returns the plugin with that name, or nullptr if not exists.  <a href="classcursestone_1_1plugin_1_1PluginManager.html#a8a5fffb22b5ee36448b4ffe84980da21">More...</a><br /></td></tr>
+<tr class="memdesc:a8a5fffb22b5ee36448b4ffe84980da21"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the plugin with that name, or nullptr if it does not exist.  <a href="classcursestone_1_1plugin_1_1PluginManager.html#a8a5fffb22b5ee36448b4ffe84980da21">More...</a><br /></td></tr>
 <tr class="separator:a8a5fffb22b5ee36448b4ffe84980da21"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="pub-static-methods"></a>
@@ -154,7 +154,7 @@ static <a class="el" href="classcursestone_1_1plugin_1_1PluginManager.html">Plug
       </table>
 </div><div class="memdoc">
 
-<p>returns the plugin with that name, or nullptr if not exists. </p>
+<p>Returns the plugin with that name, or nullptr if it does not exist. </p>
 <p>Live resolution: never retain the returned <a class="el" href="classcursestone_1_1plugin_1_1PluginBase.html">PluginBase</a> pointer beyond the tick it was obtained in (a /plugins reload destroys and recreates the objects). Callers that need the concrete backend downcast AFTER the null check. </p>
 
 </div>

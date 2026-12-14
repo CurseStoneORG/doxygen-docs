@@ -16,6 +16,7 @@ var dir_68267d1309a1af8e8297ef4c3efbcdba =
     [ "player", "dir_975424cdae97a07db69e55371758444e.html", "dir_975424cdae97a07db69e55371758444e" ],
     [ "plugin", "dir_40bb855b7b2023435b78cde29725ed48.html", "dir_40bb855b7b2023435b78cde29725ed48" ],
     [ "redstone", "dir_e3a10d3dbca26fafaa8cf6a84e5489fb.html", "dir_e3a10d3dbca26fafaa8cf6a84e5489fb" ],
+    [ "resourcepacks", "dir_e79e1ae3f35ddfcbb2ecbcea70843188.html", "dir_e79e1ae3f35ddfcbb2ecbcea70843188" ],
     [ "scheduler", "dir_dc96eb697a66e01ba190c271f9e8ccc9.html", "dir_dc96eb697a66e01ba190c271f9e8ccc9" ],
     [ "tile", "dir_16186a19f23878c1e54fe138c5420315.html", "dir_16186a19f23878c1e54fe138c5420315" ],
     [ "utils", "dir_313caf1132e152dd9b58bea13a4052ca.html", "dir_313caf1132e152dd9b58bea13a4052ca" ],

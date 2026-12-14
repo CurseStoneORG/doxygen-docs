@@ -26,8 +26,9 @@
  <tr style="height: 56px;">
   <td id="projectalign" style="padding-left: 0.5em;">
    <div id="projectname">CurseStone
+   &#160;<span id="projectnumber">2.0.0</span>
    </div>
-   <div id="projectbrief">Open source Minecraft: Pocket Edition 0.15.x server (protocol 84)</div>
+   <div id="projectbrief">Open source Minecraft: Pocket Edition server software</div>
   </td>
  </tr>
  </tbody>
@@ -83,7 +84,10 @@ $(document).ready(function(){initNavTree('classcursestone_1_1network_1_1protocol
 
 <div class="header">
   <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
 <a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="#pub-static-attribs">Static Public Attributes</a> &#124;
 <a href="classcursestone_1_1network_1_1protocol_1_1ClientboundMapItemDataPacket-members.html">List of all members</a>  </div>
   <div class="headertitle">
 <div class="title">cursestone::network::protocol::ClientboundMapItemDataPacket Class Reference</div>  </div>
@@ -92,6 +96,11 @@ $(document).ready(function(){initNavTree('classcursestone_1_1network_1_1protocol
 
 <p>Inherits <a class="el" href="classcursestone_1_1network_1_1protocol_1_1DataPacket.html">cursestone::network::protocol::DataPacket</a>.</p>
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structcursestone_1_1network_1_1protocol_1_1ClientboundMapItemDataPacket_1_1Decoration.html">Decoration</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:ae935579232dd9751c6fc8996ccd0aaf2"><td class="memItemLeft" align="right" valign="top"><a id="ae935579232dd9751c6fc8996ccd0aaf2"></a>
@@ -113,6 +122,51 @@ virtual bool&#160;</td><td class="memItemRight" valign="bottom"><b>isReliableOrd
 <tr class="memitem:a25dad915be06918ae8afbe5e8dc583cb inherit pub_methods_classcursestone_1_1network_1_1protocol_1_1DataPacket"><td class="memItemLeft" align="right" valign="top"><a id="a25dad915be06918ae8afbe5e8dc583cb"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>writePacket</b> (std::vector&lt; uint8_t &gt; &amp;out) const</td></tr>
 <tr class="separator:a25dad915be06918ae8afbe5e8dc583cb inherit pub_methods_classcursestone_1_1network_1_1protocol_1_1DataPacket"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:a5dd4aca8c2a7ed02a2ce528f40a03a6e"><td class="memItemLeft" align="right" valign="top"><a id="a5dd4aca8c2a7ed02a2ce528f40a03a6e"></a>
+int64_t&#160;</td><td class="memItemRight" valign="bottom"><b>mapId</b> = 0</td></tr>
+<tr class="separator:a5dd4aca8c2a7ed02a2ce528f40a03a6e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afdfc93f148bbe206240379eae5777f65"><td class="memItemLeft" align="right" valign="top"><a id="afdfc93f148bbe206240379eae5777f65"></a>
+uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>type</b> = 0</td></tr>
+<tr class="separator:afdfc93f148bbe206240379eae5777f65"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1d25cd8b9005652afdbce3324b184ee1"><td class="memItemLeft" align="right" valign="top"><a id="a1d25cd8b9005652afdbce3324b184ee1"></a>
+std::vector&lt; int64_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>eids</b></td></tr>
+<tr class="separator:a1d25cd8b9005652afdbce3324b184ee1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af9c36d27cfb5f230207c4a7702f5839c"><td class="memItemLeft" align="right" valign="top"><a id="af9c36d27cfb5f230207c4a7702f5839c"></a>
+uint8_t&#160;</td><td class="memItemRight" valign="bottom"><b>scale</b> = 0</td></tr>
+<tr class="separator:af9c36d27cfb5f230207c4a7702f5839c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9cb5cb0794eb84f82bdb8266c16f14f3"><td class="memItemLeft" align="right" valign="top"><a id="a9cb5cb0794eb84f82bdb8266c16f14f3"></a>
+std::vector&lt; <a class="el" href="structcursestone_1_1network_1_1protocol_1_1ClientboundMapItemDataPacket_1_1Decoration.html">Decoration</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>decorations</b></td></tr>
+<tr class="separator:a9cb5cb0794eb84f82bdb8266c16f14f3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8f86715af4a30255dc327c6d1499a8eb"><td class="memItemLeft" align="right" valign="top"><a id="a8f86715af4a30255dc327c6d1499a8eb"></a>
+int32_t&#160;</td><td class="memItemRight" valign="bottom"><b>width</b> = 0</td></tr>
+<tr class="separator:a8f86715af4a30255dc327c6d1499a8eb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7f47556662643f96d7e94b27e96ffd19"><td class="memItemLeft" align="right" valign="top"><a id="a7f47556662643f96d7e94b27e96ffd19"></a>
+int32_t&#160;</td><td class="memItemRight" valign="bottom"><b>height</b> = 0</td></tr>
+<tr class="separator:a7f47556662643f96d7e94b27e96ffd19"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac88028297deadd2a42020d798bed115c"><td class="memItemLeft" align="right" valign="top"><a id="ac88028297deadd2a42020d798bed115c"></a>
+int32_t&#160;</td><td class="memItemRight" valign="bottom"><b>xOffset</b> = 0</td></tr>
+<tr class="separator:ac88028297deadd2a42020d798bed115c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a61a6a6f57c12e4727f8accd68e419aaa"><td class="memItemLeft" align="right" valign="top"><a id="a61a6a6f57c12e4727f8accd68e419aaa"></a>
+int32_t&#160;</td><td class="memItemRight" valign="bottom"><b>yOffset</b> = 0</td></tr>
+<tr class="separator:a61a6a6f57c12e4727f8accd68e419aaa"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a41a3b076587708b71a3667b9110507aa"><td class="memItemLeft" align="right" valign="top"><a id="a41a3b076587708b71a3667b9110507aa"></a>
+std::vector&lt; uint32_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>colors</b></td></tr>
+<tr class="separator:a41a3b076587708b71a3667b9110507aa"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="pub-static-attribs"></a>
+Static Public Attributes</h2></td></tr>
+<tr class="memitem:a7c9f8627dddb3ea4245e758240efe53a"><td class="memItemLeft" align="right" valign="top"><a id="a7c9f8627dddb3ea4245e758240efe53a"></a>
+static constexpr uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>BITFLAG_TEXTURE_UPDATE</b> = 0x02</td></tr>
+<tr class="separator:a7c9f8627dddb3ea4245e758240efe53a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8bb1911c2111eef01b9cdcb03f723932"><td class="memItemLeft" align="right" valign="top"><a id="a8bb1911c2111eef01b9cdcb03f723932"></a>
+static constexpr uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>BITFLAG_DECORATION_UPDATE</b> = 0x04</td></tr>
+<tr class="separator:a8bb1911c2111eef01b9cdcb03f723932"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3986407976e293a3505252c8bba44226"><td class="memItemLeft" align="right" valign="top"><a id="a3986407976e293a3505252c8bba44226"></a>
+static constexpr uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>BITFLAG_ENTITY_UPDATE</b> = 0x08</td></tr>
+<tr class="separator:a3986407976e293a3505252c8bba44226"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <hr/>The documentation for this class was generated from the following files:<ul>
 <li>src/network/protocol/<a class="el" href="ClientboundMapItemDataPacket_8h_source.html">ClientboundMapItemDataPacket.h</a></li>

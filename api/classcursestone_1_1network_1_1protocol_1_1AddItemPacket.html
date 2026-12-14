@@ -26,8 +26,9 @@
  <tr style="height: 56px;">
   <td id="projectalign" style="padding-left: 0.5em;">
    <div id="projectname">CurseStone
+   &#160;<span id="projectnumber">2.0.0</span>
    </div>
-   <div id="projectbrief">Open source Minecraft: Pocket Edition 0.15.x server (protocol 84)</div>
+   <div id="projectbrief">Open source Minecraft: Pocket Edition server software</div>
   </td>
  </tr>
  </tbody>
@@ -84,6 +85,7 @@ $(document).ready(function(){initNavTree('classcursestone_1_1network_1_1protocol
 <div class="header">
   <div class="summary">
 <a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-attribs">Public Attributes</a> &#124;
 <a href="classcursestone_1_1network_1_1protocol_1_1AddItemPacket-members.html">List of all members</a>  </div>
   <div class="headertitle">
 <div class="title">cursestone::network::protocol::AddItemPacket Class Reference</div>  </div>
@@ -113,6 +115,21 @@ virtual bool&#160;</td><td class="memItemRight" valign="bottom"><b>isReliableOrd
 <tr class="memitem:a25dad915be06918ae8afbe5e8dc583cb inherit pub_methods_classcursestone_1_1network_1_1protocol_1_1DataPacket"><td class="memItemLeft" align="right" valign="top"><a id="a25dad915be06918ae8afbe5e8dc583cb"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>writePacket</b> (std::vector&lt; uint8_t &gt; &amp;out) const</td></tr>
 <tr class="separator:a25dad915be06918ae8afbe5e8dc583cb inherit pub_methods_classcursestone_1_1network_1_1protocol_1_1DataPacket"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:ab7c2d62e9552ebe1f172238141d15b6a"><td class="memItemLeft" align="right" valign="top"><a id="ab7c2d62e9552ebe1f172238141d15b6a"></a>
+uint16_t&#160;</td><td class="memItemRight" valign="bottom"><b>itemId</b> = 0</td></tr>
+<tr class="separator:ab7c2d62e9552ebe1f172238141d15b6a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a63bb749d794aa554d2a9e9382af96a6f"><td class="memItemLeft" align="right" valign="top"><a id="a63bb749d794aa554d2a9e9382af96a6f"></a>
+uint16_t&#160;</td><td class="memItemRight" valign="bottom"><b>itemDamage</b> = 0</td></tr>
+<tr class="separator:a63bb749d794aa554d2a9e9382af96a6f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abab10e47c00ba07ff8863ef0fa95a6d5"><td class="memItemLeft" align="right" valign="top"><a id="abab10e47c00ba07ff8863ef0fa95a6d5"></a>
+int&#160;</td><td class="memItemRight" valign="bottom"><b>itemCount</b> = 0</td></tr>
+<tr class="separator:abab10e47c00ba07ff8863ef0fa95a6d5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9c8662e01eb19bea9c5bbb26a4597db2"><td class="memItemLeft" align="right" valign="top"><a id="a9c8662e01eb19bea9c5bbb26a4597db2"></a>
+std::string&#160;</td><td class="memItemRight" valign="bottom"><b>itemNbt</b></td></tr>
+<tr class="separator:a9c8662e01eb19bea9c5bbb26a4597db2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <hr/>The documentation for this class was generated from the following files:<ul>
 <li>src/network/protocol/<a class="el" href="AddItemPacket_8h_source.html">AddItemPacket.h</a></li>

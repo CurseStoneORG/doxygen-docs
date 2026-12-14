@@ -109,9 +109,9 @@ $(document).ready(function(){initNavTree('CraftingManager_8h_source.html',''); i
 <div class="line"><a name="l00020"></a><span class="lineno">   20</span>&#160;<span class="comment"> * Repository: https://github.com/CurseStoneORG/CurseStone</span></div>
 <div class="line"><a name="l00021"></a><span class="lineno">   21</span>&#160;<span class="comment"> *</span></div>
 <div class="line"><a name="l00022"></a><span class="lineno">   22</span>&#160;<span class="comment"> */</span></div>
-<div class="line"><a name="l00023"></a><span class="lineno">   23</span>&#160;<span class="comment">// CraftingManager — registers crafting recipes and answers &quot;what</span></div>
-<div class="line"><a name="l00024"></a><span class="lineno">   24</span>&#160;<span class="comment">// produce esta grilla 3x3?&quot; a partir de CraftingEventPacket.</span></div>
-<div class="line"><a name="l00025"></a><span class="lineno">   25</span>&#160;<span class="comment">// Espeja inventory/CraftingManager.</span></div>
+<div class="line"><a name="l00023"></a><span class="lineno">   23</span>&#160;<span class="comment">// CraftingManager — registers crafting recipes and answers &quot;what does</span></div>
+<div class="line"><a name="l00024"></a><span class="lineno">   24</span>&#160;<span class="comment">// this 3x3 grid produce?&quot; from CraftingEventPacket.</span></div>
+<div class="line"><a name="l00025"></a><span class="lineno">   25</span>&#160;<span class="comment">// Mirrors the reference inventory/CraftingManager.</span></div>
 <div class="line"><a name="l00026"></a><span class="lineno">   26</span>&#160;<span class="preprocessor">#pragma once</span></div>
 <div class="line"><a name="l00027"></a><span class="lineno">   27</span>&#160;<span class="preprocessor">#include &quot;cursestone/CsExport.h&quot;</span></div>
 <div class="line"><a name="l00028"></a><span class="lineno">   28</span>&#160;<span class="preprocessor">#include &quot;Recipe.h&quot;</span></div>
@@ -138,128 +138,126 @@ $(document).ready(function(){initNavTree('CraftingManager_8h_source.html',''); i
 <div class="line"><a name="l00049"></a><span class="lineno">   49</span>&#160;    <a class="code" href="classcursestone_1_1inventory_1_1CraftingManager.html">CraftingManager</a>(<a class="code" href="classcursestone_1_1inventory_1_1CraftingManager.html">CraftingManager</a>&amp;&amp;) = <span class="keyword">delete</span>;</div>
 <div class="line"><a name="l00050"></a><span class="lineno">   50</span>&#160;    <a class="code" href="classcursestone_1_1inventory_1_1CraftingManager.html">CraftingManager</a>&amp; operator=(<a class="code" href="classcursestone_1_1inventory_1_1CraftingManager.html">CraftingManager</a>&amp;&amp;) = <span class="keyword">delete</span>;</div>
 <div class="line"><a name="l00051"></a><span class="lineno">   51</span>&#160; </div>
-<div class="line"><a name="l00052"></a><span class="lineno">   52</span>&#160;    <span class="comment">// Registra TODAS las recetas de MCPE 0.15.10 (protocolo 84)</span></div>
-<div class="line"><a name="l00053"></a><span class="lineno">   53</span>&#160;    <span class="comment">// llamando shaped()/shapeless()/furnace() desde</span></div>
-<div class="line"><a name="l00054"></a><span class="lineno">   54</span>&#160;    <span class="comment">// registerBuiltinRecipes(), en el .cpp. Devuelve cuantas quedaron.</span></div>
+<div class="line"><a name="l00052"></a><span class="lineno">   52</span>&#160;    <span class="comment">// Registers ALL MCPE 0.15.10 recipes (protocol 84)</span></div>
+<div class="line"><a name="l00053"></a><span class="lineno">   53</span>&#160;    <span class="comment">// by calling shaped()/shapeless()/furnace() from</span></div>
+<div class="line"><a name="l00054"></a><span class="lineno">   54</span>&#160;    <span class="comment">// registerBuiltinRecipes() in the .cpp. Returns how many there are.</span></div>
 <div class="line"><a name="l00055"></a><span class="lineno">   55</span>&#160;    <span class="comment">//</span></div>
-<div class="line"><a name="l00056"></a><span class="lineno">   56</span>&#160;    <span class="comment">// El set completo vive en codigo: no hay ningun archivo de recetas</span></div>
-<div class="line"><a name="l00057"></a><span class="lineno">   57</span>&#160;    <span class="comment">// que cargar. Antes se leia uno externo que no se empaqueta con el</span></div>
-<div class="line"><a name="l00058"></a><span class="lineno">   58</span>&#160;    <span class="comment">// binario, asi que una release limpia arrancaba con 0 recetas y el</span></div>
-<div class="line"><a name="l00059"></a><span class="lineno">   59</span>&#160;    <span class="comment">// crafting quedaba dead. Estilo alineado con</span></div>
-<div class="line"><a name="l00060"></a><span class="lineno">   60</span>&#160;    <span class="comment">// la referencia de la era, que declara todas las recetas en</span></div>
-<div class="line"><a name="l00061"></a><span class="lineno">   61</span>&#160;    <span class="comment">// su CraftingManager.</span></div>
-<div class="line"><a name="l00062"></a><span class="lineno">   62</span>&#160;    <span class="comment">//</span></div>
-<div class="line"><a name="l00063"></a><span class="lineno">   63</span>&#160;    <span class="comment">// Para agregar o cambiar una receta se edita registerBuiltinRecipes()</span></div>
-<div class="line"><a name="l00064"></a><span class="lineno">   64</span>&#160;    <span class="comment">// en el .cpp; no hay ninguna ruta de carga externa.</span></div>
-<div class="line"><a name="l00065"></a><span class="lineno">   65</span>&#160;    <span class="keywordtype">int</span> registerBuiltinRecipes();</div>
-<div class="line"><a name="l00066"></a><span class="lineno">   66</span>&#160; </div>
-<div class="line"><a name="l00067"></a><span class="lineno">   67</span>&#160;    <span class="comment">// Appends a plugin-registered recipe (registry/API surface). The</span></div>
-<div class="line"><a name="l00068"></a><span class="lineno">   68</span>&#160;    <span class="comment">// match functions scan recipes_ in order, so plugin recipes are</span></div>
-<div class="line"><a name="l00069"></a><span class="lineno">   69</span>&#160;    <span class="comment">// consulted together with the built-ins from the moment they land.</span></div>
-<div class="line"><a name="l00070"></a><span class="lineno">   70</span>&#160;    <span class="comment">// The manager keeps ownership; the recipe lives as long as the</span></div>
-<div class="line"><a name="l00071"></a><span class="lineno">   71</span>&#160;    <span class="comment">// server does (recipes are tiny, unloading is not worth the risk of</span></div>
-<div class="line"><a name="l00072"></a><span class="lineno">   72</span>&#160;    <span class="comment">// dangling pointers inside in-flight crafting windows).</span></div>
-<div class="line"><a name="l00073"></a><span class="lineno">   73</span>&#160;    <span class="keywordtype">void</span> registerPluginRecipe(std::unique_ptr&lt;Recipe&gt; recipe);</div>
-<div class="line"><a name="l00074"></a><span class="lineno">   74</span>&#160; </div>
-<div class="line"><a name="l00075"></a><span class="lineno">   75</span>&#160;    <span class="comment">// Finds the matching shaped recipe for a 3x3 grid (item ids only).</span></div>
-<div class="line"><a name="l00076"></a><span class="lineno">   76</span>&#160;    <span class="comment">// grid() de la receta tambien esta zero-padded, asi que la</span></div>
-<div class="line"><a name="l00077"></a><span class="lineno">   77</span>&#160;    <span class="comment">// comparacion es directa. Ignora recipes con &quot;any damage&quot; en</span></div>
-<div class="line"><a name="l00078"></a><span class="lineno">   78</span>&#160;    <span class="comment">// alguna celda (para esas usar matchShapedWithMeta).</span></div>
-<div class="line"><a name="l00079"></a><span class="lineno">   79</span>&#160;    <span class="keyword">const</span> <a class="code" href="classcursestone_1_1inventory_1_1Recipe.html">Recipe</a>* matchShaped(<span class="keyword">const</span> std::array&lt;uint16_t, 9&gt;&amp; grid) <span class="keyword">const</span>;</div>
-<div class="line"><a name="l00080"></a><span class="lineno">   80</span>&#160; </div>
-<div class="line"><a name="l00081"></a><span class="lineno">   81</span>&#160;    <span class="comment">// Igual que matchShaped pero validando tambien el meta de cada</span></div>
-<div class="line"><a name="l00082"></a><span class="lineno">   82</span>&#160;    <span class="comment">// celda (grid_meta); las celdas de receta con meta -1 aceptan</span></div>
-<div class="line"><a name="l00083"></a><span class="lineno">   83</span>&#160;    <span class="comment">// cualquier damage del jugador.</span></div>
-<div class="line"><a name="l00084"></a><span class="lineno">   84</span>&#160;    <span class="keyword">const</span> <a class="code" href="classcursestone_1_1inventory_1_1Recipe.html">Recipe</a>* matchShapedWithMeta(<span class="keyword">const</span> std::array&lt;uint16_t, 9&gt;&amp; grid,</div>
-<div class="line"><a name="l00085"></a><span class="lineno">   85</span>&#160;                                      <span class="keyword">const</span> std::array&lt;uint16_t, 9&gt;&amp; grid_meta) <span class="keyword">const</span>;</div>
-<div class="line"><a name="l00086"></a><span class="lineno">   86</span>&#160; </div>
-<div class="line"><a name="l00087"></a><span class="lineno">   87</span>&#160;    <span class="comment">// Finds the matching shapeless recipe for an ingredient list.</span></div>
-<div class="line"><a name="l00088"></a><span class="lineno">   88</span>&#160;    <span class="comment">// `ingredients` debe venir ordenado ascendente (ids). Ignora</span></div>
-<div class="line"><a name="l00089"></a><span class="lineno">   89</span>&#160;    <span class="comment">// recipes con &quot;any damage&quot; (usar matchShapelessWithMeta).</span></div>
-<div class="line"><a name="l00090"></a><span class="lineno">   90</span>&#160;    <span class="keyword">const</span> <a class="code" href="classcursestone_1_1inventory_1_1Recipe.html">Recipe</a>* matchShapeless(<span class="keyword">const</span> std::vector&lt;uint16_t&gt;&amp; ing) <span class="keyword">const</span>;</div>
-<div class="line"><a name="l00091"></a><span class="lineno">   91</span>&#160; </div>
-<div class="line"><a name="l00092"></a><span class="lineno">   92</span>&#160;    <span class="comment">// Igual que matchShapeless validando meta por ingrediente</span></div>
-<div class="line"><a name="l00093"></a><span class="lineno">   93</span>&#160;    <span class="comment">// (-1 en la receta = cualquier damage).</span></div>
-<div class="line"><a name="l00094"></a><span class="lineno">   94</span>&#160;    <span class="keyword">const</span> <a class="code" href="classcursestone_1_1inventory_1_1Recipe.html">Recipe</a>* matchShapelessWithMeta(<span class="keyword">const</span> std::vector&lt;uint16_t&gt;&amp; ing,</div>
-<div class="line"><a name="l00095"></a><span class="lineno">   95</span>&#160;                                         <span class="keyword">const</span> std::vector&lt;uint16_t&gt;&amp; meta) <span class="keyword">const</span>;</div>
+<div class="line"><a name="l00056"></a><span class="lineno">   56</span>&#160;    <span class="comment">// The full set lives in code: there is no recipe file to load.</span></div>
+<div class="line"><a name="l00057"></a><span class="lineno">   57</span>&#160;    <span class="comment">// The style follows the era reference, which declares all</span></div>
+<div class="line"><a name="l00058"></a><span class="lineno">   58</span>&#160;    <span class="comment">// its recipes in its CraftingManager.</span></div>
+<div class="line"><a name="l00059"></a><span class="lineno">   59</span>&#160;    <span class="comment">//</span></div>
+<div class="line"><a name="l00060"></a><span class="lineno">   60</span>&#160;    <span class="comment">// To add or change a recipe, edit registerBuiltinRecipes()</span></div>
+<div class="line"><a name="l00061"></a><span class="lineno">   61</span>&#160;    <span class="comment">// in the .cpp; there is no external load path.</span></div>
+<div class="line"><a name="l00062"></a><span class="lineno">   62</span>&#160;    <span class="keywordtype">int</span> registerBuiltinRecipes();</div>
+<div class="line"><a name="l00063"></a><span class="lineno">   63</span>&#160; </div>
+<div class="line"><a name="l00064"></a><span class="lineno">   64</span>&#160;    <span class="comment">// Appends a plugin-registered recipe (registry/API surface). The</span></div>
+<div class="line"><a name="l00065"></a><span class="lineno">   65</span>&#160;    <span class="comment">// match functions scan recipes_ in order, so plugin recipes are</span></div>
+<div class="line"><a name="l00066"></a><span class="lineno">   66</span>&#160;    <span class="comment">// consulted together with the built-ins from the moment they land.</span></div>
+<div class="line"><a name="l00067"></a><span class="lineno">   67</span>&#160;    <span class="comment">// The manager keeps ownership; the recipe lives as long as the</span></div>
+<div class="line"><a name="l00068"></a><span class="lineno">   68</span>&#160;    <span class="comment">// server does (recipes are tiny, unloading is not worth the risk of</span></div>
+<div class="line"><a name="l00069"></a><span class="lineno">   69</span>&#160;    <span class="comment">// dangling pointers inside in-flight crafting windows).</span></div>
+<div class="line"><a name="l00070"></a><span class="lineno">   70</span>&#160;    <span class="keywordtype">void</span> registerPluginRecipe(std::unique_ptr&lt;Recipe&gt; recipe);</div>
+<div class="line"><a name="l00071"></a><span class="lineno">   71</span>&#160; </div>
+<div class="line"><a name="l00072"></a><span class="lineno">   72</span>&#160;    <span class="comment">// Finds the matching shaped recipe for a 3x3 grid (item ids only).</span></div>
+<div class="line"><a name="l00073"></a><span class="lineno">   73</span>&#160;    <span class="comment">// The recipe&#39;s grid() is also zero-padded, so the</span></div>
+<div class="line"><a name="l00074"></a><span class="lineno">   74</span>&#160;    <span class="comment">// comparison is direct. Ignores recipes with &quot;any damage&quot; in</span></div>
+<div class="line"><a name="l00075"></a><span class="lineno">   75</span>&#160;    <span class="comment">// some cell (use matchShapedWithMeta for those).</span></div>
+<div class="line"><a name="l00076"></a><span class="lineno">   76</span>&#160;    <span class="keyword">const</span> <a class="code" href="classcursestone_1_1inventory_1_1Recipe.html">Recipe</a>* matchShaped(<span class="keyword">const</span> std::array&lt;uint16_t, 9&gt;&amp; grid) <span class="keyword">const</span>;</div>
+<div class="line"><a name="l00077"></a><span class="lineno">   77</span>&#160; </div>
+<div class="line"><a name="l00078"></a><span class="lineno">   78</span>&#160;    <span class="comment">// Same as matchShaped but also validating the meta of each</span></div>
+<div class="line"><a name="l00079"></a><span class="lineno">   79</span>&#160;    <span class="comment">// cell (grid_meta); recipe cells with meta -1 accept</span></div>
+<div class="line"><a name="l00080"></a><span class="lineno">   80</span>&#160;    <span class="comment">// any damage from the player.</span></div>
+<div class="line"><a name="l00081"></a><span class="lineno">   81</span>&#160;    <span class="keyword">const</span> <a class="code" href="classcursestone_1_1inventory_1_1Recipe.html">Recipe</a>* matchShapedWithMeta(<span class="keyword">const</span> std::array&lt;uint16_t, 9&gt;&amp; grid,</div>
+<div class="line"><a name="l00082"></a><span class="lineno">   82</span>&#160;                                      <span class="keyword">const</span> std::array&lt;uint16_t, 9&gt;&amp; grid_meta) <span class="keyword">const</span>;</div>
+<div class="line"><a name="l00083"></a><span class="lineno">   83</span>&#160; </div>
+<div class="line"><a name="l00084"></a><span class="lineno">   84</span>&#160;    <span class="comment">// Finds the matching shapeless recipe for an ingredient list.</span></div>
+<div class="line"><a name="l00085"></a><span class="lineno">   85</span>&#160;    <span class="comment">// `ingredients` must come sorted ascending (ids). Ignores</span></div>
+<div class="line"><a name="l00086"></a><span class="lineno">   86</span>&#160;    <span class="comment">// recipes with &quot;any damage&quot; (use matchShapelessWithMeta).</span></div>
+<div class="line"><a name="l00087"></a><span class="lineno">   87</span>&#160;    <span class="keyword">const</span> <a class="code" href="classcursestone_1_1inventory_1_1Recipe.html">Recipe</a>* matchShapeless(<span class="keyword">const</span> std::vector&lt;uint16_t&gt;&amp; ing) <span class="keyword">const</span>;</div>
+<div class="line"><a name="l00088"></a><span class="lineno">   88</span>&#160; </div>
+<div class="line"><a name="l00089"></a><span class="lineno">   89</span>&#160;    <span class="comment">// Same as matchShapeless, also validating meta per ingredient</span></div>
+<div class="line"><a name="l00090"></a><span class="lineno">   90</span>&#160;    <span class="comment">// (-1 in the recipe = any damage).</span></div>
+<div class="line"><a name="l00091"></a><span class="lineno">   91</span>&#160;    <span class="keyword">const</span> <a class="code" href="classcursestone_1_1inventory_1_1Recipe.html">Recipe</a>* matchShapelessWithMeta(<span class="keyword">const</span> std::vector&lt;uint16_t&gt;&amp; ing,</div>
+<div class="line"><a name="l00092"></a><span class="lineno">   92</span>&#160;                                         <span class="keyword">const</span> std::vector&lt;uint16_t&gt;&amp; meta) <span class="keyword">const</span>;</div>
+<div class="line"><a name="l00093"></a><span class="lineno">   93</span>&#160; </div>
+<div class="line"><a name="l00094"></a><span class="lineno">   94</span>&#160;    <span class="comment">// Finds furnace result for a given input id (any damage).</span></div>
+<div class="line"><a name="l00095"></a><span class="lineno">   95</span>&#160;    <span class="keyword">const</span> <a class="code" href="classcursestone_1_1inventory_1_1Recipe.html">Recipe</a>* matchFurnace(uint16_t input_id) <span class="keyword">const</span>;</div>
 <div class="line"><a name="l00096"></a><span class="lineno">   96</span>&#160; </div>
-<div class="line"><a name="l00097"></a><span class="lineno">   97</span>&#160;    <span class="comment">// Finds furnace result for a given input id (any damage).</span></div>
-<div class="line"><a name="l00098"></a><span class="lineno">   98</span>&#160;    <span class="keyword">const</span> <a class="code" href="classcursestone_1_1inventory_1_1Recipe.html">Recipe</a>* matchFurnace(uint16_t input_id) <span class="keyword">const</span>;</div>
-<div class="line"><a name="l00099"></a><span class="lineno">   99</span>&#160; </div>
-<div class="line"><a name="l00100"></a><span class="lineno">  100</span>&#160;    <span class="comment">// Igual que matchFurnace pero exigiendo damage exacto cuando la</span></div>
-<div class="line"><a name="l00101"></a><span class="lineno">  101</span>&#160;    <span class="comment">// receta lo declara (meta != -1). Usado por TileFurnace, donde el</span></div>
-<div class="line"><a name="l00102"></a><span class="lineno">  102</span>&#160;    <span class="comment">// input tiene meta concreto.</span></div>
-<div class="line"><a name="l00103"></a><span class="lineno">  103</span>&#160;    <span class="keyword">const</span> <a class="code" href="classcursestone_1_1inventory_1_1Recipe.html">Recipe</a>* matchFurnaceWithMeta(uint16_t input_id, uint16_t meta) <span class="keyword">const</span>;</div>
-<div class="line"><a name="l00104"></a><span class="lineno">  104</span>&#160; </div>
-<div class="line"><a name="l00105"></a><span class="lineno">  105</span>&#160;    <span class="comment">// Busqueda por los 16 bytes del UUID de receta (binario, mismo</span></div>
-<div class="line"><a name="l00106"></a><span class="lineno">  106</span>&#160;    <span class="comment">// orden que el que escribio CraftingDataPacket). El cliente los</span></div>
-<div class="line"><a name="l00107"></a><span class="lineno">  107</span>&#160;    <span class="comment">// ecoa en CraftingEventPacket — esta es la lookup principal del</span></div>
-<div class="line"><a name="l00108"></a><span class="lineno">  108</span>&#160;    <span class="comment">// flujo de crafteo. Devuelve nullptr si no existe.</span></div>
-<div class="line"><a name="l00109"></a><span class="lineno">  109</span>&#160;    <span class="keyword">const</span> <a class="code" href="classcursestone_1_1inventory_1_1Recipe.html">Recipe</a>* getRecipeByUuidBytes(<span class="keyword">const</span> uint8_t* uuid16) <span class="keyword">const</span>;</div>
-<div class="line"><a name="l00110"></a><span class="lineno">  110</span>&#160; </div>
-<div class="line"><a name="l00111"></a><span class="lineno">  111</span>&#160;    <span class="comment">// Recipes agrupadas por item resultante — usado como fallback</span></div>
-<div class="line"><a name="l00112"></a><span class="lineno">  112</span>&#160;    <span class="comment">// cuando el UUID que ecoa el cliente no coincide (bug conocido de</span></div>
-<div class="line"><a name="l00113"></a><span class="lineno">  113</span>&#160;    <span class="comment">// Win10: ecoa el UUID de otra receta desplazada en la grilla).</span></div>
-<div class="line"><a name="l00114"></a><span class="lineno">  114</span>&#160;    std::vector&lt;const Recipe*&gt; recipesByResult(uint16_t result_id, uint16_t result_meta) <span class="keyword">const</span>;</div>
-<div class="line"><a name="l00115"></a><span class="lineno">  115</span>&#160; </div>
-<div class="line"><a name="l00116"></a><span class="lineno">  116</span>&#160;    <span class="keywordtype">size_t</span> size()<span class="keyword"> const </span>{</div>
-<div class="line"><a name="l00117"></a><span class="lineno">  117</span>&#160;        <span class="keywordflow">return</span> recipes_.size();</div>
+<div class="line"><a name="l00097"></a><span class="lineno">   97</span>&#160;    <span class="comment">// Same as matchFurnace but requiring the exact damage when the</span></div>
+<div class="line"><a name="l00098"></a><span class="lineno">   98</span>&#160;    <span class="comment">// recipe declares it (meta != -1). Used by TileFurnace, where the</span></div>
+<div class="line"><a name="l00099"></a><span class="lineno">   99</span>&#160;    <span class="comment">// input has a concrete meta.</span></div>
+<div class="line"><a name="l00100"></a><span class="lineno">  100</span>&#160;    <span class="keyword">const</span> <a class="code" href="classcursestone_1_1inventory_1_1Recipe.html">Recipe</a>* matchFurnaceWithMeta(uint16_t input_id, uint16_t meta) <span class="keyword">const</span>;</div>
+<div class="line"><a name="l00101"></a><span class="lineno">  101</span>&#160; </div>
+<div class="line"><a name="l00102"></a><span class="lineno">  102</span>&#160;    <span class="comment">// Lookup by the recipe UUID&#39;s 16 bytes (binary, the same</span></div>
+<div class="line"><a name="l00103"></a><span class="lineno">  103</span>&#160;    <span class="comment">// order CraftingDataPacket wrote them). The client echoes them</span></div>
+<div class="line"><a name="l00104"></a><span class="lineno">  104</span>&#160;    <span class="comment">// back in CraftingEventPacket — this is the main lookup of the</span></div>
+<div class="line"><a name="l00105"></a><span class="lineno">  105</span>&#160;    <span class="comment">// crafting flow. Returns nullptr if there is no match.</span></div>
+<div class="line"><a name="l00106"></a><span class="lineno">  106</span>&#160;    <span class="keyword">const</span> <a class="code" href="classcursestone_1_1inventory_1_1Recipe.html">Recipe</a>* getRecipeByUuidBytes(<span class="keyword">const</span> uint8_t* uuid16) <span class="keyword">const</span>;</div>
+<div class="line"><a name="l00107"></a><span class="lineno">  107</span>&#160; </div>
+<div class="line"><a name="l00108"></a><span class="lineno">  108</span>&#160;    <span class="comment">// Recipes grouped by resulting item — used as the fallback</span></div>
+<div class="line"><a name="l00109"></a><span class="lineno">  109</span>&#160;    <span class="comment">// when the UUID the client echoes does not match (a known</span></div>
+<div class="line"><a name="l00110"></a><span class="lineno">  110</span>&#160;    <span class="comment">// Win10 client quirk: it echoes the UUID of another recipe shifted in the grid).</span></div>
+<div class="line"><a name="l00111"></a><span class="lineno">  111</span>&#160;    std::vector&lt;const Recipe*&gt; recipesByResult(uint16_t result_id, uint16_t result_meta) <span class="keyword">const</span>;</div>
+<div class="line"><a name="l00112"></a><span class="lineno">  112</span>&#160; </div>
+<div class="line"><a name="l00113"></a><span class="lineno">  113</span>&#160;    <span class="keywordtype">size_t</span> size()<span class="keyword"> const </span>{</div>
+<div class="line"><a name="l00114"></a><span class="lineno">  114</span>&#160;        <span class="keywordflow">return</span> recipes_.size();</div>
+<div class="line"><a name="l00115"></a><span class="lineno">  115</span>&#160;    }</div>
+<div class="line"><a name="l00116"></a><span class="lineno">  116</span>&#160;    <span class="keyword">const</span> std::vector&lt;std::unique_ptr&lt;Recipe&gt;&gt;&amp; recipes()<span class="keyword"> const </span>{</div>
+<div class="line"><a name="l00117"></a><span class="lineno">  117</span>&#160;        <span class="keywordflow">return</span> recipes_;</div>
 <div class="line"><a name="l00118"></a><span class="lineno">  118</span>&#160;    }</div>
-<div class="line"><a name="l00119"></a><span class="lineno">  119</span>&#160;    <span class="keyword">const</span> std::vector&lt;std::unique_ptr&lt;Recipe&gt;&gt;&amp; recipes()<span class="keyword"> const </span>{</div>
-<div class="line"><a name="l00120"></a><span class="lineno">  120</span>&#160;        <span class="keywordflow">return</span> recipes_;</div>
-<div class="line"><a name="l00121"></a><span class="lineno">  121</span>&#160;    }</div>
-<div class="line"><a name="l00122"></a><span class="lineno">  122</span>&#160; </div>
-<div class="line"><a name="l00123"></a><span class="lineno">  123</span>&#160;  <span class="keyword">private</span>:</div>
-<div class="line"><a name="l00124"></a><span class="lineno">  124</span>&#160;    <span class="comment">// Helpers de registro — los usa registerBuiltinRecipes() para</span></div>
-<div class="line"><a name="l00125"></a><span class="lineno">  125</span>&#160;    <span class="comment">// escribir cada receta como una linea legible en vez de construir</span></div>
-<div class="line"><a name="l00126"></a><span class="lineno">  126</span>&#160;    <span class="comment">// los Recipe a mano con los setters.</span></div>
-<div class="line"><a name="l00127"></a><span class="lineno">  127</span>&#160;    <span class="comment">//</span></div>
-<div class="line"><a name="l00128"></a><span class="lineno">  128</span>&#160;    <span class="comment">// shaped(): `grid` son las 9 celdas en orden row-major (3x3</span></div>
-<div class="line"><a name="l00129"></a><span class="lineno">  129</span>&#160;    <span class="comment">// zero-padded). Cada celda es {item_id, meta}; id 0 = celda vacia</span></div>
-<div class="line"><a name="l00130"></a><span class="lineno">  130</span>&#160;    <span class="comment">// y meta -1 = &quot;cualquier damage&quot;, que es lo que matchShaped() y</span></div>
-<div class="line"><a name="l00131"></a><span class="lineno">  131</span>&#160;    <span class="comment">// matchShapedWithMeta() esperan. w x h es el bounding box real del</span></div>
-<div class="line"><a name="l00132"></a><span class="lineno">  132</span>&#160;    <span class="comment">// patron: lo demas de la grilla tiene que estar vacio.</span></div>
-<div class="line"><a name="l00133"></a><span class="lineno">  133</span>&#160;    <span class="comment">//</span></div>
-<div class="line"><a name="l00134"></a><span class="lineno">  134</span>&#160;    <span class="comment">// Se toma initializer_list y no std::array&lt;std::pair&lt;...&gt;,9&gt; porque</span></div>
-<div class="line"><a name="l00135"></a><span class="lineno">  135</span>&#160;    <span class="comment">// std::pair no es un aggregate: no elide los braces internos y una</span></div>
-<div class="line"><a name="l00136"></a><span class="lineno">  136</span>&#160;    <span class="comment">// lista de 9 pares a mano necesita un nivel extra de llaves, lo que</span></div>
-<div class="line"><a name="l00137"></a><span class="lineno">  137</span>&#160;    <span class="comment">// haria ilegible el dataset. Con initializer_list cada celda se</span></div>
-<div class="line"><a name="l00138"></a><span class="lineno">  138</span>&#160;    <span class="comment">// escribe plano: {{5,-1},{5,-1},{0,-1}, ...}.</span></div>
-<div class="line"><a name="l00139"></a><span class="lineno">  139</span>&#160;    <span class="keywordtype">void</span> shaped(<span class="keywordtype">int</span> w, <span class="keywordtype">int</span> h, std::initializer_list&lt;std::pair&lt;uint16_t, int16_t&gt;&gt; grid,</div>
-<div class="line"><a name="l00140"></a><span class="lineno">  140</span>&#160;                <a class="code" href="structcursestone_1_1item_1_1ItemStack.html">cursestone::item::ItemStack</a> result);</div>
-<div class="line"><a name="l00141"></a><span class="lineno">  141</span>&#160; </div>
-<div class="line"><a name="l00142"></a><span class="lineno">  142</span>&#160;    <span class="comment">// shapeless(): lista de ingredientes sin orden en la grilla.</span></div>
-<div class="line"><a name="l00143"></a><span class="lineno">  143</span>&#160;    <span class="keywordtype">void</span> shapeless(std::initializer_list&lt;std::pair&lt;uint16_t, int16_t&gt;&gt; ing,</div>
-<div class="line"><a name="l00144"></a><span class="lineno">  144</span>&#160;                   <a class="code" href="structcursestone_1_1item_1_1ItemStack.html">cursestone::item::ItemStack</a> result);</div>
-<div class="line"><a name="l00145"></a><span class="lineno">  145</span>&#160; </div>
-<div class="line"><a name="l00146"></a><span class="lineno">  146</span>&#160;    <span class="comment">// furnace(): input_meta -1 = &quot;cualquier damage&quot; (lo que</span></div>
-<div class="line"><a name="l00147"></a><span class="lineno">  147</span>&#160;    <span class="comment">// matchFurnace() trata como ENTRY_FURNACE en el wire).</span></div>
-<div class="line"><a name="l00148"></a><span class="lineno">  148</span>&#160;    <span class="keywordtype">void</span> furnace(uint16_t input_id, int16_t input_meta, <a class="code" href="structcursestone_1_1item_1_1ItemStack.html">cursestone::item::ItemStack</a> result);</div>
-<div class="line"><a name="l00149"></a><span class="lineno">  149</span>&#160; </div>
-<div class="line"><a name="l00150"></a><span class="lineno">  150</span>&#160;    <span class="comment">// Asigna UUID deterministas (1, 2, 3...) a todas las recetas</span></div>
-<div class="line"><a name="l00151"></a><span class="lineno">  151</span>&#160;    <span class="comment">// registradas y construye el indice por bytes. Se llama una vez al</span></div>
-<div class="line"><a name="l00152"></a><span class="lineno">  152</span>&#160;    <span class="comment">// terminar de registrar, en registerBuiltinRecipes().</span></div>
-<div class="line"><a name="l00153"></a><span class="lineno">  153</span>&#160;    <span class="keywordtype">void</span> buildIndex();</div>
+<div class="line"><a name="l00119"></a><span class="lineno">  119</span>&#160; </div>
+<div class="line"><a name="l00120"></a><span class="lineno">  120</span>&#160;  <span class="keyword">private</span>:</div>
+<div class="line"><a name="l00121"></a><span class="lineno">  121</span>&#160;    <span class="comment">// Registration helpers — registerBuiltinRecipes() uses them to</span></div>
+<div class="line"><a name="l00122"></a><span class="lineno">  122</span>&#160;    <span class="comment">// write each recipe as one readable line instead of building</span></div>
+<div class="line"><a name="l00123"></a><span class="lineno">  123</span>&#160;    <span class="comment">// the Recipe objects by hand with the setters.</span></div>
+<div class="line"><a name="l00124"></a><span class="lineno">  124</span>&#160;    <span class="comment">//</span></div>
+<div class="line"><a name="l00125"></a><span class="lineno">  125</span>&#160;    <span class="comment">// shaped(): `grid` is the 9 cells in row-major order (3x3</span></div>
+<div class="line"><a name="l00126"></a><span class="lineno">  126</span>&#160;    <span class="comment">// zero-padded). Each cell is {item_id, meta}; id 0 = empty cell</span></div>
+<div class="line"><a name="l00127"></a><span class="lineno">  127</span>&#160;    <span class="comment">// and meta -1 = &quot;any damage&quot;, which is what matchShaped() and</span></div>
+<div class="line"><a name="l00128"></a><span class="lineno">  128</span>&#160;    <span class="comment">// matchShapedWithMeta() expect. w x h is the real bounding box of</span></div>
+<div class="line"><a name="l00129"></a><span class="lineno">  129</span>&#160;    <span class="comment">// the pattern: the rest of the grid must be empty.</span></div>
+<div class="line"><a name="l00130"></a><span class="lineno">  130</span>&#160;    <span class="comment">//</span></div>
+<div class="line"><a name="l00131"></a><span class="lineno">  131</span>&#160;    <span class="comment">// Takes an initializer_list and not std::array&lt;std::pair&lt;...&gt;,9&gt;</span></div>
+<div class="line"><a name="l00132"></a><span class="lineno">  132</span>&#160;    <span class="comment">// because std::pair is not an aggregate: it does not elide the</span></div>
+<div class="line"><a name="l00133"></a><span class="lineno">  133</span>&#160;    <span class="comment">// inner braces and a hand-written 9-pair list needs an extra</span></div>
+<div class="line"><a name="l00134"></a><span class="lineno">  134</span>&#160;    <span class="comment">// brace level, which would make the dataset unreadable. With</span></div>
+<div class="line"><a name="l00135"></a><span class="lineno">  135</span>&#160;    <span class="comment">// initializer_list each cell is written flat:</span></div>
+<div class="line"><a name="l00136"></a><span class="lineno">  136</span>&#160;    <span class="comment">// {{5,-1},{5,-1},{0,-1}, ...}.</span></div>
+<div class="line"><a name="l00137"></a><span class="lineno">  137</span>&#160;    <span class="keywordtype">void</span> shaped(<span class="keywordtype">int</span> w, <span class="keywordtype">int</span> h, std::initializer_list&lt;std::pair&lt;uint16_t, int16_t&gt;&gt; grid,</div>
+<div class="line"><a name="l00138"></a><span class="lineno">  138</span>&#160;                <a class="code" href="structcursestone_1_1item_1_1ItemStack.html">cursestone::item::ItemStack</a> result);</div>
+<div class="line"><a name="l00139"></a><span class="lineno">  139</span>&#160; </div>
+<div class="line"><a name="l00140"></a><span class="lineno">  140</span>&#160;    <span class="comment">// shapeless(): unordered list of ingredients in the grid.</span></div>
+<div class="line"><a name="l00141"></a><span class="lineno">  141</span>&#160;    <span class="keywordtype">void</span> shapeless(std::initializer_list&lt;std::pair&lt;uint16_t, int16_t&gt;&gt; ing,</div>
+<div class="line"><a name="l00142"></a><span class="lineno">  142</span>&#160;                   <a class="code" href="structcursestone_1_1item_1_1ItemStack.html">cursestone::item::ItemStack</a> result);</div>
+<div class="line"><a name="l00143"></a><span class="lineno">  143</span>&#160; </div>
+<div class="line"><a name="l00144"></a><span class="lineno">  144</span>&#160;    <span class="comment">// furnace(): input_meta -1 = &quot;any damage&quot; (what</span></div>
+<div class="line"><a name="l00145"></a><span class="lineno">  145</span>&#160;    <span class="comment">// matchFurnace() treats as ENTRY_FURNACE on the wire).</span></div>
+<div class="line"><a name="l00146"></a><span class="lineno">  146</span>&#160;    <span class="keywordtype">void</span> furnace(uint16_t input_id, int16_t input_meta, <a class="code" href="structcursestone_1_1item_1_1ItemStack.html">cursestone::item::ItemStack</a> result);</div>
+<div class="line"><a name="l00147"></a><span class="lineno">  147</span>&#160; </div>
+<div class="line"><a name="l00148"></a><span class="lineno">  148</span>&#160;    <span class="comment">// Assigns deterministic UUIDs (1, 2, 3...) to all registered</span></div>
+<div class="line"><a name="l00149"></a><span class="lineno">  149</span>&#160;    <span class="comment">// recipes and builds the by-bytes index. Called once when</span></div>
+<div class="line"><a name="l00150"></a><span class="lineno">  150</span>&#160;    <span class="comment">// registration finishes, in registerBuiltinRecipes().</span></div>
+<div class="line"><a name="l00151"></a><span class="lineno">  151</span>&#160;    <span class="keywordtype">void</span> buildIndex();</div>
+<div class="line"><a name="l00152"></a><span class="lineno">  152</span>&#160; </div>
+<div class="line"><a name="l00153"></a><span class="lineno">  153</span>&#160;    std::vector&lt;std::unique_ptr&lt;Recipe&gt;&gt; recipes_;</div>
 <div class="line"><a name="l00154"></a><span class="lineno">  154</span>&#160; </div>
-<div class="line"><a name="l00155"></a><span class="lineno">  155</span>&#160;    std::vector&lt;std::unique_ptr&lt;Recipe&gt;&gt; recipes_;</div>
-<div class="line"><a name="l00156"></a><span class="lineno">  156</span>&#160; </div>
-<div class="line"><a name="l00157"></a><span class="lineno">  157</span>&#160;    <span class="comment">// Indice uuid(16 bytes crudos) -&gt; receta, construido por</span></div>
-<div class="line"><a name="l00158"></a><span class="lineno">  158</span>&#160;    <span class="comment">// buildIndex(). El array de 16 bytes como clave via array&lt;uint8_t,16&gt;</span></div>
-<div class="line"><a name="l00159"></a><span class="lineno">  159</span>&#160;    <span class="comment">// (hashable con un functor propio).</span></div>
-<div class="line"><a name="l00160"></a><span class="lineno">  160</span>&#160;    <span class="keyword">struct </span>Uuid16Hash {</div>
-<div class="line"><a name="l00161"></a><span class="lineno">  161</span>&#160;        <span class="keywordtype">size_t</span> operator()(<span class="keyword">const</span> std::array&lt;uint8_t, 16&gt;&amp; k)<span class="keyword"> const </span>{</div>
-<div class="line"><a name="l00162"></a><span class="lineno">  162</span>&#160;            <span class="keywordtype">size_t</span> h = 1469598103934665603ull; <span class="comment">// FNV offset basis</span></div>
-<div class="line"><a name="l00163"></a><span class="lineno">  163</span>&#160;            <span class="keywordflow">for</span> (uint8_t b : k) {</div>
-<div class="line"><a name="l00164"></a><span class="lineno">  164</span>&#160;                h ^= b;</div>
-<div class="line"><a name="l00165"></a><span class="lineno">  165</span>&#160;                h *= 1099511628211ull;</div>
-<div class="line"><a name="l00166"></a><span class="lineno">  166</span>&#160;            }</div>
-<div class="line"><a name="l00167"></a><span class="lineno">  167</span>&#160;            <span class="keywordflow">return</span> h;</div>
-<div class="line"><a name="l00168"></a><span class="lineno">  168</span>&#160;        }</div>
-<div class="line"><a name="l00169"></a><span class="lineno">  169</span>&#160;    };</div>
-<div class="line"><a name="l00170"></a><span class="lineno">  170</span>&#160;    std::unordered_map&lt;std::array&lt;uint8_t, 16&gt;, <a class="code" href="classcursestone_1_1inventory_1_1Recipe.html">Recipe</a>*, Uuid16Hash&gt; by_uuid_;</div>
-<div class="line"><a name="l00171"></a><span class="lineno">  171</span>&#160;};</div>
-<div class="line"><a name="l00172"></a><span class="lineno">  172</span>&#160; </div>
-<div class="line"><a name="l00173"></a><span class="lineno">  173</span>&#160;} <span class="comment">// namespace cursestone::inventory</span></div>
+<div class="line"><a name="l00155"></a><span class="lineno">  155</span>&#160;    <span class="comment">// Index uuid(16 raw bytes) -&gt; recipe, built by</span></div>
+<div class="line"><a name="l00156"></a><span class="lineno">  156</span>&#160;    <span class="comment">// buildIndex(). The 16-byte array as key via array&lt;uint8_t,16&gt;</span></div>
+<div class="line"><a name="l00157"></a><span class="lineno">  157</span>&#160;    <span class="comment">// (hashable with a custom functor).</span></div>
+<div class="line"><a name="l00158"></a><span class="lineno">  158</span>&#160;    <span class="keyword">struct </span>Uuid16Hash {</div>
+<div class="line"><a name="l00159"></a><span class="lineno">  159</span>&#160;        <span class="keywordtype">size_t</span> operator()(<span class="keyword">const</span> std::array&lt;uint8_t, 16&gt;&amp; k)<span class="keyword"> const </span>{</div>
+<div class="line"><a name="l00160"></a><span class="lineno">  160</span>&#160;            <span class="keywordtype">size_t</span> h = 1469598103934665603ull; <span class="comment">// FNV offset basis</span></div>
+<div class="line"><a name="l00161"></a><span class="lineno">  161</span>&#160;            <span class="keywordflow">for</span> (uint8_t b : k) {</div>
+<div class="line"><a name="l00162"></a><span class="lineno">  162</span>&#160;                h ^= b;</div>
+<div class="line"><a name="l00163"></a><span class="lineno">  163</span>&#160;                h *= 1099511628211ull;</div>
+<div class="line"><a name="l00164"></a><span class="lineno">  164</span>&#160;            }</div>
+<div class="line"><a name="l00165"></a><span class="lineno">  165</span>&#160;            <span class="keywordflow">return</span> h;</div>
+<div class="line"><a name="l00166"></a><span class="lineno">  166</span>&#160;        }</div>
+<div class="line"><a name="l00167"></a><span class="lineno">  167</span>&#160;    };</div>
+<div class="line"><a name="l00168"></a><span class="lineno">  168</span>&#160;    std::unordered_map&lt;std::array&lt;uint8_t, 16&gt;, <a class="code" href="classcursestone_1_1inventory_1_1Recipe.html">Recipe</a>*, Uuid16Hash&gt; by_uuid_;</div>
+<div class="line"><a name="l00169"></a><span class="lineno">  169</span>&#160;};</div>
+<div class="line"><a name="l00170"></a><span class="lineno">  170</span>&#160; </div>
+<div class="line"><a name="l00171"></a><span class="lineno">  171</span>&#160;} <span class="comment">// namespace cursestone::inventory</span></div>
 <div class="ttc" id="aclasscursestone_1_1inventory_1_1CraftingManager_html"><div class="ttname"><a href="classcursestone_1_1inventory_1_1CraftingManager.html">cursestone::inventory::CraftingManager</a></div><div class="ttdef"><b>Definition:</b> CraftingManager.h:39</div></div>
 <div class="ttc" id="aclasscursestone_1_1inventory_1_1Recipe_html"><div class="ttname"><a href="classcursestone_1_1inventory_1_1Recipe.html">cursestone::inventory::Recipe</a></div><div class="ttdef"><b>Definition:</b> Recipe.h:44</div></div>
 <div class="ttc" id="astructcursestone_1_1item_1_1ItemStack_html"><div class="ttname"><a href="structcursestone_1_1item_1_1ItemStack.html">cursestone::item::ItemStack</a></div><div class="ttdef"><b>Definition:</b> ItemStack.h:33</div></div>

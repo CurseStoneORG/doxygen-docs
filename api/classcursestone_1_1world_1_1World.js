@@ -30,6 +30,7 @@ var classcursestone_1_1world_1_1World =
     [ "blastPushRecords", "classcursestone_1_1world_1_1World.html#aa8f3f0b4a9a26cd0f96d9c368153ea27", null ],
     [ "broadcastBlockParticles", "classcursestone_1_1world_1_1World.html#a776ad00339e2e75f87f0e1003aa0c1f1", null ],
     [ "broadcastBlockUpdate", "classcursestone_1_1world_1_1World.html#ad07f25f831806c800fb5bfd852d0e0c6", null ],
+    [ "broadcastLevelSoundEvent", "classcursestone_1_1world_1_1World.html#a8e1f8095aefa4c323c1fdfec7957c4ac", null ],
     [ "broadcastTimeSync", "classcursestone_1_1world_1_1World.html#a1a162c9362c04f76854c8d1833927b8b", null ],
     [ "checkFallingSupport", "classcursestone_1_1world_1_1World.html#ab31f2681d75632e0ed0af2b8299709d8", null ],
     [ "checkSleep", "classcursestone_1_1world_1_1World.html#a9ee6c44296e1600c88096cf9bb1b70b8", null ],

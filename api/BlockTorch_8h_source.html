@@ -123,9 +123,9 @@ $(document).ready(function(){initNavTree('BlockTorch_8h_source.html',''); initRe
 <div class="line"><a name="l00034"></a><span class="lineno">   34</span>&#160;    std::string name()<span class="keyword"> const override </span>{</div>
 <div class="line"><a name="l00035"></a><span class="lineno">   35</span>&#160;        <span class="keywordflow">return</span> <span class="stringliteral">&quot;Torch&quot;</span>;</div>
 <div class="line"><a name="l00036"></a><span class="lineno">   36</span>&#160;    }</div>
-<div class="line"><a name="l00037"></a><span class="lineno">   37</span>&#160;    <span class="comment">// Vanilla: una antorcha emite 14. Sin esto mcp_block_light_emission()</span></div>
-<div class="line"><a name="l00038"></a><span class="lineno">   38</span>&#160;    <span class="comment">// devolvia 0 y la antorcha no iluminaba NADA — una cueva iluminada</span></div>
-<div class="line"><a name="l00039"></a><span class="lineno">   39</span>&#160;    <span class="comment">// solo con antorchas quedaba completamente a oscuras.</span></div>
+<div class="line"><a name="l00037"></a><span class="lineno">   37</span>&#160;    <span class="comment">// Vanilla: a torch emits light level 14. Without this override,</span></div>
+<div class="line"><a name="l00038"></a><span class="lineno">   38</span>&#160;    <span class="comment">// mcp_block_light_emission() returns 0, so a cave lit only by</span></div>
+<div class="line"><a name="l00039"></a><span class="lineno">   39</span>&#160;    <span class="comment">// torches stays completely dark.</span></div>
 <div class="line"><a name="l00040"></a><span class="lineno">   40</span>&#160;    uint8_t getLightLevel()<span class="keyword"> const override </span>{</div>
 <div class="line"><a name="l00041"></a><span class="lineno">   41</span>&#160;        <span class="keywordflow">return</span> 14;</div>
 <div class="line"><a name="l00042"></a><span class="lineno">   42</span>&#160;    }</div>

@@ -155,17 +155,23 @@ $(document).ready(function(){initNavTree('CommandMap_8h_source.html',''); initRe
 <div class="line"><a name="l00066"></a><span class="lineno">   66</span>&#160;    <span class="keyword">virtual</span> std::vector&lt;Command*&gt; allCommands()<span class="keyword"> const </span>{</div>
 <div class="line"><a name="l00067"></a><span class="lineno">   67</span>&#160;        <span class="keywordflow">return</span> {};</div>
 <div class="line"><a name="l00068"></a><span class="lineno">   68</span>&#160;    }</div>
-<div class="line"><a name="l00069"></a><span class="lineno">   69</span>&#160;    <span class="comment">// Removes every command whose Command::owner() == owner (a plugin&#39;s</span></div>
-<div class="line"><a name="l00070"></a><span class="lineno">   70</span>&#160;    <span class="comment">// LuaCommand objects, right before /plugins reload destroys their</span></div>
-<div class="line"><a name="l00071"></a><span class="lineno">   71</span>&#160;    <span class="comment">// lua_State) and every alias the owner registered. Returns how many</span></div>
-<div class="line"><a name="l00072"></a><span class="lineno">   72</span>&#160;    <span class="comment">// commands and aliases were removed. The default is a no-op so</span></div>
-<div class="line"><a name="l00073"></a><span class="lineno">   73</span>&#160;    <span class="comment">// lightweight/mock maps don&#39;t have to care.</span></div>
-<div class="line"><a name="l00074"></a><span class="lineno">   74</span>&#160;    <span class="keyword">virtual</span> <span class="keywordtype">size_t</span> unregisterByOwner(<span class="keywordtype">void</span>* owner) {</div>
-<div class="line"><a name="l00075"></a><span class="lineno">   75</span>&#160;        (void)owner;</div>
-<div class="line"><a name="l00076"></a><span class="lineno">   76</span>&#160;        <span class="keywordflow">return</span> 0;</div>
-<div class="line"><a name="l00077"></a><span class="lineno">   77</span>&#160;    }</div>
-<div class="line"><a name="l00078"></a><span class="lineno">   78</span>&#160;};</div>
-<div class="line"><a name="l00079"></a><span class="lineno">   79</span>&#160;} <span class="comment">// namespace</span></div>
+<div class="line"><a name="l00069"></a><span class="lineno">   69</span>&#160;    <span class="comment">// Alias names that resolve to the given command (its first word, with</span></div>
+<div class="line"><a name="l00070"></a><span class="lineno">   70</span>&#160;    <span class="comment">// any fixed-argument tail ignored). The 1.1.x client autocomplete and</span></div>
+<div class="line"><a name="l00071"></a><span class="lineno">   71</span>&#160;    <span class="comment">// command registry read them from the command&#39;s JSON &quot;aliases&quot; array.</span></div>
+<div class="line"><a name="l00072"></a><span class="lineno">   72</span>&#160;    <span class="keyword">virtual</span> std::vector&lt;std::string&gt; aliasesOf(<span class="keyword">const</span> std::string&amp; <span class="comment">/*name*/</span>)<span class="keyword"> const </span>{</div>
+<div class="line"><a name="l00073"></a><span class="lineno">   73</span>&#160;        <span class="keywordflow">return</span> {};</div>
+<div class="line"><a name="l00074"></a><span class="lineno">   74</span>&#160;    }</div>
+<div class="line"><a name="l00075"></a><span class="lineno">   75</span>&#160;    <span class="comment">// Removes every command whose Command::owner() == owner (a plugin&#39;s</span></div>
+<div class="line"><a name="l00076"></a><span class="lineno">   76</span>&#160;    <span class="comment">// LuaCommand objects, right before /plugins reload destroys their</span></div>
+<div class="line"><a name="l00077"></a><span class="lineno">   77</span>&#160;    <span class="comment">// lua_State) and every alias the owner registered. Returns how many</span></div>
+<div class="line"><a name="l00078"></a><span class="lineno">   78</span>&#160;    <span class="comment">// commands and aliases were removed. The default is a no-op so</span></div>
+<div class="line"><a name="l00079"></a><span class="lineno">   79</span>&#160;    <span class="comment">// lightweight/mock maps don&#39;t have to care.</span></div>
+<div class="line"><a name="l00080"></a><span class="lineno">   80</span>&#160;    <span class="keyword">virtual</span> <span class="keywordtype">size_t</span> unregisterByOwner(<span class="keywordtype">void</span>* owner) {</div>
+<div class="line"><a name="l00081"></a><span class="lineno">   81</span>&#160;        (void)owner;</div>
+<div class="line"><a name="l00082"></a><span class="lineno">   82</span>&#160;        <span class="keywordflow">return</span> 0;</div>
+<div class="line"><a name="l00083"></a><span class="lineno">   83</span>&#160;    }</div>
+<div class="line"><a name="l00084"></a><span class="lineno">   84</span>&#160;};</div>
+<div class="line"><a name="l00085"></a><span class="lineno">   85</span>&#160;} <span class="comment">// namespace</span></div>
 <div class="ttc" id="aclasscursestone_1_1CommandMap_html"><div class="ttname"><a href="classcursestone_1_1CommandMap.html">cursestone::CommandMap</a></div><div class="ttdef"><b>Definition:</b> CommandMap.h:29</div></div>
 <div class="ttc" id="aclasscursestone_1_1CommandSender_html"><div class="ttname"><a href="classcursestone_1_1CommandSender.html">cursestone::CommandSender</a></div><div class="ttdef"><b>Definition:</b> CommandSender.h:31</div></div>
 <div class="ttc" id="aclasscursestone_1_1Command_html"><div class="ttname"><a href="classcursestone_1_1Command.html">cursestone::Command</a></div><div class="ttdef"><b>Definition:</b> Command.h:32</div></div>

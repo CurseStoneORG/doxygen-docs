@@ -177,6 +177,18 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>handleClientLost</b> 
 <tr class="memitem:abf05c1a28970e7816a4df16439d8af4e"><td class="memItemLeft" align="right" valign="top"><a id="abf05c1a28970e7816a4df16439d8af4e"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>handleLogin</b> (<a class="el" href="classcursestone_1_1network_1_1protocol_1_1LoginPacket.html">network::protocol::LoginPacket</a> &amp;p)</td></tr>
 <tr class="separator:abf05c1a28970e7816a4df16439d8af4e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab1c7005cb8ed58f3a86294f38f30a6ee"><td class="memItemLeft" align="right" valign="top"><a id="ab1c7005cb8ed58f3a86294f38f30a6ee"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>handleResourcePackClientResponse</b> (<a class="el" href="classcursestone_1_1network_1_1protocol_1_1ResourcePackClientResponsePacket.html">network::protocol::ResourcePackClientResponsePacket</a> &amp;p)</td></tr>
+<tr class="separator:ab1c7005cb8ed58f3a86294f38f30a6ee"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a35886fdf0f747831271460e69c523ddb"><td class="memItemLeft" align="right" valign="top"><a id="a35886fdf0f747831271460e69c523ddb"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>handleResourcePackChunkRequest</b> (<a class="el" href="classcursestone_1_1network_1_1protocol_1_1ResourcePackChunkRequestPacket.html">network::protocol::ResourcePackChunkRequestPacket</a> &amp;p)</td></tr>
+<tr class="separator:a35886fdf0f747831271460e69c523ddb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a64becc5442fa800a44c9d36fcca56f97"><td class="memItemLeft" align="right" valign="top"><a id="a64becc5442fa800a44c9d36fcca56f97"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>handleCommandStep</b> (<a class="el" href="classcursestone_1_1network_1_1protocol_1_1CommandStepPacket.html">network::protocol::CommandStepPacket</a> &amp;p)</td></tr>
+<tr class="separator:a64becc5442fa800a44c9d36fcca56f97"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4a0a911689a81355835c1530581fff4e"><td class="memItemLeft" align="right" valign="top"><a id="a4a0a911689a81355835c1530581fff4e"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>relaySoundEvent</b> (<a class="el" href="classcursestone_1_1network_1_1protocol_1_1LevelSoundEventPacket.html">network::protocol::LevelSoundEventPacket</a> &amp;p)</td></tr>
+<tr class="separator:a4a0a911689a81355835c1530581fff4e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a0eddeadb7f391f713fc98b4aadaf3289"><td class="memItemLeft" align="right" valign="top"><a id="a0eddeadb7f391f713fc98b4aadaf3289"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>handleMovePlayer</b> (double x, double y, double z, float yaw, float pitch, bool onGround)</td></tr>
 <tr class="separator:a0eddeadb7f391f713fc98b4aadaf3289"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -309,9 +321,9 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>sendInventory</b> ()<
 <tr class="memitem:a27d498c39f1a6c0d38173006db7f98fd"><td class="memItemLeft" align="right" valign="top"><a id="a27d498c39f1a6c0d38173006db7f98fd"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>sendSlot</b> (int slot)</td></tr>
 <tr class="separator:a27d498c39f1a6c0d38173006db7f98fd"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a5373857f79118baa890b881a6a0a0653"><td class="memItemLeft" align="right" valign="top"><a id="a5373857f79118baa890b881a6a0a0653"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>saveData</b> ()</td></tr>
-<tr class="separator:a5373857f79118baa890b881a6a0a0653"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2a86f5ecbbb36bf8370bca8c667be275"><td class="memItemLeft" align="right" valign="top"><a id="a2a86f5ecbbb36bf8370bca8c667be275"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>saveData</b> (bool async=false)</td></tr>
+<tr class="separator:a2a86f5ecbbb36bf8370bca8c667be275"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9291c0061d6aa737b2e1a7fd3f60c02d"><td class="memItemLeft" align="right" valign="top"><a id="a9291c0061d6aa737b2e1a7fd3f60c02d"></a>
 bool&#160;</td><td class="memItemRight" valign="bottom"><b>isTrackingChunk</b> (int32_t cx, int32_t cz) const</td></tr>
 <tr class="separator:a9291c0061d6aa737b2e1a7fd3f60c02d"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -363,6 +375,12 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>playSound</b> (const 
 <tr class="memitem:a783144e5daa03d9234ddbdb065d1c064"><td class="memItemLeft" align="right" valign="top"><a id="a783144e5daa03d9234ddbdb065d1c064"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>doFirstSpawn</b> ()</td></tr>
 <tr class="separator:a783144e5daa03d9234ddbdb065d1c064"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a668cc1b41d8144a283e1d6bc2f8c6b99"><td class="memItemLeft" align="right" valign="top"><a id="a668cc1b41d8144a283e1d6bc2f8c6b99"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>completeLoginSequence</b> ()</td></tr>
+<tr class="separator:a668cc1b41d8144a283e1d6bc2f8c6b99"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab75dd65903e8f92a5ed47a93fca4a0d9"><td class="memItemLeft" align="right" valign="top"><a id="ab75dd65903e8f92a5ed47a93fca4a0d9"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>sendCommandData</b> ()</td></tr>
+<tr class="separator:ab75dd65903e8f92a5ed47a93fca4a0d9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a700c99595b9a9323c679d3f7e8572bea"><td class="memItemLeft" align="right" valign="top"><a id="a700c99595b9a9323c679d3f7e8572bea"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>sendChunksAroundSpawn</b> ()</td></tr>
 <tr class="separator:a700c99595b9a9323c679d3f7e8572bea"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -483,6 +501,18 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>sendPopup</b> (const 
 <tr class="memitem:aed3861c27196e2abdd02a57460ce6288"><td class="memItemLeft" align="right" valign="top"><a id="aed3861c27196e2abdd02a57460ce6288"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>sendTip</b> (const std::string &amp;msg)</td></tr>
 <tr class="separator:aed3861c27196e2abdd02a57460ce6288"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab29fb42531cc2dee96e59933c07257a3"><td class="memItemLeft" align="right" valign="top"><a id="ab29fb42531cc2dee96e59933c07257a3"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>sendTitle</b> (const std::string &amp;title, const std::string &amp;subtitle=&quot;&quot;, int fadeIn=-1, int stay=-1, int fadeOut=-1)</td></tr>
+<tr class="separator:ab29fb42531cc2dee96e59933c07257a3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac8063d391092a143e7b7046f84967fb8"><td class="memItemLeft" align="right" valign="top"><a id="ac8063d391092a143e7b7046f84967fb8"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>addActionBarMessage</b> (const std::string &amp;msg)</td></tr>
+<tr class="separator:ac8063d391092a143e7b7046f84967fb8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aedf4c6d96c1dea9dd6b15e1b19d3d64b"><td class="memItemLeft" align="right" valign="top"><a id="aedf4c6d96c1dea9dd6b15e1b19d3d64b"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>removeTitles</b> ()</td></tr>
+<tr class="separator:aedf4c6d96c1dea9dd6b15e1b19d3d64b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aaed12dc99a220d516a6273146d6ef231"><td class="memItemLeft" align="right" valign="top"><a id="aaed12dc99a220d516a6273146d6ef231"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>setTitleDuration</b> (int fadeIn, int stay, int fadeOut)</td></tr>
+<tr class="separator:aaed12dc99a220d516a6273146d6ef231"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a39b0e788da29d96f398df0c7fc680a9f"><td class="memItemLeft" align="right" valign="top"><a id="a39b0e788da29d96f398df0c7fc680a9f"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>sendTranslation</b> (const std::string &amp;key, const std::vector&lt; std::string &gt; &amp;parameters={}, const std::string &amp;prefix=&quot;&quot;)</td></tr>
 <tr class="separator:a39b0e788da29d96f398df0c7fc680a9f"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -570,6 +600,9 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>sendAir</b> ()</td></
 <tr class="memitem:afdbfe3ff0a4c3e445d40902ea1f2e56d"><td class="memItemLeft" align="right" valign="top"><a id="afdbfe3ff0a4c3e445d40902ea1f2e56d"></a>
 uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>blendedEffectColor</b> () const</td></tr>
 <tr class="separator:afdbfe3ff0a4c3e445d40902ea1f2e56d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa2bfb76aa8e9aa09e56d12ad5ce1ba5d"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; <a class="el" href="classcursestone_1_1network_1_1protocol_1_1SetEntityDataPacket.html">network::protocol::SetEntityDataPacket</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcursestone_1_1Player.html#aa2bfb76aa8e9aa09e56d12ad5ce1ba5d">buildFullEntityData</a> (int64_t eid) const</td></tr>
+<tr class="memdesc:aa2bfb76aa8e9aa09e56d12ad5ce1ba5d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Composes the complete entity metadata packet for this player body, addressed to the given entity id.  <a href="classcursestone_1_1Player.html#aa2bfb76aa8e9aa09e56d12ad5ce1ba5d">More...</a><br /></td></tr>
+<tr class="separator:aa2bfb76aa8e9aa09e56d12ad5ce1ba5d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6f29b85be906eba1868b598a9085a4cf"><td class="memItemLeft" align="right" valign="top"><a id="a6f29b85be906eba1868b598a9085a4cf"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>sendFullEntityData</b> (<a class="el" href="classcursestone_1_1Player.html">Player</a> *viewer)</td></tr>
 <tr class="separator:a6f29b85be906eba1868b598a9085a4cf"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -1206,6 +1239,34 @@ std::shared_ptr&lt; <a class="el" href="classcursestone_1_1world_1_1World.html">
 <dl class="section return"><dt>Returns</dt><dd>CANCELLED when the event was cancelled, otherwise HURT/KILLED. </dd></dl>
 
 <p>Reimplemented from <a class="el" href="classcursestone_1_1entity_1_1Living.html#a9f39d50b39d9c87c7564161fa6a458a2">cursestone::entity::Living</a>.</p>
+
+</div>
+</div>
+<a id="aa2bfb76aa8e9aa09e56d12ad5ce1ba5d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa2bfb76aa8e9aa09e56d12ad5ce1ba5d">&#9670;&nbsp;</a></span>buildFullEntityData()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::shared_ptr&lt; <a class="el" href="classcursestone_1_1network_1_1protocol_1_1SetEntityDataPacket.html">network::protocol::SetEntityDataPacket</a> &gt; cursestone::Player::buildFullEntityData </td>
+          <td>(</td>
+          <td class="paramtype">int64_t&#160;</td>
+          <td class="paramname"><em>eid</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Composes the complete entity metadata packet for this player body, addressed to the given entity id. </p>
+<p>Carries the pose flag word (with the nametag-show bits 14/15 a named body must hold), the air counter, the nametag string, the leash holder and the potion tint. Every player SetEntityDataPacket on this server travels as this complete set: the 1.1.x client applies metadata entries per key, so a flags-only word replaces the flag value alone and clears the nametag-show bits the spawn metadata set, hiding the nametag until the next rejoin.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">eid</td><td>Entity id the packet is addressed to (the runtime id, or the eid 0 self alias). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The composed packet; delivery to the target clients is the caller's job. </dd></dl>
 
 </div>
 </div>

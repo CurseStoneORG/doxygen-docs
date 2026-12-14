@@ -1,6 +1,6 @@
 var classcursestone_1_1network_1_1protocol_1_1SetEntityDataPacket =
 [
-    [ "Entry", "structcursestone_1_1network_1_1protocol_1_1SetEntityDataPacket_1_1Entry.html", "structcursestone_1_1network_1_1protocol_1_1SetEntityDataPacket_1_1Entry" ],
+    [ "Entry", "classcursestone_1_1network_1_1protocol_1_1SetEntityDataPacket.html#ae094f17ed88a3ea28e772b90375cbb41", null ],
     [ "decode", "classcursestone_1_1network_1_1protocol_1_1SetEntityDataPacket.html#afa97076d1e19cb93b8a019ed4852d621", null ],
     [ "encode", "classcursestone_1_1network_1_1protocol_1_1SetEntityDataPacket.html#a0f5713614731f74a3e7b9130880a41e1", null ],
     [ "pid", "classcursestone_1_1network_1_1protocol_1_1SetEntityDataPacket.html#ab6d85a8c1485452aa0e8987fe2a78d84", null ],

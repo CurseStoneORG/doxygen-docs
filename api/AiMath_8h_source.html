@@ -125,7 +125,7 @@ $(document).ready(function(){initNavTree('AiMath_8h_source.html',''); initResiza
 <div class="line"><a name="l00036"></a><span class="lineno">   36</span>&#160;<span class="comment">// of a yaw is (-sin(yaw), cos(yaw)). Verified in the 0.15.10 client</span></div>
 <div class="line"><a name="l00037"></a><span class="lineno">   37</span>&#160;<span class="comment">// binary: Entity::moveRelative (0x00bd58bd) integrates pure-forward</span></div>
 <div class="line"><a name="l00038"></a><span class="lineno">   38</span>&#160;<span class="comment">// motion as motX += -sin(yaw), motZ += cos(yaw) (the sinf/cosf PLT order</span></div>
-<div class="line"><a name="l00039"></a><span class="lineno">   39</span>&#160;<span class="comment">// pins the signs), the same convention Genisys/0.15 servers use, and the</span></div>
+<div class="line"><a name="l00039"></a><span class="lineno">   39</span>&#160;<span class="comment">// pins the signs), the same convention 0.15 era servers use, and the</span></div>
 <div class="line"><a name="l00040"></a><span class="lineno">   40</span>&#160;<span class="comment">// era decompile&#39;s atan2(dz, dx) - 90 target-yaw formula produces exactly</span></div>
 <div class="line"><a name="l00041"></a><span class="lineno">   41</span>&#160;<span class="comment">// this convention - yaw 0 faces +Z and yaw 270 faces +X. The first port</span></div>
 <div class="line"><a name="l00042"></a><span class="lineno">   42</span>&#160;<span class="comment">// mirrored it (&quot;90 = +X, (sin, cos)&quot;), which made every walking mob</span></div>

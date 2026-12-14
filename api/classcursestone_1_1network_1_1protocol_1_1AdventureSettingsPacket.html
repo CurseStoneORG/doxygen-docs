@@ -122,45 +122,42 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:a62462bf90f53de42b15aa0a7572c8d33"><td class="memItemLeft" align="right" valign="top"><a id="a62462bf90f53de42b15aa0a7572c8d33"></a>
 uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>flags</b> = 0</td></tr>
 <tr class="separator:a62462bf90f53de42b15aa0a7572c8d33"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a4b0eb4ed3c70db7de878549890ba278f"><td class="memItemLeft" align="right" valign="top"><a id="a4b0eb4ed3c70db7de878549890ba278f"></a>
-int32_t&#160;</td><td class="memItemRight" valign="bottom"><b>userPermission</b> = PERMISSION_NORMAL</td></tr>
-<tr class="separator:a4b0eb4ed3c70db7de878549890ba278f"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a08dc964dfed70804d07510d5b5c5777b"><td class="memItemLeft" align="right" valign="top"><a id="a08dc964dfed70804d07510d5b5c5777b"></a>
-int32_t&#160;</td><td class="memItemRight" valign="bottom"><b>globalPermission</b> = PERMISSION_NORMAL</td></tr>
-<tr class="separator:a08dc964dfed70804d07510d5b5c5777b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a90686cb6dbcd4cc675effaea75837f61"><td class="memItemLeft" align="right" valign="top"><a id="a90686cb6dbcd4cc675effaea75837f61"></a>
+uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>userPermission</b> = PERMISSION_NORMAL</td></tr>
+<tr class="separator:a90686cb6dbcd4cc675effaea75837f61"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="pub-static-attribs"></a>
 Static Public Attributes</h2></td></tr>
 <tr class="memitem:a2fd563e17fb3cf3fc2a0bfa66ccaa594"><td class="memItemLeft" align="right" valign="top"><a id="a2fd563e17fb3cf3fc2a0bfa66ccaa594"></a>
-static constexpr uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>FLAG_WORLD_IMMUTABLE</b> = 0x01</td></tr>
+static constexpr uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>FLAG_WORLD_IMMUTABLE</b> = 1u &lt;&lt; 0</td></tr>
 <tr class="separator:a2fd563e17fb3cf3fc2a0bfa66ccaa594"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a25bd8243236b56779abc003191f3a0ce"><td class="memItemLeft" align="right" valign="top"><a id="a25bd8243236b56779abc003191f3a0ce"></a>
-static constexpr uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>FLAG_NO_PVP</b> = 0x02</td></tr>
+static constexpr uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>FLAG_NO_PVP</b> = 1u &lt;&lt; 1</td></tr>
 <tr class="separator:a25bd8243236b56779abc003191f3a0ce"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a426cdc2b86fd13d27d8ca257bb6c63f3"><td class="memItemLeft" align="right" valign="top"><a id="a426cdc2b86fd13d27d8ca257bb6c63f3"></a>
-static constexpr uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>FLAG_NO_PVM</b> = 0x04</td></tr>
+static constexpr uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>FLAG_NO_PVM</b> = 1u &lt;&lt; 2</td></tr>
 <tr class="separator:a426cdc2b86fd13d27d8ca257bb6c63f3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6188781c03f68a183f436a6df75ab74d"><td class="memItemLeft" align="right" valign="top"><a id="a6188781c03f68a183f436a6df75ab74d"></a>
-static constexpr uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>FLAG_NO_MVP</b> = 0x08</td></tr>
+static constexpr uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>FLAG_NO_MVP</b> = 1u &lt;&lt; 3</td></tr>
 <tr class="separator:a6188781c03f68a183f436a6df75ab74d"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a38c17158458f84f8c1a22875d89f94a6"><td class="memItemLeft" align="right" valign="top"><a id="a38c17158458f84f8c1a22875d89f94a6"></a>
-static constexpr uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>FLAG_STATIC_TIME</b> = 0x10</td></tr>
-<tr class="separator:a38c17158458f84f8c1a22875d89f94a6"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a2bd334918ffb5d090ffe345ef05b13c8"><td class="memItemLeft" align="right" valign="top"><a id="a2bd334918ffb5d090ffe345ef05b13c8"></a>
-static constexpr uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>FLAG_NAMETAGS_VISIBLE</b> = 0x20</td></tr>
-<tr class="separator:a2bd334918ffb5d090ffe345ef05b13c8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4cff77c4ff121c1c0e0ed247ab8cf056"><td class="memItemLeft" align="right" valign="top"><a id="a4cff77c4ff121c1c0e0ed247ab8cf056"></a>
-static constexpr uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>FLAG_AUTO_JUMP</b> = 0x40</td></tr>
+static constexpr uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>FLAG_AUTO_JUMP</b> = 1u &lt;&lt; 5</td></tr>
 <tr class="separator:a4cff77c4ff121c1c0e0ed247ab8cf056"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6343c5fe0a0c25bbe7d212978fa12ccb"><td class="memItemLeft" align="right" valign="top"><a id="a6343c5fe0a0c25bbe7d212978fa12ccb"></a>
-static constexpr uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>FLAG_ALLOW_FLIGHT</b> = 0x80</td></tr>
+static constexpr uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>FLAG_ALLOW_FLIGHT</b> = 1u &lt;&lt; 6</td></tr>
 <tr class="separator:a6343c5fe0a0c25bbe7d212978fa12ccb"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae9fcf11710aa711ad51155e435aab3c6"><td class="memItemLeft" align="right" valign="top"><a id="ae9fcf11710aa711ad51155e435aab3c6"></a>
-static constexpr uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>FLAG_NO_CLIP</b> = 0x100</td></tr>
+static constexpr uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>FLAG_NO_CLIP</b> = 1u &lt;&lt; 7</td></tr>
 <tr class="separator:ae9fcf11710aa711ad51155e435aab3c6"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a4f594e4160724535940043a140af335c"><td class="memItemLeft" align="right" valign="top"><a id="a4f594e4160724535940043a140af335c"></a>
-static constexpr int32_t&#160;</td><td class="memItemRight" valign="bottom"><b>PERMISSION_VISITOR</b> = 0x1F</td></tr>
-<tr class="separator:a4f594e4160724535940043a140af335c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a09a80afc51de6a8201a6cf9a715f524e"><td class="memItemLeft" align="right" valign="top"><a id="a09a80afc51de6a8201a6cf9a715f524e"></a>
+static constexpr uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>FLAG_WORLD_BUILDER</b> = 1u &lt;&lt; 8</td></tr>
+<tr class="separator:a09a80afc51de6a8201a6cf9a715f524e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a38826419a72539799ce0e2e6826d5f4f"><td class="memItemLeft" align="right" valign="top"><a id="a38826419a72539799ce0e2e6826d5f4f"></a>
+static constexpr uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>FLAG_IS_FLYING</b> = 1u &lt;&lt; 9</td></tr>
+<tr class="separator:a38826419a72539799ce0e2e6826d5f4f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae21082422c01499108271418b9319853"><td class="memItemLeft" align="right" valign="top"><a id="ae21082422c01499108271418b9319853"></a>
+static constexpr uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>FLAG_MUTED</b> = 1u &lt;&lt; 10</td></tr>
+<tr class="separator:ae21082422c01499108271418b9319853"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a389376a55e61d65476191903f0e49de1"><td class="memItemLeft" align="right" valign="top"><a id="a389376a55e61d65476191903f0e49de1"></a>
 static constexpr int32_t&#160;</td><td class="memItemRight" valign="bottom"><b>PERMISSION_NORMAL</b> = 0</td></tr>
 <tr class="separator:a389376a55e61d65476191903f0e49de1"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -170,6 +167,12 @@ static constexpr int32_t&#160;</td><td class="memItemRight" valign="bottom"><b>P
 <tr class="memitem:abb46b55d14fa3c527d498c65193625e6"><td class="memItemLeft" align="right" valign="top"><a id="abb46b55d14fa3c527d498c65193625e6"></a>
 static constexpr int32_t&#160;</td><td class="memItemRight" valign="bottom"><b>PERMISSION_HOST</b> = 2</td></tr>
 <tr class="separator:abb46b55d14fa3c527d498c65193625e6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8fa5c74ded309510ee35b2506e3ecb77"><td class="memItemLeft" align="right" valign="top"><a id="a8fa5c74ded309510ee35b2506e3ecb77"></a>
+static constexpr int32_t&#160;</td><td class="memItemRight" valign="bottom"><b>PERMISSION_AUTOMATION</b> = 3</td></tr>
+<tr class="separator:a8fa5c74ded309510ee35b2506e3ecb77"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6061ad2812f760caa3874c223f59e459"><td class="memItemLeft" align="right" valign="top"><a id="a6061ad2812f760caa3874c223f59e459"></a>
+static constexpr int32_t&#160;</td><td class="memItemRight" valign="bottom"><b>PERMISSION_ADMIN</b> = 4</td></tr>
+<tr class="separator:a6061ad2812f760caa3874c223f59e459"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <hr/>The documentation for this class was generated from the following files:<ul>
 <li>src/network/protocol/<a class="el" href="AdventureSettingsPacket_8h_source.html">AdventureSettingsPacket.h</a></li>

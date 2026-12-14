@@ -110,130 +110,128 @@ $(document).ready(function(){initNavTree('EventManager_8h_source.html',''); init
 <div class="line"><a name="l00021"></a><span class="lineno">   21</span>&#160;<span class="comment"> *</span></div>
 <div class="line"><a name="l00022"></a><span class="lineno">   22</span>&#160;<span class="comment"> */</span></div>
 <div class="line"><a name="l00023"></a><span class="lineno">   23</span>&#160;<span class="comment">// EventManager — the server-wide event bus. Owns ONE</span></div>
-<div class="line"><a name="l00024"></a><span class="lineno">   24</span>&#160;<span class="comment">// HandlerList por cada subclase concreta de Event (indexado por</span></div>
+<div class="line"><a name="l00024"></a><span class="lineno">   24</span>&#160;<span class="comment">// HandlerList per concrete Event subclass (keyed by</span></div>
 <div class="line"><a name="l00025"></a><span class="lineno">   25</span>&#160;<span class="comment">// std::type_index via RTTI on the polymorphic Event base) and is the</span></div>
-<div class="line"><a name="l00026"></a><span class="lineno">   26</span>&#160;<span class="comment">// only entry point the rest of the code uses</span></div>
-<div class="line"><a name="l00027"></a><span class="lineno">   27</span>&#160;<span class="comment">// disparar eventos y escucharlos.</span></div>
+<div class="line"><a name="l00026"></a><span class="lineno">   26</span>&#160;<span class="comment">// only entry point the rest of the code uses to</span></div>
+<div class="line"><a name="l00027"></a><span class="lineno">   27</span>&#160;<span class="comment">// fire events and listen for them.</span></div>
 <div class="line"><a name="l00028"></a><span class="lineno">   28</span>&#160;<span class="comment">//</span></div>
-<div class="line"><a name="l00029"></a><span class="lineno">   29</span>&#160;<span class="comment">// Esta es la pieza que hace que las ~120 subclases de Event bajo</span></div>
-<div class="line"><a name="l00030"></a><span class="lineno">   30</span>&#160;<span class="comment">// src/event/ hagan algo de verdad. Antes de esto:</span></div>
-<div class="line"><a name="l00031"></a><span class="lineno">   31</span>&#160;<span class="comment">//   - None of those ~120 classes were ever instantiated outside their</span></div>
-<div class="line"><a name="l00032"></a><span class="lineno">   32</span>&#160;<span class="comment">//     own folder.</span></div>
-<div class="line"><a name="l00033"></a><span class="lineno">   33</span>&#160;<span class="comment">//   - HandlerList::dispatch() took the event by const-ref, so no</span></div>
-<div class="line"><a name="l00034"></a><span class="lineno">   34</span>&#160;<span class="comment">//     listener could ever cancel anything.</span></div>
-<div class="line"><a name="l00035"></a><span class="lineno">   35</span>&#160;<span class="comment">//   - EventPriority.h did not even exist as a file.</span></div>
-<div class="line"><a name="l00036"></a><span class="lineno">   36</span>&#160;<span class="comment">//</span></div>
-<div class="line"><a name="l00037"></a><span class="lineno">   37</span>&#160;<span class="comment">// USO — escuchar un evento:</span></div>
-<div class="line"><a name="l00038"></a><span class="lineno">   38</span>&#160;<span class="comment">//     EventManager::get().listen&lt;event::block::BlockBreakEvent&gt;(this,</span></div>
-<div class="line"><a name="l00039"></a><span class="lineno">   39</span>&#160;<span class="comment">//         [](event::block::BlockBreakEvent&amp; e) {</span></div>
-<div class="line"><a name="l00040"></a><span class="lineno">   40</span>&#160;<span class="comment">//             if (algunaCondicion) e.setCancelled();</span></div>
-<div class="line"><a name="l00041"></a><span class="lineno">   41</span>&#160;<span class="comment">//         }, EventPriority::HIGH);</span></div>
-<div class="line"><a name="l00042"></a><span class="lineno">   42</span>&#160;<span class="comment">//</span></div>
-<div class="line"><a name="l00043"></a><span class="lineno">   43</span>&#160;<span class="comment">// USO — disparar un evento ya construido y leer si fue cancelado:</span></div>
-<div class="line"><a name="l00044"></a><span class="lineno">   44</span>&#160;<span class="comment">//     event::block::BlockBreakEvent ev(player, pos, blockId);</span></div>
-<div class="line"><a name="l00045"></a><span class="lineno">   45</span>&#160;<span class="comment">//     EventManager::get().call(ev);</span></div>
-<div class="line"><a name="l00046"></a><span class="lineno">   46</span>&#160;<span class="comment">//     if (ev.isCancelled()) return;</span></div>
-<div class="line"><a name="l00047"></a><span class="lineno">   47</span>&#160;<span class="comment">//</span></div>
-<div class="line"><a name="l00048"></a><span class="lineno">   48</span>&#160;<span class="comment">// USO — construir + disparar + devolver por valor en un solo paso:</span></div>
-<div class="line"><a name="l00049"></a><span class="lineno">   49</span>&#160;<span class="comment">//     auto ev = EventManager::get().fire&lt;event::player::PlayerChatEvent&gt;(</span></div>
-<div class="line"><a name="l00050"></a><span class="lineno">   50</span>&#160;<span class="comment">//         this, message);</span></div>
-<div class="line"><a name="l00051"></a><span class="lineno">   51</span>&#160;<span class="comment">//     if (ev.isCancelled()) return;</span></div>
-<div class="line"><a name="l00052"></a><span class="lineno">   52</span>&#160;<span class="comment">//     broadcast(ev.message); // el listener pudo haber reescrito el mensaje</span></div>
-<div class="line"><a name="l00053"></a><span class="lineno">   53</span>&#160;<span class="comment">//</span></div>
-<div class="line"><a name="l00054"></a><span class="lineno">   54</span>&#160;<span class="comment">// HILOS: listen()/unlisten()/call() pueden invocarse desde cualquier</span></div>
-<div class="line"><a name="l00055"></a><span class="lineno">   55</span>&#160;<span class="comment">// hilo — cada HandlerList protege sus propios registros con un mutex.</span></div>
-<div class="line"><a name="l00056"></a><span class="lineno">   56</span>&#160;<span class="comment">// That said, by convention (like the rest of the tick loop) gameplay</span></div>
-<div class="line"><a name="l00057"></a><span class="lineno">   57</span>&#160;<span class="comment">// events should fire on the main thread: nothing here prevents it, but</span></div>
-<div class="line"><a name="l00058"></a><span class="lineno">   58</span>&#160;<span class="comment">// World/Player are not thread-safe by themselves, so</span></div>
-<div class="line"><a name="l00059"></a><span class="lineno">   59</span>&#160;<span class="comment">// que un callback que los toque debe seguir corriendo en el hilo</span></div>
-<div class="line"><a name="l00060"></a><span class="lineno">   60</span>&#160;<span class="comment">// principal.</span></div>
-<div class="line"><a name="l00061"></a><span class="lineno">   61</span>&#160;<span class="preprocessor">#pragma once</span></div>
-<div class="line"><a name="l00062"></a><span class="lineno">   62</span>&#160;<span class="preprocessor">#include &quot;cursestone/CsExport.h&quot;</span></div>
-<div class="line"><a name="l00063"></a><span class="lineno">   63</span>&#160;<span class="preprocessor">#include &quot;Event.h&quot;</span></div>
-<div class="line"><a name="l00064"></a><span class="lineno">   64</span>&#160;<span class="preprocessor">#include &quot;EventPriority.h&quot;</span></div>
-<div class="line"><a name="l00065"></a><span class="lineno">   65</span>&#160;<span class="preprocessor">#include &quot;HandlerList.h&quot;</span></div>
-<div class="line"><a name="l00066"></a><span class="lineno">   66</span>&#160;<span class="preprocessor">#include &lt;typeindex&gt;</span></div>
-<div class="line"><a name="l00067"></a><span class="lineno">   67</span>&#160;<span class="preprocessor">#include &lt;unordered_map&gt;</span></div>
-<div class="line"><a name="l00068"></a><span class="lineno">   68</span>&#160;<span class="preprocessor">#include &lt;memory&gt;</span></div>
-<div class="line"><a name="l00069"></a><span class="lineno">   69</span>&#160;<span class="preprocessor">#include &lt;mutex&gt;</span></div>
-<div class="line"><a name="l00070"></a><span class="lineno">   70</span>&#160;<span class="preprocessor">#include &lt;functional&gt;</span></div>
-<div class="line"><a name="l00071"></a><span class="lineno">   71</span>&#160;<span class="preprocessor">#include &lt;type_traits&gt;</span></div>
-<div class="line"><a name="l00072"></a><span class="lineno">   72</span>&#160;<span class="preprocessor">#include &lt;utility&gt;</span></div>
+<div class="line"><a name="l00029"></a><span class="lineno">   29</span>&#160;<span class="comment">// This bus is what makes the ~120 Event subclasses under src/event/</span></div>
+<div class="line"><a name="l00030"></a><span class="lineno">   30</span>&#160;<span class="comment">// actually functional: an event only has an effect when dispatched</span></div>
+<div class="line"><a name="l00031"></a><span class="lineno">   31</span>&#160;<span class="comment">// through call()/fire(), listeners receive it by non-const reference</span></div>
+<div class="line"><a name="l00032"></a><span class="lineno">   32</span>&#160;<span class="comment">// (so they can mutate and cancel it), and EventPriority.h defines</span></div>
+<div class="line"><a name="l00033"></a><span class="lineno">   33</span>&#160;<span class="comment">// the dispatch order.</span></div>
+<div class="line"><a name="l00034"></a><span class="lineno">   34</span>&#160;<span class="comment">//</span></div>
+<div class="line"><a name="l00035"></a><span class="lineno">   35</span>&#160;<span class="comment">// USAGE — listening to an event:</span></div>
+<div class="line"><a name="l00036"></a><span class="lineno">   36</span>&#160;<span class="comment">//     EventManager::get().listen&lt;event::block::BlockBreakEvent&gt;(this,</span></div>
+<div class="line"><a name="l00037"></a><span class="lineno">   37</span>&#160;<span class="comment">//         [](event::block::BlockBreakEvent&amp; e) {</span></div>
+<div class="line"><a name="l00038"></a><span class="lineno">   38</span>&#160;<span class="comment">//             if (someCondition) e.setCancelled();</span></div>
+<div class="line"><a name="l00039"></a><span class="lineno">   39</span>&#160;<span class="comment">//         }, EventPriority::HIGH);</span></div>
+<div class="line"><a name="l00040"></a><span class="lineno">   40</span>&#160;<span class="comment">//</span></div>
+<div class="line"><a name="l00041"></a><span class="lineno">   41</span>&#160;<span class="comment">// USAGE — firing an already-built event and reading whether it was cancelled:</span></div>
+<div class="line"><a name="l00042"></a><span class="lineno">   42</span>&#160;<span class="comment">//     event::block::BlockBreakEvent ev(player, pos, blockId);</span></div>
+<div class="line"><a name="l00043"></a><span class="lineno">   43</span>&#160;<span class="comment">//     EventManager::get().call(ev);</span></div>
+<div class="line"><a name="l00044"></a><span class="lineno">   44</span>&#160;<span class="comment">//     if (ev.isCancelled()) return;</span></div>
+<div class="line"><a name="l00045"></a><span class="lineno">   45</span>&#160;<span class="comment">//</span></div>
+<div class="line"><a name="l00046"></a><span class="lineno">   46</span>&#160;<span class="comment">// USAGE — construct + dispatch + return by value in one step:</span></div>
+<div class="line"><a name="l00047"></a><span class="lineno">   47</span>&#160;<span class="comment">//     auto ev = EventManager::get().fire&lt;event::player::PlayerChatEvent&gt;(</span></div>
+<div class="line"><a name="l00048"></a><span class="lineno">   48</span>&#160;<span class="comment">//         this, message);</span></div>
+<div class="line"><a name="l00049"></a><span class="lineno">   49</span>&#160;<span class="comment">//     if (ev.isCancelled()) return;</span></div>
+<div class="line"><a name="l00050"></a><span class="lineno">   50</span>&#160;<span class="comment">//     broadcast(ev.message); // the listener may have rewritten the message</span></div>
+<div class="line"><a name="l00051"></a><span class="lineno">   51</span>&#160;<span class="comment">//</span></div>
+<div class="line"><a name="l00052"></a><span class="lineno">   52</span>&#160;<span class="comment">// THREADING: listen()/unlisten()/call() may be invoked from any</span></div>
+<div class="line"><a name="l00053"></a><span class="lineno">   53</span>&#160;<span class="comment">// thread — each HandlerList guards its own registrations with a mutex.</span></div>
+<div class="line"><a name="l00054"></a><span class="lineno">   54</span>&#160;<span class="comment">// That said, by convention (like the rest of the tick loop) gameplay</span></div>
+<div class="line"><a name="l00055"></a><span class="lineno">   55</span>&#160;<span class="comment">// events should fire on the main thread: nothing here prevents it, but</span></div>
+<div class="line"><a name="l00056"></a><span class="lineno">   56</span>&#160;<span class="comment">// World/Player are not thread-safe by themselves, so</span></div>
+<div class="line"><a name="l00057"></a><span class="lineno">   57</span>&#160;<span class="comment">// a callback that touches them must keep running on the main</span></div>
+<div class="line"><a name="l00058"></a><span class="lineno">   58</span>&#160;<span class="comment">// thread.</span></div>
+<div class="line"><a name="l00059"></a><span class="lineno">   59</span>&#160;<span class="preprocessor">#pragma once</span></div>
+<div class="line"><a name="l00060"></a><span class="lineno">   60</span>&#160;<span class="preprocessor">#include &quot;cursestone/CsExport.h&quot;</span></div>
+<div class="line"><a name="l00061"></a><span class="lineno">   61</span>&#160;<span class="preprocessor">#include &quot;Event.h&quot;</span></div>
+<div class="line"><a name="l00062"></a><span class="lineno">   62</span>&#160;<span class="preprocessor">#include &quot;EventPriority.h&quot;</span></div>
+<div class="line"><a name="l00063"></a><span class="lineno">   63</span>&#160;<span class="preprocessor">#include &quot;HandlerList.h&quot;</span></div>
+<div class="line"><a name="l00064"></a><span class="lineno">   64</span>&#160;<span class="preprocessor">#include &lt;typeindex&gt;</span></div>
+<div class="line"><a name="l00065"></a><span class="lineno">   65</span>&#160;<span class="preprocessor">#include &lt;unordered_map&gt;</span></div>
+<div class="line"><a name="l00066"></a><span class="lineno">   66</span>&#160;<span class="preprocessor">#include &lt;memory&gt;</span></div>
+<div class="line"><a name="l00067"></a><span class="lineno">   67</span>&#160;<span class="preprocessor">#include &lt;mutex&gt;</span></div>
+<div class="line"><a name="l00068"></a><span class="lineno">   68</span>&#160;<span class="preprocessor">#include &lt;functional&gt;</span></div>
+<div class="line"><a name="l00069"></a><span class="lineno">   69</span>&#160;<span class="preprocessor">#include &lt;type_traits&gt;</span></div>
+<div class="line"><a name="l00070"></a><span class="lineno">   70</span>&#160;<span class="preprocessor">#include &lt;utility&gt;</span></div>
+<div class="line"><a name="l00071"></a><span class="lineno">   71</span>&#160; </div>
+<div class="line"><a name="l00072"></a><span class="lineno">   72</span>&#160;<span class="keyword">namespace </span>cursestone::event {</div>
 <div class="line"><a name="l00073"></a><span class="lineno">   73</span>&#160; </div>
-<div class="line"><a name="l00074"></a><span class="lineno">   74</span>&#160;<span class="keyword">namespace </span>cursestone::event {</div>
-<div class="line"><a name="l00075"></a><span class="lineno">   75</span>&#160; </div>
-<div class="line"><a name="l00076"></a><span class="lineno"><a class="line" href="classcursestone_1_1event_1_1EventManager.html">   76</a></span>&#160;<span class="keyword">class </span>CS_API <a class="code" href="classcursestone_1_1event_1_1EventManager.html">EventManager</a> {</div>
-<div class="line"><a name="l00077"></a><span class="lineno">   77</span>&#160;  <span class="keyword">public</span>:</div>
-<div class="line"><a name="l00078"></a><span class="lineno">   78</span>&#160;    <span class="keyword">static</span> <a class="code" href="classcursestone_1_1event_1_1EventManager.html">EventManager</a>&amp; get();</div>
-<div class="line"><a name="l00079"></a><span class="lineno">   79</span>&#160; </div>
-<div class="line"><a name="l00080"></a><span class="lineno">   80</span>&#160;    <span class="comment">// Registra `handler` para EventT en la prioridad dada. `owner` es</span></div>
-<div class="line"><a name="l00081"></a><span class="lineno">   81</span>&#160;    <span class="comment">// una etiqueta opaca (normalmente `this`) que solo sirve para que</span></div>
-<div class="line"><a name="l00082"></a><span class="lineno">   82</span>&#160;    <span class="comment">// unlistenAll(owner) can find and remove this subscription later</span></div>
-<div class="line"><a name="l00083"></a><span class="lineno">   83</span>&#160;    <span class="comment">// adelante — nunca se desreferencia. Devuelve un id de registro</span></div>
-<div class="line"><a name="l00084"></a><span class="lineno">   84</span>&#160;    <span class="comment">// utilizable con unlisten&lt;EventT&gt;().</span></div>
-<div class="line"><a name="l00085"></a><span class="lineno">   85</span>&#160;    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> EventT&gt;</div>
-<div class="line"><a name="l00086"></a><span class="lineno">   86</span>&#160;    uint64_t listen(<span class="keywordtype">void</span>* owner, std::function&lt;<span class="keywordtype">void</span>(EventT&amp;)&gt; handler,</div>
-<div class="line"><a name="l00087"></a><span class="lineno">   87</span>&#160;                    EventPriority priority = EventPriority::NORMAL, <span class="keywordtype">bool</span> ignoreCancelled = <span class="keyword">false</span>) {</div>
-<div class="line"><a name="l00088"></a><span class="lineno">   88</span>&#160;        static_assert(std::is_base_of&lt;Event, EventT&gt;::value,</div>
-<div class="line"><a name="l00089"></a><span class="lineno">   89</span>&#160;                      <span class="stringliteral">&quot;EventManager::listen&lt;T&gt;() requiere que T herede de event::Event&quot;</span>);</div>
-<div class="line"><a name="l00090"></a><span class="lineno">   90</span>&#160;        <a class="code" href="classcursestone_1_1event_1_1HandlerList.html">HandlerList</a>&amp; list = listFor(std::type_index(<span class="keyword">typeid</span>(EventT)));</div>
-<div class="line"><a name="l00091"></a><span class="lineno">   91</span>&#160;        <span class="keywordflow">return</span> list.registerListener(owner, priority, ignoreCancelled, [handler](<a class="code" href="classcursestone_1_1event_1_1Event.html">Event</a>&amp; e) {</div>
-<div class="line"><a name="l00092"></a><span class="lineno">   92</span>&#160;            handler(<span class="keyword">static_cast&lt;</span>EventT&amp;<span class="keyword">&gt;</span>(e));</div>
-<div class="line"><a name="l00093"></a><span class="lineno">   93</span>&#160;        });</div>
-<div class="line"><a name="l00094"></a><span class="lineno">   94</span>&#160;    }</div>
-<div class="line"><a name="l00095"></a><span class="lineno">   95</span>&#160; </div>
-<div class="line"><a name="l00096"></a><span class="lineno">   96</span>&#160;    <span class="comment">// Removes a single EventT registration by id.</span></div>
-<div class="line"><a name="l00097"></a><span class="lineno">   97</span>&#160;    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> EventT&gt;</div>
-<div class="line"><a name="l00098"></a><span class="lineno">   98</span>&#160;    <span class="keywordtype">bool</span> unlisten(uint64_t <span class="keywordtype">id</span>) {</div>
-<div class="line"><a name="l00099"></a><span class="lineno">   99</span>&#160;        static_assert(std::is_base_of&lt;Event, EventT&gt;::value,</div>
-<div class="line"><a name="l00100"></a><span class="lineno">  100</span>&#160;                      <span class="stringliteral">&quot;EventManager::unlisten&lt;T&gt;() requiere que T herede de event::Event&quot;</span>);</div>
-<div class="line"><a name="l00101"></a><span class="lineno">  101</span>&#160;        <a class="code" href="classcursestone_1_1event_1_1HandlerList.html">HandlerList</a>* list = findList(std::type_index(<span class="keyword">typeid</span>(EventT)));</div>
-<div class="line"><a name="l00102"></a><span class="lineno">  102</span>&#160;        <span class="keywordflow">return</span> list ? list-&gt;unregister(<span class="keywordtype">id</span>) : <span class="keyword">false</span>;</div>
-<div class="line"><a name="l00103"></a><span class="lineno">  103</span>&#160;    }</div>
-<div class="line"><a name="l00104"></a><span class="lineno">  104</span>&#160; </div>
-<div class="line"><a name="l00105"></a><span class="lineno">  105</span>&#160;    <span class="comment">// Quita TODOS los registros (de cualquier tipo de evento) que</span></div>
-<div class="line"><a name="l00106"></a><span class="lineno">  106</span>&#160;    <span class="comment">// pertenezcan a `owner`. Llamar esto cuando un objeto Listener se</span></div>
-<div class="line"><a name="l00107"></a><span class="lineno">  107</span>&#160;    <span class="comment">// destroyed, so a dangling callback never survives</span></div>
-<div class="line"><a name="l00108"></a><span class="lineno">  108</span>&#160;    <span class="comment">// memoria liberada.</span></div>
-<div class="line"><a name="l00109"></a><span class="lineno">  109</span>&#160;    <span class="keywordtype">size_t</span> unlistenAll(<span class="keywordtype">void</span>* owner);</div>
-<div class="line"><a name="l00110"></a><span class="lineno">  110</span>&#160; </div>
-<div class="line"><a name="l00111"></a><span class="lineno">  111</span>&#160;    <span class="comment">// Despacha `event` a cada listener registrado para su tipo</span></div>
-<div class="line"><a name="l00112"></a><span class="lineno">  112</span>&#160;    <span class="comment">// DYNAMIC type, in priority order. No-op (beyond the lookup) when</span></div>
-<div class="line"><a name="l00113"></a><span class="lineno">  113</span>&#160;    <span class="comment">// nobody ever registered for that concrete type.</span></div>
-<div class="line"><a name="l00114"></a><span class="lineno">  114</span>&#160;    <span class="keywordtype">void</span> call(<a class="code" href="classcursestone_1_1event_1_1Event.html">Event</a>&amp; event);</div>
-<div class="line"><a name="l00115"></a><span class="lineno">  115</span>&#160; </div>
-<div class="line"><a name="l00116"></a><span class="lineno">  116</span>&#160;    <span class="comment">// Construye un EventT con `args`, lo despacha y lo devuelve por</span></div>
-<div class="line"><a name="l00117"></a><span class="lineno">  117</span>&#160;    <span class="comment">// valor para que el llamador pueda inspeccionar el resultado</span></div>
-<div class="line"><a name="l00118"></a><span class="lineno">  118</span>&#160;    <span class="comment">// (isCancelled(), campos reescritos por listeners, etc).</span></div>
-<div class="line"><a name="l00119"></a><span class="lineno">  119</span>&#160;    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> EventT, <span class="keyword">typename</span>... Args&gt;</div>
-<div class="line"><a name="l00120"></a><span class="lineno">  120</span>&#160;    EventT fire(Args&amp;&amp;... args) {</div>
-<div class="line"><a name="l00121"></a><span class="lineno">  121</span>&#160;        static_assert(std::is_base_of&lt;Event, EventT&gt;::value,</div>
-<div class="line"><a name="l00122"></a><span class="lineno">  122</span>&#160;                      <span class="stringliteral">&quot;EventManager::fire&lt;T&gt;() requiere que T herede de event::Event&quot;</span>);</div>
-<div class="line"><a name="l00123"></a><span class="lineno">  123</span>&#160;        EventT ev(std::forward&lt;Args&gt;(args)...);</div>
-<div class="line"><a name="l00124"></a><span class="lineno">  124</span>&#160;        call(ev);</div>
-<div class="line"><a name="l00125"></a><span class="lineno">  125</span>&#160;        <span class="keywordflow">return</span> ev;</div>
-<div class="line"><a name="l00126"></a><span class="lineno">  126</span>&#160;    }</div>
-<div class="line"><a name="l00127"></a><span class="lineno">  127</span>&#160; </div>
-<div class="line"><a name="l00128"></a><span class="lineno">  128</span>&#160;    <span class="comment">// Cantidad de listeners registrados actualmente para EventT.</span></div>
-<div class="line"><a name="l00129"></a><span class="lineno">  129</span>&#160;    <span class="comment">// Mostly for diagnostics/tests.</span></div>
-<div class="line"><a name="l00130"></a><span class="lineno">  130</span>&#160;    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> EventT&gt;</div>
-<div class="line"><a name="l00131"></a><span class="lineno">  131</span>&#160;    <span class="keywordtype">size_t</span> listenerCount()<span class="keyword"> const </span>{</div>
-<div class="line"><a name="l00132"></a><span class="lineno">  132</span>&#160;        <a class="code" href="classcursestone_1_1event_1_1HandlerList.html">HandlerList</a>* list = findList(std::type_index(<span class="keyword">typeid</span>(EventT)));</div>
-<div class="line"><a name="l00133"></a><span class="lineno">  133</span>&#160;        <span class="keywordflow">return</span> list ? list-&gt;size() : 0;</div>
-<div class="line"><a name="l00134"></a><span class="lineno">  134</span>&#160;    }</div>
-<div class="line"><a name="l00135"></a><span class="lineno">  135</span>&#160; </div>
-<div class="line"><a name="l00136"></a><span class="lineno">  136</span>&#160;  <span class="keyword">private</span>:</div>
-<div class="line"><a name="l00137"></a><span class="lineno">  137</span>&#160;    <a class="code" href="classcursestone_1_1event_1_1HandlerList.html">HandlerList</a>&amp; listFor(<span class="keyword">const</span> std::type_index&amp; idx);</div>
-<div class="line"><a name="l00138"></a><span class="lineno">  138</span>&#160;    <a class="code" href="classcursestone_1_1event_1_1HandlerList.html">HandlerList</a>* findList(<span class="keyword">const</span> std::type_index&amp; idx) <span class="keyword">const</span>;</div>
-<div class="line"><a name="l00139"></a><span class="lineno">  139</span>&#160; </div>
-<div class="line"><a name="l00140"></a><span class="lineno">  140</span>&#160;    <span class="keyword">mutable</span> std::mutex map_mtx_;</div>
-<div class="line"><a name="l00141"></a><span class="lineno">  141</span>&#160;    std::unordered_map&lt;std::type_index, std::unique_ptr&lt;HandlerList&gt;&gt; lists_;</div>
-<div class="line"><a name="l00142"></a><span class="lineno">  142</span>&#160;};</div>
-<div class="line"><a name="l00143"></a><span class="lineno">  143</span>&#160; </div>
-<div class="line"><a name="l00144"></a><span class="lineno">  144</span>&#160;} <span class="comment">// namespace cursestone::event</span></div>
-<div class="ttc" id="aclasscursestone_1_1event_1_1EventManager_html"><div class="ttname"><a href="classcursestone_1_1event_1_1EventManager.html">cursestone::event::EventManager</a></div><div class="ttdef"><b>Definition:</b> EventManager.h:76</div></div>
+<div class="line"><a name="l00074"></a><span class="lineno"><a class="line" href="classcursestone_1_1event_1_1EventManager.html">   74</a></span>&#160;<span class="keyword">class </span>CS_API <a class="code" href="classcursestone_1_1event_1_1EventManager.html">EventManager</a> {</div>
+<div class="line"><a name="l00075"></a><span class="lineno">   75</span>&#160;  <span class="keyword">public</span>:</div>
+<div class="line"><a name="l00076"></a><span class="lineno">   76</span>&#160;    <span class="keyword">static</span> <a class="code" href="classcursestone_1_1event_1_1EventManager.html">EventManager</a>&amp; get();</div>
+<div class="line"><a name="l00077"></a><span class="lineno">   77</span>&#160; </div>
+<div class="line"><a name="l00078"></a><span class="lineno">   78</span>&#160;    <span class="comment">// Registers `handler` for EventT at the given priority. `owner` is</span></div>
+<div class="line"><a name="l00079"></a><span class="lineno">   79</span>&#160;    <span class="comment">// an opaque tag (usually `this`) whose only purpose is to let</span></div>
+<div class="line"><a name="l00080"></a><span class="lineno">   80</span>&#160;    <span class="comment">// unlistenAll(owner) find and remove this subscription later</span></div>
+<div class="line"><a name="l00081"></a><span class="lineno">   81</span>&#160;    <span class="comment">// on — it is never dereferenced. Returns a registration id</span></div>
+<div class="line"><a name="l00082"></a><span class="lineno">   82</span>&#160;    <span class="comment">// usable with unlisten&lt;EventT&gt;().</span></div>
+<div class="line"><a name="l00083"></a><span class="lineno">   83</span>&#160;    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> EventT&gt;</div>
+<div class="line"><a name="l00084"></a><span class="lineno">   84</span>&#160;    uint64_t listen(<span class="keywordtype">void</span>* owner, std::function&lt;<span class="keywordtype">void</span>(EventT&amp;)&gt; handler,</div>
+<div class="line"><a name="l00085"></a><span class="lineno">   85</span>&#160;                    EventPriority priority = EventPriority::NORMAL, <span class="keywordtype">bool</span> ignoreCancelled = <span class="keyword">false</span>) {</div>
+<div class="line"><a name="l00086"></a><span class="lineno">   86</span>&#160;        static_assert(std::is_base_of&lt;Event, EventT&gt;::value,</div>
+<div class="line"><a name="l00087"></a><span class="lineno">   87</span>&#160;                      <span class="stringliteral">&quot;EventManager::listen&lt;T&gt;() requires T to derive from event::Event&quot;</span>);</div>
+<div class="line"><a name="l00088"></a><span class="lineno">   88</span>&#160;        <a class="code" href="classcursestone_1_1event_1_1HandlerList.html">HandlerList</a>&amp; list = listFor(std::type_index(<span class="keyword">typeid</span>(EventT)));</div>
+<div class="line"><a name="l00089"></a><span class="lineno">   89</span>&#160;        <span class="keywordflow">return</span> list.registerListener(owner, priority, ignoreCancelled, [handler](<a class="code" href="classcursestone_1_1event_1_1Event.html">Event</a>&amp; e) {</div>
+<div class="line"><a name="l00090"></a><span class="lineno">   90</span>&#160;            handler(<span class="keyword">static_cast&lt;</span>EventT&amp;<span class="keyword">&gt;</span>(e));</div>
+<div class="line"><a name="l00091"></a><span class="lineno">   91</span>&#160;        });</div>
+<div class="line"><a name="l00092"></a><span class="lineno">   92</span>&#160;    }</div>
+<div class="line"><a name="l00093"></a><span class="lineno">   93</span>&#160; </div>
+<div class="line"><a name="l00094"></a><span class="lineno">   94</span>&#160;    <span class="comment">// Removes a single EventT registration by id.</span></div>
+<div class="line"><a name="l00095"></a><span class="lineno">   95</span>&#160;    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> EventT&gt;</div>
+<div class="line"><a name="l00096"></a><span class="lineno">   96</span>&#160;    <span class="keywordtype">bool</span> unlisten(uint64_t <span class="keywordtype">id</span>) {</div>
+<div class="line"><a name="l00097"></a><span class="lineno">   97</span>&#160;        static_assert(std::is_base_of&lt;Event, EventT&gt;::value,</div>
+<div class="line"><a name="l00098"></a><span class="lineno">   98</span>&#160;                      <span class="stringliteral">&quot;EventManager::unlisten&lt;T&gt;() requires T to derive from event::Event&quot;</span>);</div>
+<div class="line"><a name="l00099"></a><span class="lineno">   99</span>&#160;        <a class="code" href="classcursestone_1_1event_1_1HandlerList.html">HandlerList</a>* list = findList(std::type_index(<span class="keyword">typeid</span>(EventT)));</div>
+<div class="line"><a name="l00100"></a><span class="lineno">  100</span>&#160;        <span class="keywordflow">return</span> list ? list-&gt;unregister(<span class="keywordtype">id</span>) : <span class="keyword">false</span>;</div>
+<div class="line"><a name="l00101"></a><span class="lineno">  101</span>&#160;    }</div>
+<div class="line"><a name="l00102"></a><span class="lineno">  102</span>&#160; </div>
+<div class="line"><a name="l00103"></a><span class="lineno">  103</span>&#160;    <span class="comment">// Removes ALL registrations (of any event type) that</span></div>
+<div class="line"><a name="l00104"></a><span class="lineno">  104</span>&#160;    <span class="comment">// belong to `owner`. Call this when a Listener object is</span></div>
+<div class="line"><a name="l00105"></a><span class="lineno">  105</span>&#160;    <span class="comment">// destroyed, so a dangling callback never survives</span></div>
+<div class="line"><a name="l00106"></a><span class="lineno">  106</span>&#160;    <span class="comment">// freed memory.</span></div>
+<div class="line"><a name="l00107"></a><span class="lineno">  107</span>&#160;    <span class="keywordtype">size_t</span> unlistenAll(<span class="keywordtype">void</span>* owner);</div>
+<div class="line"><a name="l00108"></a><span class="lineno">  108</span>&#160; </div>
+<div class="line"><a name="l00109"></a><span class="lineno">  109</span>&#160;    <span class="comment">// Dispatches `event` to every listener registered for its</span></div>
+<div class="line"><a name="l00110"></a><span class="lineno">  110</span>&#160;    <span class="comment">// DYNAMIC type, in priority order. No-op (beyond the lookup) when</span></div>
+<div class="line"><a name="l00111"></a><span class="lineno">  111</span>&#160;    <span class="comment">// nobody ever registered for that concrete type.</span></div>
+<div class="line"><a name="l00112"></a><span class="lineno">  112</span>&#160;    <span class="keywordtype">void</span> call(<a class="code" href="classcursestone_1_1event_1_1Event.html">Event</a>&amp; event);</div>
+<div class="line"><a name="l00113"></a><span class="lineno">  113</span>&#160; </div>
+<div class="line"><a name="l00114"></a><span class="lineno">  114</span>&#160;    <span class="comment">// Builds an EventT from `args`, dispatches it, and returns it by</span></div>
+<div class="line"><a name="l00115"></a><span class="lineno">  115</span>&#160;    <span class="comment">// value so the caller can inspect the result</span></div>
+<div class="line"><a name="l00116"></a><span class="lineno">  116</span>&#160;    <span class="comment">// (isCancelled(), fields rewritten by listeners, etc.).</span></div>
+<div class="line"><a name="l00117"></a><span class="lineno">  117</span>&#160;    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> EventT, <span class="keyword">typename</span>... Args&gt;</div>
+<div class="line"><a name="l00118"></a><span class="lineno">  118</span>&#160;    EventT fire(Args&amp;&amp;... args) {</div>
+<div class="line"><a name="l00119"></a><span class="lineno">  119</span>&#160;        static_assert(std::is_base_of&lt;Event, EventT&gt;::value,</div>
+<div class="line"><a name="l00120"></a><span class="lineno">  120</span>&#160;                      <span class="stringliteral">&quot;EventManager::fire&lt;T&gt;() requires T to derive from event::Event&quot;</span>);</div>
+<div class="line"><a name="l00121"></a><span class="lineno">  121</span>&#160;        EventT ev(std::forward&lt;Args&gt;(args)...);</div>
+<div class="line"><a name="l00122"></a><span class="lineno">  122</span>&#160;        call(ev);</div>
+<div class="line"><a name="l00123"></a><span class="lineno">  123</span>&#160;        <span class="keywordflow">return</span> ev;</div>
+<div class="line"><a name="l00124"></a><span class="lineno">  124</span>&#160;    }</div>
+<div class="line"><a name="l00125"></a><span class="lineno">  125</span>&#160; </div>
+<div class="line"><a name="l00126"></a><span class="lineno">  126</span>&#160;    <span class="comment">// Number of listeners currently registered for EventT.</span></div>
+<div class="line"><a name="l00127"></a><span class="lineno">  127</span>&#160;    <span class="comment">// Mostly for diagnostics/tests.</span></div>
+<div class="line"><a name="l00128"></a><span class="lineno">  128</span>&#160;    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> EventT&gt;</div>
+<div class="line"><a name="l00129"></a><span class="lineno">  129</span>&#160;    <span class="keywordtype">size_t</span> listenerCount()<span class="keyword"> const </span>{</div>
+<div class="line"><a name="l00130"></a><span class="lineno">  130</span>&#160;        <a class="code" href="classcursestone_1_1event_1_1HandlerList.html">HandlerList</a>* list = findList(std::type_index(<span class="keyword">typeid</span>(EventT)));</div>
+<div class="line"><a name="l00131"></a><span class="lineno">  131</span>&#160;        <span class="keywordflow">return</span> list ? list-&gt;size() : 0;</div>
+<div class="line"><a name="l00132"></a><span class="lineno">  132</span>&#160;    }</div>
+<div class="line"><a name="l00133"></a><span class="lineno">  133</span>&#160; </div>
+<div class="line"><a name="l00134"></a><span class="lineno">  134</span>&#160;  <span class="keyword">private</span>:</div>
+<div class="line"><a name="l00135"></a><span class="lineno">  135</span>&#160;    <a class="code" href="classcursestone_1_1event_1_1HandlerList.html">HandlerList</a>&amp; listFor(<span class="keyword">const</span> std::type_index&amp; idx);</div>
+<div class="line"><a name="l00136"></a><span class="lineno">  136</span>&#160;    <a class="code" href="classcursestone_1_1event_1_1HandlerList.html">HandlerList</a>* findList(<span class="keyword">const</span> std::type_index&amp; idx) <span class="keyword">const</span>;</div>
+<div class="line"><a name="l00137"></a><span class="lineno">  137</span>&#160; </div>
+<div class="line"><a name="l00138"></a><span class="lineno">  138</span>&#160;    <span class="keyword">mutable</span> std::mutex map_mtx_;</div>
+<div class="line"><a name="l00139"></a><span class="lineno">  139</span>&#160;    std::unordered_map&lt;std::type_index, std::unique_ptr&lt;HandlerList&gt;&gt; lists_;</div>
+<div class="line"><a name="l00140"></a><span class="lineno">  140</span>&#160;};</div>
+<div class="line"><a name="l00141"></a><span class="lineno">  141</span>&#160; </div>
+<div class="line"><a name="l00142"></a><span class="lineno">  142</span>&#160;} <span class="comment">// namespace cursestone::event</span></div>
+<div class="ttc" id="aclasscursestone_1_1event_1_1EventManager_html"><div class="ttname"><a href="classcursestone_1_1event_1_1EventManager.html">cursestone::event::EventManager</a></div><div class="ttdef"><b>Definition:</b> EventManager.h:74</div></div>
 <div class="ttc" id="aclasscursestone_1_1event_1_1Event_html"><div class="ttname"><a href="classcursestone_1_1event_1_1Event.html">cursestone::event::Event</a></div><div class="ttdef"><b>Definition:</b> Event.h:30</div></div>
-<div class="ttc" id="aclasscursestone_1_1event_1_1HandlerList_html"><div class="ttname"><a href="classcursestone_1_1event_1_1HandlerList.html">cursestone::event::HandlerList</a></div><div class="ttdef"><b>Definition:</b> HandlerList.h:62</div></div>
+<div class="ttc" id="aclasscursestone_1_1event_1_1HandlerList_html"><div class="ttname"><a href="classcursestone_1_1event_1_1HandlerList.html">cursestone::event::HandlerList</a></div><div class="ttdef"><b>Definition:</b> HandlerList.h:58</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->

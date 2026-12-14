@@ -113,13 +113,13 @@ $(document).ready(function(){initNavTree('Recipe_8h_source.html',''); initResiza
 <div class="line"><a name="l00024"></a><span class="lineno">   24</span>&#160;<span class="comment">// pattern; shapeless recipes have a list of ingredients. Result is</span></div>
 <div class="line"><a name="l00025"></a><span class="lineno">   25</span>&#160;<span class="comment">// always an ItemStack.</span></div>
 <div class="line"><a name="l00026"></a><span class="lineno">   26</span>&#160;<span class="comment">//</span></div>
-<div class="line"><a name="l00027"></a><span class="lineno">   27</span>&#160;<span class="comment">// Las recetas se registran en CraftingManager::registerBuiltinRecipes(),</span></div>
-<div class="line"><a name="l00028"></a><span class="lineno">   28</span>&#160;<span class="comment">// en codigo. Cada tipo se construye con su helper:</span></div>
-<div class="line"><a name="l00029"></a><span class="lineno">   29</span>&#160;<span class="comment">//   - RECIPE_SHAPED    shaped(w, h, grilla 3x3, resultado)</span></div>
-<div class="line"><a name="l00030"></a><span class="lineno">   30</span>&#160;<span class="comment">//   - RECIPE_SHAPELESS shapeless(ingredientes, resultado)</span></div>
-<div class="line"><a name="l00031"></a><span class="lineno">   31</span>&#160;<span class="comment">//   - RECIPE_FURNACE   furnace(entrada, meta, resultado)</span></div>
+<div class="line"><a name="l00027"></a><span class="lineno">   27</span>&#160;<span class="comment">// Recipes are registered in CraftingManager::registerBuiltinRecipes(),</span></div>
+<div class="line"><a name="l00028"></a><span class="lineno">   28</span>&#160;<span class="comment">// in code. Each type is built with its helper:</span></div>
+<div class="line"><a name="l00029"></a><span class="lineno">   29</span>&#160;<span class="comment">//   - RECIPE_SHAPED    shaped(w, h, 3x3 grid, result)</span></div>
+<div class="line"><a name="l00030"></a><span class="lineno">   30</span>&#160;<span class="comment">//   - RECIPE_SHAPELESS shapeless(ingredients, result)</span></div>
+<div class="line"><a name="l00031"></a><span class="lineno">   31</span>&#160;<span class="comment">//   - RECIPE_FURNACE   furnace(input, meta, result)</span></div>
 <div class="line"><a name="l00032"></a><span class="lineno">   32</span>&#160;<span class="comment">//</span></div>
-<div class="line"><a name="l00033"></a><span class="lineno">   33</span>&#160;<span class="comment">// El meta de cada ingrediente es -1 cuando la receta acepta cualquier</span></div>
+<div class="line"><a name="l00033"></a><span class="lineno">   33</span>&#160;<span class="comment">// Each ingredient&#39;s meta is -1 when the recipe accepts any</span></div>
 <div class="line"><a name="l00034"></a><span class="lineno">   34</span>&#160;<span class="comment">// meta (&quot;any damage&quot;, the era reference item-&gt;hasAnyDamageValue()).</span></div>
 <div class="line"><a name="l00035"></a><span class="lineno">   35</span>&#160;<span class="preprocessor">#pragma once</span></div>
 <div class="line"><a name="l00036"></a><span class="lineno">   36</span>&#160;<span class="preprocessor">#include &quot;cursestone/CsExport.h&quot;</span></div>
@@ -149,7 +149,7 @@ $(document).ready(function(){initNavTree('Recipe_8h_source.html',''); initResiza
 <div class="line"><a name="l00060"></a><span class="lineno">   60</span>&#160;        <span class="keywordflow">return</span> grid_;</div>
 <div class="line"><a name="l00061"></a><span class="lineno">   61</span>&#160;    }</div>
 <div class="line"><a name="l00062"></a><span class="lineno">   62</span>&#160;    <span class="comment">// Required meta/damage per cell (-1 = any damage). Indices</span></div>
-<div class="line"><a name="l00063"></a><span class="lineno">   63</span>&#160;    <span class="comment">// alineados 1:1 con grid().</span></div>
+<div class="line"><a name="l00063"></a><span class="lineno">   63</span>&#160;    <span class="comment">// aligned 1:1 with grid().</span></div>
 <div class="line"><a name="l00064"></a><span class="lineno">   64</span>&#160;    <span class="keywordtype">void</span> setGridMeta(<span class="keyword">const</span> std::array&lt;int16_t, 9&gt;&amp; m) {</div>
 <div class="line"><a name="l00065"></a><span class="lineno">   65</span>&#160;        grid_meta_ = m;</div>
 <div class="line"><a name="l00066"></a><span class="lineno">   66</span>&#160;    }</div>
@@ -163,8 +163,8 @@ $(document).ready(function(){initNavTree('Recipe_8h_source.html',''); initResiza
 <div class="line"><a name="l00074"></a><span class="lineno">   74</span>&#160;    <span class="keyword">const</span> std::vector&lt;uint16_t&gt;&amp; ingredients()<span class="keyword"> const </span>{</div>
 <div class="line"><a name="l00075"></a><span class="lineno">   75</span>&#160;        <span class="keywordflow">return</span> ingredients_;</div>
 <div class="line"><a name="l00076"></a><span class="lineno">   76</span>&#160;    }</div>
-<div class="line"><a name="l00077"></a><span class="lineno">   77</span>&#160;    <span class="comment">// Meta por ingrediente shapeless (-1 = cualquier damage). Alineado</span></div>
-<div class="line"><a name="l00078"></a><span class="lineno">   78</span>&#160;    <span class="comment">// 1:1 con ingredients(); si viene corto se trata como -1.</span></div>
+<div class="line"><a name="l00077"></a><span class="lineno">   77</span>&#160;    <span class="comment">// Meta per shapeless ingredient (-1 = any damage). Aligned</span></div>
+<div class="line"><a name="l00078"></a><span class="lineno">   78</span>&#160;    <span class="comment">// 1:1 with ingredients(); a short list is treated as -1.</span></div>
 <div class="line"><a name="l00079"></a><span class="lineno">   79</span>&#160;    <span class="keywordtype">void</span> setIngredientMeta(<span class="keyword">const</span> std::vector&lt;int16_t&gt;&amp; ms) {</div>
 <div class="line"><a name="l00080"></a><span class="lineno">   80</span>&#160;        ingredient_meta_ = ms;</div>
 <div class="line"><a name="l00081"></a><span class="lineno">   81</span>&#160;    }</div>
@@ -172,9 +172,9 @@ $(document).ready(function(){initNavTree('Recipe_8h_source.html',''); initResiza
 <div class="line"><a name="l00083"></a><span class="lineno">   83</span>&#160;        <span class="keywordflow">return</span> ingredient_meta_;</div>
 <div class="line"><a name="l00084"></a><span class="lineno">   84</span>&#160;    }</div>
 <div class="line"><a name="l00085"></a><span class="lineno">   85</span>&#160;    <span class="comment">// Bounding box of the shaped pattern as registered (1..3). For</span></div>
-<div class="line"><a name="l00086"></a><span class="lineno">   86</span>&#160;    <span class="comment">// matchShaped basta grid(); width/height se guardan para el</span></div>
+<div class="line"><a name="l00086"></a><span class="lineno">   86</span>&#160;    <span class="comment">// matchShaped, grid() is enough; width/height are kept for the</span></div>
 <div class="line"><a name="l00087"></a><span class="lineno">   87</span>&#160;    <span class="comment">// CraftingDataPacket (which serializes the pattern WITHOUT padding,</span></div>
-<div class="line"><a name="l00088"></a><span class="lineno">   88</span>&#160;    <span class="comment">// Width x Height celdas exactas).</span></div>
+<div class="line"><a name="l00088"></a><span class="lineno">   88</span>&#160;    <span class="comment">// exactly Width x Height cells).</span></div>
 <div class="line"><a name="l00089"></a><span class="lineno">   89</span>&#160;    <span class="keywordtype">void</span> setSize(<span class="keywordtype">int</span> w, <span class="keywordtype">int</span> h) {</div>
 <div class="line"><a name="l00090"></a><span class="lineno">   90</span>&#160;        width_ = w;</div>
 <div class="line"><a name="l00091"></a><span class="lineno">   91</span>&#160;        height_ = h;</div>
@@ -185,8 +185,8 @@ $(document).ready(function(){initNavTree('Recipe_8h_source.html',''); initResiza
 <div class="line"><a name="l00096"></a><span class="lineno">   96</span>&#160;    <span class="keywordtype">int</span> height()<span class="keyword"> const </span>{</div>
 <div class="line"><a name="l00097"></a><span class="lineno">   97</span>&#160;        <span class="keywordflow">return</span> height_;</div>
 <div class="line"><a name="l00098"></a><span class="lineno">   98</span>&#160;    }</div>
-<div class="line"><a name="l00099"></a><span class="lineno">   99</span>&#160;    <span class="comment">// Furnace input damage (-1 = cualquier damage, ENTRY_FURNACE en el</span></div>
-<div class="line"><a name="l00100"></a><span class="lineno">  100</span>&#160;    <span class="comment">// wire; 0..n = damage exacto, ENTRY_FURNACE_DATA).</span></div>
+<div class="line"><a name="l00099"></a><span class="lineno">   99</span>&#160;    <span class="comment">// Furnace input damage (-1 = any damage, ENTRY_FURNACE on the</span></div>
+<div class="line"><a name="l00100"></a><span class="lineno">  100</span>&#160;    <span class="comment">// wire; 0..n = exact damage, ENTRY_FURNACE_DATA).</span></div>
 <div class="line"><a name="l00101"></a><span class="lineno">  101</span>&#160;    <span class="keywordtype">void</span> setFurnaceInputMeta(int16_t m) {</div>
 <div class="line"><a name="l00102"></a><span class="lineno">  102</span>&#160;        furnace_input_meta_ = m;</div>
 <div class="line"><a name="l00103"></a><span class="lineno">  103</span>&#160;    }</div>
@@ -199,10 +199,10 @@ $(document).ready(function(){initNavTree('Recipe_8h_source.html',''); initResiza
 <div class="line"><a name="l00110"></a><span class="lineno">  110</span>&#160;    uint64_t uuid()<span class="keyword"> const </span>{</div>
 <div class="line"><a name="l00111"></a><span class="lineno">  111</span>&#160;        <span class="keywordflow">return</span> uuid_;</div>
 <div class="line"><a name="l00112"></a><span class="lineno">  112</span>&#160;    }</div>
-<div class="line"><a name="l00113"></a><span class="lineno">  113</span>&#160;    <span class="comment">// Los 16 bytes crudos del UUID de receta que viaja en</span></div>
-<div class="line"><a name="l00114"></a><span class="lineno">  114</span>&#160;    <span class="comment">// CraftingDataPacket y vuelve en CraftingEventPacket (mismo orden</span></div>
-<div class="line"><a name="l00115"></a><span class="lineno">  115</span>&#160;    <span class="comment">// the reference server&#39;s UUID::toBinary). The client echoes it back verbatim, so the</span></div>
-<div class="line"><a name="l00116"></a><span class="lineno">  116</span>&#160;    <span class="comment">// match contra recetas se hace por estos bytes, no por uuid().</span></div>
+<div class="line"><a name="l00113"></a><span class="lineno">  113</span>&#160;    <span class="comment">// The 16 raw bytes of the recipe UUID that travels in</span></div>
+<div class="line"><a name="l00114"></a><span class="lineno">  114</span>&#160;    <span class="comment">// CraftingDataPacket and comes back in CraftingEventPacket (same order</span></div>
+<div class="line"><a name="l00115"></a><span class="lineno">  115</span>&#160;    <span class="comment">// as the reference server&#39;s UUID::toBinary). The client echoes it back verbatim, so the</span></div>
+<div class="line"><a name="l00116"></a><span class="lineno">  116</span>&#160;    <span class="comment">// match against recipes is done on these bytes, not on uuid().</span></div>
 <div class="line"><a name="l00117"></a><span class="lineno">  117</span>&#160;    <span class="keywordtype">void</span> setUuidBytes(<span class="keyword">const</span> std::array&lt;uint8_t, 16&gt;&amp; b) {</div>
 <div class="line"><a name="l00118"></a><span class="lineno">  118</span>&#160;        uuid_bytes_ = b;</div>
 <div class="line"><a name="l00119"></a><span class="lineno">  119</span>&#160;    }</div>

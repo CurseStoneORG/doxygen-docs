@@ -4,6 +4,7 @@ var namespacecursestone_1_1utils =
     [ "Config", "classcursestone_1_1utils_1_1Config.html", "classcursestone_1_1utils_1_1Config" ],
     [ "FreeDeleter", "structcursestone_1_1utils_1_1FreeDeleter.html", "structcursestone_1_1utils_1_1FreeDeleter" ],
     [ "MainLogger", "classcursestone_1_1utils_1_1MainLogger.html", "classcursestone_1_1utils_1_1MainLogger" ],
+    [ "Sha256", "classcursestone_1_1utils_1_1Sha256.html", "classcursestone_1_1utils_1_1Sha256" ],
     [ "VersionString", "classcursestone_1_1utils_1_1VersionString.html", "classcursestone_1_1utils_1_1VersionString" ],
     [ "BufferPtr", "namespacecursestone_1_1utils.html#ab18b0ceb3168bf0c6892821db282345a", null ],
     [ "TagGuard", "namespacecursestone_1_1utils.html#af8d1c955584a187c00d3b9a4a81d582f", null ],

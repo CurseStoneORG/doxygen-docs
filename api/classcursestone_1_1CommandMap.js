@@ -1,6 +1,7 @@
 var classcursestone_1_1CommandMap =
 [
     [ "~CommandMap", "classcursestone_1_1CommandMap.html#a8d089a8e28843bca5062c0819c13fdf8", null ],
+    [ "aliasesOf", "classcursestone_1_1CommandMap.html#a685c09a73cabb442fad8bb6378d263b9", null ],
     [ "allCommands", "classcursestone_1_1CommandMap.html#a47583f794077bb3a9f688a141ef49c37", null ],
     [ "dispatch", "classcursestone_1_1CommandMap.html#a5b787bf933585e92026d84eb7b5219bf", null ],
     [ "getCommand", "classcursestone_1_1CommandMap.html#a22a5cd6ce32c0332581b478a0d30d5d5", null ],

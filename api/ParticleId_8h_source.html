@@ -110,58 +110,72 @@ $(document).ready(function(){initNavTree('ParticleId_8h_source.html',''); initRe
 <div class="line"><a name="l00021"></a><span class="lineno">   21</span>&#160;<span class="comment"> *</span></div>
 <div class="line"><a name="l00022"></a><span class="lineno">   22</span>&#160;<span class="comment"> */</span></div>
 <div class="line"><a name="l00023"></a><span class="lineno">   23</span>&#160;<span class="comment">// SPDX-License-Identifier: LGPL-3.0-or-later</span></div>
-<div class="line"><a name="l00024"></a><span class="lineno">   24</span>&#160;<span class="comment">// ParticleId — the wire type ids of the protocol-84 particle registry.</span></div>
-<div class="line"><a name="l00025"></a><span class="lineno">   25</span>&#160;<span class="comment">// The id travels in the low 12 bits of the LevelEventPacket event field</span></div>
-<div class="line"><a name="l00026"></a><span class="lineno">   26</span>&#160;<span class="comment">// (evid = 0x4000 | type) and the client maps it to its own renderer.</span></div>
-<div class="line"><a name="l00027"></a><span class="lineno">   27</span>&#160;<span class="comment">// One particle per file under world/particle/: every particle type owns</span></div>
-<div class="line"><a name="l00028"></a><span class="lineno">   28</span>&#160;<span class="comment">// its id, payload family, and validation in its own header.</span></div>
-<div class="line"><a name="l00029"></a><span class="lineno">   29</span>&#160;<span class="preprocessor">#pragma once</span></div>
-<div class="line"><a name="l00030"></a><span class="lineno">   30</span>&#160;<span class="preprocessor">#include &lt;cstdint&gt;</span></div>
-<div class="line"><a name="l00031"></a><span class="lineno">   31</span>&#160; </div>
-<div class="line"><a name="l00032"></a><span class="lineno">   32</span>&#160;<span class="keyword">namespace </span>cursestone::world::particle {</div>
+<div class="line"><a name="l00024"></a><span class="lineno">   24</span>&#160;<span class="comment">// ParticleId — the wire type ids of the 1.1.x particle registry. The id</span></div>
+<div class="line"><a name="l00025"></a><span class="lineno">   25</span>&#160;<span class="comment">// travels in the low 12 bits of the LevelEventPacket event field</span></div>
+<div class="line"><a name="l00026"></a><span class="lineno">   26</span>&#160;<span class="comment">// (evid = 0x4000 | type) and the client maps it to its own renderer; the</span></div>
+<div class="line"><a name="l00027"></a><span class="lineno">   27</span>&#160;<span class="comment">// values here follow the era reference server Particle::TYPE_* table,</span></div>
+<div class="line"><a name="l00028"></a><span class="lineno">   28</span>&#160;<span class="comment">// which the 1.1.x client name registry resolves in the same order.</span></div>
+<div class="line"><a name="l00029"></a><span class="lineno">   29</span>&#160;<span class="comment">// One particle per file under world/particle/: every particle type owns</span></div>
+<div class="line"><a name="l00030"></a><span class="lineno">   30</span>&#160;<span class="comment">// its id, payload family, and validation in its own header.</span></div>
+<div class="line"><a name="l00031"></a><span class="lineno">   31</span>&#160;<span class="preprocessor">#pragma once</span></div>
+<div class="line"><a name="l00032"></a><span class="lineno">   32</span>&#160;<span class="preprocessor">#include &lt;cstdint&gt;</span></div>
 <div class="line"><a name="l00033"></a><span class="lineno">   33</span>&#160; </div>
-<div class="line"><a name="l00034"></a><span class="lineno">   34</span>&#160;<span class="keyword">enum</span> ParticleId : int32_t {</div>
-<div class="line"><a name="l00035"></a><span class="lineno">   35</span>&#160;    PARTICLE_BUBBLE = 1,</div>
-<div class="line"><a name="l00036"></a><span class="lineno">   36</span>&#160;    PARTICLE_CRITICAL = 2,</div>
-<div class="line"><a name="l00037"></a><span class="lineno">   37</span>&#160;    PARTICLE_SMOKE = 3,</div>
-<div class="line"><a name="l00038"></a><span class="lineno">   38</span>&#160;    PARTICLE_EXPLODE = 4,</div>
-<div class="line"><a name="l00039"></a><span class="lineno">   39</span>&#160;    PARTICLE_WHITE_SMOKE = 5,</div>
-<div class="line"><a name="l00040"></a><span class="lineno">   40</span>&#160;    PARTICLE_FLAME = 6,</div>
-<div class="line"><a name="l00041"></a><span class="lineno">   41</span>&#160;    PARTICLE_LAVA = 7,</div>
-<div class="line"><a name="l00042"></a><span class="lineno">   42</span>&#160;    PARTICLE_LARGE_SMOKE = 8,</div>
-<div class="line"><a name="l00043"></a><span class="lineno">   43</span>&#160;    PARTICLE_REDSTONE = 9,</div>
-<div class="line"><a name="l00044"></a><span class="lineno">   44</span>&#160;    PARTICLE_ITEM_BREAK = 10,</div>
-<div class="line"><a name="l00045"></a><span class="lineno">   45</span>&#160;    PARTICLE_SNOWBALL_POOF = 11,</div>
-<div class="line"><a name="l00046"></a><span class="lineno">   46</span>&#160;    PARTICLE_LARGE_EXPLODE = 12,</div>
-<div class="line"><a name="l00047"></a><span class="lineno">   47</span>&#160;    PARTICLE_HUGE_EXPLODE = 13,</div>
-<div class="line"><a name="l00048"></a><span class="lineno">   48</span>&#160;    PARTICLE_MOB_FLAME = 14,</div>
-<div class="line"><a name="l00049"></a><span class="lineno">   49</span>&#160;    PARTICLE_HEART = 15,</div>
-<div class="line"><a name="l00050"></a><span class="lineno">   50</span>&#160;    PARTICLE_TERRAIN = 16,</div>
-<div class="line"><a name="l00051"></a><span class="lineno">   51</span>&#160;    PARTICLE_TOWN_AURA = 17,</div>
-<div class="line"><a name="l00052"></a><span class="lineno">   52</span>&#160;    PARTICLE_PORTAL = 18,</div>
-<div class="line"><a name="l00053"></a><span class="lineno">   53</span>&#160;    PARTICLE_WATER_SPLASH = 19,</div>
-<div class="line"><a name="l00054"></a><span class="lineno">   54</span>&#160;    PARTICLE_WATER_WAKE = 20,</div>
-<div class="line"><a name="l00055"></a><span class="lineno">   55</span>&#160;    PARTICLE_DRIP_WATER = 21,</div>
-<div class="line"><a name="l00056"></a><span class="lineno">   56</span>&#160;    PARTICLE_DRIP_LAVA = 22,</div>
-<div class="line"><a name="l00057"></a><span class="lineno">   57</span>&#160;    PARTICLE_DUST = 23,</div>
-<div class="line"><a name="l00058"></a><span class="lineno">   58</span>&#160;    PARTICLE_MOB_SPELL = 24,</div>
-<div class="line"><a name="l00059"></a><span class="lineno">   59</span>&#160;    PARTICLE_MOB_SPELL_AMBIENT = 25,</div>
-<div class="line"><a name="l00060"></a><span class="lineno">   60</span>&#160;    PARTICLE_MOB_SPELL_INSTANT = 26,</div>
-<div class="line"><a name="l00061"></a><span class="lineno">   61</span>&#160;    PARTICLE_INK = 27,</div>
-<div class="line"><a name="l00062"></a><span class="lineno">   62</span>&#160;    PARTICLE_SLIME = 28,</div>
-<div class="line"><a name="l00063"></a><span class="lineno">   63</span>&#160;    PARTICLE_RAIN_SPLASH = 29,</div>
-<div class="line"><a name="l00064"></a><span class="lineno">   64</span>&#160;    PARTICLE_VILLAGER_ANGRY = 30,</div>
-<div class="line"><a name="l00065"></a><span class="lineno">   65</span>&#160;    PARTICLE_VILLAGER_HAPPY = 31,</div>
-<div class="line"><a name="l00066"></a><span class="lineno">   66</span>&#160;    PARTICLE_ENCHANTMENT_TABLE = 32,</div>
-<div class="line"><a name="l00067"></a><span class="lineno">   67</span>&#160;};</div>
-<div class="line"><a name="l00068"></a><span class="lineno">   68</span>&#160; </div>
-<div class="line"><a name="l00070"></a><span class="lineno">   70</span>&#160;constexpr int32_t kParticleTypeCount = 32;</div>
-<div class="line"><a name="l00071"></a><span class="lineno">   71</span>&#160; </div>
-<div class="line"><a name="l00073"></a><span class="lineno">   73</span>&#160;<span class="keyword">inline</span> <span class="keywordtype">bool</span> isValidParticleType(int32_t <span class="keywordtype">id</span>) {</div>
-<div class="line"><a name="l00074"></a><span class="lineno">   74</span>&#160;    <span class="keywordflow">return</span> <span class="keywordtype">id</span> &gt;= 1 &amp;&amp; <span class="keywordtype">id</span> &lt;= kParticleTypeCount;</div>
-<div class="line"><a name="l00075"></a><span class="lineno">   75</span>&#160;}</div>
-<div class="line"><a name="l00076"></a><span class="lineno">   76</span>&#160; </div>
-<div class="line"><a name="l00077"></a><span class="lineno">   77</span>&#160;} <span class="comment">// namespace</span></div>
+<div class="line"><a name="l00034"></a><span class="lineno">   34</span>&#160;<span class="keyword">namespace </span>cursestone::world::particle {</div>
+<div class="line"><a name="l00035"></a><span class="lineno">   35</span>&#160; </div>
+<div class="line"><a name="l00036"></a><span class="lineno">   36</span>&#160;<span class="keyword">enum</span> ParticleId : int32_t {</div>
+<div class="line"><a name="l00037"></a><span class="lineno">   37</span>&#160;    PARTICLE_BUBBLE = 1,</div>
+<div class="line"><a name="l00038"></a><span class="lineno">   38</span>&#160;    PARTICLE_CRITICAL = 2,</div>
+<div class="line"><a name="l00039"></a><span class="lineno">   39</span>&#160;    PARTICLE_BLOCK_FORCE_FIELD = 3,</div>
+<div class="line"><a name="l00040"></a><span class="lineno">   40</span>&#160;    PARTICLE_SMOKE = 4,</div>
+<div class="line"><a name="l00041"></a><span class="lineno">   41</span>&#160;    PARTICLE_EXPLODE = 5,</div>
+<div class="line"><a name="l00042"></a><span class="lineno">   42</span>&#160;    PARTICLE_EVAPORATION = 6, <span class="comment">// the white smoke puff (smoke on block break/water evaporate)</span></div>
+<div class="line"><a name="l00043"></a><span class="lineno">   43</span>&#160;    PARTICLE_FLAME = 7,</div>
+<div class="line"><a name="l00044"></a><span class="lineno">   44</span>&#160;    PARTICLE_LAVA = 8,</div>
+<div class="line"><a name="l00045"></a><span class="lineno">   45</span>&#160;    PARTICLE_LARGE_SMOKE = 9,</div>
+<div class="line"><a name="l00046"></a><span class="lineno">   46</span>&#160;    PARTICLE_REDSTONE = 10,</div>
+<div class="line"><a name="l00047"></a><span class="lineno">   47</span>&#160;    PARTICLE_RISING_RED_DUST = 11,</div>
+<div class="line"><a name="l00048"></a><span class="lineno">   48</span>&#160;    PARTICLE_ITEM_BREAK = 12,</div>
+<div class="line"><a name="l00049"></a><span class="lineno">   49</span>&#160;    PARTICLE_SNOWBALL_POOF = 13,</div>
+<div class="line"><a name="l00050"></a><span class="lineno">   50</span>&#160;    PARTICLE_LARGE_EXPLODE = 14,</div>
+<div class="line"><a name="l00051"></a><span class="lineno">   51</span>&#160;    PARTICLE_HUGE_EXPLODE = 15,</div>
+<div class="line"><a name="l00052"></a><span class="lineno">   52</span>&#160;    PARTICLE_MOB_FLAME = 16,</div>
+<div class="line"><a name="l00053"></a><span class="lineno">   53</span>&#160;    PARTICLE_HEART = 17,</div>
+<div class="line"><a name="l00054"></a><span class="lineno">   54</span>&#160;    PARTICLE_TERRAIN = 18,</div>
+<div class="line"><a name="l00055"></a><span class="lineno">   55</span>&#160;    PARTICLE_TOWN_AURA = 19,</div>
+<div class="line"><a name="l00056"></a><span class="lineno">   56</span>&#160;    PARTICLE_PORTAL = 20,</div>
+<div class="line"><a name="l00057"></a><span class="lineno">   57</span>&#160;    PARTICLE_WATER_SPLASH = 21,</div>
+<div class="line"><a name="l00058"></a><span class="lineno">   58</span>&#160;    PARTICLE_WATER_WAKE = 22,</div>
+<div class="line"><a name="l00059"></a><span class="lineno">   59</span>&#160;    PARTICLE_DRIP_WATER = 23,</div>
+<div class="line"><a name="l00060"></a><span class="lineno">   60</span>&#160;    PARTICLE_DRIP_LAVA = 24,</div>
+<div class="line"><a name="l00061"></a><span class="lineno">   61</span>&#160;    PARTICLE_DUST = 25,</div>
+<div class="line"><a name="l00062"></a><span class="lineno">   62</span>&#160;    PARTICLE_MOB_SPELL = 26,</div>
+<div class="line"><a name="l00063"></a><span class="lineno">   63</span>&#160;    PARTICLE_MOB_SPELL_AMBIENT = 27,</div>
+<div class="line"><a name="l00064"></a><span class="lineno">   64</span>&#160;    PARTICLE_MOB_SPELL_INSTANT = 28,</div>
+<div class="line"><a name="l00065"></a><span class="lineno">   65</span>&#160;    PARTICLE_INK = 29,</div>
+<div class="line"><a name="l00066"></a><span class="lineno">   66</span>&#160;    PARTICLE_SLIME = 30,</div>
+<div class="line"><a name="l00067"></a><span class="lineno">   67</span>&#160;    PARTICLE_RAIN_SPLASH = 31,</div>
+<div class="line"><a name="l00068"></a><span class="lineno">   68</span>&#160;    PARTICLE_VILLAGER_ANGRY = 32,</div>
+<div class="line"><a name="l00069"></a><span class="lineno">   69</span>&#160;    PARTICLE_VILLAGER_HAPPY = 33,</div>
+<div class="line"><a name="l00070"></a><span class="lineno">   70</span>&#160;    PARTICLE_ENCHANTMENT_TABLE = 34,</div>
+<div class="line"><a name="l00071"></a><span class="lineno">   71</span>&#160;    PARTICLE_TRACKING_EMITTER = 35,</div>
+<div class="line"><a name="l00072"></a><span class="lineno">   72</span>&#160;    PARTICLE_NOTE = 36,</div>
+<div class="line"><a name="l00073"></a><span class="lineno">   73</span>&#160;    PARTICLE_WITCH_SPELL = 37,</div>
+<div class="line"><a name="l00074"></a><span class="lineno">   74</span>&#160;    PARTICLE_CARROT = 38,</div>
+<div class="line"><a name="l00075"></a><span class="lineno">   75</span>&#160;    <span class="comment">// 39 is unused by the 1.1.x client registry; END_ROD skips it.</span></div>
+<div class="line"><a name="l00076"></a><span class="lineno">   76</span>&#160;    PARTICLE_END_ROD = 40,</div>
+<div class="line"><a name="l00077"></a><span class="lineno">   77</span>&#160;    PARTICLE_DRAGONS_BREATH = 41,</div>
+<div class="line"><a name="l00078"></a><span class="lineno">   78</span>&#160;    PARTICLE_SPIT = 42,</div>
+<div class="line"><a name="l00079"></a><span class="lineno">   79</span>&#160;    PARTICLE_TOTEM = 43,</div>
+<div class="line"><a name="l00080"></a><span class="lineno">   80</span>&#160;    PARTICLE_FOOD = 44,</div>
+<div class="line"><a name="l00081"></a><span class="lineno">   81</span>&#160;};</div>
+<div class="line"><a name="l00082"></a><span class="lineno">   82</span>&#160; </div>
+<div class="line"><a name="l00085"></a><span class="lineno">   85</span>&#160;constexpr int32_t kParticleTypeCount = 44;</div>
+<div class="line"><a name="l00086"></a><span class="lineno">   86</span>&#160; </div>
+<div class="line"><a name="l00088"></a><span class="lineno">   88</span>&#160;<span class="keyword">inline</span> <span class="keywordtype">bool</span> isValidParticleType(int32_t <span class="keywordtype">id</span>) {</div>
+<div class="line"><a name="l00089"></a><span class="lineno">   89</span>&#160;    <span class="keywordflow">return</span> <span class="keywordtype">id</span> &gt;= 1 &amp;&amp; <span class="keywordtype">id</span> &lt;= kParticleTypeCount &amp;&amp; <span class="keywordtype">id</span> != 39;</div>
+<div class="line"><a name="l00090"></a><span class="lineno">   90</span>&#160;}</div>
+<div class="line"><a name="l00091"></a><span class="lineno">   91</span>&#160; </div>
+<div class="line"><a name="l00092"></a><span class="lineno">   92</span>&#160;} <span class="comment">// namespace</span></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->

@@ -106,12 +106,18 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>setGcIntervalTicks</b
 <tr class="memitem:a3d938f950ed6cf050994288229514dcf"><td class="memItemLeft" align="right" valign="top"><a id="a3d938f950ed6cf050994288229514dcf"></a>
 uint64_t&#160;</td><td class="memItemRight" valign="bottom"><b>gcIntervalTicks</b> () const</td></tr>
 <tr class="separator:a3d938f950ed6cf050994288229514dcf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4c6f1b6afd8619b0cd6d1d7c460f56f9"><td class="memItemLeft" align="right" valign="top"><a id="a4c6f1b6afd8619b0cd6d1d7c460f56f9"></a>
+size_t&#160;</td><td class="memItemRight" valign="bottom"><b>residentChunkCap</b> () const</td></tr>
+<tr class="separator:a4c6f1b6afd8619b0cd6d1d7c460f56f9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa06ee7311b760fedcda882fe58052bbc"><td class="memItemLeft" align="right" valign="top">int64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcursestone_1_1MemoryManager.html#aa06ee7311b760fedcda882fe58052bbc">currentUsageKB</a> () const</td></tr>
 <tr class="memdesc:aa06ee7311b760fedcda882fe58052bbc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads the process resident set size (RSS).  <a href="classcursestone_1_1MemoryManager.html#aa06ee7311b760fedcda882fe58052bbc">More...</a><br /></td></tr>
 <tr class="separator:aa06ee7311b760fedcda882fe58052bbc"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9a471ab2707ed6b00145f47be6a3d334"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcursestone_1_1MemoryManager.html#a9a471ab2707ed6b00145f47be6a3d334">shouldGc</a> () const</td></tr>
 <tr class="memdesc:a9a471ab2707ed6b00145f47be6a3d334"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reports whether RSS exceeds the configured budget.  <a href="classcursestone_1_1MemoryManager.html#a9a471ab2707ed6b00145f47be6a3d334">More...</a><br /></td></tr>
 <tr class="separator:a9a471ab2707ed6b00145f47be6a3d334"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6aac3b97cbd4c8b40a1fc8ecb8f1bb90"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcursestone_1_1MemoryManager.html#a6aac3b97cbd4c8b40a1fc8ecb8f1bb90">collectChunks</a> ()</td></tr>
+<tr class="memdesc:a6aac3b97cbd4c8b40a1fc8ecb8f1bb90"><td class="mdescLeft">&#160;</td><td class="mdescRight">Runs the chunk-eviction step, once per tick.  <a href="classcursestone_1_1MemoryManager.html#a6aac3b97cbd4c8b40a1fc8ecb8f1bb90">More...</a><br /></td></tr>
+<tr class="separator:a6aac3b97cbd4c8b40a1fc8ecb8f1bb90"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a55ee0d4272c1a644342045ba962bab99"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcursestone_1_1MemoryManager.html#a55ee0d4272c1a644342045ba962bab99">collect</a> (bool force=false)</td></tr>
 <tr class="memdesc:a55ee0d4272c1a644342045ba962bab99"><td class="mdescLeft">&#160;</td><td class="mdescRight">Runs one coordinated global collection pass.  <a href="classcursestone_1_1MemoryManager.html#a55ee0d4272c1a644342045ba962bab99">More...</a><br /></td></tr>
 <tr class="separator:a55ee0d4272c1a644342045ba962bab99"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -149,13 +155,34 @@ static <a class="el" href="classcursestone_1_1MemoryManager.html">MemoryManager<
 </div><div class="memdoc">
 
 <p>Runs one coordinated global collection pass. </p>
-<p>Everything else must call this. "force" runs the full sweep immediately (shutdown, /save, tests); otherwise the pass is rate-limited by gc_interval_ticks_ so the world can never be swept mid-tick by several unrelated callers. Runs on the main thread only (all world registries are main-thread or guarded there).</p>
+<p>Everything else must call this. "force" runs the full sweep immediately (shutdown, /save, tests); otherwise the pass is rate-limited by gc_interval_ticks_ so the world can never be swept mid-tick by several unrelated callers. Chunk eviction is NOT part of the interval pass anymore - the per-tick step owns it; a forced pass re-runs it once as a final flush (shutdown). Runs on the main thread only (all world registries are main-thread or guarded there).</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">force</td><td>bypass the interval gate but never the single-entry exclusivity of a pass. </td></tr>
   </table>
   </dd>
 </dl>
+
+</div>
+</div>
+<a id="a6aac3b97cbd4c8b40a1fc8ecb8f1bb90"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6aac3b97cbd4c8b40a1fc8ecb8f1bb90">&#9670;&nbsp;</a></span>collectChunks()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void cursestone::MemoryManager::collectChunks </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Runs the chunk-eviction step, once per tick. </p>
+<p>Evicts at most kChunkEvictPerPass chunks per world per call: the reference level unloads up to 96 chunks EVERY tick (its tick calls unloadChunks unconditionally). A sweep that only runs every gc_interval_ticks_ cannot keep up with exploration - flying forward generates far more chunks per interval than one budgeted pass drains, so the resident cache and with it the process RSS grow without bound while the world streams in. Draining every tick caps the resident set at what the viewers can actually reach.</p>
+<p>Main thread only (<a class="el" href="classcursestone_1_1Server.html#a6bb3120c95644d6bbf29a583f6e433a1" title="Advances one tick across the scheduler, network, world, and players.">Server::tick</a>); the interval sweeps remain the authority for every other reclamation. </p>
 
 </div>
 </div>

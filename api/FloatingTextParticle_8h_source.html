@@ -115,7 +115,7 @@ $(document).ready(function(){initNavTree('FloatingTextParticle_8h_source.html','
 <div class="line"><a name="l00026"></a><span class="lineno">   26</span>&#160;<span class="comment">// floating text is one invisible fake player: the carrier spawns through</span></div>
 <div class="line"><a name="l00027"></a><span class="lineno">   27</span>&#160;<span class="comment">// AddPlayerPacket and takes its wire face from a SetEntityDataPacket</span></div>
 <div class="line"><a name="l00028"></a><span class="lineno">   28</span>&#160;<span class="comment">// (invisible flag, nametag, NoAI) — the same two-packet spawn every real</span></div>
-<div class="line"><a name="l00029"></a><span class="lineno">   29</span>&#160;<span class="comment">// player of this server uses. The text model is the Genisys tag pair:</span></div>
+<div class="line"><a name="l00029"></a><span class="lineno">   29</span>&#160;<span class="comment">// player of this server uses. The text model is the era tag pair:</span></div>
 <div class="line"><a name="l00030"></a><span class="lineno">   30</span>&#160;<span class="comment">// a TITLE line riding the carrier username plus a BODY the client stacks</span></div>
 <div class="line"><a name="l00031"></a><span class="lineno">   31</span>&#160;<span class="comment">// below it, so a text costs one entity and one fixed spawn pair no matter</span></div>
 <div class="line"><a name="l00032"></a><span class="lineno">   32</span>&#160;<span class="comment">// how many lines it carries.</span></div>
@@ -272,7 +272,7 @@ $(document).ready(function(){initNavTree('FloatingTextParticle_8h_source.html','
 <div class="line"><a name="l00255"></a><span class="lineno">  255</span>&#160;    <span class="comment">// cache key, and a deterministic id-shaped value keeps every carrier</span></div>
 <div class="line"><a name="l00256"></a><span class="lineno">  256</span>&#160;    <span class="comment">// distinct without an RNG dependency.</span></div>
 <div class="line"><a name="l00257"></a><span class="lineno">  257</span>&#160;    std::array&lt;uint8_t, 16&gt; uuid_;</div>
-<div class="line"><a name="l00258"></a><span class="lineno">  258</span>&#160;    <span class="comment">// The Genisys tag pair: title = top line (carrier username on the</span></div>
+<div class="line"><a name="l00258"></a><span class="lineno">  258</span>&#160;    <span class="comment">// The era tag pair: title = top line (carrier username on the</span></div>
 <div class="line"><a name="l00259"></a><span class="lineno">  259</span>&#160;    <span class="comment">// wire), body = the lines the client stacks under it.</span></div>
 <div class="line"><a name="l00260"></a><span class="lineno">  260</span>&#160;    std::string title_;</div>
 <div class="line"><a name="l00261"></a><span class="lineno">  261</span>&#160;    std::string body_;</div>
@@ -298,8 +298,8 @@ $(document).ready(function(){initNavTree('FloatingTextParticle_8h_source.html','
 <div class="line"><a name="l00281"></a><span class="lineno">  281</span>&#160;};</div>
 <div class="line"><a name="l00282"></a><span class="lineno">  282</span>&#160; </div>
 <div class="line"><a name="l00283"></a><span class="lineno">  283</span>&#160;} <span class="comment">// namespace cursestone::world::particle</span></div>
-<div class="ttc" id="aclasscursestone_1_1Player_html"><div class="ttname"><a href="classcursestone_1_1Player.html">cursestone::Player</a></div><div class="ttdef"><b>Definition:</b> Player.h:130</div></div>
-<div class="ttc" id="aclasscursestone_1_1world_1_1World_html"><div class="ttname"><a href="classcursestone_1_1world_1_1World.html">cursestone::world::World</a></div><div class="ttdef"><b>Definition:</b> World.h:345</div></div>
+<div class="ttc" id="aclasscursestone_1_1Player_html"><div class="ttname"><a href="classcursestone_1_1Player.html">cursestone::Player</a></div><div class="ttdef"><b>Definition:</b> Player.h:135</div></div>
+<div class="ttc" id="aclasscursestone_1_1world_1_1World_html"><div class="ttname"><a href="classcursestone_1_1world_1_1World.html">cursestone::world::World</a></div><div class="ttdef"><b>Definition:</b> World.h:346</div></div>
 <div class="ttc" id="aclasscursestone_1_1world_1_1particle_1_1FloatingTextParticle_html"><div class="ttname"><a href="classcursestone_1_1world_1_1particle_1_1FloatingTextParticle.html">cursestone::world::particle::FloatingTextParticle</a></div><div class="ttdoc">A persistent floating text rendered through one invisible client-side fake player,...</div><div class="ttdef"><b>Definition:</b> FloatingTextParticle.h:89</div></div>
 <div class="ttc" id="aclasscursestone_1_1world_1_1particle_1_1FloatingTextParticle_html_a3857ee6b11443ed8e64a84589bf728e3"><div class="ttname"><a href="classcursestone_1_1world_1_1particle_1_1FloatingTextParticle.html#a3857ee6b11443ed8e64a84589bf728e3">cursestone::world::particle::FloatingTextParticle::followTarget</a></div><div class="ttdeci">int64_t followTarget() const</div><div class="ttdoc">The entity id this text anchors over (0 = static tag).</div><div class="ttdef"><b>Definition:</b> FloatingTextParticle.h:170</div></div>
 <div class="ttc" id="aclasscursestone_1_1world_1_1particle_1_1FloatingTextParticle_html_a4297cb785564c80362e1f57222dc2bed"><div class="ttname"><a href="classcursestone_1_1world_1_1particle_1_1FloatingTextParticle.html#a4297cb785564c80362e1f57222dc2bed">cursestone::world::particle::FloatingTextParticle::id</a></div><div class="ttdeci">int64_t id() const</div><div class="ttdoc">Runtime entity id of the carrier (the external handle).</div><div class="ttdef"><b>Definition:</b> FloatingTextParticle.h:124</div></div>

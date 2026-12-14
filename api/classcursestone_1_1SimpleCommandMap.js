@@ -3,6 +3,7 @@ var classcursestone_1_1SimpleCommandMap =
     [ "SimpleCommandMap", "classcursestone_1_1SimpleCommandMap.html#a2615cbbf2a823117a16c3a467358b19c", null ],
     [ "SimpleCommandMap", "classcursestone_1_1SimpleCommandMap.html#aaedee10538ea425a980f836d535b403e", null ],
     [ "SimpleCommandMap", "classcursestone_1_1SimpleCommandMap.html#afaf9659c4e705282d4328853765302cf", null ],
+    [ "aliasesOf", "classcursestone_1_1SimpleCommandMap.html#ad25894792c277d26e67d474cbfc90067", null ],
     [ "allCommands", "classcursestone_1_1SimpleCommandMap.html#a299340313ee5480ed351e4cd31218f3e", null ],
     [ "dispatch", "classcursestone_1_1SimpleCommandMap.html#a13db4e95f9aba25de7a82ed0dec148d7", null ],
     [ "getCommand", "classcursestone_1_1SimpleCommandMap.html#ab0d8151068f979b2581527ede303af72", null ],

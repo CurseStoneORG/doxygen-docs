@@ -13,6 +13,7 @@ var dir_313caf1132e152dd9b58bea13a4052ca =
     [ "MainLogger.hpp", "MainLogger_8hpp_source.html", null ],
     [ "PlatformCompat.h", "PlatformCompat_8h.html", null ],
     [ "Random.h", "utils_2Random_8h_source.html", null ],
+    [ "Sha256.h", "Sha256_8h_source.html", null ],
     [ "Terminal.h", "Terminal_8h_source.html", null ],
     [ "TextColor.h", "TextColor_8h_source.html", null ],
     [ "TextFormat.h", "TextFormat_8h_source.html", null ],

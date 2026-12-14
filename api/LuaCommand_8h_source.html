@@ -109,22 +109,22 @@ $(document).ready(function(){initNavTree('LuaCommand_8h_source.html',''); initRe
 <div class="line"><a name="l00020"></a><span class="lineno">   20</span>&#160;<span class="comment"> * Repository: https://github.com/CurseStoneORG/CurseStone</span></div>
 <div class="line"><a name="l00021"></a><span class="lineno">   21</span>&#160;<span class="comment"> *</span></div>
 <div class="line"><a name="l00022"></a><span class="lineno">   22</span>&#160;<span class="comment"> */</span></div>
-<div class="line"><a name="l00023"></a><span class="lineno">   23</span>&#160;<span class="comment">// LuaCommand — un comando registrado desde Lua via commands.register().</span></div>
+<div class="line"><a name="l00023"></a><span class="lineno">   23</span>&#160;<span class="comment">// LuaCommand — a command registered from Lua via commands.register().</span></div>
 <div class="line"><a name="l00024"></a><span class="lineno">   24</span>&#160;<span class="comment">//</span></div>
 <div class="line"><a name="l00025"></a><span class="lineno">   25</span>&#160;<span class="comment">// PERMISSIONS: the `permission` field of commands.register decides WHO can</span></div>
-<div class="line"><a name="l00026"></a><span class="lineno">   26</span>&#160;<span class="comment">// ejecutarlo y se chequea en canUse() (llamado por SimpleCommandMap::</span></div>
-<div class="line"><a name="l00027"></a><span class="lineno">   27</span>&#160;<span class="comment">// dispatch() ANTES de execute(), y por /help para filtrar la lista):</span></div>
+<div class="line"><a name="l00026"></a><span class="lineno">   26</span>&#160;<span class="comment">// run it and is checked in canUse() (called by SimpleCommandMap::</span></div>
+<div class="line"><a name="l00027"></a><span class="lineno">   27</span>&#160;<span class="comment">// dispatch() BEFORE execute(), and by /help to filter the list):</span></div>
 <div class="line"><a name="l00028"></a><span class="lineno">   28</span>&#160;<span class="comment">//</span></div>
-<div class="line"><a name="l00029"></a><span class="lineno">   29</span>&#160;<span class="comment">//   PUBLIC  (&quot;default&quot;/ausente)  -&gt; cualquiera</span></div>
-<div class="line"><a name="l00030"></a><span class="lineno">   30</span>&#160;<span class="comment">//   OP      (&quot;op&quot;/&quot;admin&quot;)       -&gt; ops, consola, o nodo cursestone.command.&lt;name&gt;</span></div>
-<div class="line"><a name="l00031"></a><span class="lineno">   31</span>&#160;<span class="comment">//   NODE    (cualquier otro string) -&gt; quien tenga el nodo concedido</span></div>
-<div class="line"><a name="l00032"></a><span class="lineno">   32</span>&#160;<span class="comment">//                                   (player.setPermission) o un op</span></div>
+<div class="line"><a name="l00029"></a><span class="lineno">   29</span>&#160;<span class="comment">//   PUBLIC  (&quot;default&quot;/absent)  -&gt; anyone</span></div>
+<div class="line"><a name="l00030"></a><span class="lineno">   30</span>&#160;<span class="comment">//   OP      (&quot;op&quot;/&quot;admin&quot;)      -&gt; ops, console, or the cursestone.command.&lt;name&gt; node</span></div>
+<div class="line"><a name="l00031"></a><span class="lineno">   31</span>&#160;<span class="comment">//   NODE    (any other string)  -&gt; whoever holds the granted node</span></div>
+<div class="line"><a name="l00032"></a><span class="lineno">   32</span>&#160;<span class="comment">//                                  (player.setPermission) or an op</span></div>
 <div class="line"><a name="l00033"></a><span class="lineno">   33</span>&#160;<span class="comment">//</span></div>
-<div class="line"><a name="l00034"></a><span class="lineno">   34</span>&#160;<span class="comment">// ⚠️ HILOS: execute() puede correr en el hilo del CommandReader (consola)</span></div>
+<div class="line"><a name="l00034"></a><span class="lineno">   34</span>&#160;<span class="comment">// ⚠️ THREADS: execute() may run on the CommandReader thread (console)</span></div>
 <div class="line"><a name="l00035"></a><span class="lineno">   35</span>&#160;<span class="comment">// or on the main thread (players). Lua is NOT thread-safe, so</span></div>
-<div class="line"><a name="l00036"></a><span class="lineno">   36</span>&#160;<span class="comment">// execute() NUNCA llama a Lua directamente: copia los datos del sender</span></div>
-<div class="line"><a name="l00037"></a><span class="lineno">   37</span>&#160;<span class="comment">// (el puntero NO sobrevive: en consola es una variable local del</span></div>
-<div class="line"><a name="l00038"></a><span class="lineno">   38</span>&#160;<span class="comment">// CommandReader), encola un CallbackTask con ServerScheduler::scheduleSync</span></div>
+<div class="line"><a name="l00036"></a><span class="lineno">   36</span>&#160;<span class="comment">// execute() NEVER calls Lua directly: it copies the sender data</span></div>
+<div class="line"><a name="l00037"></a><span class="lineno">   37</span>&#160;<span class="comment">// (the pointer does NOT survive: on console it is a local variable of the</span></div>
+<div class="line"><a name="l00038"></a><span class="lineno">   38</span>&#160;<span class="comment">// CommandReader), enqueues a CallbackTask with ServerScheduler::scheduleSync</span></div>
 <div class="line"><a name="l00039"></a><span class="lineno">   39</span>&#160;<span class="comment">// and the callback runs next tick, on the main thread.</span></div>
 <div class="line"><a name="l00040"></a><span class="lineno">   40</span>&#160;<span class="preprocessor">#pragma once</span></div>
 <div class="line"><a name="l00041"></a><span class="lineno">   41</span>&#160;<span class="preprocessor">#include &quot;cursestone/CsExport.h&quot;</span></div>
@@ -143,12 +143,12 @@ $(document).ready(function(){initNavTree('LuaCommand_8h_source.html',''); initRe
 <div class="line"><a name="l00054"></a><span class="lineno">   54</span>&#160;          fnRef_(fnRef), mode_(mode), node_(std::move(node)) {</div>
 <div class="line"><a name="l00055"></a><span class="lineno">   55</span>&#160;    }</div>
 <div class="line"><a name="l00056"></a><span class="lineno">   56</span>&#160; </div>
-<div class="line"><a name="l00057"></a><span class="lineno">   57</span>&#160;    <span class="comment">// Criterio de permiso de ESTE comando (ver doc de la clase).</span></div>
+<div class="line"><a name="l00057"></a><span class="lineno">   57</span>&#160;    <span class="comment">// Permission criterion of THIS command (see the class doc).</span></div>
 <div class="line"><a name="l00058"></a><span class="lineno">   58</span>&#160;    <span class="keywordtype">bool</span> canUse(<a class="code" href="classcursestone_1_1CommandSender.html">CommandSender</a>* sender) <span class="keyword">const override</span>;</div>
 <div class="line"><a name="l00059"></a><span class="lineno">   59</span>&#160; </div>
-<div class="line"><a name="l00060"></a><span class="lineno">   60</span>&#160;    <span class="comment">// Owner para SimpleCommandMap::unregisterByOwner: /plugins reload</span></div>
-<div class="line"><a name="l00061"></a><span class="lineno">   61</span>&#160;    <span class="comment">// borra los comandos de este plugin ANTES de cerrar su lua_State</span></div>
-<div class="line"><a name="l00062"></a><span class="lineno">   62</span>&#160;    <span class="comment">// (los refs de fnRef_ apuntan al registry de ese state).</span></div>
+<div class="line"><a name="l00060"></a><span class="lineno">   60</span>&#160;    <span class="comment">// Owner for SimpleCommandMap::unregisterByOwner: /plugins reload</span></div>
+<div class="line"><a name="l00061"></a><span class="lineno">   61</span>&#160;    <span class="comment">// removes this plugin&#39;s commands BEFORE closing its lua_State</span></div>
+<div class="line"><a name="l00062"></a><span class="lineno">   62</span>&#160;    <span class="comment">// (fnRef_&#39;s refs point at that state&#39;s registry).</span></div>
 <div class="line"><a name="l00063"></a><span class="lineno">   63</span>&#160;    <span class="keywordtype">void</span>* owner()<span class="keyword"> const override </span>{</div>
 <div class="line"><a name="l00064"></a><span class="lineno">   64</span>&#160;        <span class="keywordflow">return</span> plugin_;</div>
 <div class="line"><a name="l00065"></a><span class="lineno">   65</span>&#160;    }</div>
@@ -160,7 +160,7 @@ $(document).ready(function(){initNavTree('LuaCommand_8h_source.html',''); initRe
 <div class="line"><a name="l00071"></a><span class="lineno">   71</span>&#160;    <a class="code" href="classcursestone_1_1plugin_1_1LuaPlugin.html">LuaPlugin</a>* plugin_;</div>
 <div class="line"><a name="l00072"></a><span class="lineno">   72</span>&#160;    <span class="keywordtype">int</span> fnRef_;</div>
 <div class="line"><a name="l00073"></a><span class="lineno">   73</span>&#160;    PermMode mode_;</div>
-<div class="line"><a name="l00074"></a><span class="lineno">   74</span>&#160;    std::string node_; <span class="comment">// solo en modo NODE</span></div>
+<div class="line"><a name="l00074"></a><span class="lineno">   74</span>&#160;    std::string node_; <span class="comment">// only in NODE mode</span></div>
 <div class="line"><a name="l00075"></a><span class="lineno">   75</span>&#160;};</div>
 <div class="line"><a name="l00076"></a><span class="lineno">   76</span>&#160; </div>
 <div class="line"><a name="l00077"></a><span class="lineno">   77</span>&#160;}</div>

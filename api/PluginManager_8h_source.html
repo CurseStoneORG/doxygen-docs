@@ -130,10 +130,10 @@ $(document).ready(function(){initNavTree('PluginManager_8h_source.html',''); ini
 <div class="line"><a name="l00041"></a><span class="lineno">   41</span>&#160;<span class="comment">// with an already-loaded plugin is rejected after load.</span></div>
 <div class="line"><a name="l00042"></a><span class="lineno">   42</span>&#160;<span class="comment">//</span></div>
 <div class="line"><a name="l00043"></a><span class="lineno">   43</span>&#160;<span class="comment">// It also ensures the data folders: &lt;dataPath&gt;/data_pl/ (server root, outside</span></div>
-<div class="line"><a name="l00044"></a><span class="lineno">   44</span>&#160;<span class="comment">// plugins/) and data_pl/&lt;folder or stem&gt;/ for every loaded plugin. the</span></div>
-<div class="line"><a name="l00045"></a><span class="lineno">   45</span>&#160;<span class="comment">// plugins only can touch its folder through the API data.*.</span></div>
-<div class="line"><a name="l00046"></a><span class="lineno">   46</span>&#160;<span class="comment">// Singleton: server::start flame loadAll() and server::runTickLoop flame</span></div>
-<div class="line"><a name="l00047"></a><span class="lineno">   47</span>&#160;<span class="comment">// disableAll() tras leaving of the tick loop.</span></div>
+<div class="line"><a name="l00044"></a><span class="lineno">   44</span>&#160;<span class="comment">// plugins/) and data_pl/&lt;folder or stem&gt;/ for every loaded plugin. Plugins</span></div>
+<div class="line"><a name="l00045"></a><span class="lineno">   45</span>&#160;<span class="comment">// may only touch their own folder through the data.* API.</span></div>
+<div class="line"><a name="l00046"></a><span class="lineno">   46</span>&#160;<span class="comment">// Singleton: server::start calls loadAll() and server::runTickLoop calls</span></div>
+<div class="line"><a name="l00047"></a><span class="lineno">   47</span>&#160;<span class="comment">// disableAll() after leaving the tick loop.</span></div>
 <div class="line"><a name="l00048"></a><span class="lineno">   48</span>&#160;<span class="preprocessor">#pragma once</span></div>
 <div class="line"><a name="l00049"></a><span class="lineno">   49</span>&#160;<span class="preprocessor">#include &quot;cursestone/CsExport.h&quot;</span></div>
 <div class="line"><a name="l00050"></a><span class="lineno">   50</span>&#160;<span class="preprocessor">#include &quot;plugin/core/PluginBase.h&quot;</span></div>
@@ -158,13 +158,13 @@ $(document).ready(function(){initNavTree('PluginManager_8h_source.html',''); ini
 <div class="line"><a name="l00069"></a><span class="lineno">   69</span>&#160; </div>
 <div class="line"><a name="l00079"></a><span class="lineno">   79</span>&#160;    <span class="keywordtype">void</span> loadAll(<span class="keyword">const</span> std::string&amp; pluginsDir, <span class="keyword">const</span> std::string&amp; dataRoot);</div>
 <div class="line"><a name="l00080"></a><span class="lineno">   80</span>&#160; </div>
-<div class="line"><a name="l00081"></a><span class="lineno">   81</span>&#160;    <span class="comment">// /plugins reload: only thread main (touches Lua). disables all</span></div>
-<div class="line"><a name="l00082"></a><span class="lineno">   82</span>&#160;    <span class="comment">// (onDisable + listeners + tareas), removes the commands of the plugins</span></div>
-<div class="line"><a name="l00083"></a><span class="lineno">   83</span>&#160;    <span class="comment">// of the CommandMap, destroys the lua_States and scans again to scan and load</span></div>
-<div class="line"><a name="l00084"></a><span class="lineno">   84</span>&#160;    <span class="comment">// pluginsDir_ from zero. returns how many plugins remain loaded.</span></div>
+<div class="line"><a name="l00081"></a><span class="lineno">   81</span>&#160;    <span class="comment">// /plugins reload: main thread only (touches Lua). Disables all</span></div>
+<div class="line"><a name="l00082"></a><span class="lineno">   82</span>&#160;    <span class="comment">// plugins (onDisable + listeners + tasks), removes the plugins&#39;</span></div>
+<div class="line"><a name="l00083"></a><span class="lineno">   83</span>&#160;    <span class="comment">// commands from the CommandMap, destroys the lua_States and re-scans</span></div>
+<div class="line"><a name="l00084"></a><span class="lineno">   84</span>&#160;    <span class="comment">// pluginsDir_ from scratch. Returns how many plugins remain loaded.</span></div>
 <div class="line"><a name="l00085"></a><span class="lineno">   85</span>&#160;    <span class="keywordtype">size_t</span> reloadAll();</div>
 <div class="line"><a name="l00086"></a><span class="lineno">   86</span>&#160; </div>
-<div class="line"><a name="l00087"></a><span class="lineno">   87</span>&#160;    <span class="comment">// disables all (is flame when shutting down the server).</span></div>
+<div class="line"><a name="l00087"></a><span class="lineno">   87</span>&#160;    <span class="comment">// Disables all plugins (called when shutting down the server).</span></div>
 <div class="line"><a name="l00088"></a><span class="lineno">   88</span>&#160;    <span class="keywordtype">void</span> disableAll();</div>
 <div class="line"><a name="l00089"></a><span class="lineno">   89</span>&#160; </div>
 <div class="line"><a name="l00094"></a><span class="lineno">   94</span>&#160;    <span class="keywordtype">void</span> unloadAll();</div>
