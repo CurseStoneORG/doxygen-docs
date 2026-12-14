@@ -240,8 +240,8 @@ $(document).ready(function(){initNavTree('Session_8h_source.html',''); initResiz
 <div class="line"><a name="l00151"></a><span class="lineno">  151</span>&#160;<span class="comment">// The reliability layer had no ceiling on what it would keep in flight for</span></div>
 <div class="line"><a name="l00152"></a><span class="lineno">  152</span>&#160;<span class="comment">// ONE session: a client that stops acknowledging (crashed client, saturated</span></div>
 <div class="line"><a name="l00153"></a><span class="lineno">  153</span>&#160;<span class="comment">// phone, NAT/proxy that stopped forwarding) made the server keep queueing</span></div>
-<div class="line"><a name="l00154"></a><span class="lineno">  154</span>&#160;<span class="comment">// chunk fragments and then resend every single one of them on a fixed 5s</span></div>
-<div class="line"><a name="l00155"></a><span class="lineno">  155</span>&#160;<span class="comment">// cadence until the 30s timeout finally reaped the session. In the field</span></div>
+<div class="line"><a name="l00154"></a><span class="lineno">  154</span>&#160;<span class="comment">// chunk fragments and then resend every single one of them on the</span></div>
+<div class="line"><a name="l00155"></a><span class="lineno">  155</span>&#160;<span class="comment">// retransmit cadence until the session timeout finally reaped it. In the field</span></div>
 <div class="line"><a name="l00156"></a><span class="lineno">  156</span>&#160;<span class="comment">// dump that produced was: recovery_occupied=468, retransmits=5136 for a</span></div>
 <div class="line"><a name="l00157"></a><span class="lineno">  157</span>&#160;<span class="comment">// single stalled client — and because the RakLib thread is ONE thread for</span></div>
 <div class="line"><a name="l00158"></a><span class="lineno">  158</span>&#160;<span class="comment">// every player, that traffic also delays the ACK/PING processing of the</span></div>
@@ -260,11 +260,11 @@ $(document).ready(function(){initNavTree('Session_8h_source.html',''); initResiz
 <div class="line"><a name="l00171"></a><span class="lineno">  171</span>&#160;<span class="comment">//     monopolise the network thread.</span></div>
 <div class="line"><a name="l00172"></a><span class="lineno">  172</span>&#160;<span class="comment">//   * MCP_RETRANSMIT_BASE_MS/_MAX_MS — exponential backoff per recovery</span></div>
 <div class="line"><a name="l00173"></a><span class="lineno">  173</span>&#160;<span class="comment">//     entry: a datagram that has already been resent is retried less and</span></div>
-<div class="line"><a name="l00174"></a><span class="lineno">  174</span>&#160;<span class="comment">//     less often instead of every 5s forever.</span></div>
+<div class="line"><a name="l00174"></a><span class="lineno">  174</span>&#160;<span class="comment">//     less often instead of every 500ms forever.</span></div>
 <div class="line"><a name="l00175"></a><span class="lineno">  175</span>&#160;<span class="comment">// ---------------------------------------------------------------------------</span></div>
 <div class="line"><a name="l00176"></a><span class="lineno">  176</span>&#160;<span class="preprocessor">#define MCP_MAX_INFLIGHT_RELIABLE 512</span></div>
-<div class="line"><a name="l00177"></a><span class="lineno">  177</span>&#160;<span class="preprocessor">#define MCP_RETRANSMIT_BASE_MS 5000</span></div>
-<div class="line"><a name="l00178"></a><span class="lineno">  178</span>&#160;<span class="preprocessor">#define MCP_RETRANSMIT_MAX_MS 40000</span></div>
+<div class="line"><a name="l00177"></a><span class="lineno">  177</span>&#160;<span class="preprocessor">#define MCP_RETRANSMIT_BASE_MS 500</span></div>
+<div class="line"><a name="l00178"></a><span class="lineno">  178</span>&#160;<span class="preprocessor">#define MCP_RETRANSMIT_MAX_MS 8000</span></div>
 <div class="line"><a name="l00179"></a><span class="lineno">  179</span>&#160;<span class="preprocessor">#define MCP_RETRANSMIT_MAX_PER_SESSION 8</span></div>
 <div class="line"><a name="l00180"></a><span class="lineno">  180</span>&#160;<span class="preprocessor">#define MCP_RETRANSMIT_MAX_PER_TICK 24</span></div>
 <div class="line"><a name="l00181"></a><span class="lineno">  181</span>&#160;<span class="comment">// Server-side keepalive: if the server has had nothing to send to a</span></div>
