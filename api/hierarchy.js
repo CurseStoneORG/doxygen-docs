@@ -220,7 +220,8 @@ var hierarchy =
       [ "cursestone::VersionCommand", "classcursestone_1_1VersionCommand.html", null ],
       [ "cursestone::WeatherCommand", "classcursestone_1_1WeatherCommand.html", null ],
       [ "cursestone::WorkbenchCommand", "classcursestone_1_1WorkbenchCommand.html", null ],
-      [ "cursestone::plugin::LuaCommand", "classcursestone_1_1plugin_1_1LuaCommand.html", null ]
+      [ "cursestone::plugin::LuaCommand", "classcursestone_1_1plugin_1_1LuaCommand.html", null ],
+      [ "cursestone::plugin::PhpCommand", "classcursestone_1_1plugin_1_1PhpCommand.html", null ]
     ] ],
     [ "cursestone::CommandMap", "classcursestone_1_1CommandMap.html", [
       [ "cursestone::SimpleCommandMap", "classcursestone_1_1SimpleCommandMap.html", null ]
@@ -989,6 +990,10 @@ var hierarchy =
     [ "cursestone::permission::Permission", "classcursestone_1_1permission_1_1Permission.html", null ],
     [ "cursestone::permission::PermissionAttachment", "classcursestone_1_1permission_1_1PermissionAttachment.html", null ],
     [ "cursestone::world::PersistedMob", "structcursestone_1_1world_1_1PersistedMob.html", null ],
+    [ "cursestone::plugin::PharFile", "classcursestone_1_1plugin_1_1PharFile.html", null ],
+    [ "cursestone::plugin::PhpBindings", "classcursestone_1_1plugin_1_1PhpBindings.html", null ],
+    [ "cursestone::plugin::PhpGlue", "classcursestone_1_1plugin_1_1PhpGlue.html", null ],
+    [ "cursestone::plugin::PhpRuntime", "classcursestone_1_1plugin_1_1PhpRuntime.html", null ],
     [ "vgen::PieceWeight", "classvgen_1_1PieceWeight.html", null ],
     [ "vgen::PlainsRefGuard", "classvgen_1_1PlainsRefGuard.html", null ],
     [ "vgen::PlainsRefTable", "classvgen_1_1PlainsRefTable.html", null ],
@@ -1001,6 +1006,7 @@ var hierarchy =
     [ "cs::Plugin", "classcs_1_1Plugin.html", null ],
     [ "cursestone::plugin::PluginBase", "classcursestone_1_1plugin_1_1PluginBase.html", [
       [ "cursestone::plugin::LuaPlugin", "classcursestone_1_1plugin_1_1LuaPlugin.html", null ],
+      [ "cursestone::plugin::PhpPlugin", "classcursestone_1_1plugin_1_1PhpPlugin.html", null ],
       [ "cursestone::plugin::SdkPlugin", "classcursestone_1_1plugin_1_1SdkPlugin.html", null ]
     ] ],
     [ "cs::PluginDescriptor", "structcs_1_1PluginDescriptor.html", null ],

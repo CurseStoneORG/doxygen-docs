@@ -633,11 +633,17 @@ var annotated_dup =
         [ "LuaCommand", "classcursestone_1_1plugin_1_1LuaCommand.html", "classcursestone_1_1plugin_1_1LuaCommand" ],
         [ "PluginLimits", "structcursestone_1_1plugin_1_1PluginLimits.html", "structcursestone_1_1plugin_1_1PluginLimits" ],
         [ "LuaPlugin", "classcursestone_1_1plugin_1_1LuaPlugin.html", "classcursestone_1_1plugin_1_1LuaPlugin" ],
+        [ "PhpBindings", "classcursestone_1_1plugin_1_1PhpBindings.html", null ],
+        [ "PhpCommand", "classcursestone_1_1plugin_1_1PhpCommand.html", "classcursestone_1_1plugin_1_1PhpCommand" ],
+        [ "PhpGlue", "classcursestone_1_1plugin_1_1PhpGlue.html", null ],
+        [ "PhpPlugin", "classcursestone_1_1plugin_1_1PhpPlugin.html", "classcursestone_1_1plugin_1_1PhpPlugin" ],
+        [ "PhpRuntime", "classcursestone_1_1plugin_1_1PhpRuntime.html", "classcursestone_1_1plugin_1_1PhpRuntime" ],
         [ "CsHandleBox", "structcursestone_1_1plugin_1_1CsHandleBox.html", "structcursestone_1_1plugin_1_1CsHandleBox" ],
         [ "CApiContext", "classcursestone_1_1plugin_1_1CApiContext.html", "classcursestone_1_1plugin_1_1CApiContext" ],
         [ "SdkPlugin", "classcursestone_1_1plugin_1_1SdkPlugin.html", "classcursestone_1_1plugin_1_1SdkPlugin" ],
         [ "PluginBase", "classcursestone_1_1plugin_1_1PluginBase.html", "classcursestone_1_1plugin_1_1PluginBase" ],
-        [ "PluginManager", "classcursestone_1_1plugin_1_1PluginManager.html", "classcursestone_1_1plugin_1_1PluginManager" ]
+        [ "PluginManager", "classcursestone_1_1plugin_1_1PluginManager.html", "classcursestone_1_1plugin_1_1PluginManager" ],
+        [ "PharFile", "classcursestone_1_1plugin_1_1PharFile.html", "classcursestone_1_1plugin_1_1PharFile" ]
       ] ],
       [ "registry", null, [
         [ "EntityTypeInfo", "structcursestone_1_1registry_1_1EntityTypeInfo.html", "structcursestone_1_1registry_1_1EntityTypeInfo" ],

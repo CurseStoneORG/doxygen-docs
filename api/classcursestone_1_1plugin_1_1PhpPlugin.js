@@ -1,0 +1,28 @@
+var classcursestone_1_1plugin_1_1PhpPlugin =
+[
+    [ "PhpPlugin", "classcursestone_1_1plugin_1_1PhpPlugin.html#a00d404cbcd5e841cdb20a043e0705542", null ],
+    [ "~PhpPlugin", "classcursestone_1_1plugin_1_1PhpPlugin.html#a6cb991a9818ea74f713ac97fde30bc5a", null ],
+    [ "addCallback", "classcursestone_1_1plugin_1_1PhpPlugin.html#a6f0fbfee997e696eb3fc41207ed5a5f3", null ],
+    [ "addTask", "classcursestone_1_1plugin_1_1PhpPlugin.html#acef07a7aab4aabe98343baa863fbff49", null ],
+    [ "apiVersion", "classcursestone_1_1plugin_1_1PhpPlugin.html#a2d75d09872989ca62e2471af547d276f", null ],
+    [ "author", "classcursestone_1_1plugin_1_1PhpPlugin.html#a946d98b1024f39e8130619c2227cf9ce", null ],
+    [ "callbacksSize", "classcursestone_1_1plugin_1_1PhpPlugin.html#a29eb85eba10ccaa4e8513b8cc40ebb58", null ],
+    [ "cancelAllTasks", "classcursestone_1_1plugin_1_1PhpPlugin.html#a716eb02058a0f31c0864aedab11afcc2", null ],
+    [ "cancelTask", "classcursestone_1_1plugin_1_1PhpPlugin.html#a143d47fa383fd66139313ccbc3f908ce", null ],
+    [ "dataDir", "classcursestone_1_1plugin_1_1PhpPlugin.html#a5bfd65ed9de68196d14f2a4e4809591d", null ],
+    [ "disable", "classcursestone_1_1plugin_1_1PhpPlugin.html#ad0a7846e2ad676e4e7b5f8d23e1e8a61", null ],
+    [ "dropCallbacks", "classcursestone_1_1plugin_1_1PhpPlugin.html#a7da1d3257495b4248844d6dcd8048db4", null ],
+    [ "enable", "classcursestone_1_1plugin_1_1PhpPlugin.html#a926b31ef8272e64c202ec3b4800fce2c", null ],
+    [ "invoke", "classcursestone_1_1plugin_1_1PhpPlugin.html#ab61df343511f0fdd23886b07bed59960", null ],
+    [ "invokeCopy", "classcursestone_1_1plugin_1_1PhpPlugin.html#af29de7852f3dbec1204989c9b8e3b00a", null ],
+    [ "invokeSlot", "classcursestone_1_1plugin_1_1PhpPlugin.html#af19defc3866e6d9b441c68edaf7d51b1", null ],
+    [ "isEnabled", "classcursestone_1_1plugin_1_1PhpPlugin.html#a7c7ca868028a57053931ca43d56400e6", null ],
+    [ "isPhar", "classcursestone_1_1plugin_1_1PhpPlugin.html#a6747642b24eb3a176d2e551e53ab9acb", null ],
+    [ "kind", "classcursestone_1_1plugin_1_1PhpPlugin.html#a58c1da10133db0492133099f09fcc9cf", null ],
+    [ "load", "classcursestone_1_1plugin_1_1PhpPlugin.html#a1b61e373f75605139f3d23522b289fd3", null ],
+    [ "name", "classcursestone_1_1plugin_1_1PhpPlugin.html#a6fbe96565d502ada8de52c1ed5a35596", null ],
+    [ "path", "classcursestone_1_1plugin_1_1PhpPlugin.html#a4244300c24b23291fb9e5de581757404", null ],
+    [ "phar", "classcursestone_1_1plugin_1_1PhpPlugin.html#a6e8ec080ca7d47090f7d2951bd297aed", null ],
+    [ "resourcesDir", "classcursestone_1_1plugin_1_1PhpPlugin.html#adc52e91fb4dc75a7efa8ebf98a30ea39", null ],
+    [ "version", "classcursestone_1_1plugin_1_1PhpPlugin.html#ab746105b3213e374d65ae42a7a0ba3f2", null ]
+];
