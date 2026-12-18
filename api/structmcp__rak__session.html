@@ -273,6 +273,12 @@ uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>diag_split_expire
 <tr class="memitem:a425a37b40d42d086e3eb91ffe47ba032"><td class="memItemLeft" align="right" valign="top"><a id="a425a37b40d42d086e3eb91ffe47ba032"></a>
 uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>diag_split_evicted</b></td></tr>
 <tr class="separator:a425a37b40d42d086e3eb91ffe47ba032"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7f79702fb605f80c98134a2cac5ddc2d"><td class="memItemLeft" align="right" valign="top"><a id="a7f79702fb605f80c98134a2cac5ddc2d"></a>
+uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>diag_split_refused</b></td></tr>
+<tr class="separator:a7f79702fb605f80c98134a2cac5ddc2d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7738291f6abc338fb666d728b0538a07"><td class="memItemLeft" align="right" valign="top"><a id="a7738291f6abc338fb666d728b0538a07"></a>
+bool&#160;</td><td class="memItemRight" valign="bottom"><b>diag_split_refused_logged</b></td></tr>
+<tr class="separator:a7738291f6abc338fb666d728b0538a07"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9bc5bbc8c37ced1cc7e42f3ea715dd96"><td class="memItemLeft" align="right" valign="top"><a id="a9bc5bbc8c37ced1cc7e42f3ea715dd96"></a>
 uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>diag_order_hold_peak</b></td></tr>
 <tr class="separator:a9bc5bbc8c37ced1cc7e42f3ea715dd96"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -288,6 +294,12 @@ uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>diag_order_forced
 <tr class="memitem:afc5c6964c2e58a1257bdccb4b64961de"><td class="memItemLeft" align="right" valign="top"><a id="afc5c6964c2e58a1257bdccb4b64961de"></a>
 uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>diag_order_index_reuse</b></td></tr>
 <tr class="separator:afc5c6964c2e58a1257bdccb4b64961de"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8c1bbb0bc92a31528a010c5f195cef0a"><td class="memItemLeft" align="right" valign="top"><a id="a8c1bbb0bc92a31528a010c5f195cef0a"></a>
+uint64_t&#160;</td><td class="memItemRight" valign="bottom"><b>diag_ordered_dropped</b></td></tr>
+<tr class="separator:a8c1bbb0bc92a31528a010c5f195cef0a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab2fa8cf819658e4d981a9eaee03e18b6"><td class="memItemLeft" align="right" valign="top"><a id="ab2fa8cf819658e4d981a9eaee03e18b6"></a>
+uint64_t&#160;</td><td class="memItemRight" valign="bottom"><b>last_ordered_dropped_published</b></td></tr>
+<tr class="separator:ab2fa8cf819658e4d981a9eaee03e18b6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a1d73b5b2eb7ea363ce80b305238814a2"><td class="memItemLeft" align="right" valign="top"><a id="a1d73b5b2eb7ea363ce80b305238814a2"></a>
 uint64_t&#160;</td><td class="memItemRight" valign="bottom"><b>diag_datagrams_received</b></td></tr>
 <tr class="separator:a1d73b5b2eb7ea363ce80b305238814a2"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -334,6 +346,18 @@ uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>backlog_count</b>
 <tr class="memitem:ace1dbe202481f7f0b5924cf052e30920"><td class="memItemLeft" align="right" valign="top"><a id="ace1dbe202481f7f0b5924cf052e30920"></a>
 size_t&#160;</td><td class="memItemRight" valign="bottom"><b>backlog_bytes</b></td></tr>
 <tr class="separator:ace1dbe202481f7f0b5924cf052e30920"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a600232c0100e7998ba55a951ec89458f"><td class="memItemLeft" align="right" valign="top"><a id="a600232c0100e7998ba55a951ec89458f"></a>
+bool&#160;</td><td class="memItemRight" valign="bottom"><b>split_pacer_armed</b></td></tr>
+<tr class="separator:a600232c0100e7998ba55a951ec89458f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5abec57637876aa40f1e0113578bc394"><td class="memItemLeft" align="right" valign="top"><a id="a5abec57637876aa40f1e0113578bc394"></a>
+uint64_t&#160;</td><td class="memItemRight" valign="bottom"><b>next_split_start_ms</b></td></tr>
+<tr class="separator:a5abec57637876aa40f1e0113578bc394"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7d5c6734c643392fdb93e8a367d13202"><td class="memItemLeft" align="right" valign="top"><a id="a7d5c6734c643392fdb93e8a367d13202"></a>
+uint64_t&#160;</td><td class="memItemRight" valign="bottom"><b>last_split_arm_ms</b></td></tr>
+<tr class="separator:a7d5c6734c643392fdb93e8a367d13202"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a68cd711eb10d457af5f02fc0c39233f0"><td class="memItemLeft" align="right" valign="top"><a id="a68cd711eb10d457af5f02fc0c39233f0"></a>
+bool&#160;</td><td class="memItemRight" valign="bottom"><b>link_congested</b></td></tr>
+<tr class="separator:a68cd711eb10d457af5f02fc0c39233f0"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a887ad0a49bdd877557523b9e7a297931"><td class="memItemLeft" align="right" valign="top"><a id="a887ad0a49bdd877557523b9e7a297931"></a>
 uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>diag_backlog_queued</b></td></tr>
 <tr class="separator:a887ad0a49bdd877557523b9e7a297931"><td class="memSeparator" colspan="2">&#160;</td></tr>

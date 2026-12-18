@@ -114,6 +114,12 @@ void(*&#160;</td><td class="memItemRight" valign="bottom"><b>on_tick</b> )(void 
 <tr class="memitem:a54cf2ebc5f245bc9c8a4b7fc469d503a"><td class="memItemLeft" align="right" valign="top"><a id="a54cf2ebc5f245bc9c8a4b7fc469d503a"></a>
 void(*&#160;</td><td class="memItemRight" valign="bottom"><b>on_ping_update</b> )(void *impl, const char *ip, uint16_t port, uint32_t rtt_ms)</td></tr>
 <tr class="separator:a54cf2ebc5f245bc9c8a4b7fc469d503a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aba5fb8bf946db055046ceafb23dfcd3c"><td class="memItemLeft" align="right" valign="top"><a id="aba5fb8bf946db055046ceafb23dfcd3c"></a>
+void(*&#160;</td><td class="memItemRight" valign="bottom"><b>on_link_congestion</b> )(void *impl, const char *ip, uint16_t port, bool congested)</td></tr>
+<tr class="separator:aba5fb8bf946db055046ceafb23dfcd3c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aeff78b3ff091e7cb758a7972008a594c"><td class="memItemLeft" align="right" valign="top"><a id="aeff78b3ff091e7cb758a7972008a594c"></a>
+void(*&#160;</td><td class="memItemRight" valign="bottom"><b>on_ordered_drops</b> )(void *impl, const char *ip, uint16_t port, uint64_t dropped_total)</td></tr>
+<tr class="separator:aeff78b3ff091e7cb758a7972008a594c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <hr/>The documentation for this struct was generated from the following file:<ul>
 <li>src/network/raklib/<a class="el" href="ServerInstance_8h_source.html">ServerInstance.h</a></li>

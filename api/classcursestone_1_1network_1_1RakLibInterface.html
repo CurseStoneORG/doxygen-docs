@@ -119,6 +119,12 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>closeSession</b> (con
 <tr class="memitem:a1712239a35ca777c7c9a3d9bc70d3cdf"><td class="memItemLeft" align="right" valign="top"><a id="a1712239a35ca777c7c9a3d9bc70d3cdf"></a>
 uint32_t&#160;</td><td class="memItemRight" valign="bottom"><b>sessionPing</b> (const std::string &amp;ip, uint16_t port) override</td></tr>
 <tr class="separator:a1712239a35ca777c7c9a3d9bc70d3cdf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a11a5f07c93fc17f24af9fbc3aa4a0707"><td class="memItemLeft" align="right" valign="top"><a id="a11a5f07c93fc17f24af9fbc3aa4a0707"></a>
+bool&#160;</td><td class="memItemRight" valign="bottom"><b>isLinkCongested</b> (const std::string &amp;ip, uint16_t port) override</td></tr>
+<tr class="separator:a11a5f07c93fc17f24af9fbc3aa4a0707"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0c11e1ad5f58b151f087eaec26d5ba57"><td class="memItemLeft" align="right" valign="top"><a id="a0c11e1ad5f58b151f087eaec26d5ba57"></a>
+uint64_t&#160;</td><td class="memItemRight" valign="bottom"><b>orderedPayloadDrops</b> (const std::string &amp;ip, uint16_t port) override</td></tr>
+<tr class="separator:a0c11e1ad5f58b151f087eaec26d5ba57"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a13e5aee6d1ee8a7f274ba5a409e2edd1"><td class="memItemLeft" align="right" valign="top"><a id="a13e5aee6d1ee8a7f274ba5a409e2edd1"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>setServerName</b> (const std::string &amp;motd)</td></tr>
 <tr class="separator:a13e5aee6d1ee8a7f274ba5a409e2edd1"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -140,6 +146,12 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>onTick</b> ()</td></t
 <tr class="memitem:af4a10ba4e71437870027a6f10582c77f"><td class="memItemLeft" align="right" valign="top"><a id="af4a10ba4e71437870027a6f10582c77f"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>onPingUpdate</b> (const std::string &amp;ip, uint16_t port, uint32_t rtt_ms)</td></tr>
 <tr class="separator:af4a10ba4e71437870027a6f10582c77f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6bdd76748e78205e83a5fcb33211b845"><td class="memItemLeft" align="right" valign="top"><a id="a6bdd76748e78205e83a5fcb33211b845"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>onLinkCongestion</b> (const std::string &amp;ip, uint16_t port, bool congested)</td></tr>
+<tr class="separator:a6bdd76748e78205e83a5fcb33211b845"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2d5947047124434ec9658a3cd856ae50"><td class="memItemLeft" align="right" valign="top"><a id="a2d5947047124434ec9658a3cd856ae50"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>onOrderedDrops</b> (const std::string &amp;ip, uint16_t port, uint64_t droppedTotal)</td></tr>
+<tr class="separator:a2d5947047124434ec9658a3cd856ae50"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3729d2f218f0ef5ed55861b3643514ed"><td class="memItemLeft" align="right" valign="top"><a id="a3729d2f218f0ef5ed55861b3643514ed"></a>
 int64_t&#160;</td><td class="memItemRight" valign="bottom"><b>getServerId</b> () const</td></tr>
 <tr class="separator:a3729d2f218f0ef5ed55861b3643514ed"><td class="memSeparator" colspan="2">&#160;</td></tr>

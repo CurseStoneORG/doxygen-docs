@@ -135,8 +135,20 @@ $(document).ready(function(){initNavTree('ServerInstance_8h_source.html',''); in
 <div class="line"><a name="l00046"></a><span class="lineno">   46</span>&#160;    void (*on_tick)(<span class="keywordtype">void</span>* impl);</div>
 <div class="line"><a name="l00047"></a><span class="lineno">   47</span>&#160;    <span class="comment">// Called when a keepalive PONG refreshes a session&#39;s RTT estimate.</span></div>
 <div class="line"><a name="l00048"></a><span class="lineno">   48</span>&#160;    void (*on_ping_update)(<span class="keywordtype">void</span>* impl, <span class="keyword">const</span> <span class="keywordtype">char</span>* ip, uint16_t port, uint32_t rtt_ms);</div>
-<div class="line"><a name="l00049"></a><span class="lineno">   49</span>&#160;} <a class="code" href="structmcp__server__instance.html">mcp_server_instance_t</a>;</div>
-<div class="line"><a name="l00050"></a><span class="lineno">   50</span>&#160; </div>
+<div class="line"><a name="l00049"></a><span class="lineno">   49</span>&#160;    <span class="comment">// Called when a session&#39;s link congestion state changes: true while</span></div>
+<div class="line"><a name="l00050"></a><span class="lineno">   50</span>&#160;    <span class="comment">// the session has deferred payloads (backlog) or its un-ACKed reliable</span></div>
+<div class="line"><a name="l00051"></a><span class="lineno">   51</span>&#160;    <span class="comment">// datagrams are at the pacing watermark. Lets the upper layer stop</span></div>
+<div class="line"><a name="l00052"></a><span class="lineno">   52</span>&#160;    <span class="comment">// feeding the link until it drains, instead of queueing behind it.</span></div>
+<div class="line"><a name="l00053"></a><span class="lineno">   53</span>&#160;    void (*on_link_congestion)(<span class="keywordtype">void</span>* impl, <span class="keyword">const</span> <span class="keywordtype">char</span>* ip, uint16_t port, <span class="keywordtype">bool</span> congested);</div>
+<div class="line"><a name="l00054"></a><span class="lineno">   54</span>&#160;    <span class="comment">// Called when a session&#39;s cumulative count of dropped ordered</span></div>
+<div class="line"><a name="l00055"></a><span class="lineno">   55</span>&#160;    <span class="comment">// payloads changes (payloads refused past the split-segment limit or</span></div>
+<div class="line"><a name="l00056"></a><span class="lineno">   56</span>&#160;    <span class="comment">// by backlog overflow). Each drop is immediately followed by a clean</span></div>
+<div class="line"><a name="l00057"></a><span class="lineno">   57</span>&#160;    <span class="comment">// session close — the client holds later ordered messages behind the</span></div>
+<div class="line"><a name="l00058"></a><span class="lineno">   58</span>&#160;    <span class="comment">// missing orderIndex until disconnect — so the signal mostly serves</span></div>
+<div class="line"><a name="l00059"></a><span class="lineno">   59</span>&#160;    <span class="comment">// the disconnect log.</span></div>
+<div class="line"><a name="l00060"></a><span class="lineno">   60</span>&#160;    void (*on_ordered_drops)(<span class="keywordtype">void</span>* impl, <span class="keyword">const</span> <span class="keywordtype">char</span>* ip, uint16_t port, uint64_t dropped_total);</div>
+<div class="line"><a name="l00061"></a><span class="lineno">   61</span>&#160;} <a class="code" href="structmcp__server__instance.html">mcp_server_instance_t</a>;</div>
+<div class="line"><a name="l00062"></a><span class="lineno">   62</span>&#160; </div>
 <div class="ttc" id="astructmcp__server__instance_html"><div class="ttname"><a href="structmcp__server__instance.html">mcp_server_instance</a></div><div class="ttdef"><b>Definition:</b> ServerInstance.h:33</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
